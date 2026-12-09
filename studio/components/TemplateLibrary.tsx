@@ -71,6 +71,9 @@ export function TemplateLibrary({ templates }: TemplateLibraryProps) {
             Real, working pieces of a site. Type your business name, pick a
             look, and watch it turn into yours.
           </p>
+          <Link href="/footers" className={styles.more}>
+            Looking for a footer? Test drive six of them
+          </Link>
         </header>
 
         {kinds.length > 2 ? (

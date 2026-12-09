@@ -7,6 +7,21 @@
   max-width: 12ch;
 }
 
+.more {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 1.1rem 1.6rem;
+  border-radius: 99rem;
+  background: var(--color-neutral);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.more:active {
+  transform: scale(0.96);
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
