@@ -1,12 +1,5 @@
 // Server-rendered shell of the builder. stack-app.js fills in the controls and the preview.
-export const MARKUP = `<section class="hero">
-  <p class="crumb"><a href="/studio/templates">Templates</a> / Stack your homepage</p>
-  <h1>Stack your homepage</h1>
-  <p class="lede">Pick your line of work, your name and a few parts. Watch your homepage build, then send it to Sam.</p>
-  <p class="note">Sample words and drawings. Your own photos and copy go in. Dashed picks are suggestions: tap one to keep it.</p>
-</section>
-
-<section class="bld" aria-label="Homepage builder">
+export const MARKUP = `<section class="bld" aria-label="Homepage builder">
   <div class="ctl" id="ctl"></div>
   <div class="pane" aria-label="Preview">
     <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="url"></span>

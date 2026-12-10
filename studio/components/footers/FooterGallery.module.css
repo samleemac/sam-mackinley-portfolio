@@ -3,20 +3,6 @@
   padding-top: 12rem;
 }
 
-.crumb {
-  margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--color-secondary);
-}
-
-.crumb a {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
-}
-
 .heading {
   max-width: 11ch;
 }

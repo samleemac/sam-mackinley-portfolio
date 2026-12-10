@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Play, Square, X } from "lucide-react";
+import { TemplatePills } from "@/components/TemplatePills";
 import { cx } from "@/lib/cx";
 import { FOOTERS } from "./demos";
 import {
@@ -332,14 +333,12 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
     <section className={`global-section ${styles.section}`}>
       <div className="container">
         <header className="section-header">
-          <p className={styles.crumb}>
-            <Link href="/templates">Templates</Link> / Footers
-          </p>
           <h1 className={`display-lg ${styles.heading}`}>Footers worth scrolling to</h1>
           <p className="body-lg centered">
             Six working footers. Open one full size, scroll it, put your business
             name on it, try the colours and keep the ones you want.
           </p>
+          <TemplatePills current="footers" />
           <p className={styles.note}>The brands in these footers are made up for the demo.</p>
         </header>
 

@@ -1,0 +1,41 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 12rem max(2rem, 4vw) 3.6rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(4.4rem, 7vw, 10.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0 0 0.6rem;
+  max-width: 44ch;
+  font-size: clamp(1.7rem, 1.4vw, 2rem);
+  text-wrap: pretty;
+}
+
+.note {
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  color: var(--color-secondary);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: 10rem;
+  }
+
+  .note {
+    font-size: 1.4rem;
+  }
+}

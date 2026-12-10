@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { templateKinds, templateLooks } from "@/content";
+import { TemplatePills } from "@/components/TemplatePills";
 import { TemplatePreview } from "@/components/TemplatePreview";
 import type { TemplateCard } from "@/lib/templates";
 import { cx } from "@/lib/cx";
@@ -66,19 +67,12 @@ export function TemplateLibrary({ templates }: TemplateLibraryProps) {
     <section className={`global-section ${styles.section}`}>
       <div className="container">
         <header className="section-header">
-          <h1 className={`display-lg ${styles.heading}`}>Make it yours</h1>
+          <h1 className={`display-lg ${styles.heading}`}>Nav bars, made yours</h1>
           <p className="body-lg centered">
-            Real, working pieces of a site. Type your business name, pick a
-            look, and watch it turn into yours.
+            A real, working nav bar. Type your business name, pick a look, and
+            watch it turn into yours.
           </p>
-          <div className={styles.moreRow}>
-            <Link href="/stack" className={styles.more}>
-              Stack your whole homepage
-            </Link>
-            <Link href="/footers" className={styles.more}>
-              Looking for a footer? Test drive six of them
-            </Link>
-          </div>
+          <TemplatePills current="navbars" />
         </header>
 
         {kinds.length > 2 ? (

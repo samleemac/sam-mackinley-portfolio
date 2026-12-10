@@ -185,8 +185,8 @@ export function Footer() {
                     {item.label}
                   </Link>
                 ))}
+              <Link href="/navbars">Nav bars</Link>
               <Link href="/footers">Footers</Link>
-              <Link href="/stack">Stack your homepage</Link>
               <Link href="/contact">Contact</Link>
             </div>
             <div>
