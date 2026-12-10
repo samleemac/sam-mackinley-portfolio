@@ -166,10 +166,13 @@ export const process = {
 // Starting prices for Launch and Site — read by the Process planner.
 export const plans = [
   { id: "launch", name: "Launch", price: "€500" },
-  { id: "site", name: "Site", price: "€1,300" },
+  { id: "site", name: "Site", price: "€1,200" },
 ];
 
 // #plans — Partner (monthly, recommended) or pick and mix (one-off).
+// The full Site (€1,200) is the sum of its parts for 1–10 pages: design €500,
+// build €500, SEO setup €100 and copy advice €100. Pick and mix starts with
+// those four ticked, so both show the same number. Keep them in step.
 // All prices in euros and are starting points. Design and build are priced
 // by site size: 1–10 pages, 10–50 pages (double), 50+ quoted.
 export const pricing = {
@@ -220,7 +223,7 @@ export const pricing = {
       id: "seo",
       name: "SEO setup",
       what: "Set up to be found: search terms, page titles, Google Business profile and analytics.",
-      price: 90,
+      price: 100,
     },
     {
       id: "cms",
@@ -699,7 +702,7 @@ export const brief = {
       label: "What do you need?",
       options: [
         { id: "launch", label: "One sharp page", phrase: "one sharp page that asks for the action", price: "€500", time: "typically 3–4 weeks" },
-        { id: "site", label: "A full site", phrase: "a full marketing site with room to grow", price: "€1,300", time: "typically 6–10 weeks" },
+        { id: "site", label: "A full site", phrase: "a full marketing site with room to grow", price: "€1,200", time: "typically 6–10 weeks" },
         { id: "partner", label: "Built and looked after", phrase: "my site built and then looked after every month", price: "€250/mo", time: "site built first, then 10–25 hours a month" },
         { id: "unsure", label: "Not sure yet", phrase: "help working out what I need", price: "", time: "" },
       ],
