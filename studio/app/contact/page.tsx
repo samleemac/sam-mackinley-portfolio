@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Brief } from "@/components/Brief";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/content";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default async function ContactPage({
           initialNote={first(params.note)?.slice(0, 600)}
         />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

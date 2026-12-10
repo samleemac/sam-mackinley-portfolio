@@ -7,6 +7,9 @@ import { Hero } from "@/components/Hero";
 import { Plans } from "@/components/Plans";
 import { Process } from "@/components/Process";
 import { Work } from "@/components/Work";
+import { CalmFooter } from "@/components/calm/CalmFooter";
+import { CalmHome } from "@/components/calm/CalmHome";
+import { getView } from "@/lib/view-server";
 
 const Quote = dynamic(
   () => import("@/components/Quote").then((mod) => mod.Quote),
@@ -18,7 +21,19 @@ const Quote = dynamic(
 // can he do it (live client sites) → what is it like (the chat) → who is he →
 // do people like him (reviews) → what does it cost → when would I have it →
 // what's the catch (FAQ) → start (footer).
-export default function HomePage() {
+export default async function HomePage() {
+  const view = await getView();
+
+  // The Calm view: the same studio, said quietly (components/calm).
+  if (view === "calm") {
+    return (
+      <>
+        <CalmHome />
+        <CalmFooter view={view} />
+      </>
+    );
+  }
+
   return (
     <>
       <main id="main">

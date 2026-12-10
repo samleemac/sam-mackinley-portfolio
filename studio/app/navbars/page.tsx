@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TemplateLibrary } from "@/components/TemplateLibrary";
 import { site } from "@/content";
 import { getTemplates, toTemplateCard } from "@/lib/templates";
@@ -20,7 +20,7 @@ export default function NavBarsPage() {
       <main id="main">
         <TemplateLibrary templates={templates} />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

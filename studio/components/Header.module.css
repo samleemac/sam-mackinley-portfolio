@@ -383,3 +383,9 @@
     opacity: 0;
   }
 }
+
+/* Calm / Playful switch, last row of the menu */
+.viewRow {
+  padding: 1.2rem 1.2rem 0;
+  color: var(--color-primary);
+}

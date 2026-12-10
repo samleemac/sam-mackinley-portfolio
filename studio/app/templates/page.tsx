@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Manrope, Newsreader } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TemplatePills } from "@/components/TemplatePills";
 import { StackBuilder } from "@/components/stack/StackBuilder";
 import { site } from "@/content";
@@ -45,7 +45,7 @@ export default function TemplatesPage() {
         </section>
         <StackBuilder />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

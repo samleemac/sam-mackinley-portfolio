@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Bodoni_Moda, DM_Sans, Manrope, Newsreader } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/SiteFooter";
 import { FooterGallery } from "@/components/footers/FooterGallery";
 import { site } from "@/content";
 
@@ -44,7 +44,7 @@ export default function FootersPage() {
       <main id="main" className={fontVariables}>
         <FooterGallery fontClassName={fontVariables} />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

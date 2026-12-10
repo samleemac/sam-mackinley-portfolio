@@ -535,6 +535,9 @@ export const work: {
   live: boolean;
   for?: string;
   note: string;
+  // Extra shots for the Calm view's image rail: the site on a phone (shown on
+  // a tinted tile) and a section further down the page.
+  gallery?: { phone: string; inner: string; tint: "lilac" | "lime" | "stone" };
 }[] = [
   {
     title: "Elle Vie",
@@ -544,6 +547,7 @@ export const work: {
     live: true,
     for: "hair",
     note: "A calm, premium front door for a local salon. Make a reservation is the first thing you can do.",
+    gallery: { phone: "/work/ellevie-phone.jpg", inner: "/work/ellevie-inner.jpg", tint: "lilac" },
   },
   {
     title: "James Agro",
@@ -553,6 +557,7 @@ export const work: {
     live: true,
     for: "trades",
     note: "Services, areas and a quote button within one scroll, in two languages.",
+    gallery: { phone: "/work/james-phone.jpg", inner: "/work/james-inner.jpg", tint: "lime" },
   },
   {
     title: "Gijs Running",
@@ -570,6 +575,7 @@ export const work: {
     href: "https://www.routes2change.co.uk",
     live: true,
     note: "A warm, clear multi-page site for a community interest company, built from two reference sites and a few ideas.",
+    gallery: { phone: "/work/routes2change-phone.jpg", inner: "/work/routes2change-inner.jpg", tint: "lilac" },
   },
   {
     title: "Recipy",
@@ -578,6 +584,7 @@ export const work: {
     href: "https://recipy-henna.vercel.app",
     live: true,
     note: "A recipe library you can search, filter and cook from, designed like a magazine.",
+    gallery: { phone: "/work/recipy-phone.jpg", inner: "/work/recipy-inner.jpg", tint: "stone" },
   },
 ];
 
@@ -681,6 +688,64 @@ export const about = {
   ],
   portrait: "/sam-portrait.jpg",
   linkedin: "https://www.linkedin.com/in/sam-mackinley-955166b3",
+};
+
+// The Calm view (see lib/view.ts): the same studio, said quietly. Plans,
+// process, FAQ, reviews and work all come from the sections above.
+export const calm = {
+  status: "Taking on new projects",
+  nav: [
+    { label: "Work", href: "#work" },
+    { label: "Plans", href: "#plans" },
+    { label: "Make it yours", href: "/templates" },
+    { label: "Contact", href: "/contact" },
+  ],
+  strip: [
+    { src: "/work/james.jpg", alt: "James Agro website", ratio: 1.3 },
+    { src: "/work/ellevie.jpg", alt: "Elle Vie salon website", ratio: 1.8 },
+    { src: "/work/wrangle.jpg", alt: "Wrangle & Bloom website", ratio: 1.4 },
+    { src: "/work/recipy-inner.jpg", alt: "Recipy recipe search", ratio: 1.6 },
+    { src: "/work/torc.jpg", alt: "TORC trips website", ratio: 1.9 },
+    { src: "/work/faye.jpg", alt: "Faye Ranch website", ratio: 1.4 },
+  ],
+  intro: "One designer, from first sketch to launch.",
+  makeYours: {
+    title: "Want to see yours?",
+    body: "Stack your own homepage from parts: a menu, a hero, your sections. Try your business name on it, then send it straight to me.",
+    cta: "Make it yours",
+  },
+  ways: [
+    {
+      plan: "launch",
+      when: "One page, 3–4 weeks",
+      name: "Launch",
+      body: "One page that says what you do and asks for the booking. Right if you need to look credible and get enquiries, fast.",
+      price: "From €500, one-off",
+      amount: "€500",
+      cta: "Start a Launch brief",
+    },
+    {
+      plan: "site",
+      when: "Several pages, 6–10 weeks",
+      name: "Site",
+      body: "A full site: several pages, a look built for your brand, and room to add more later. Right for most businesses.",
+      price: "From €1,200, one-off",
+      amount: "€1,200",
+      cta: "Start a Site brief",
+    },
+    {
+      plan: "partner",
+      when: "Monthly, your site built in",
+      name: "Partner",
+      body: "Your site built first, then hosting, SEO, upkeep and 10 to 25 design hours a month. You see your homepage working before the first payment.",
+      price: "From €250 a month",
+      amount: "€250",
+      cta: "Discuss Partner",
+    },
+  ],
+  terms: "One-off projects: 50% to book your start date, 50% when your site goes live. Partner: 3-month minimum, then month to month with 30 days’ notice.",
+  cta: "Have something to build? Let’s talk.",
+  hours: "Weekdays 9 to 6, Spain time",
 };
 
 export const nav = [

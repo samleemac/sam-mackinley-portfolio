@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/content";
 import { cx } from "@/lib/cx";
+import type { View } from "@/lib/view";
+import { ViewSwitch } from "./ViewSwitch";
 import styles from "./Header.module.css";
 
-export function Header() {
+export function Header({ view }: { view: View }) {
   const pathname = usePathname();
   const menuId = useId();
   const [open, setOpen] = useState(false);
@@ -173,6 +175,9 @@ export function Header() {
                     </li>
                   );
                 })}
+                <li className={styles.viewRow} inert={!open}>
+                  <ViewSwitch current={view} variant="menu" onSwitch={close} />
+                </li>
               </ul>
             </nav>
           </div>
