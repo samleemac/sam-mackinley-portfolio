@@ -119,7 +119,7 @@ function openNow(id,d=new Date()){const o=OPEN[id];if(!o)return '';const h=d.get
 const nextOpen=(id,n=5)=>{const o=OPEN[id]||{},out=[],d=new Date();for(let i=1;out.length<n&&i<22;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=o[x.getDay()];if(s)out.push([`${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}`,`${ampm(s[0])} to ${ampm(s[1])}`])}return out};
 const PLANS=[
  {id:'launch',n:'Just this page',price:'€500',time:'typically 3–4 weeks',say:'One page that says what you do and asks for the booking. 50% to start, 50% when it goes live.'},
- {id:'site',n:'The whole site',price:'€1,300',time:'typically 6–10 weeks',say:'Several pages, a look built for your brand, and room to add more later. 50% to start, 50% when it goes live.'},
+ {id:'site',n:'The whole site',price:'€1,200',time:'typically 6–10 weeks',say:'Several pages, a look built for your brand, and room to add more later. 50% to start, 50% when it goes live.'},
  {id:'partner',n:'Built and looked after',price:'€250/mo',time:'site built first, then 10–25 hours a month',rec:1,say:'Your site built, then hosting, SEO, fixes and new pages every month. You see your homepage working before the first payment, then it’s a 3-month minimum.'}
 ];
 const STACK_URL='https://sammackinley.com/studio/templates';

@@ -11,7 +11,7 @@ export function aboutGbp(eur: number): string {
   return `£${rounded.toLocaleString("en-GB")}`;
 }
 
-/** "€1,300" → "£1,080", "€250/mo" → "£210/mo". Null when there's no euro amount. */
+/** "€1,200" → "£1,000", "€250/mo" → "£210/mo". Null when there's no euro amount. */
 export function gbpLabel(label: string): string | null {
   const match = label.match(/€([\d,]+)/);
   if (!match) return null;

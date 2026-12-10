@@ -20,7 +20,8 @@ export function Plans() {
   const [stop, setStop] = useState(1);
   const [pages, setPages] = useState<PagesId>("small");
   const [picked, setPicked] = useState<Set<string>>(
-    () => new Set(["design", "build"]),
+    // Starts as the full Site: these four add up to its €1,200.
+    () => new Set(["design", "build", "seo", "copy"]),
   );
 
   const tier = stop < BEYOND ? tiers[stop] : null;
@@ -74,7 +75,7 @@ export function Plans() {
     : "";
   const mixPlan = "site";
   const mixHref = `/contact?plan=${mixPlan}${mixNote ? `&note=${encodeURIComponent(mixNote)}` : ""}`;
-  const nudge = picked.has("hosting") || picked.has("seo");
+  const nudge = picked.has("hosting");
 
   return (
     <section id="plans" className="global-section" aria-labelledby="plans-heading">
