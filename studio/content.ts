@@ -45,73 +45,6 @@ export const hero = {
   proof: "8+ years, 20+ projects, one designer from first sketch to launch.",
 };
 
-export const services: {
-  id: string;
-  title: string;
-  promise: string;
-  includes: string[];
-  plans: string[];
-  work: string;
-  proof: string;
-}[] = [
-  {
-    id: "found",
-    title: "Gets you found",
-    promise:
-      "Pages built around what your clients actually search for, fast enough that nobody gives up waiting.",
-    includes: [
-      "Page structure planned around real search terms",
-      "Fast, accessible build that holds up on a phone signal",
-      "Analytics in place from launch day",
-    ],
-    plans: ["Launch", "Site"],
-    work: "James Agro",
-    proof: "Services, areas and a quote button within one scroll.",
-  },
-  {
-    id: "booked",
-    title: "Turns visits into bookings",
-    promise:
-      "Every page leads somewhere. One clear next step — book, call, ask for a quote — never buried under the brochure.",
-    includes: [
-      "Messaging pass so the first screen says the thing",
-      "One obvious action per page",
-      "Booking, enquiry or quote path that works on the first tap",
-    ],
-    plans: ["Launch", "Site"],
-    work: "Elle Vie",
-    proof: "Make a reservation is the first thing you can do.",
-  },
-  {
-    id: "you",
-    title: "Looks like you, not a template",
-    promise:
-      "Type, colour and layout drawn from your business, so the site feels like walking through your door.",
-    includes: [
-      "A visual system built for your brand",
-      "Motion only where it helps",
-      "Photography and copy direction",
-    ],
-    plans: ["Site"],
-    work: "Gijs Running",
-    proof: "Built to feel like a run, not a page about running.",
-  },
-  {
-    id: "lasts",
-    title: "Keeps working after launch",
-    promise:
-      "You own it, you can run it, and when you need a new page or a campaign, it slots in without starting over.",
-    includes: [
-      "Domain and hosting in your name",
-      "A handover so you can make edits yourself",
-      "New pages and campaigns on the Partner plan",
-    ],
-    plans: ["Site", "Partner"],
-    work: "Routes2Change",
-    proof: "“Nothing ever seemed too much trouble.” — Paula Dawson",
-  },
-];
-
 // #process — a planner, not a list. Durations match the FAQ: Launch is
 // typically 3–4 weeks, Site 6–10. `weeks` per stage drive the timeline bar
 // (a typical project); `range` drives the "live between" dates.
@@ -752,7 +685,6 @@ export const about = {
 
 export const nav = [
   { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
   { label: "Plans", href: "#plans" },
   { label: "Process", href: "#process" },
   { label: "Make it yours", href: "/templates" },

@@ -456,3 +456,26 @@ html.pv-lock .undo{bottom:calc(84px + env(safe-area-inset-bottom))}
 
 /* The Undo next to Surprise me only shows after the full-screen view closes. */
 .sk .btn[hidden]{display:none}
+
+/* Send it to Sam: straight from the card to his inbox */
+.sk .sam{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sk .sam[hidden],.sk .sam-done[hidden],.sk .sam-f[hidden]{display:none}
+.sk .sum .sam-t{font:700 19px/1.2 var(--disp);letter-spacing:-.02em}
+.sk .sum .sam-s{font:400 14px/1.45 var(--body);letter-spacing:0;opacity:.8;margin-top:-4px}
+.sk .sam-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sk .sam-f{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 var(--disp);color:rgba(255,255,255,.82)}
+.sk .sam-f input,.sk .sam-f textarea{width:100%;min-height:46px;padding:11px 14px;border:1.5px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font:500 16px/1.3 var(--body);resize:vertical}
+.sk .sam-f input:focus,.sk .sam-f textarea:focus{outline:2px solid var(--violet);outline-offset:1px}
+.sk .sam-add{align-self:flex-start;appearance:none;border:0;background:none;padding:0;min-height:32px;font:600 14px/1 var(--disp);color:var(--violet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sk .sam-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sk .sam .btn{width:100%;justify-content:center;min-height:50px}
+.sk .sam .btn[aria-busy=true]{opacity:.7;cursor:progress}
+.sk .sum .sam-err{font:500 14px/1.45 var(--body);letter-spacing:0;color:#ffd7cf}
+.sk .sum .sam-err:empty{display:none}
+.sk .sam-err a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.sk .sam-done{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;background:var(--violet);color:var(--ink)}
+.sk .sam-done:focus{outline:none}
+.sk .sam-done b{font:800 22px/1.1 var(--disp);letter-spacing:-.03em}
+.sk .sam-done span{font:400 15px/1.45 var(--body)}
+.sk .sam-done .btn{align-self:flex-start;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (max-width:520px){.sk .sam-row{grid-template-columns:minmax(0,1fr)}.sk .sam-f{font-size:14px}.sk .sam-add{min-height:44px;font-size:15px}}

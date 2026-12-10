@@ -1,13 +1,11 @@
 import dynamic from "next/dynamic";
 import { About } from "@/components/About";
-import { Audiences } from "@/components/Audiences";
 import { Collaborate } from "@/components/Collaborate";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Plans } from "@/components/Plans";
 import { Process } from "@/components/Process";
-import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 
 const Quote = dynamic(
@@ -15,10 +13,11 @@ const Quote = dynamic(
   { ssr: true },
 );
 
-// Ordered as a buyer's questions, in the order they ask them:
-// what is it → can he do it → is it for me → what do I get → how is it to
-// work with him → who is he → do people like him → what does it cost → when would I
-// have it → what's the catch → start (footer).
+// Ordered as a buyer's questions, one section each:
+// what is it and is it for me (hero, with a one-tap start by line of work) →
+// can he do it (live client sites) → what is it like (the chat) → who is he →
+// do people like him (reviews) → what does it cost → when would I have it →
+// what's the catch (FAQ) → start (footer).
 export default function HomePage() {
   return (
     <>
@@ -27,8 +26,6 @@ export default function HomePage() {
           <Hero />
         </div>
         <Work />
-        <Audiences />
-        <Services />
         <Collaborate />
         <About />
         <Quote />

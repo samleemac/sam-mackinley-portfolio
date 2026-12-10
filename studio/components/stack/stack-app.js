@@ -224,7 +224,7 @@ ctl.innerHTML=
  group('hero',HEROES,'First screen').replace('</div></fieldset>',`<label class="chip add" id="addph"><input type="file" id="pf" accept="image/*" multiple><span id="addph-t">Add your photos</span></label></div><small class="phnote" id="phnote" style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">They stay on this device.</small></fieldset>`)+
  group('secs',SECTIONS,'Sections','<small id="secs-note">Pick up to three</small>')+
  group('foot',FOOTS,'Footer','<a href="/studio/footers">See them full size</a>')+
- `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price}${UK?` (about ${gbpLabel(p.price)})`:''} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><div class="acts"><a class="btn v" id="send" href="#">Send this to Sam</a><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn v" id="undo-in" hidden>Undo</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx" id="reset">Start again</button></div><p class="carry">Sam gets your picks and a link back to this exact homepage.</p><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
+ `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price}${UK?` (about ${gbpLabel(p.price)})`:''} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><form class="sam" id="sam" novalidate aria-labelledby="sam-t"><p class="sam-t" id="sam-t">Send it to Sam</p><p class="sam-s">He gets this homepage, your picks and a link back to it. Straight to his inbox.</p><div class="sam-row"><label class="sam-f"><span>Your name</span><input id="sam-name" name="name" autocomplete="name" maxlength="80"></label><label class="sam-f"><span>Your email</span><input id="sam-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label></div><button type="button" class="sam-add" id="sam-add" aria-expanded="false" aria-controls="sam-note-f">Add a note</button><label class="sam-f" id="sam-note-f" hidden><span>Your note</span><textarea id="sam-note" name="message" rows="3" maxlength="800"></textarea></label><input class="sam-hp" id="sam-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn v" id="send">Send this to Sam</button><p class="sam-err" id="sam-err" role="alert"></p></form><div class="sam-done" id="sam-done" role="status" tabindex="-1" hidden><b>Sent. Thank you!</b><span>Sam reads every one himself and replies within a day.</span><button type="button" class="btn gh" id="sam-again">Send a changed version</button></div><div class="acts"><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn v" id="undo-in" hidden>Undo</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx" id="reset">Start again</button></div><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
 const nm=$('#nm');nm.value=S.name;
 
 function syncControls(){
@@ -360,6 +360,7 @@ function sumHTML(parts){const now={};const html=parts.map(p=>{if(typeof p==='str
  const wet=!RM&&sumPrev&&k!=='name'&&sumPrev[k]!==v;
  return `<em data-k="${k}"${wet?' class="wet"':''}>${wet?String(v).split(' ').map((w,i)=>`<span style="animation-delay:${i*45}ms">${esc(w)}</span>`).join(' '):esc(v)}</em>`}).join('');
  sumPrev=now;return html}
+let briefLines=[],briefHref='/studio/contact';
 function summary(t,n){
  const secs=S.secs.map(id=>secSay(id,t));
  $('#sum').innerHTML=sumHTML(['A ',['trade',t.n.toLowerCase()],' homepage for ',['name',n],' with ',['nav',pick(NAVS,S.nav).say],', ',['hero',pick(HEROES,S.hero).say],...(secs.length?[', ',['secs',list(secs)]]:[]),', and the ',['foot',lc(pick(FOOTS,S.foot).n)],' footer. ',['pal',pick(PALS,S.pal).n],' colours, ',['type',lc(pick(TYPES,S.type).n)],' type.']);
@@ -370,12 +371,43 @@ function summary(t,n){
  if(facts.length)lines.push(`Facts I can send: ${list(facts)}.`);
  const note=lines.join('\n').slice(0,600); // the brief keeps the first 600 characters
  const href=`/studio/contact?for=${t.brief}${plan?`&plan=${plan.id}`:''}&note=${encodeURIComponent(note)}`;
- for(const id of ['send','go','won-go','sf-send','sr-go','pv-send']){const a=$('#'+id);if(a)a.href=href}
+ briefLines=lines.filter(l=>!l.startsWith('See it:'));briefHref=href;
+ for(const id of ['go','won-go','sf-send','sr-go','pv-send']){const a=$('#'+id);if(a)a.href='#sam'}
  const sg=$('#sr-go');if(sg)sg.textContent=S.mine.length?'Send this to Sam':'Start a project';
  $('#send').textContent=plan?`Send to Sam · from ${plan.price}`:'Send this to Sam';
  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===S.plan));
  proofCard(t);meter();
 }
+/* sending: straight to Sam's inbox from the card, no email app, no second page */
+const SAM_API='/api/brief',SAM_TO='samleemac@outlook.com';
+const samF=$('#sam'),samDone=$('#sam-done'),samErr=$('#sam-err');
+function goSam(e){if(e)e.preventDefault();const wasFull=pane.classList.contains('full');if(wasFull)closeFull();
+ // closing full screen puts the page back where it was; scroll to the form after that settles
+ setTimeout(()=>{const target=samDone.hidden?samF:samDone;target.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},wasFull?80:0);
+ setTimeout(()=>{if(!samDone.hidden){samDone.focus({preventScroll:true});return}($('#sam-name').value.trim()?$('#sam-email'):$('#sam-name')).focus({preventScroll:true})},RM?100:520)}
+for(const id of ['won-go','pv-send','sr-go','sf-send']){const a=document.getElementById(id);if(a)a.addEventListener('click',goSam,{signal:_sig})}
+$('#sam-add').addEventListener('click',()=>{const f=$('#sam-note-f');f.hidden=!f.hidden;$('#sam-add').setAttribute('aria-expanded',String(!f.hidden));$('#sam-add').textContent=f.hidden?'Add a note':'No note';if(!f.hidden)$('#sam-note').focus()});
+$('#sam-again').addEventListener('click',()=>{samDone.hidden=true;samF.hidden=false;$('#sam-email').focus()});
+function mailtoSam(note){const t=pick(TRADES,S.trade),body=[...briefLines,`See it: ${STACK_URL}#s=${code()}`,note].filter(Boolean).join('\n\n');
+ return `mailto:${SAM_TO}?subject=${encodeURIComponent('My homepage for '+(S.name.trim()||t.name))}&body=${encodeURIComponent(body)}`}
+async function photoFiles(){const out=[];let bytes=0;
+ for(const [i,u] of PHOTOS.entries()){try{const b=await (await fetch(u)).blob();if(bytes+b.size>3.5*1024*1024)break;bytes+=b.size;out.push(new File([b],`photo-${i+1}.jpg`,{type:b.type||'image/jpeg'}))}catch(e){}}
+ return out}
+samF.addEventListener('submit',async e=>{e.preventDefault();samErr.textContent='';
+ const name=$('#sam-name').value.trim(),email=$('#sam-email').value.trim(),note=$('#sam-note').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){samErr.textContent='Add your email so Sam can reply.';$('#sam-email').focus();return}
+ const btn=$('#send'),was=btn.textContent;btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Sending…';
+ const t=pick(TRADES,S.trade),plan=PLANS.find(p=>p.id===S.plan),files=await photoFiles();
+ const brief=briefLines.map(l=>/^I tried (my own photo|\d+ of my own photos)/.test(l)?(files.length?`My photo${files.length>1?'s are':' is'} attached.`:l):l).join('\n');
+ const fields={name,email,message:note,company:$('#sam-hp').value,business:S.name.trim()||t.name,trade:t.n,plan:plan?`${plan.n} (from ${plan.price})`:'',summary:$('#sum').textContent.trim(),brief,link:`${STACK_URL}#s=${code()}`};
+ let body,headers={};
+ if(files.length){body=new FormData();Object.entries(fields).forEach(([k,v])=>body.append(k,v));files.forEach(f=>body.append('photos',f))}
+ else{body=JSON.stringify(fields);headers={'Content-Type':'application/json'}}
+ try{const r=await fetch(SAM_API,{method:'POST',headers,body});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||String(r.status));
+  samF.hidden=true;samDone.hidden=false;samDone.focus({preventScroll:true});store.set('sent',Date.now())}
+ catch(err){samErr.innerHTML=`That didn’t send. <a href="${esc(mailtoSam(note))}">Email it to Sam instead</a> or <a href="${esc(briefHref)}">use the brief</a>.`}
+ finally{btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=was}});
+
 /* changes */
 const save=()=>store.set('state',S);
 ctl.addEventListener('click',e=>{
@@ -484,7 +516,7 @@ ln.addEventListener('input',()=>hideUndo());
 
 /* 4. your own photos, on this device only */
 const pf=$('#pf'),pane=document.querySelector('.pane');
-function setPhotos(list){PHOTOS.forEach(u=>u.startsWith('blob:')&&URL.revokeObjectURL(u));PHOTOS=list;$('#addph-t').textContent=list.length?`Your photos (${list.length})`:'Add your photos';$('#phnote').textContent=list.length?'They stay on this device. Tap to swap them.':'They stay on this device.'}
+function setPhotos(list){PHOTOS.forEach(u=>u.startsWith('blob:')&&URL.revokeObjectURL(u));PHOTOS=list;$('#addph-t').textContent=list.length?`Your photos (${list.length})`:'Add your photos';$('#phnote').textContent=list.length?'They stay on this device. Tap to swap them.':'They stay on this device until you send it.'}
 async function shrink(file){const bmp=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.82))}
 async function addPhotos(files){const imgs=[...files].filter(f=>/^image\//.test(f.type)).slice(0,5);if(!imgs.length)return;
  const blobs=(await Promise.all(imgs.map(f=>shrink(f).catch(()=>null)))).filter(Boolean);setPhotos(blobs.map(b=>URL.createObjectURL(b)));
