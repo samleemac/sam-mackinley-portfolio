@@ -20,7 +20,7 @@
 }
 
 .back,
-.raw {
+.go {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,17 +34,17 @@
   transition: transform 0.3s var(--ease-overshoot-linear);
 }
 
-.raw {
+.go {
   background: var(--color-violet-400);
 }
 
 .back:active,
-.raw:active {
+.go:active {
   transform: scale(0.96);
 }
 
 .back:focus-visible,
-.raw:focus-visible {
+.go:focus-visible {
   outline: 0.2rem solid var(--color-primary);
   outline-offset: 0.3rem;
 }
@@ -75,12 +75,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .back:hover,
-  .raw:hover {
+  .go:hover {
     transform: scale(1.04);
   }
 
   .back:active,
-  .raw:active {
+  .go:active {
     transform: scale(0.96);
   }
 }

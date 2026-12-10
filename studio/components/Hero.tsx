@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brief, hero } from "@/content";
+import { AboutGbp } from "./AboutGbp";
 import { HeroDemo } from "./HeroDemo";
 import styles from "./Hero.module.css";
 
@@ -40,7 +41,8 @@ export function Hero() {
               </a>
             </div>
             <p className={styles.terms}>
-              <strong>From {launch.price}</strong>, {launch.time} to launch. {hero.ctaNote}
+              <strong>From {launch.price}</strong>
+              <AboutGbp from={launch.price} />, {launch.time} to launch. {hero.ctaNote}
             </p>
           </div>
 

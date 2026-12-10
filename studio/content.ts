@@ -19,7 +19,7 @@ export const hero = {
     { for: "trades", label: "Trade business" },
     { for: "coffee", label: "Café" },
     { for: "athletic", label: "Gym or coaching" },
-    { for: "finance", label: "Advisory firm" },
+    { for: "community", label: "Charity or CIC" },
     { for: "creatives", label: "Creative studio" },
   ],
   ctaHref: "/contact",
@@ -160,7 +160,7 @@ export const process = {
       what: "A full site: several pages, a look built for your brand, and room to add more later. Right for most businesses.",
     },
   },
-  partnerNote: "On Partner? It’s 10 to 25 hours a month, scoped as we go — no start line to wait for.",
+  partnerNote: "On Partner? Your site is built first, and you see the homepage working before your first payment. Then 10 to 25 hours a month keep it growing.",
 };
 
 // Starting prices for Launch and Site — read by the Process planner.
@@ -181,13 +181,17 @@ export const pricing = {
       { hours: 25, price: 550, example: "A steady stream of new pages, features and campaigns" },
     ],
     beyond: "More than 25 hours? Let’s talk.",
+    terms: "Your homepage first, so you see it working before the first payment. Then a 3-month minimum, and month to month after that with 30 days’ notice.",
     includes: [
+      { title: "Your site, built first", body: "Designed and built for you, the same as a one-off project. You see the homepage working before your first payment." },
       { title: "Hosting", body: "Fast, secure hosting on your own domain. Nothing for you to set up or renew." },
       { title: "SEO, every month", body: "Search terms checked, pages tuned, Google Business kept current." },
       { title: "All the technical stuff", body: "Updates, security, backups, forms and analytics. If it breaks, I fix it." },
-      { title: "Design and build hours", body: "Up to your monthly hours for new pages, changes and campaigns." },
+      { title: "Design and build hours", body: "Once it’s live, your monthly hours go on new pages, changes and campaigns." },
     ],
   },
+  // How one-off work is paid. Shown under pick and mix and in the FAQ.
+  oneOffTerms: "50% to book your start date, the other 50% when your site goes live.",
   pages: [
     { id: "small", label: "1–10 pages" },
     { id: "large", label: "10–50 pages" },
@@ -394,7 +398,7 @@ export const testimonial = {
   // review is never edited, only highlighted.
   themes: [
     { id: "brand", label: "Got our brand fast", phrase: "He understood our brand so quickly, even though we only had a few ideas to start with." },
-    { id: "spot", label: "Spot on first time", phrase: "he was able to create a template that was pretty much spot on straight away." },
+    { id: "spot", label: "Spot on first time", phrase: "pretty much spot on straight away." },
     { id: "trouble", label: "Nothing too much trouble", phrase: "He was really responsive to our ideas and changes, and nothing ever seemed too much trouble." },
     { id: "advice", label: "Helpful advice", phrase: "He was also able to give us helpful advice about current website practices" },
     { id: "calm", label: "Calm and patient", phrase: "What we appreciated most was Sam’s calm and patient approach." },
@@ -445,7 +449,7 @@ export const audiences: {
     examples: [
       {
         title: "Elle Vie",
-        meta: "Hair & beauty salon",
+        meta: "Hair & beauty salon, Belper",
         kind: "Client site",
         image: "/work/ellevie.jpg",
         href: "https://www.elleviebelper.co.uk",
@@ -556,6 +560,7 @@ export const audiences: {
     label: "Charities",
     title: "Charities & community",
     fit: "CICs, sanctuaries, support services",
+    brief: "community",
     cta: "Start a community brief",
     theme: { bg: "#e9ede3", ink: "#173a2a", accent: "#173a2a", accentInk: "#e9ede3" },
     needs: [
@@ -597,7 +602,7 @@ export const work: {
 }[] = [
   {
     title: "Elle Vie",
-    meta: "Hair & beauty salon",
+    meta: "Hair & beauty salon, Belper",
     image: "/work/ellevie.jpg",
     href: "https://www.elleviebelper.co.uk",
     live: true,
@@ -643,7 +648,11 @@ export const work: {
 export const faqs = [
   {
     q: "How long does a project take?",
-    a: "Launch is typically 3–4 weeks. Site is 6–10, depending on pages and content. Partner is 10 to 25 hours a month, scoped as we go.",
+    a: "Launch is typically 3–4 weeks. Site is 6–10, depending on pages and content. On Partner your site is built on the same timeline, then 10 to 25 hours a month keep it growing.",
+  },
+  {
+    q: "How do I pay?",
+    a: "One-off projects: 50% to book your start date, the other 50% when your site goes live. Partner (monthly, with your site built in): I build your homepage first, so you see it working before your first payment. Then the monthly fee starts, with a 3-month minimum, and it’s month to month after that with 30 days’ notice. You get the price and terms in writing before anything starts.",
   },
   {
     q: "What’s included in revisions?",
@@ -655,11 +664,11 @@ export const faqs = [
   },
   {
     q: "How do we start?",
-    a: "Tap through the short brief on the Start a project page — it takes a minute — or email samleemac@outlook.com. If it looks like a fit, we book a call, agree the package, and I send a simple proposal.",
+    a: "Tap through the short brief on the Start a project page — it takes a minute — or email samleemac@outlook.com. If it looks like a fit, we book a call, agree the package, and I send a simple proposal with the price and how you pay. I reply within a day.",
   },
   {
     q: "Who owns the site when we finish?",
-    a: "You do. Domain and hosting sit in your accounts. I hand over the files so you can keep running the site without me.",
+    a: "You do. The domain is in your name and the site is yours. On a one-off project, hosting sits in your account and I hand over the files. On Partner I host and look after it for you, and if you ever leave, it moves to your own hosting and stays yours.",
   },
   {
     q: "Will this rank on Google?",
@@ -680,8 +689,9 @@ export const brief = {
         { id: "creatives", label: "Creative studio", phrase: "a creative studio" },
         { id: "finance", label: "Finance or consulting", phrase: "a finance or consulting firm" },
         { id: "athletic", label: "Coach, club or gym", phrase: "a coaching or fitness business" },
-        { id: "coffee", label: "Cafe or roaster", phrase: "a cafe" },
+        { id: "coffee", label: "Café or roaster", phrase: "a café" },
         { id: "hair", label: "Salon or barber", phrase: "a salon" },
+        { id: "community", label: "Charity or CIC", phrase: "a charity or community group" },
         { id: "other", label: "Something else", phrase: "an independent business" },
       ],
     },
@@ -690,7 +700,7 @@ export const brief = {
       options: [
         { id: "launch", label: "One sharp page", phrase: "one sharp page that asks for the action", price: "€500", time: "typically 3–4 weeks" },
         { id: "site", label: "A full site", phrase: "a full marketing site with room to grow", price: "€1,300", time: "typically 6–10 weeks" },
-        { id: "partner", label: "Ongoing help", phrase: "ongoing design and build each month", price: "€250/mo", time: "10–25 hours a month" },
+        { id: "partner", label: "Built and looked after", phrase: "my site built and then looked after every month", price: "€250/mo", time: "site built first, then 10–25 hours a month" },
         { id: "unsure", label: "Not sure yet", phrase: "help working out what I need", price: "", time: "" },
       ],
     },
@@ -718,12 +728,31 @@ export const brief = {
   ],
 };
 
+// "Who you'll work with" on the home page, taken from the portfolio
+// (sammackinley.com): its about line, the career timeline and the
+// reply-within-a-day promise. Location stays at "Galicia, Spain".
+export const about = {
+  tag: "Who you’ll work with",
+  title: "Hi, I’m Sam.",
+  intro:
+    "I design and build websites that look sharp and work hard: clear messaging, smooth experiences and results you can measure. Always shipping, always learning, always finishing what I start.",
+  story:
+    "I studied design and UX, then spent years in IT, from engineer to Service Delivery Manager, making systems easier for the people who use them. Since 2025 I’ve been building websites for businesses in the UK and Europe.",
+  facts: [
+    { label: "Based in", value: "Galicia, Spain, working with clients in the UK and Europe" },
+    { label: "Clients include", value: "Elle Vie in Belper, Routes 2 Change CIC and James Agro" },
+    { label: "Replies", value: "Within a day, from me, not a team" },
+  ],
+  portrait: "/sam-portrait.jpg",
+  linkedin: "https://www.linkedin.com/in/sam-mackinley-955166b3",
+};
+
 export const nav = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Plans", href: "#plans" },
   { label: "Process", href: "#process" },
-  { label: "Templates", href: "/templates" },
+  { label: "Make it yours", href: "/templates" },
   { label: "Portfolio", href: site.portfolioUrl },
 ];
 

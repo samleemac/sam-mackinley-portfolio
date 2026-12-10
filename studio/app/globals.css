@@ -277,7 +277,7 @@ html[data-lost] body::after {
 }
 
 .global-section {
-  margin: 14rem 0;
+  margin: 10rem 0;
   position: relative;
 }
 
@@ -481,4 +481,10 @@ html[data-lost] body::after {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* "(about £1,080)" after a euro price, for visitors in the UK (components/AboutGbp.tsx) */
+.about-gbp {
+  white-space: nowrap;
+  font-weight: inherit;
 }

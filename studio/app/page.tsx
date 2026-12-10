@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { About } from "@/components/About";
 import { Audiences } from "@/components/Audiences";
 import { Collaborate } from "@/components/Collaborate";
 import { FAQ } from "@/components/FAQ";
@@ -16,7 +17,7 @@ const Quote = dynamic(
 
 // Ordered as a buyer's questions, in the order they ask them:
 // what is it → can he do it → is it for me → what do I get → how is it to
-// work with him → do people like him → what does it cost → when would I
+// work with him → who is he → do people like him → what does it cost → when would I
 // have it → what's the catch → start (footer).
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         <Audiences />
         <Services />
         <Collaborate />
+        <About />
         <Quote />
         <Plans />
         <Process />
