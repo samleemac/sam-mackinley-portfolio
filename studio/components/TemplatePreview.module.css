@@ -176,7 +176,8 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  background: #fff;
+  /* Any sliver the scaled page doesn't cover reads as bezel, not a white strip. */
+  background: #141218;
 }
 
 .scaler {
@@ -450,5 +451,23 @@
   .fullBtn:active,
   .close:active {
     transform: scale(0.96);
+  }
+}
+
+/* Keep the island in the bezel so it never covers the template's nav bar. */
+.phone .lid {
+  padding-top: 2.6rem;
+}
+
+.phone .island {
+  top: 0.75rem;
+  width: 6.4rem;
+  height: 1.3rem;
+}
+
+/* On a phone, the phone preview gets most of the width. */
+@media (max-width: 700px) {
+  .phone .device {
+    width: min(80%, 34rem);
   }
 }

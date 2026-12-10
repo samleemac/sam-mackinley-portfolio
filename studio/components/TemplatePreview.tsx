@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "@/lib/cx";
 import { applySkin, type Skin } from "@/lib/skin";
 import styles from "./TemplatePreview.module.css";
@@ -12,6 +12,16 @@ const widths = [
 ] as const;
 
 type WidthId = (typeof widths)[number]["id"];
+
+// On a phone the preview opens in Phone view: a tiny laptop in a big grey box
+// is no use on a small screen.
+const PHONE_QUERY = "(max-width: 700px)";
+const subscribePhone = (onChange: () => void) => {
+  const mq = window.matchMedia(PHONE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const readPhone = () => window.matchMedia(PHONE_QUERY).matches;
 
 const native = {
   desktop: { width: 1440, height: 900 },
@@ -33,7 +43,9 @@ export function TemplatePreview({
   fill,
   skin,
 }: TemplatePreviewProps) {
-  const [width, setWidth] = useState<WidthId>("desktop");
+  const onPhone = useSyncExternalStore(subscribePhone, readPhone, () => false);
+  const [chosen, setWidth] = useState<WidthId | null>(null);
+  const width: WidthId = chosen ?? (onPhone ? "phone" : "desktop");
   const [ready, setReady] = useState(false);
   const [full, setFull] = useState(false);
   const [fullReady, setFullReady] = useState(false);

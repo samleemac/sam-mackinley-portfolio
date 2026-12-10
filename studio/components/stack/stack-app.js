@@ -5,8 +5,12 @@
 // The site footer (components/Footer.tsx) carries the curtain and the studio hours;
 // this file only fills in its mini homepage and its send link.
 
+import { gbpLabel, isUkTime } from '../../lib/money';
+
 export function mountStack() {
 const _ac = new AbortController(), _sig = _ac.signal, _obs = [];
+// Visitors on UK time see the sample prices in pounds and a pounds guide on the plans.
+const UK = isUkTime();
 const jump = (y) => { const h = document.documentElement, was = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, y); h.style.scrollBehavior = was; };
 
 const $=(s,r=document)=>r.querySelector(s);
@@ -51,9 +55,9 @@ const TRADES=[
  {id:'salon',n:'Salon',brief:'hair',name:'Lumen Hair',kick:'Hair and colour, Tuesday to Saturday',hero:'Hair that still looks good on day <em>five</em>.',lede:'Cuts, colour and blow-dries from a small team that takes its time.',cta:'Book an appointment',cta2:'See prices',ic:['scissors','comb','bottle','mirror'],
   svc:[['Cut and finish','Wash, cut and blow-dry','€48'],['Colour','Roots to full head','from €85'],['Balayage','Hand-painted, soft grow-out','from €140'],['Blow-dry','Smooth, waves or volume','€30']],
   prices:'Prices',gal:'Inside the salon',book:'Pick a time',hours:[['Tue to Fri','9am to 6pm'],['Saturday','9am to 4pm'],['Sun and Mon','Closed']],line:'See you in the <em>chair</em>.'},
- {id:'trades',n:'Trades',brief:'trades',name:'Northline Electrical',kick:'Domestic and small commercial',hero:'Sparks sorted, mess <em>cleared</em>, same week.',lede:'Rewires, fuse boards and EV chargers, done properly and explained in plain words.',cta:'Get a quote',cta2:'Our services',ic:['bolt','wrench','house','helmet'],
-  svc:[['Rewires','Whole house or one room','from €1,900'],['Fuse boards','Upgrades and safety checks','from €450'],['EV chargers','Fitted and registered','from €850'],['Callouts','Faults found and fixed','€60 an hour']],
-  prices:'Prices',gal:'Recent jobs',book:'Request a visit',hours:[['Mon to Fri','7am to 6pm'],['Saturday','Emergencies only'],['Sunday','Closed']],line:'Lights on. Job <em>done</em>.'},
+ {id:'trades',n:'Trades',brief:'trades',name:'Northline Home Services',kick:'Plumbing, heating and electrics',hero:'Fixed properly, tidied up after, <em>same week</em>.',lede:'Boilers, bathrooms, leaks and electrics, done properly and explained in plain words.',cta:'Get a quote',cta2:'Our services',ic:['wrench','house','bolt','helmet'],
+  svc:[['Boilers','Fitted, serviced and repaired','from €2,200'],['Bathrooms','Designed and fitted','from €4,500'],['Electrics','Rewires, fuse boards, EV chargers','from €450'],['Callouts','Leaks and faults found and fixed','€60 an hour']],
+  prices:'Prices',gal:'Recent jobs',book:'Request a visit',hours:[['Mon to Fri','7am to 6pm'],['Saturday','Emergencies only'],['Sunday','Closed']],line:'Job done. <em>Properly</em>.'},
  {id:'cafe',n:'Café',brief:'coffee',name:'Fold Coffee',kick:'Coffee, bakes and brunch',hero:'Good coffee, slow mornings, buns out by <em>eight</em>.',lede:'A small café with a big window, a short menu and a long table.',cta:'Order ahead',cta2:'See the menu',ic:['cup','bean','croissant','leaf'],
   svc:[['Flat white','Our house espresso','€3.20'],['Cardamom bun','Baked every morning','€3.50'],['Brunch plate','Eggs, greens, sourdough','€11'],['Batch brew','Changes every week','€2.40']],
   prices:'Menu',gal:'Around the café',book:'Book a table',hours:[['Mon to Fri','7.30am to 4pm'],['Weekends','8.30am to 3pm'],['Bank holidays','9am to 2pm']],line:'Same time <em>tomorrow</em>?'},
@@ -63,7 +67,7 @@ const TRADES=[
  {id:'creative',n:'Creative',brief:'creatives',name:'Paper Moon Studio',kick:'Brand and print studio',hero:'Brands for people who <em>make</em> things.',lede:'Logos, packaging and print that look as good on the shelf as they do on screen.',cta:'See our work',cta2:'Start a project',ic:['nib','palette','camera','layers'],
   svc:[['Brand identity','Logo, colours, type','from €1,800'],['Packaging','Boxes, labels, bags','from €900'],['Print','Cards, menus, posters','from €250'],['Social kits','Templates you can edit','€400']],
   prices:'Prices',gal:'Recent work',book:'Book a call',hours:[['Studio','Mon to Thu'],['Calls','By appointment'],['Replies','Within two days']],line:'Let us make <em>something</em>.'},
- {id:'charity',n:'Charity',brief:'other',name:'Riverside Pantry',kick:'Community food bank and warm space',hero:'Food, warmth and a cup of tea for <em>anyone</em>.',lede:'Run by volunteers, open four days a week, no questions asked.',cta:'Donate',cta2:'Volunteer',ic:['heart','hands','bowl','house'],
+ {id:'charity',n:'Charity',brief:'community',name:'Riverside Pantry',kick:'Community food bank and warm space',hero:'Food, warmth and a cup of tea for <em>anyone</em>.',lede:'Run by volunteers, open four days a week, no questions asked.',cta:'Donate',cta2:'Volunteer',ic:['heart','hands','bowl','house'],
   svc:[['Food bank','Tuesday to Friday','Free'],['Warm space','Tea, Wi-Fi and a seat','Free'],['Volunteer','Two hours a week helps','Join us'],['Donate','Food, time or money','Give']],
   prices:'How to help',gal:'This week',book:'Volunteer for a shift',hours:[['Tue to Fri','10am to 3pm'],['Donations','Mon to Sat'],['Warm space','Tue to Fri']],line:'Thank you for being <em>here</em>.'}
 ];
@@ -114,9 +118,9 @@ function openNow(id,d=new Date()){const o=OPEN[id];if(!o)return '';const h=d.get
  return ''}
 const nextOpen=(id,n=5)=>{const o=OPEN[id]||{},out=[],d=new Date();for(let i=1;out.length<n&&i<22;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=o[x.getDay()];if(s)out.push([`${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}`,`${ampm(s[0])} to ${ampm(s[1])}`])}return out};
 const PLANS=[
- {id:'launch',n:'Just this page',price:'€500',time:'typically 3–4 weeks',say:'One page that says what you do and asks for the booking.'},
- {id:'site',n:'The whole site',price:'€1,300',time:'typically 6–10 weeks',say:'Several pages, a look built for your brand, and room to add more later.'},
- {id:'partner',n:'Built and looked after',price:'€250/mo',time:'10–25 hours a month',rec:1,say:'Hosting, SEO every month, updates and fixes, plus design and build hours. Nothing for you to renew or fix.'}
+ {id:'launch',n:'Just this page',price:'€500',time:'typically 3–4 weeks',say:'One page that says what you do and asks for the booking. 50% to start, 50% when it goes live.'},
+ {id:'site',n:'The whole site',price:'€1,300',time:'typically 6–10 weeks',say:'Several pages, a look built for your brand, and room to add more later. 50% to start, 50% when it goes live.'},
+ {id:'partner',n:'Built and looked after',price:'€250/mo',time:'site built first, then 10–25 hours a month',rec:1,say:'Your site built, then hosting, SEO, fixes and new pages every month. You see your homepage working before the first payment, then it’s a 3-month minimum.'}
 ];
 const STACK_URL='https://sammackinley.com/studio/templates';
 const PROOF={
@@ -130,7 +134,7 @@ const PROOF={
 function proofCard(t){const p=PROOF[t.id],box=$('#proof');if(!p||!box)return;
  const src=p.img!=null&&SITES[p.img]?SITES[p.img].img:p.th,pos=p.img!=null&&SITES[p.img]?SITES[p.img].pos:'50% 30%';
  const im=src?`<img src="${src}" alt="" style="object-position:${pos}">`:`<i aria-hidden="true">${p.site.charAt(0)}</i>`;
- box.innerHTML=`<a class="pf" href="${p.u}" target="_blank" rel="noopener">${im}<span><small>${p.kind?'A recent build':'Built for a '+t.n.toLowerCase()+' like yours'}</small><b>${p.site} <em>${p.m}</em></b>${p.q?`<q>${p.q}</q><cite>${p.by}</cite>`:''}</span></a>`;
+ box.innerHTML=`<a class="pf" href="${p.u}" target="_blank" rel="noopener">${im}<span><small>${p.kind?'A recent build':'Built for '+({salon:'a salon',trades:'a trades business',cafe:'a café',coach:'a coach',creative:'a creative studio',charity:'a charity'}[t.id]||'a business')+' like yours'}</small><b>${p.site} <em>${p.m}</em></b>${p.q?`<q>${p.q}</q><cite>${p.by}</cite>`:''}</span></a>`;
  window.__sfFirst=SITES.findIndex(x=>x.t===p.site)}
 const ASK={
  salon:{s:'a three-tap booking block',chip:'Book in 3 taps',k:'Book in three taps',h:'What can we do for you?',status:1,
@@ -211,7 +215,7 @@ const group=(key,list,label,extra='')=>`<fieldset class="st"><legend>${label}${e
 ctl.innerHTML=
  `<div class="st line"><label class="lbl" for="ln">Say it in a line<small>Or pick below</small></label><span class="nm"><textarea id="ln" rows="2" maxlength="140" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="A salon called Lumen, calm"></textarea></span>
   <p class="heard" id="heard" aria-live="polite"></p>
-  <div class="try" id="try"><span>Try</span><button type="button" data-line="A café called Fold, warm colours, with a menu and photos">a café</button><button type="button" data-line="An electrician called Northline, bold and dark, with reviews">an electrician</button><button type="button" data-line="A running coach called Stride, big words, prices and booking">a coach</button></div></div>`+
+  <div class="try" id="try"><span>Try</span><button type="button" data-line="A café called Fold, warm colours, with a menu and photos">a café</button><button type="button" data-line="A plumber called Northline, bold and dark, with reviews">a plumber</button><button type="button" data-line="A running coach called Stride, big words, prices and booking">a coach</button></div></div>`+
  group('trade',TRADES,'I run a…')+
  `<div class="st"><label class="lbl" for="nm">Called…<small>Up to 30 letters</small></label><span class="nm"><input id="nm" maxlength="30" autocomplete="organization" spellcheck="false" placeholder="Your business name"></span></div>`+
  group('pal',PALS.map(p=>({...p,sw:`<span class="sw" aria-hidden="true">${['--bg','--acc','--ink'].map(k=>`<b style="background:${p.v[k]}"></b>`).join('')}</span>`})),'Colours')+
@@ -220,7 +224,7 @@ ctl.innerHTML=
  group('hero',HEROES,'First screen').replace('</div></fieldset>',`<label class="chip add" id="addph"><input type="file" id="pf" accept="image/*" multiple><span id="addph-t">Add your photos</span></label></div><small class="phnote" id="phnote" style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">They stay on this device.</small></fieldset>`)+
  group('secs',SECTIONS,'Sections','<small id="secs-note">Pick up to three</small>')+
  group('foot',FOOTS,'Footer','<a href="/studio/footers">See them full size</a>')+
- `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><div class="acts"><a class="btn v" id="send" href="#">Send this to Sam</a><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx" id="reset">Start again</button></div><p class="carry">Sam gets your picks and a link back to this exact homepage.</p><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
+ `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price}${UK?` (about ${gbpLabel(p.price)})`:''} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><div class="acts"><a class="btn v" id="send" href="#">Send this to Sam</a><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn v" id="undo-in" hidden>Undo</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx" id="reset">Start again</button></div><p class="carry">Sam gets your picks and a link back to this exact homepage.</p><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
 const nm=$('#nm');nm.value=S.name;
 
 function syncControls(){
@@ -278,7 +282,7 @@ let ver=0;
 function render(target,changed,mode){
  ver++;
  const t=pick(TRADES,S.trade),n=nameOf(),y=mk.scrollTop,before=mode&&mkRoot?snapshot():null;
- mk.innerHTML=`<div class="mk">${navHTML(t,n)}${heroHTML(t)}${factsHTML(t)}${S.secs.map((id,i)=>sectionHTML(id,t,i)).join('')}${footHTML(t,n)}</div>${barHTML(t)}`;
+ mk.innerHTML=(UK?(h=>h.replace(/€/g,'£')):(h=>h))(`<div class="mk">${navHTML(t,n)}${heroHTML(t)}${factsHTML(t)}${S.secs.map((id,i)=>sectionHTML(id,t,i)).join('')}${footHTML(t,n)}</div>${barHTML(t)}`);
  mkRoot=mk.firstElementChild;tagBlocks();
  const vars={...pick(PALS,S.pal).v,...pick(TYPES,S.type).v};
  for(const k in vars){mkRoot.style.setProperty(k,vars[k]);mk.style.setProperty(k,vars[k])}
@@ -321,9 +325,9 @@ let tipFirst=true;
 function showTip(text){tipFirst=false;tip.textContent=text;tip.classList.remove('gone');clearTimeout(tipT);tipT=setTimeout(()=>tip.classList.add('gone'),3200)}
 let undoSnap=null,undoT=0;
 const snapState=()=>JSON.parse(JSON.stringify(S));
-function showUndo(text,snap){undoSnap=snap;const u=$('#undo');$('#undo-t').textContent=text;tip.classList.add('gone');u.classList.add('show');clearTimeout(undoT);undoT=setTimeout(hideUndo,9000)}
+function showUndo(text,snap){undoSnap=snap;$('#undo-in').hidden=true;const u=$('#undo');$('#undo-t').textContent=text;tip.classList.add('gone');u.classList.add('show');clearTimeout(undoT);undoT=setTimeout(hideUndo,9000)}
 let wonLater=false;
-function hideUndo(){clearTimeout(undoT);$('#undo').classList.remove('show');undoSnap=null;if(wonLater){wonLater=false;if(S.mine.length===PARTS.length){won.classList.add('show');setTimeout(()=>won.classList.remove('show'),5200)}}}
+function hideUndo(){clearTimeout(undoT);$('#undo').classList.remove('show');$('#undo-in').hidden=true;undoSnap=null;if(wonLater){wonLater=false;if(S.mine.length===PARTS.length){won.classList.add('show');setTimeout(()=>won.classList.remove('show'),5200)}}}
 
 /* sizing the preview: desktop renders at 1200px wide and scales down; phone at 390px */
 const PH=matchMedia('(max-width:900px)');
@@ -468,7 +472,7 @@ let lt=0;
 function onLine(){const {out,tags}=hearLine(ln.value);S.line=ln.value.slice(0,140);const changed=[];
  for(const k in out){const same=k==='secs'?out.secs.join()===S.secs.join():S[k]===out[k];if(!same){S[k]=out[k];changed.push(k==='secs'?'sec:'+out.secs[out.secs.length-1]:k)}mine(k,true)}
  if(out.name!==undefined)nm.value=out.name;if(out.trade&&!S.name.trim())nm.placeholder=pick(TRADES,out.trade).name;
- heard.innerHTML=ln.value.trim().length<3?'':tags.length?'<span>Heard</span>'+tags.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>Say what you do, like salon, café or electrician</span>';
+ heard.innerHTML=ln.value.trim().length<3?'':tags.length?'<span>Heard</span>'+tags.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>Say what you do, like salon, café or plumber</span>';
  save();
  if(changed.length&&changed.every(k=>k==='pal'||k==='type')){wipe(ln,()=>{syncControls();render(null,changed,null)});return}
  syncControls();if(changed.length){const tr=changed.includes('trade');render(tr?'top':null,changed,tr?'build':'diff')}else summary(pick(TRADES,S.trade),nameOf())}
@@ -509,6 +513,7 @@ function spinOne(k,list,target){return new Promise(res=>{
 $('#shuffle').addEventListener('click',async()=>{if(spinning)return;spinning=true;hideUndo();const before=snapState();const b=$('#shuffle');b.setAttribute('aria-busy','true');if(PH.matches){openFull(b);if(!RM)await new Promise(r=>setTimeout(r,380))}
  const free=SLOTS.filter(([k])=>!S.hand.includes(k));for(const [k,list,target] of (free.length?free:SLOTS)){await spinOne(k,list,target);if(!RM)await new Promise(r=>setTimeout(r,k==='trade'?620:(k==='pal'||k==='type')?520:160))}
  b.removeAttribute('aria-busy');spinning=false;showUndo(pane.classList.contains('full')?'Built. Close to change any part.':S.name.trim()?'Built. Keep what you like.':'Built. Now add your name.',before)});
+$('#undo-in').addEventListener('click',()=>$('#undo-b').click());
 $('#undo-b').addEventListener('click',()=>{if(!undoSnap)return;const o=undoSnap;wonLater=false;hideUndo();S=Object.assign({},o);nm.value=S.name;ln.value=S.line;heard.textContent='';nm.placeholder=pick(TRADES,S.trade).name;save();syncControls();render('top',null,'build');showTip('Back as it was.')});
 
 
@@ -539,7 +544,7 @@ function openFull(from){if(!PH.matches||pane.classList.contains('full'))return;p
  pane.classList.add('full');pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','Your homepage, full screen');
  document.documentElement.classList.add('pv-lock');pvSet();size();requestAnimationFrame(()=>pvClose.focus({preventScroll:true}));
  try{history.scrollRestoration='manual';history.pushState({pv:1},'');pvHist=true}catch(e){pvHist=false}}
-function closeFull(fromPop){if(!pane.classList.contains('full'))return;if(pvHist&&fromPop!==true){pvHist=false;try{history.back()}catch(e){}}else pvHist=false;pane.classList.remove('full');pane.removeAttribute('role');pane.removeAttribute('aria-modal');pane.setAttribute('aria-label','Preview');
+function closeFull(fromPop){if(!pane.classList.contains('full'))return;if(undoSnap&&$('#undo').classList.contains('show')){$('#undo').classList.remove('show');$('#undo-in').hidden=false}if(pvHist&&fromPop!==true){pvHist=false;try{history.back()}catch(e){}}else pvHist=false;pane.classList.remove('full');pane.removeAttribute('role');pane.removeAttribute('aria-modal');pane.setAttribute('aria-label','Preview');
  document.documentElement.classList.remove('pv-lock');pvSet();size();jump(pvY);requestAnimationFrame(()=>jump(pvY));if(pvOpener&&pvOpener.isConnected)pvOpener.focus({preventScroll:true});pvOpener=null}
 pvFull.addEventListener('click',()=>openFull(pvFull));
 peek.addEventListener('click',()=>openFull(peek));

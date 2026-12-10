@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { AboutGbp } from "@/components/AboutGbp";
 import { PillTag } from "@/components/PillTag";
 import { pricing } from "@/content";
 import { cx } from "@/lib/cx";
@@ -105,7 +106,7 @@ export function Plans() {
             <span className={styles.pathTop}>
               Partner <span className={styles.rec}>Recommended</span>
             </span>
-            <span className={styles.pathSub}>Monthly. I look after everything.</span>
+            <span className={styles.pathSub}>Monthly. Your site built, then looked after.</span>
           </button>
           <button
             type="button"
@@ -128,8 +129,9 @@ export function Plans() {
                 Leave the website to me. You do what you do best.
               </h3>
               <p className={styles.partnerLede}>
-                One monthly fee covers hosting, SEO and every technical job,
-                plus design and build hours for whatever you need next.
+                One monthly fee covers building your site, then hosting, SEO
+                and every technical job, plus design and build hours for
+                whatever you need next.
               </p>
               <ul className={styles.includes}>
                 {pricing.partner.includes.map((item) => (
@@ -192,8 +194,9 @@ export function Plans() {
                       <span>/month</span>
                     </p>
                     <p className={styles.priceNote}>
-                      Up to {tier.hours} hours, never a minimum. Works out at{" "}
-                      {eur(Math.round(tier.price / tier.hours))} an hour, with hosting, SEO and upkeep included.
+                      One flat fee for up to {tier.hours} hours a month
+                      <AboutGbp from={`${eur(tier.price)} a month`} />. Your site is
+                      built first, and hosting, SEO and upkeep are always included.
                     </p>
                   </>
                 ) : (
@@ -209,7 +212,7 @@ export function Plans() {
               <Link href={partnerHref} className={styles.go}>
                 {tier ? `Start Partner at ${tier.hours} hours` : "Talk about more hours"} <span aria-hidden="true">→</span>
               </Link>
-              <p className={styles.small}>No minimum term. Pause or cancel with 30 days’ notice.</p>
+              <p className={styles.small}>{pricing.partner.terms}</p>
             </div>
           </div>
         ) : (
@@ -306,7 +309,10 @@ export function Plans() {
               )}
               <div className={styles.total}>
                 <span>One-off, from</span>
-                <strong>{mix.quote ? "Quoted" : eur(mix.oneOff)}</strong>
+                <strong>
+                  {mix.quote ? "Quoted" : eur(mix.oneOff)}
+                  {mix.quote ? null : <AboutGbp from={eur(mix.oneOff)} />}
+                </strong>
               </div>
               {mix.monthly ? (
                 <div className={styles.total}>
@@ -329,15 +335,17 @@ export function Plans() {
 
               {nudge ? (
                 <p className={styles.nudge}>
-                  Hosting and SEO are included in Partner, with design and
-                  build hours on top.{" "}
+                  Partner builds your site and includes hosting and SEO, with
+                  design and build hours every month.{" "}
                   <button type="button" onClick={() => setPath("partner")}>
                     Compare Partner
                   </button>
                 </p>
-              ) : (
-                <p className={styles.small}>Starting prices. I confirm the number before anything is billed.</p>
-              )}
+              ) : null}
+              <p className={styles.small}>
+                Starting prices. I confirm the number before anything is billed.{" "}
+                {pricing.oneOffTerms}
+              </p>
             </aside>
           </div>
         )}

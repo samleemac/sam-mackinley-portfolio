@@ -44,6 +44,9 @@ export function applySkin(doc: Document | null | undefined, skin?: Skin) {
     style.id = STYLE_ID;
     doc.head.appendChild(style);
   }
+  // A long business name gets a smaller wordmark, cut with an ellipsis if it must be.
+  const nameLength = skin?.name.trim().length ?? 0;
+  const long = nameLength > 16 ? nameLength : 0;
   const declarations = Object.entries(vars)
     .map(([key, value]) => `${key}:${value};`)
     .join("");
@@ -51,6 +54,7 @@ export function applySkin(doc: Document | null | undefined, skin?: Skin) {
     `:root{${declarations}}`,
     "body{background:var(--c-paper);transition:background-color .3s ease;}",
     look?.logoFont ? `.logo{font-family:${look.logoFont};font-size:1.375rem;}` : "",
+    long ? `.logo{font-size:${long > 24 ? "0.95rem" : "1.1rem"};min-width:0;max-width:36vw;margin-inline:0.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}` : "",
     look?.hero ? `.hero{background:${look.hero};transition:background .4s ease;}` : "",
     look?.headline
       ? `.hero__text{font-family:${look.logoFont ?? "var(--font-sans)"};font-size:clamp(2.75rem,5.5vw,5rem);line-height:1.02;letter-spacing:-0.03em;max-width:14ch;}`
