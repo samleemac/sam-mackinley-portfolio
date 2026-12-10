@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Button } from "@/components/Button";
 import { PillTag } from "@/components/PillTag";
 import { practice } from "@/content";
 import { cx } from "@/lib/cx";
@@ -128,14 +127,6 @@ export function Collaborate() {
           })}
         </div>
 
-        <div className={styles.cta}>
-          <Button href="/contact" size="lg">
-            Work with one person
-          </Button>
-          <p className={styles.ctaNote}>
-            The person you brief is the person who builds it.
-          </p>
-        </div>
       </div>
     </section>
   );

@@ -11,8 +11,8 @@ const siteFor = (title: string) => work.find((item) => item.title === title);
 const host = (href: string) =>
   href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
 
-/** Wrap each theme phrase found in the paragraph; the text itself is untouched. */
-function markUp(paragraph: string, active: string | null): ReactNode[] {
+/** Underline each theme phrase found in the paragraph; the text itself is untouched. */
+function markUp(paragraph: string): ReactNode[] {
   const hits = testimonial.themes
     .map((theme) => ({ theme, at: paragraph.indexOf(theme.phrase) }))
     .filter((hit) => hit.at !== -1)
@@ -24,14 +24,7 @@ function markUp(paragraph: string, active: string | null): ReactNode[] {
     if (at < cursor) continue;
     out.push(<Fragment key={`t-${cursor}`}>{paragraph.slice(cursor, at)}</Fragment>);
     out.push(
-      <mark
-        key={theme.id}
-        className={cx(
-          styles.mark,
-          active === theme.id && styles.markOn,
-          active && active !== theme.id && styles.markDim,
-        )}
-      >
+      <mark key={theme.id} className={styles.mark}>
         {theme.phrase}
       </mark>,
     );
@@ -73,7 +66,7 @@ function SiteStrip({
 }
 
 export function Quote() {
-  const [active, setActive] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
 
   return (
     <section className="global-section" aria-labelledby="reviews-heading">
@@ -111,30 +104,20 @@ export function Quote() {
           </figure>
 
           <figure className={styles.letter}>
-            <div className={styles.letterHead}>
-              <p className={styles.skim} id="themes-label">
-                Short on time? Tap what matters to you.
-              </p>
-              <div className={styles.themes} role="group" aria-labelledby="themes-label">
-                {testimonial.themes.map((theme) => (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    aria-pressed={active === theme.id}
-                    className={cx(styles.theme, active === theme.id && styles.themeOn)}
-                    onClick={() => setActive((now) => (now === theme.id ? null : theme.id))}
-                  >
-                    {theme.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <blockquote className={styles.letterText}>
-              {testimonial.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{markUp(paragraph, active)}</p>
+            <blockquote className={styles.letterText} id="paula-review">
+              {testimonial.paragraphs.slice(0, open ? undefined : 1).map((paragraph) => (
+                <p key={paragraph}>{markUp(paragraph)}</p>
               ))}
             </blockquote>
+            <button
+              type="button"
+              className={styles.readMore}
+              aria-expanded={open}
+              aria-controls="paula-review"
+              onClick={() => setOpen((now) => !now)}
+            >
+              {open ? "Show less" : `Read all of ${testimonial.name.split(" ")[0]}’s review`}
+            </button>
 
             <figcaption className={styles.who}>
               <span className={cx(styles.avatar, styles.avatarLight)} aria-hidden="true">

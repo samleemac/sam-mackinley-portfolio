@@ -170,52 +170,24 @@
   background: var(--color-surface);
 }
 
-.letterHead {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.skim {
-  margin: 0;
-  font: 600 1.4rem / 1.2 var(--font-display), sans-serif;
-  color: var(--color-secondary);
-}
-
-.themes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.theme {
+.readMore {
+  align-self: flex-start;
   appearance: none;
-  min-height: 4rem;
-  padding: 0 1.6rem;
-  border: 0.15rem solid var(--color-grey-300);
-  border-radius: 5rem;
-  background: var(--color-surface);
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 4.4rem;
+  margin-top: -1.6rem;
+  font: 600 1.6rem / 1 var(--font-display), sans-serif;
   color: var(--color-primary);
-  font: 600 1.4rem / 1 var(--font-display), sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
   cursor: pointer;
-  transition:
-    background 0.2s var(--ease-standard),
-    border-color 0.2s var(--ease-standard),
-    transform 0.4s var(--ease-spring);
 }
 
-.themeOn {
-  background: var(--color-lime-400);
-  border-color: var(--color-primary);
-}
-
-.theme:focus-visible {
+.readMore:focus-visible {
   outline: 0.2rem solid var(--color-tertiary);
-  outline-offset: 0.2rem;
-}
-
-.theme:active {
-  transform: scale(0.95);
+  outline-offset: 0.3rem;
 }
 
 .letterText {
@@ -234,11 +206,6 @@
   text-wrap: pretty;
 }
 
-/* While a theme is chosen, everything else steps back. */
-.letterText:has(.markOn) {
-  color: var(--color-grey-500);
-}
-
 .mark {
   color: inherit;
   background-color: transparent;
@@ -251,16 +218,6 @@
   transition:
     background-size 0.45s var(--ease-expo),
     color 0.3s var(--ease-standard);
-}
-
-.markOn {
-  color: var(--color-primary);
-  background-size: 100% 100%;
-  border-radius: 0.3rem;
-}
-
-.markDim {
-  background-size: 100% 0;
 }
 
 /* ---------- More reviews ---------- */
@@ -389,14 +346,10 @@
     background: var(--color-grey-100);
   }
 
-  .theme:not(.themeOn):hover {
-    border-color: var(--color-primary);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mark,
-  .theme,
   .site,
   .letterText {
     transition: none;
