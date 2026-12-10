@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
+import { CalmHeader } from "@/components/calm/CalmHeader";
+import { ViewChooser } from "@/components/ViewSwitch";
+import { getChosenView } from "@/lib/view-server";
+import { DEFAULT_VIEW } from "@/lib/view";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -9,6 +13,15 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "600"],
   variable: "--font-body",
+  display: "swap",
+});
+
+// The Calm view's quiet accents (section titles, labels).
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -28,15 +41,19 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const chosen = await getChosenView();
+  const view = chosen ?? DEFAULT_VIEW;
+
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${satoshi.variable}`}
+      className={`${inter.variable} ${satoshi.variable} ${instrument.variable}`}
+      data-view={view}
       style={{ colorScheme: "light" }}
       data-scroll-behavior="smooth"
     >
@@ -44,8 +61,9 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <Header />
+        {view === "calm" ? <CalmHeader view={view} /> : <Header view={view} />}
         {children}
+        {!chosen && <ViewChooser current={view} />}
       </body>
     </html>
   );

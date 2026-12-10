@@ -488,3 +488,22 @@ html[data-lost] body::after {
   white-space: nowrap;
   font-weight: inherit;
 }
+
+/* Calm view (see lib/view.ts): page heads on the tool pages take the calm
+   serif, and sit closer to the header, which isn't floating there.
+   The brief at /contact keeps its own look. */
+html[data-view="calm"] .section-header .display-lg {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+html[data-view="calm"] #main > .global-section:first-child {
+  margin-top: 0;
+  padding-top: 4.8rem;
+}
+
+html[data-view="calm"] #main {
+  scroll-margin-top: 0;
+}

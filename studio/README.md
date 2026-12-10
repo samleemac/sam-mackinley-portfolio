@@ -26,6 +26,16 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
    `stack-app.js` is plain DOM code mounted by `StackBuilder.tsx` into the shell in `markup.ts`; its styles in `stack.css` are all scoped under `.sk`. Screenshots it uses live in `public/stack/`.
 - The site footer (`components/Footer.tsx`, `components/site-footer.css`) is the curtain: the page lifts to show a wall of client sites, then the footer card slides up. On `/templates` it also shows the visitor's stacked homepage and sends it with the brief. Studio hours in the footer are weekdays 9 to 6, Spain time.
 
+## Two views: Calm and Playful
+
+Visitors choose how to see the site. **Playful** is the original (moving demos, the chat, the pick-and-mix plans). **Calm** is the same studio said quietly: one scrolling page with the work as image rails, reviews, three plans, the process, about and FAQ (`components/calm/`).
+
+- The choice is the `studio_view` cookie (`lib/view.ts`), read on the server (`lib/view-server.ts`), so the right view renders first time. `DEFAULT_VIEW` is what a new visitor sees.
+- First visit: a small card asks which they'd like (`ViewChooser`). After that, the **View** switch sits in the Calm header and footer and in the Playful menu.
+- `?view=calm` or `?view=playful` on any URL opens that view and remembers it (`proxy.ts`).
+- Calm uses Sam's own colours (paper, ink, lilac, lime), Satoshi, Inter and Instrument Serif. The tool pages (templates, nav bars, footers) keep their tools and take the Calm header, footer and page titles. The `/contact` brief keeps its own look in both views.
+- A third view later means one more entry in `VIEWS`, plus its header, footer and home page.
+
 ## Deployment
 
 Deployed on Vercel as the `sam-mackinley-studio` project with root directory `studio`. Pushing to `main` deploys automatically.
