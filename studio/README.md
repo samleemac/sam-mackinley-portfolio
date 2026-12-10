@@ -17,6 +17,12 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
 
 `lib/templates.ts` scans the `Templates/` folder for `.html` files and lists them on `/templates`. Drop a new template folder in there and it appears automatically.
 
+## Footers and Stack your homepage
+
+- `/footers` (`components/footers/`): six interactive footers clients can test drive and pick.
+- `/stack` (`components/stack/`): the homepage builder. `stack-app.js` is plain DOM code mounted by `StackBuilder.tsx` into the shell in `markup.ts`; its styles in `stack.css` are all scoped under `.sk`. Screenshots it uses live in `public/stack/`.
+- The site footer (`components/Footer.tsx`, `components/site-footer.css`) is the curtain: the page lifts to show a wall of client sites, then the footer card slides up. On `/stack` it also shows the visitor's stacked homepage and sends it with the brief. Studio hours in the footer are weekdays 9 to 6, Spain time.
+
 ## Deployment
 
 Deployed on Vercel as the `sam-mackinley-studio` project with root directory `studio`. Pushing to `main` deploys automatically.

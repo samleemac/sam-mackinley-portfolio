@@ -27,7 +27,9 @@ export function Header() {
   useEffect(() => {
     const root = document.documentElement;
     const main = document.getElementById("main");
-    const footer = document.querySelector("footer");
+    const footer =
+      document.querySelector("footer[data-site-footer]") ??
+      document.querySelector("footer");
 
     root.toggleAttribute("data-nav-open", open);
 

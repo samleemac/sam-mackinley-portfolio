@@ -1,0 +1,450 @@
+/* The studio's own footer. The page lifts like a curtain to show a wall of client
+   sites behind it, a call to action rises over the wall, then the footer card slides
+   up over that. Plain global CSS (not a module) because the stack page's script
+   fills in parts of it by id. Everything is scoped under .site-foot. */
+
+.site-foot {
+  --ink: var(--color-primary);
+  --grey: var(--color-secondary);
+  --neutral: var(--color-neutral);
+  --violet: var(--color-violet-400);
+  --violet9: var(--color-violet-900);
+  --g300: var(--color-grey-300);
+  --disp: var(--font-display), system-ui, sans-serif;
+  --spring: var(--ease-spring);
+  position: relative;
+  z-index: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+}
+
+.site-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-foot :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Where :has() is supported, the page sits over the footer's first screen, so the
+   wall is already in place when the page's bottom edge lifts away. Elsewhere the
+   wall simply starts with the footer. */
+@supports selector(#a:has(+ b)) {
+  #main:has(+ .site-foot) {
+    position: relative;
+    z-index: 1;
+    background: var(--color-surface);
+    border-radius: 0 0 clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px);
+    box-shadow: 0 40px 60px -40px rgb(23 8 44 / 0.5);
+  }
+
+  .site-foot {
+    margin-top: -100vh;
+  }
+
+  .site-foot .sr-bg {
+    margin-bottom: 0;
+  }
+}
+
+.sr-bg {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  background: var(--violet9);
+  z-index: 0;
+  contain: paint;
+}
+
+.sr-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 56% at 50% 50%, rgb(23 8 44 / 0.62), rgb(23 8 44 / 0.9) 78%);
+}
+
+.sr-wall {
+  position: absolute;
+  inset: -30% -20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 26px);
+  transform: rotate(-8deg) translateY(calc((1 - var(--p, 0)) * 8%)) scale(calc(1.14 - var(--p, 0) * 0.1));
+}
+
+.sr-row {
+  display: flex;
+  gap: clamp(14px, 2vw, 26px);
+  width: max-content;
+  animation: sr-marq var(--dur, 80s) linear infinite;
+  animation-play-state: var(--play, paused);
+}
+
+.sr-row.rev {
+  animation-direction: reverse;
+}
+
+@keyframes sr-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sr-card {
+  flex: none;
+  position: relative;
+  width: clamp(230px, 25vw, 420px);
+  aspect-ratio: 16 / 10.4;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 44px -20px rgb(0 0 0 / 0.6);
+}
+
+.sr-card i {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  background: #f2f1f3;
+}
+
+.sr-card i b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d7d7db;
+}
+
+.sr-card img {
+  display: block;
+  width: 100%;
+  height: calc(100% - 22px);
+  object-fit: cover;
+  object-position: top;
+}
+
+.sr-card em {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font: 700 12px/1 var(--disp);
+  font-style: normal;
+  letter-spacing: -0.01em;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--ink);
+  padding: 7px 10px;
+  border-radius: 99px;
+}
+
+.sr-cta {
+  position: relative;
+  z-index: 1;
+  min-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 14vh 6% 18vh;
+}
+
+.sr-cta small {
+  font: 600 14px/1 var(--disp);
+  color: var(--violet);
+  margin-bottom: 20px;
+  opacity: var(--q, 1);
+}
+
+.sr-cta h2 {
+  margin: 0;
+  font: 800 clamp(52px, 9vw, 148px)/0.88 var(--disp);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.sr-cta h2 span {
+  display: inline-block;
+  opacity: clamp(0, calc((var(--q, 1) - var(--d)) * 3), 1);
+  transform: translateY(calc((1 - clamp(0, calc((var(--q, 1) - var(--d)) * 3), 1)) * 0.3em));
+}
+
+.sr-cta p {
+  margin: 22px auto 28px;
+  max-width: 30ch;
+  font-size: clamp(17px, 1.5vw, 21px);
+  opacity: calc(var(--q, 1) * 0.85);
+}
+
+.sr-cta .sf-btn {
+  opacity: var(--q, 1);
+}
+
+.sf-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 99px;
+  font: 600 16px/1 var(--disp);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--violet);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: transform 0.35s var(--spring);
+}
+
+.site-foot .sf-btn {
+  color: var(--ink);
+}
+
+.sf-btn:active {
+  transform: scale(0.96);
+}
+
+.sf {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) 0 0;
+  margin-top: -14vh;
+  padding: clamp(32px, 4.5vw, 64px) max(18px, 3vw) 18px;
+  box-shadow: 0 -30px 60px -30px rgb(23 8 44 / 0.5);
+}
+
+.sf-in {
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 40px clamp(24px, 5vw, 80px);
+}
+
+.sf-logo {
+  display: inline-block;
+  font: 800 clamp(44px, 5vw, 76px)/0.9 var(--disp);
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.sf-brand > p {
+  margin: 14px 0 18px;
+  max-width: 32ch;
+  font-size: 17px;
+}
+
+.sf-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+  background: var(--neutral);
+  border-radius: 99px;
+  padding: 10px 16px 10px 13px;
+  font: 600 14px/1.2 var(--disp);
+  margin-bottom: 22px;
+}
+
+.sf-now[data-empty] {
+  visibility: hidden;
+}
+
+.sf-now i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #bdb9c4;
+  flex: none;
+}
+
+.sf-now.in i {
+  background: #3aa65c;
+  box-shadow: 0 0 0 4px rgb(58 166 92 / 0.2);
+}
+
+.sf-go {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.sf-mini {
+  position: relative;
+  flex: none;
+  width: clamp(132px, 16vw, 230px);
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: clamp(10px, 1.2vw, 16px);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(25 23 28 / 0.06), 0 8px 16px -6px rgb(25 23 28 / 0.14), 0 24px 40px -16px rgb(25 23 28 / 0.28);
+  opacity: 0;
+  transform: rotate(-7deg) scale(0.4);
+  transition: opacity 0.2s, transform 0.6s var(--spring);
+}
+
+.sf-mini.in {
+  opacity: 1;
+  transform: rotate(-3deg);
+}
+
+.sf-mini[hidden],
+.sf-mini-cap[hidden] {
+  display: none;
+}
+
+.sf-mini-vp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 900px;
+  overflow: hidden;
+  container-type: inline-size;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.sf-go-t {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sf-mini-cap {
+  margin: 0;
+  font: 700 17px/1.2 var(--disp);
+  letter-spacing: -0.02em;
+}
+
+.sf-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  font-size: 16px;
+  align-content: start;
+}
+
+.sf-cols p {
+  margin: 0 0 10px;
+  font: 700 16px var(--disp);
+}
+
+.sf-cols a {
+  display: block;
+  line-height: 2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.sf-cols a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sf-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--g300);
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.sf-more {
+  background: var(--neutral);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 12px 16px;
+  font: 600 14px/1 var(--disp);
+  transition: transform 0.35s var(--spring);
+}
+
+.site-foot .sf-more {
+  color: var(--ink);
+}
+
+.sf-more:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 900px) {
+  .sf-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sf-cols > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sf {
+    margin-top: -10vh;
+  }
+
+  .sr-card {
+    width: 62vw;
+  }
+
+  .sf-cols a {
+    line-height: 1.3;
+    padding: 12px 0;
+  }
+
+  .sf-logo {
+    padding: 3px 0;
+  }
+
+  .sf-legal {
+    font-size: 14px;
+  }
+
+  .sf-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-wall {
+    transform: rotate(-8deg) scale(1.04);
+  }
+
+  .sr-row {
+    animation: none;
+  }
+
+  .sf-mini {
+    opacity: 1;
+    transform: rotate(-3deg);
+    transition: none;
+  }
+
+  .sf-btn,
+  .sf-more {
+    transition: none;
+  }
+}
