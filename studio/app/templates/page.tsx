@@ -20,7 +20,7 @@ const newsreader = Newsreader({
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--sk-anton", display: "swap" });
 
 export const metadata: Metadata = {
-  title: `Templates - ${site.name}`,
+  title: `Make it yours - ${site.name}`,
   description:
     "Build a homepage for your business in a minute and send it to Sam, or try a nav bar or a footer on its own.",
 };

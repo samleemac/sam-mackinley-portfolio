@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useState } from "react";
 import { brief, site } from "@/content";
 import { cx } from "@/lib/cx";
 import styles from "./Brief.module.css";
+import { AboutGbp } from "@/components/AboutGbp";
 
 type QuestionKey = keyof typeof brief.questions;
 type Answers = Partial<Record<QuestionKey, string>>;
@@ -229,7 +230,10 @@ export function Brief({
                 <>
                   <span className={styles.estimateLabel}>Starting from</span>
                   <span className={styles.estimatePrice}>{plan.price}</span>
-                  <span className={styles.estimateTime}>{plan.time}</span>
+                  <span className={styles.estimateTime}>
+                    {plan.time}
+                    <AboutGbp from={plan.price} />
+                  </span>
                 </>
               ) : (
                 <span className={styles.estimateTime}>

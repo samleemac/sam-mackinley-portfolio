@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/Button";
+import { AboutGbp } from "@/components/AboutGbp";
 import { PillTag } from "@/components/PillTag";
 import { plans, process } from "@/content";
 import { cx } from "@/lib/cx";
@@ -109,7 +110,12 @@ export function Process() {
                       <span className={styles.switchName}>{option.label}</span>
                       <span className={styles.switchMeta}>
                         {option.range[0]}–{option.range[1]} weeks
-                        {price ? ` · from ${price}` : ""}
+                        {price ? (
+                          <>
+                            {" "}· from {price}
+                            <AboutGbp from={price} />
+                          </>
+                        ) : null}
                       </span>
                     </span>
                     <span className={styles.switchWhat}>{option.what}</span>

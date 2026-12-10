@@ -60,14 +60,9 @@ export default async function TemplateDemoPage({
           <p className={styles.category}>{template.category}</p>
           <h1 className={styles.title}>{template.title}</h1>
         </div>
-        <a
-          href={template.previewSrc}
-          className={styles.raw}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          Open page
-        </a>
+        <Link href={look?.for ? `/contact?for=${look.for}` : "/contact"} className={styles.go}>
+          Start a project
+        </Link>
       </div>
       <TemplatePreview
         src={template.previewSrc}

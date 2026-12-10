@@ -453,3 +453,6 @@ html.pv-lock .undo{bottom:calc(84px + env(safe-area-inset-bottom))}
 /* The sample's sticky booking bar styles its spans as flex: keep its short/long button words apart. */
 .sk .mk-ask .ctaS{display:none}
 @container (max-width:680px){.sk .mk-ask .ctaL{display:none}.sk .mk-ask .ctaS{display:inline}}
+
+/* The Undo next to Surprise me only shows after the full-screen view closes. */
+.sk .btn[hidden]{display:none}

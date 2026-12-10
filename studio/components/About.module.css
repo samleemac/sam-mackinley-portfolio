@@ -1,0 +1,111 @@
+.card {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: clamp(2.4rem, 4vw, 5.6rem);
+  align-items: start;
+  max-width: 108rem;
+  margin: 0 auto;
+  padding: clamp(2.4rem, 4vw, 5.6rem);
+  border-radius: 3.2rem;
+  background: var(--color-neutral);
+}
+
+.portrait {
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 5vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(1.8rem, 1.5vw, 2.1rem);
+  line-height: 1.45;
+  max-width: 52ch;
+}
+
+.story {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.55;
+  color: var(--color-secondary);
+  max-width: 58ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  width: 100%;
+  margin: 0.8rem 0 0;
+  padding: 1.6rem 0 0;
+  border-top: 0.1rem solid var(--color-grey-300);
+}
+
+.facts dt {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 2rem;
+  margin-top: 0.8rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 4.4rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 2.4rem;
+  }
+
+  .portrait {
+    width: 11.2rem;
+    height: 11.2rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+}
