@@ -118,7 +118,7 @@ const PLANS=[
  {id:'site',n:'The whole site',price:'€1,300',time:'typically 6–10 weeks',say:'Several pages, a look built for your brand, and room to add more later.'},
  {id:'partner',n:'Built and looked after',price:'€250/mo',time:'10–25 hours a month',rec:1,say:'Hosting, SEO every month, updates and fixes, plus design and build hours. Nothing for you to renew or fix.'}
 ];
-const STACK_URL='https://sammackinley.com/studio/stack';
+const STACK_URL='https://sammackinley.com/studio/templates';
 const PROOF={
  salon:{site:'Elle Vie',m:'Hair & beauty salon',u:'https://www.elleviebelper.co.uk',img:0,q:'Sam took our old website and made it much more professional and sleek.',by:'Lyndi, Owner · Elle Vie'},
  trades:{site:'James Agro',m:'Earthworks & transport',u:'https://james-agro-website.vercel.app',img:1,q:'Professional from the first call to launch.',by:'James, Owner · James Agro BV'},

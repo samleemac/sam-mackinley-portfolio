@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./Templates/**/*"],
   },
+  // The homepage builder moved from /stack to /templates. Query strings and the
+  // #s= link a visitor shares both carry over.
+  async redirects() {
+    return [{ source: "/stack", destination: "/templates", permanent: false }];
+  },
 };
 
 export default nextConfig;

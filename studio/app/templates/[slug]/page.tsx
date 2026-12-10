@@ -53,7 +53,7 @@ export default async function TemplateDemoPage({
   return (
     <main id="main" className={styles.page}>
       <div className={styles.bar}>
-        <Link href="/templates" className={styles.back}>
+        <Link href={template.kind === "nav" ? "/navbars" : "/templates"} className={styles.back}>
           Back
         </Link>
         <div className={styles.identity}>
