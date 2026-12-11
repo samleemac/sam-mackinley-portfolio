@@ -512,7 +512,7 @@ html[data-view="calm"] #main {
    the old one, which sinks back and dims, like the page-to-page transition
    in the reference reel. The view dock keeps its place throughout. */
 html[data-vt="rise"]::view-transition {
-  background: #0c0b0d;
+  background: #1c0a14;
 }
 
 html[data-vt="rise"]::view-transition-group(root) {

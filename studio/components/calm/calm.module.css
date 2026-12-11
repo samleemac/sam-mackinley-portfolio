@@ -11,7 +11,7 @@
   --c-lime: #eef3c3;
   --c-stone: #ebe7df;
   --c-accent: #8c4a2f;
-  --c-night: #0c0b0d;
+  --c-night: #1c0a14;
   --c-on-night: #f4f1ea;
   --c-serif: var(--font-serif), Georgia, serif;
   --c-sans: var(--font-display), var(--font-body), sans-serif;
@@ -304,7 +304,8 @@
 }
 
 /* ---------- Hero ---------- */
-/* A photo darkened to about 20% brightness, drifting slower than the page. */
+/* A photo darkened to about 20% brightness under a deep plum-maroon tint,
+   drifting slower than the page. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -337,8 +338,9 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(12 11 13 / 0.35), transparent 30%, transparent 70%, rgb(12 11 13 / 0.5)),
-    rgb(12 11 13 / 0.8);
+    radial-gradient(120% 90% at 85% 0%, rgb(110 32 64 / 0.35), transparent 60%),
+    linear-gradient(180deg, rgb(28 8 20 / 0.4), transparent 30%, transparent 70%, rgb(28 8 20 / 0.55)),
+    rgb(44 12 30 / 0.82);
 }
 
 .hero .lede,

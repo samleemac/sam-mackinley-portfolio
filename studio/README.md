@@ -35,7 +35,7 @@ Visitors choose how to see the site. **Playful** is the original (moving demos, 
 - One glass **view dock** in the bottom-left corner does the choosing in both views (`ViewDock` in `components/ViewSwitch.tsx`). On a first visit it opens with the question; after that it's a two-way switch with a sliding thumb. It leans and catches the light as the pointer comes near (not on touch or with reduced motion).
 - Switching uses the View Transitions API: the new view rises over the old, which sinks back and dims (`html[data-vt="rise"]` in `globals.css`). Without support, or with reduced motion, the page fades.
 - `?view=calm` or `?view=playful` on any URL opens that view and remembers it (`proxy.ts`).
-- Calm uses paper, ink, mist and lime, with Sam's New York photo darkened to about 20% behind the hero, scrolling at 40% speed, Satoshi, Inter and Instrument Serif. The tool pages (templates, nav bars, footers) keep their tools and take the Calm header, footer and page titles. The `/contact` brief keeps its own look in both views.
+- Calm uses paper, ink, mist and lime, with Sam's New York photo darkened to about 20% under a deep plum-maroon tint behind the hero, scrolling at 40% speed, Satoshi, Inter and Instrument Serif. The tool pages (templates, nav bars, footers) keep their tools and take the Calm header, footer and page titles. The `/contact` brief keeps its own look in both views.
 - A third view later means one more entry in `VIEWS`, plus its header, footer and home page.
 
 ## Deployment
