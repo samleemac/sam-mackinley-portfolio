@@ -220,6 +220,8 @@ export type RisePreset = {
   inner: number;
   reveal: boolean;
   settle?: boolean;
+  // A thin, slightly slanted white edge leads the page in (reel frames 118-121).
+  sliver?: boolean;
 };
 
 export const RISE_STRAIGHT: RisePreset = {
@@ -245,6 +247,7 @@ export const RISE_FAST: RisePreset = {
   inner: 0.3,
   reveal: false,
   settle: true,
+  sliver: true,
 };
 
 export const RISE_TILT: RisePreset = {
@@ -290,6 +293,8 @@ function RiseSite({ playKey, preset }: DemoProps & { preset: RisePreset }) {
       if (inner) inner.style.transform = "";
       if (veil) veil.style.opacity = "0";
     });
+    const sliver = frameRef.current?.querySelector<HTMLElement>("[data-sliver]");
+    if (sliver) sliver.style.opacity = "0";
   }, [parts]);
 
   const reset = useCallback(
@@ -328,6 +333,7 @@ function RiseSite({ playKey, preset }: DemoProps & { preset: RisePreset }) {
       inLayer.style.visibility = "visible";
       inLayer.style.zIndex = "3";
       const tan = Math.tan((preset.tilt * Math.PI) / 180);
+      const sliver = preset.sliver ? frame.querySelector<HTMLElement>("[data-sliver]") : null;
       const stop = tween({
         duration: preset.duration,
         ease: bezier(...preset.ease),
@@ -339,6 +345,10 @@ function RiseSite({ playKey, preset }: DemoProps & { preset: RisePreset }) {
           inInner.style.transform = `translate3d(0, ${(edge * preset.inner).toFixed(1)}px, 0)`;
           outLayer.style.transform = `translate3d(0, ${(-v * H * preset.outShift).toFixed(1)}px, 0)`;
           outVeil.style.opacity = String(v * preset.darken);
+          if (sliver) {
+            sliver.style.transform = `translate3d(0, ${(edge - 3).toFixed(1)}px, 0) rotate(-0.6deg)`;
+            sliver.style.opacity = String(clamp(1 - (v - 0.12) / 0.2));
+          }
         },
         onDone: () => {
           settleTo(to);
@@ -395,6 +405,7 @@ function RiseSite({ playKey, preset }: DemoProps & { preset: RisePreset }) {
 
   return (
     <div ref={frameRef} className={cx(s.frame, s.p2)}>
+      {preset.sliver && <i data-sliver className={s.p2sliver} aria-hidden="true" />}
       <nav className={s.p2nav}>
         <b>larkspur</b>
         <span>

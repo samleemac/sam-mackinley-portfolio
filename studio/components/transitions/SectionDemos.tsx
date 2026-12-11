@@ -420,6 +420,9 @@ export function PixelDemo({ playKey, full }: DemoProps) {
 /* ------------------------------------------------------------------ */
 /* S4. Glow dome: a black section rises with a tall dome-shaped edge   */
 /* wrapped in a blurred orange-to-red glow.                            */
+/* The blurred layers are drawn once, at the dome's full height, and   */
+/* the scroll only scales that drawing (a GPU transform). Redrawing six */
+/* big blur filters every frame was what made it lag.                  */
 /* ------------------------------------------------------------------ */
 
 const GLOW = [
@@ -439,26 +442,34 @@ export function GlowDemo({ playKey, full }: DemoProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRefs = useRef<Array<SVGPathElement | null>>([]);
   const blurRefs = useRef<Array<SVGFEGaussianBlurElement | null>>([]);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const drawnFor = useRef("");
 
   const { scrollerRef, go } = useSectionScroll(
     (el) => {
       const black = blackRef.current;
       const svg = svgRef.current;
-      if (!black || !svg) return;
+      const wrap = wrapRef.current;
+      if (!black || !svg || !wrap) return;
       const W = el.clientWidth || 1;
       const H = el.clientHeight || 1;
       const S = H * 1.8;
-      svg.setAttribute("viewBox", `0 0 ${W} ${S}`);
+      const MAX = H * 1.25;
       const p = 1 - (black.offsetTop - el.scrollTop) / H;
       // The dome grows quickly from ~0.45 to ~1.25 screens tall as it enters.
       const dome = H * Math.min(1.25, 0.45 + 5 * Math.max(0, p));
+      wrap.style.transform = `scaleY(${(dome / MAX).toFixed(4)})`;
+      const size = `${W}x${H}`;
+      if (drawnFor.current === size) return;
+      drawnFor.current = size;
+      svg.setAttribute("viewBox", `0 0 ${W} ${S}`);
       const pts: string[] = [];
       for (let i = 0; i <= 60; i++) {
         const x = i / 60;
         // Straight flanks and a rounded top (a hyperbola), like the video.
         const u = x * 2 - 1;
         const shape = (ROUND_TOP - Math.sqrt(u * u + 0.0625)) / (ROUND_TOP - 0.25);
-        pts.push(`${(x * W).toFixed(1)} ${(S - dome * shape).toFixed(1)}`);
+        pts.push(`${(x * W).toFixed(1)} ${(S - MAX * shape).toFixed(1)}`);
       }
       GLOW.forEach((layer, i) => {
         const off = layer.o * H;
@@ -496,6 +507,7 @@ export function GlowDemo({ playKey, full }: DemoProps) {
           </button>
         </section>
         <section ref={blackRef} className={s.s4black}>
+          <div ref={wrapRef} className={s.s4glowWrap} aria-hidden="true">
           <svg ref={svgRef} className={s.s4glow} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               {GLOW.map((layer, i) => (
@@ -520,6 +532,7 @@ export function GlowDemo({ playKey, full }: DemoProps) {
               />
             ))}
           </svg>
+          </div>
           <div className={s.s4menu}>
             <p>Tonight, from 6pm</p>
             <ul>
