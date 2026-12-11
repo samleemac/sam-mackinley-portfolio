@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { DM_Sans, Newsreader } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { TransitionGallery } from "@/components/transitions/TransitionGallery";
+import { site } from "@/content";
+
+// Typefaces the demo sites use, handed to them as CSS variables.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--tx-serif",
+  display: "swap",
+});
+const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
+
+export const metadata: Metadata = {
+  title: `Transitions - ${site.name}`,
+  description:
+    "Eight working section and page transitions to try: arch reveals, tilted card stacks, pixel dissolves, glowing domes, card shuffles and rising pages.",
+};
+
+export default function TransitionsPage() {
+  return (
+    <>
+      <main id="main" className={`${newsreader.variable} ${dmSans.variable}`}>
+        <TransitionGallery />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "homepage" | "navbars" | "footers";
+export type TemplatePage = "homepage" | "navbars" | "footers" | "transitions";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "homepage", href: "/templates", label: "Your homepage" },
   { id: "navbars", href: "/navbars", label: "Nav bars" },
   { id: "footers", href: "/footers", label: "Footers" },
+  { id: "transitions", href: "/transitions", label: "Transitions" },
 ];
 
-// Small line drawings: a whole page, a page with its bar on top, a page with its footer.
+// Small line drawings: a whole page, a page with its bar on top, a page with
+// its footer, and a page with the next one rising over it.
 function Glyph({ id }: { id: TemplatePage }) {
   return (
     <svg className={styles.glyph} viewBox="0 0 28 22" aria-hidden="true">
@@ -28,6 +30,11 @@ function Glyph({ id }: { id: TemplatePage }) {
           <rect x="16" y="3.2" width="3" height="1.8" rx=".9" fill="currentColor" opacity=".55" />
           <rect x="20.5" y="3.2" width="3" height="1.8" rx=".9" fill="currentColor" opacity=".55" />
         </>
+      ) : id === "transitions" ? (
+        <>
+          <path d="M1 13.5 C8 9.5 20 9.5 27 13.5 V17 a4 4 0 0 1 -4 4 H5 a4 4 0 0 1 -4 -4Z" fill="currentColor" opacity=".55" />
+          <rect x="5" y="4.5" width="10" height="2.4" rx="1.2" fill="currentColor" />
+        </>
       ) : (
         <>
           <path d="M1 14h26" stroke="currentColor" strokeWidth="1.6" />
@@ -39,7 +46,7 @@ function Glyph({ id }: { id: TemplatePage }) {
   );
 }
 
-// The three ways into the templates: build a whole homepage, or try one piece.
+// The ways into the templates: build a whole homepage, or try one piece.
 export function TemplatePills({ current }: { current: TemplatePage }) {
   return (
     <nav className={styles.pills} aria-label="Templates">
