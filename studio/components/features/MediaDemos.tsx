@@ -186,14 +186,14 @@ export function PhotoColumnDemo({ playKey, full }: DemoProps) {
 /* ------------------------------------------------------------------ */
 
 const SCATTER = [
-  { src: "/work/ellevie-phone.jpg", x: -0.3, y: -0.3, w: 9, ratio: "3 / 4", rot: -9, depth: 0.7 },
-  { src: "/work/wrangle.jpg", x: 0.2, y: -0.34, w: 10, ratio: "1 / 1", rot: 7, depth: 0.4 },
-  { src: "/work/yoyogi.jpg", x: -0.37, y: 0.02, w: 8.5, ratio: "1 / 1", rot: 5, depth: 1 },
-  { src: "/work/recipy-phone.jpg", x: 0.34, y: 0.02, w: 9, ratio: "3 / 4", rot: -6, depth: 0.85 },
-  { src: "/work/torc.jpg", x: -0.24, y: 0.32, w: 11, ratio: "4 / 3", rot: 8, depth: 0.5 },
-  { src: "/work/james-phone.jpg", x: 0.07, y: 0.37, w: 8.5, ratio: "3 / 4", rot: -4, depth: 0.95 },
-  { src: "/work/faye.jpg", x: 0.29, y: 0.33, w: 9, ratio: "1 / 1", rot: 10, depth: 0.35 },
-  { src: "/work/routes2change-phone.jpg", x: -0.07, y: -0.4, w: 7.5, ratio: "3 / 4", rot: -7, depth: 0.6 },
+  { src: "/work/ellevie-phone.jpg", x: -0.35, y: -0.2, w: 14, ratio: "3 / 4", rot: -9, depth: 0.7 },
+  { src: "/work/wrangle.jpg", x: -0.12, y: -0.37, w: 19, ratio: "16 / 10", rot: 7, depth: 0.4 },
+  { src: "/work/routes2change-phone.jpg", x: 0.14, y: -0.36, w: 12, ratio: "3 / 4", rot: -7, depth: 0.6 },
+  { src: "/work/recipy-phone.jpg", x: 0.36, y: -0.17, w: 14, ratio: "3 / 4", rot: -6, depth: 0.85 },
+  { src: "/work/yoyogi.jpg", x: -0.36, y: 0.24, w: 20, ratio: "16 / 10", rot: 5, depth: 1 },
+  { src: "/work/torc.jpg", x: -0.1, y: 0.38, w: 18, ratio: "16 / 10", rot: 8, depth: 0.5 },
+  { src: "/work/james-phone.jpg", x: 0.14, y: 0.36, w: 12, ratio: "3 / 4", rot: -4, depth: 0.95 },
+  { src: "/work/faye.jpg", x: 0.36, y: 0.25, w: 20, ratio: "16 / 10", rot: 10, depth: 0.35 },
 ];
 
 export function ScatterDemo({ playKey, full }: DemoProps) {
@@ -217,7 +217,7 @@ export function ScatterDemo({ playKey, full }: DemoProps) {
       // out to its place, then keeps spreading slowly with the scroll.
       const v = easeOutQuint(clamp((p - i * 0.03) / 0.55));
       const spread = v * (1 + 0.1 * p);
-      const scale = (0.22 + 0.78 * v) * (0.86 + 0.24 * shot.depth);
+      const scale = (0.18 + 0.82 * v) * (0.9 + 0.14 * shot.depth);
       const rot = shot.rot * (2.6 - 2.2 * v);
       const px = m.x * shot.depth * W * 0.03;
       const py = m.y * shot.depth * H * 0.03;

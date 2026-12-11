@@ -753,7 +753,11 @@
   align-items: center;
   gap: 1.4cqh;
   text-align: center;
-  z-index: 6;
+  z-index: 20;
+  padding: 2.4cqh 2.4cqw;
+  border-radius: 1.4cqw;
+  background: rgb(239 232 223 / 0.72);
+  backdrop-filter: blur(10px);
   will-change: transform;
 }
 
