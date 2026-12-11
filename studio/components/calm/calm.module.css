@@ -477,8 +477,61 @@
 }
 
 /* ---------- Work rails ---------- */
+/* Each project: a large faint number behind its title, and from the second
+   on, a full-width plum line with "02 / 04" sitting on it. */
+.projects {
+  counter-reset: project;
+}
+
 .project {
+  --c-plum: #5c1f3f;
+  position: relative;
+  counter-increment: project;
   padding-bottom: 8rem;
+}
+
+.project::after {
+  content: counter(project, decimal-leading-zero);
+  position: absolute;
+  z-index: 0;
+  left: var(--c-pad);
+  top: -1.2rem;
+  font-family: var(--c-serif);
+  font-size: clamp(9rem, 10vw, 14rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgb(92 31 63 / 0.08);
+  pointer-events: none;
+}
+
+.project + .project {
+  border-top: 1px solid var(--c-plum);
+  padding-top: 6.4rem;
+}
+
+.project + .project::after {
+  top: 1.6rem;
+}
+
+.project + .project::before {
+  content: counter(project, decimal-leading-zero) " / " attr(data-total);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(var(--c-pad) - 1.2rem);
+  transform: translateY(-50%);
+  padding: 0 1.2rem;
+  background: var(--c-paper);
+  font-family: var(--c-serif);
+  font-style: italic;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--c-plum);
+}
+
+.project > * {
+  position: relative;
+  z-index: 1;
 }
 
 .projectHead {
