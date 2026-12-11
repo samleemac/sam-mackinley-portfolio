@@ -2,6 +2,7 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
+import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -46,6 +47,36 @@ const DEMOS: Demo[] = [
       touch: "Open the menu and pick a page",
     },
   },
+  {
+    id: "smart-sticky",
+    group: "convert",
+    title: "Smart sticky nav",
+    tags: ["Scroll", "Always-on CTA"],
+    desc: "Hides while you read and comes back the moment you scroll up, with a reading line along its edge. When it slides away, Book a free call drops into a floating pill, so the main action is never off screen.",
+    who: "Sam's studio site",
+    Component: SmartStickyDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down, then a little back up", touch: "Swipe up to read, then back down" },
+  },
+  {
+    id: "thumb-bar",
+    group: "convert",
+    title: "Thumb bar",
+    tags: ["Phones", "Tap"],
+    desc: "A bottom tab bar where thumbs reach, with Book as a raised button that opens a time picker. It steps aside while you read and returns when you scroll up. Switch on the thumb zone to see why it sits there.",
+    who: "Sam's studio site on a phone",
+    Component: ThumbBarDemo,
+    tryHint: { kind: "click", mouse: "Tap the tabs, press Book, show the thumb zone", touch: "Tap the tabs and press Book" },
+  },
+  {
+    id: "search-first",
+    group: "convert",
+    title: "Search-first nav",
+    tags: ["Type", "Keys"],
+    desc: "The search box is open in the middle of the bar, not hidden behind an icon. Popular searches before you type, instant grouped results with the match highlighted, arrow keys and Enter, and / to jump in.",
+    who: "Sam's studio site",
+    Component: SearchNavDemo,
+    tryHint: { kind: "click", mouse: "Click the search and type, or press /", touch: "Tap the search and type" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -59,6 +90,11 @@ const GROUPS: DemoGroup[] = [
     title: "Two that people remember",
     text: "Popular on studio and agency sites: a nav that changes shape, and a menu that takes over the screen.",
   },
+  {
+    id: "convert",
+    title: "Built to convert",
+    text: "Three patterns the research backs: a header that gets out of the way but keeps the main button on screen, tabs where thumbs reach, and search you can see.",
+  },
 ];
 
 export function NavGallery({ fontClass }: { fontClass?: string }) {
@@ -69,7 +105,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Three working nav bars. Watch them play, or try each one yourself full size."
+      intro="Six working nav bars, three of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
