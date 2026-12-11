@@ -4,7 +4,7 @@ import { about, calm, faqs, hero, process, quote, reviews, testimonial, work } f
 import { AboutGbp } from "@/components/AboutGbp";
 import { cx } from "@/lib/cx";
 import { Arrow, asset } from "./bits";
-import { Rail, Reviews } from "./CalmInteractive";
+import { ParallaxPhoto, Rail, Reviews } from "./CalmInteractive";
 import styles from "./calm.module.css";
 
 const allReviews = [
@@ -21,6 +21,7 @@ export function CalmHome() {
       <main id="main">
         {/* Hero */}
         <section className={styles.hero} aria-labelledby="calm-hero">
+          <ParallaxPhoto src={asset(calm.heroPhoto)} className={styles.heroBg} />
           <div className={styles.heroTop}>
             <h1 id="calm-hero" className={styles.heroTitle}>
               {hero.titleLine1}

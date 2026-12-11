@@ -5,11 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { calm, site } from "@/content";
 import { cx } from "@/lib/cx";
-import type { View } from "@/lib/view";
-import { ViewSwitch } from "@/components/ViewSwitch";
 import styles from "./calm.module.css";
 
-export function CalmHeader({ view }: { view: View }) {
+export function CalmHeader() {
   const pathname = usePathname();
   const menuId = useId();
   const [open, setOpen] = useState(false);
@@ -51,7 +49,6 @@ export function CalmHeader({ view }: { view: View }) {
         <nav aria-label="Primary" className={styles.headNav}>
           {links}
         </nav>
-        <ViewSwitch current={view} />
       </div>
       <button
         type="button"
@@ -74,7 +71,6 @@ export function CalmHeader({ view }: { view: View }) {
       {open && (
         <nav id={menuId} aria-label="Menu" className={styles.menuPanel}>
           {links}
-          <ViewSwitch current={view} variant="menu" />
         </nav>
       )}
     </header>

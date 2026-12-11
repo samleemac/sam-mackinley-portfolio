@@ -507,3 +507,47 @@ html[data-view="calm"] #main > .global-section:first-child {
 html[data-view="calm"] #main {
   scroll-margin-top: 0;
 }
+
+/* Switching views (components/ViewSwitch.tsx): the new view rises up over
+   the old one, which sinks back and dims, like the page-to-page transition
+   in the reference reel. The view dock keeps its place throughout. */
+html[data-vt="rise"]::view-transition {
+  background: #1c0a14;
+}
+
+html[data-vt="rise"]::view-transition-group(root) {
+  animation-duration: 0.95s;
+}
+
+html[data-vt="rise"]::view-transition-old(root) {
+  animation: vt-sink 0.95s cubic-bezier(0.76, 0, 0.24, 1) both;
+  transform-origin: 50% 30%;
+}
+
+html[data-vt="rise"]::view-transition-new(root) {
+  animation: vt-rise 0.95s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+html[data-vt="rise"]::view-transition-group(view-dock) {
+  animation-duration: 0.5s;
+  z-index: 2;
+}
+
+@keyframes vt-sink {
+  to {
+    transform: scale(0.9) translateY(-2%);
+    filter: brightness(0.35);
+    clip-path: inset(0 round 2.4rem);
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 round 2.8rem 2.8rem 0 0);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 round 0);
+  }
+}
