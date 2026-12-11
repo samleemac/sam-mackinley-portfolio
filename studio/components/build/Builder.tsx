@@ -1,0 +1,822 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- the visitor's own photos, from their device */
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, Copy, Dices, Eye, Monitor, Moon, Play, RotateCcw, Smartphone, Sun, Upload, Wand2, X } from "lucide-react";
+import { cx } from "@/lib/cx";
+import { brief, pricing } from "@/content";
+import type { DemoProps } from "@/components/DemoGallery";
+import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "@/components/navs/NavDemos";
+import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "@/components/navs/ConvertNavDemos";
+import { HoverListDemo, StickerDemo } from "@/components/features/CursorDemos";
+import { PhotoColumnDemo, ScatterDemo } from "@/components/features/MediaDemos";
+import { LiveRoomDemo } from "@/components/features/HeroDemos";
+import { CoverDemo, RevealDemo } from "@/components/transitions/StudioPageDemos";
+import {
+  BLANK,
+  EXTRAS,
+  FEATURES,
+  FOOTERS,
+  HEROES,
+  MOTIONS,
+  NAVS,
+  PALETTES,
+  SIGNATURES,
+  STEPS,
+  TRADES,
+  TYPE,
+  contrast,
+  customTokens,
+  fixAccent,
+  onColour,
+  type Build,
+  type Part,
+  type StepId,
+  type Tokens,
+} from "./data";
+import { Preview, type Media } from "./Preview";
+import s from "./builder.module.css";
+
+const STORE = "sm-build-v1";
+
+// The real demos from the gallery pages, to watch before picking.
+const PEEKS: Record<string, ComponentType<DemoProps>> = {
+  storefront: StorefrontNavDemo,
+  island: IslandNavDemo,
+  fullmenu: FullMenuDemo,
+  sticky: SmartStickyDemo,
+  thumb: ThumbBarDemo,
+  search: SearchNavDemo,
+  hoverlist: HoverListDemo,
+  sticker: StickerDemo,
+  photocolumn: PhotoColumnDemo,
+  scatter: ScatterDemo,
+  liveroom: LiveRoomDemo,
+  rise: RevealDemo,
+  cover: CoverDemo,
+};
+
+// Which part of the site each step is about, so the preview can point at it.
+const FOCUS: Partial<Record<StepId, string>> = { nav: "nav", hero: "hero", features: "features", footer: "footer", extras: "extras" };
+
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+function tokensFor(b: Build): Tokens {
+  if (b.custom.on) return customTokens(b.custom.accent, b.custom.base);
+  const pal = PALETTES.find((x) => x.id === b.palette) ?? PALETTES[0];
+  return b.dark ? pal.dark : pal.light;
+}
+
+/* ------------------------------------------------------------------ */
+
+function Check4({ label, ratio, need }: { label: string; ratio: number; need: number }) {
+  const ok = ratio >= need;
+  return (
+    <li className={ok ? s.pass : s.fail}>
+      <span>{label}</span>
+      <b>{ratio.toFixed(1)}:1</b>
+      <em>{ok ? "Pass" : `Needs ${need}:1`}</em>
+    </li>
+  );
+}
+
+function Swatch({ t }: { t: Tokens }) {
+  return (
+    <span className={s.swatch} aria-hidden="true">
+      <i style={{ background: t.bg, flex: 6 }} />
+      <i style={{ background: t.ink, flex: 3 }} />
+      <i style={{ background: t.accent, flex: 1 }} />
+    </span>
+  );
+}
+
+function Peek({ id, name, onClose, fontClass }: { id: string; name: string; onClose: () => void; fontClass?: string }) {
+  const [key, setKey] = useState(1);
+  const Demo = PEEKS[id];
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [onClose]);
+  if (!Demo) return null;
+  return createPortal(
+    <div className={cx(s.peek, fontClass)} role="dialog" aria-modal="true" aria-label={`${name}, playing`} onClick={onClose}>
+      <div className={s.peekBox} onClick={(e) => e.stopPropagation()}>
+        <div className={s.peekBar}>
+          <b>{name}</b>
+          <span>Watch it, then have a go</span>
+          <button type="button" onClick={() => setKey((k) => k + 1)}>
+            <RotateCcw aria-hidden="true" /> Replay
+          </button>
+          <button type="button" className={s.peekClose} onClick={onClose} aria-label="Close">
+            <X aria-hidden="true" />
+          </button>
+        </div>
+        <div className={s.peekStage}>
+          <Demo key={key} playKey={key} full />
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function Options({
+  parts,
+  value,
+  onPick,
+  onPeek,
+  multi,
+}: {
+  parts: Part[];
+  value: string | string[];
+  onPick: (id: string) => void;
+  onPeek: (p: Part) => void;
+  multi?: boolean;
+}) {
+  return (
+    <div className={s.opts}>
+      {parts.map((p, i) => {
+        const on = Array.isArray(value) ? value.includes(p.id) : value === p.id;
+        return (
+          <div key={p.id} className={cx(s.opt, on && s.on)} style={{ ["--i" as string]: i }}>
+            <button type="button" className={s.optMain} aria-pressed={on} onClick={() => onPick(p.id)}>
+              <span className={s.optTick} aria-hidden="true">
+                {on ? <Check /> : multi ? "+" : ""}
+              </span>
+              <b>{p.name}</b>
+              <span>{p.note}</span>
+              {p.tags && (
+                <span className={s.tags}>
+                  {p.tags.map((t) => (
+                    <i key={t}>{t}</i>
+                  ))}
+                </span>
+              )}
+            </button>
+            {PEEKS[p.id] && (
+              <button type="button" className={s.peekBtn} onClick={() => onPeek(p)}>
+                <Play aria-hidden="true" /> Watch it
+              </button>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Drop({
+  label,
+  hint,
+  accept,
+  multiple,
+  onFiles,
+  children,
+}: {
+  label: string;
+  hint: string;
+  accept: string;
+  multiple?: boolean;
+  onFiles: (files: File[]) => void;
+  children?: React.ReactNode;
+}) {
+  const [over, setOver] = useState(false);
+  return (
+    <div
+      className={cx(s.drop, over && s.dropOver)}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        onFiles(Array.from(e.dataTransfer.files));
+      }}
+    >
+      <label className={s.dropLabel}>
+        <Upload aria-hidden="true" />
+        <b>{label}</b>
+        <span>{hint}</span>
+        <input type="file" accept={accept} multiple={multiple} onChange={(e) => onFiles(Array.from(e.target.files ?? []))} />
+      </label>
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
+export function Builder({ fontClass }: { fontClass?: string }) {
+  const [b, setB] = useState<Build>(BLANK);
+  const [step, setStep] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [seen, setSeen] = useState(0);
+  const [media, setMedia] = useState<Media>({ logo: null, video: null, photos: [] });
+  const [device, setDevice] = useState<"desktop" | "phone">("desktop");
+  const [peek, setPeek] = useState<Part | null>(null);
+  const [sheet, setSheet] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [order] = useState(() => 1000 + Math.floor(Math.random() * 9000));
+  const loaded = useRef(false);
+
+  const current = STEPS[step];
+  const trade = TRADES.find((t) => t.id === b.trade) ?? TRADES[0];
+  const type = TYPE.find((t) => t.id === b.type) ?? TYPE[0];
+  const tokens = useMemo(() => tokensFor(b), [b]);
+  const set = useCallback((patch: Partial<Build>) => setB((x) => ({ ...x, ...patch })), []);
+
+  // Pick up where they left off (not their files: those stay with the page).
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORE);
+        if (raw) {
+          const saved = JSON.parse(raw) as { b?: Partial<Build>; step?: number; seen?: number };
+          if (saved.b) setB({ ...BLANK, ...saved.b, custom: { ...BLANK.custom, ...(saved.b.custom ?? {}) } });
+          if (typeof saved.step === "number") setStep(Math.min(STEPS.length - 1, saved.step));
+          if (typeof saved.seen === "number") setSeen(saved.seen);
+        }
+      } catch {}
+      loaded.current = true;
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify({ b, step, seen }));
+    } catch {}
+  }, [b, step, seen]);
+
+  const goStep = useCallback(
+    (i: number) => {
+      const next = Math.max(0, Math.min(STEPS.length - 1, i));
+      setDir(next >= step ? 1 : -1);
+      setStep(next);
+      setSeen((v) => Math.max(v, next));
+      // Each step starts at the top, with the step rail in view.
+      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [step],
+  );
+
+  const toggle = (key: "features" | "extras", id: string) =>
+    setB((x) => ({ ...x, [key]: x[key].includes(id) ? x[key].filter((v) => v !== id) : [...x[key], id] }));
+
+  const surprise = () => {
+    const id = current.id;
+    if (id === "start" || id === "order") {
+      setB((x) => ({
+        ...x,
+        trade: pick(TRADES).id,
+        palette: pick(PALETTES).id,
+        dark: Math.random() < 0.3,
+        custom: { ...x.custom, on: false },
+        type: pick(TYPE).id,
+        nav: pick(NAVS).id,
+        hero: pick(HEROES).id,
+        features: FEATURES.filter(() => Math.random() < 0.5).map((f) => f.id),
+        motion: pick(MOTIONS).id,
+        footer: pick(FOOTERS).id,
+        extras: EXTRAS.filter(() => Math.random() < 0.3).map((e) => e.id),
+      }));
+      if (id === "start") goStep(1);
+      return;
+    }
+    if (id === "trade") set({ trade: pick(TRADES).id });
+    if (id === "colour") set({ palette: pick(PALETTES).id, dark: Math.random() < 0.35, custom: { ...b.custom, on: false } });
+    if (id === "type") set({ type: pick(TYPE).id });
+    if (id === "nav") set({ nav: pick(NAVS).id });
+    if (id === "hero") set({ hero: pick(HEROES).id });
+    if (id === "features") set({ features: FEATURES.filter(() => Math.random() < 0.55).map((f) => f.id) });
+    if (id === "motion") set({ motion: pick(MOTIONS).id });
+    if (id === "footer") set({ footer: pick(FOOTERS).id });
+    if (id === "extras") set({ extras: EXTRAS.filter(() => Math.random() < 0.35).map((e) => e.id) });
+    if (id === "you") set({ name: pick(["Lumen & Co", "Northline", "Fold", "Stride Club", "Paper Moon", "Riverside"]) });
+  };
+
+  const addFiles = (kind: "logo" | "video" | "photos", files: File[]) => {
+    setMedia((m) => {
+      if (kind === "photos") {
+        const urls = files.filter((f) => f.type.startsWith("image/")).slice(0, 8 - m.photos.length).map((f) => URL.createObjectURL(f));
+        return { ...m, photos: [...m.photos, ...urls] };
+      }
+      const f = files.find((x) => x.type.startsWith(kind === "video" ? "video/" : "image/"));
+      if (!f) return m;
+      if (m[kind]) URL.revokeObjectURL(m[kind]!);
+      return { ...m, [kind]: URL.createObjectURL(f) };
+    });
+    if (kind === "video" && b.hero !== "video" && b.hero !== "split") set({ hero: "video" });
+  };
+
+  const startOver = () => {
+    setB(BLANK);
+    media.photos.forEach((u) => URL.revokeObjectURL(u));
+    if (media.logo) URL.revokeObjectURL(media.logo);
+    if (media.video) URL.revokeObjectURL(media.video);
+    setMedia({ logo: null, video: null, photos: [] });
+    setSeen(0);
+    goStep(0);
+  };
+
+  /* ---------- The order ---------- */
+
+  const name = b.name.trim() || trade.name;
+  const planOpt = brief.questions.plan.options.find((o) => o.id === b.plan) ?? brief.questions.plan.options[1];
+  const needsCms = b.extras.some((id) => EXTRAS.find((e) => e.id === id)?.cms);
+  const needsAdmin = b.extras.includes("editor");
+  const cms = pricing.items.find((i) => i.id === "cms");
+  const admin = pricing.items.find((i) => i.id === "admin");
+  const hosting = pricing.items.find((i) => i.id === "hosting");
+  const base = b.plan === "launch" ? 500 : b.plan === "site" ? 1200 : 0;
+  const addOns = (needsCms ? cms?.price ?? 0 : 0) + (needsAdmin ? admin?.price ?? 0 : 0);
+  const lab = (list: Part[], id: string) => list.find((x) => x.id === id)?.name ?? id;
+  const palName = b.custom.on ? `Custom ${b.custom.accent}` : `${PALETTES.find((x) => x.id === b.palette)?.name}${b.dark ? " (dark)" : ""}`;
+
+  const summary = [
+    `Built on /build: a ${trade.label.toLowerCase()} site for "${name}".`,
+    `Colours: ${palName}. Type: ${type.name}.`,
+    `Nav: ${lab(NAVS, b.nav)}. Hero: ${lab(HEROES, b.hero)}.`,
+    b.features.length ? `Features: ${b.features.map((f) => lab(FEATURES, f)).join(", ")}.` : "",
+    `Pages change with: ${lab(MOTIONS, b.motion)}. Footer: ${lab(FOOTERS, b.footer)}.`,
+    b.extras.length ? `Extras: ${b.extras.map((e) => lab(EXTRAS, e)).join(", ")}.` : "",
+    media.video || media.photos.length ? "I have my own video/photos to send." : "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .slice(0, 600);
+
+  const sendHref = `/contact?${new URLSearchParams({
+    ...(b.plan !== "unsure" ? { plan: b.plan } : {}),
+    for: trade.brief,
+    note: summary,
+  }).toString()}`;
+
+  /* ---------- Colour checks ---------- */
+
+  const checks = [
+    { label: "Body text", ratio: contrast(tokens.ink, tokens.bg), need: 4.5 },
+    { label: "Small grey text", ratio: contrast(tokens.muted, tokens.bg), need: 4.5 },
+    { label: "Button label", ratio: contrast(onColour(tokens.accent), tokens.accent), need: 4.5 },
+    { label: "Accent against the page", ratio: contrast(tokens.accent, tokens.bg), need: 3 },
+  ];
+  const colourOk = checks.every((c) => c.ratio >= c.need);
+
+  /* ---------- Step content ---------- */
+
+  const body = (() => {
+    switch (current.id) {
+      case "start":
+        return (
+          <>
+            <p className={s.lede}>
+              Pick a signature build to start from, or build your own from scratch. You can change every layer as you go, and your site builds itself on the
+              right.
+            </p>
+            <div className={s.sigs}>
+              {SIGNATURES.map((sig, i) => {
+                const pal = PALETTES.find((x) => x.id === sig.build.palette)!;
+                return (
+                  <button
+                    key={sig.id}
+                    type="button"
+                    className={s.sig}
+                    style={{ ["--i" as string]: i, ["--sa" as string]: pal.light.accent, ["--sb" as string]: pal.light.bg }}
+                    onClick={() => {
+                      setB({ ...BLANK, ...sig.build, name: b.name, tagline: b.tagline, custom: BLANK.custom, dark: sig.build.dark ?? false });
+                      setSeen(STEPS.length - 2);
+                      goStep(2);
+                    }}
+                  >
+                    <Swatch t={sig.build.dark ? pal.dark : pal.light} />
+                    <b>{sig.name}</b>
+                    <small>{sig.for}</small>
+                    <span>{sig.note}</span>
+                    <em>Start with this →</em>
+                  </button>
+                );
+              })}
+              <button type="button" className={cx(s.sig, s.sigOwn)} style={{ ["--i" as string]: 4 }} onClick={() => goStep(1)}>
+                <Wand2 aria-hidden="true" />
+                <b>Build my own</b>
+                <span>Every layer, your way, one step at a time.</span>
+                <em>Let&rsquo;s go →</em>
+              </button>
+            </div>
+          </>
+        );
+      case "trade":
+        return (
+          <div className={s.trades}>
+            {TRADES.map((t, i) => (
+              <button key={t.id} type="button" className={cx(s.trade, b.trade === t.id && s.on)} style={{ ["--i" as string]: i }} aria-pressed={b.trade === t.id} onClick={() => set({ trade: t.id })}>
+                <b>{t.label}</b>
+                <span>
+                  e.g. {t.name}: {t.kick.toLowerCase()}
+                </span>
+              </button>
+            ))}
+          </div>
+        );
+      case "you":
+        return (
+          <div className={s.you}>
+            <label className={s.field}>
+              <span>Business name</span>
+              <input value={b.name} maxLength={40} placeholder={trade.name} onChange={(e) => set({ name: e.target.value })} />
+            </label>
+            <label className={s.field}>
+              <span>Your headline (optional)</span>
+              <input value={b.tagline} maxLength={90} placeholder={trade.hero.join("")} onChange={(e) => set({ tagline: e.target.value })} />
+            </label>
+            <div className={s.drops}>
+              <Drop label="Your logo" hint="PNG, JPG or SVG" accept="image/*" onFiles={(f) => addFiles("logo", f)}>
+                {media.logo && (
+                  <span className={s.thumbs}>
+                    <span className={s.thumb}>
+                      <img src={media.logo} alt="Your logo" />
+                      <button type="button" aria-label="Remove logo" onClick={() => setMedia((m) => ({ ...m, logo: null }))}>
+                        <X />
+                      </button>
+                    </span>
+                  </span>
+                )}
+              </Drop>
+              <Drop label="Your video" hint="A short clip for the top of your page" accept="video/*" onFiles={(f) => addFiles("video", f)}>
+                {media.video && (
+                  <span className={s.thumbs}>
+                    <span className={s.thumb}>
+                      <video src={media.video} muted autoPlay loop playsInline />
+                      <button type="button" aria-label="Remove video" onClick={() => setMedia((m) => ({ ...m, video: null }))}>
+                        <X />
+                      </button>
+                    </span>
+                  </span>
+                )}
+              </Drop>
+              <Drop label="Your photos" hint="Up to 8: work, place, people" accept="image/*" multiple onFiles={(f) => addFiles("photos", f)}>
+                {media.photos.length > 0 && (
+                  <span className={s.thumbs}>
+                    {media.photos.map((u, i) => (
+                      <span key={u} className={s.thumb}>
+                        <img src={u} alt={`Photo ${i + 1}`} />
+                        <button type="button" aria-label={`Remove photo ${i + 1}`} onClick={() => setMedia((m) => ({ ...m, photos: m.photos.filter((x) => x !== u) }))}>
+                          <X />
+                        </button>
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </Drop>
+            </div>
+            <p className={s.small}>Your files stay on your device: nothing is uploaded. Send them to Sam once you&rsquo;ve talked.</p>
+          </div>
+        );
+      case "colour":
+        return (
+          <div className={s.colour}>
+            <div className={s.modeRow}>
+              <button type="button" aria-pressed={!b.dark} className={cx(!b.dark && s.on)} onClick={() => set({ dark: false })} disabled={b.custom.on}>
+                <Sun aria-hidden="true" /> Light
+              </button>
+              <button type="button" aria-pressed={b.dark} className={cx(b.dark && s.on)} onClick={() => set({ dark: true })} disabled={b.custom.on}>
+                <Moon aria-hidden="true" /> Dark
+              </button>
+              <span>Each palette has a light and a dark version, designed separately.</span>
+            </div>
+            <div className={s.pals}>
+              {PALETTES.map((pal, i) => {
+                const on = !b.custom.on && b.palette === pal.id;
+                return (
+                  <button
+                    key={pal.id}
+                    type="button"
+                    className={cx(s.pal, on && s.on)}
+                    style={{ ["--i" as string]: i }}
+                    aria-pressed={on}
+                    onClick={() => set({ palette: pal.id, custom: { ...b.custom, on: false } })}
+                  >
+                    <Swatch t={b.dark ? pal.dark : pal.light} />
+                    <b>{pal.name}</b>
+                    <span>{pal.mood}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className={cx(s.custom, b.custom.on && s.on)}>
+              <div className={s.customHead}>
+                <b>Or use your own brand colour</b>
+                <button type="button" className={s.switch} aria-pressed={b.custom.on} onClick={() => set({ custom: { ...b.custom, on: !b.custom.on } })}>
+                  <i />
+                </button>
+              </div>
+              {b.custom.on && (
+                <div className={s.customRow}>
+                  <label className={s.colourPick}>
+                    <input type="color" value={b.custom.accent} onChange={(e) => set({ custom: { ...b.custom, accent: e.target.value } })} />
+                    <span>{b.custom.accent}</span>
+                  </label>
+                  {(["light", "warm", "dark"] as const).map((base) => (
+                    <button key={base} type="button" className={cx(s.chip, b.custom.base === base && s.on)} aria-pressed={b.custom.base === base} onClick={() => set({ custom: { ...b.custom, base } })}>
+                      {base === "light" ? "White base" : base === "warm" ? "Warm base" : "Dark base"}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className={s.checks}>
+              <div className={s.checksHead}>
+                <b>{colourOk ? "Easy to read for everyone" : "Some text may be hard to read"}</b>
+                <span>Checked against the WCAG 2.2 AA contrast ratios as you choose.</span>
+              </div>
+              <ul>
+                {checks.map((c) => (
+                  <Check4 key={c.label} {...c} />
+                ))}
+              </ul>
+              {b.custom.on && contrast(b.custom.accent, tokens.bg) < 3 && (
+                <button type="button" className={s.fix} onClick={() => set({ custom: { ...b.custom, accent: fixAccent(tokens) } })}>
+                  <Wand2 aria-hidden="true" /> Fix my colour so it stands out
+                </button>
+              )}
+              <div className={s.ratio}>
+                <i style={{ flex: 6, background: tokens.bg }}>60% background</i>
+                <i style={{ flex: 3, background: tokens.ink, color: tokens.bg }}>30% text</i>
+                <i style={{ flex: 1.4, background: tokens.accent, color: onColour(tokens.accent) }}>10%</i>
+              </div>
+            </div>
+          </div>
+        );
+      case "type":
+        return (
+          <div className={s.types}>
+            {TYPE.map((ty, i) => (
+              <button key={ty.id} type="button" className={cx(s.typeCard, b.type === ty.id && s.on)} style={{ ["--i" as string]: i }} aria-pressed={b.type === ty.id} onClick={() => set({ type: ty.id })}>
+                <span
+                  className={s.typeSample}
+                  style={{ fontFamily: ty.display, fontWeight: ty.weight, textTransform: ty.upper ? "uppercase" : "none", letterSpacing: ty.tight }}
+                >
+                  {name}
+                </span>
+                <b>{ty.name}</b>
+                <span>{ty.note}</span>
+              </button>
+            ))}
+          </div>
+        );
+      case "nav":
+        return <Options parts={NAVS} value={b.nav} onPick={(id) => set({ nav: id })} onPeek={setPeek} />;
+      case "hero":
+        return (
+          <>
+            <Options parts={HEROES} value={b.hero} onPick={(id) => set({ hero: id })} onPeek={setPeek} />
+            {(b.hero === "video" || b.hero === "split") && !media.video && (
+              <p className={s.small}>
+                Tip: <button type="button" className={s.inline} onClick={() => goStep(2)}>add your own video</button> and it plays here.
+              </p>
+            )}
+          </>
+        );
+      case "features":
+        return (
+          <>
+            <Options parts={FEATURES} value={b.features} multi onPick={(id) => toggle("features", id)} onPeek={setPeek} />
+            <p className={s.small}>{b.features.length ? `${b.features.length} added. Scroll your site to see them.` : "Add as many as you like, or none for a calmer site."}</p>
+          </>
+        );
+      case "motion":
+        return (
+          <>
+            <Options parts={MOTIONS} value={b.motion} onPick={(id) => set({ motion: id })} onPeek={setPeek} />
+            <p className={s.small}>Try it: click a link in your site on the right.</p>
+          </>
+        );
+      case "footer":
+        return (
+          <>
+            <Options parts={FOOTERS} value={b.footer} onPick={(id) => set({ footer: id })} onPeek={setPeek} />
+            <p className={s.small}>
+              See the originals working full size on{" "}
+              <Link href="/footers" target="_blank" className={s.inline}>
+                the footers page ↗
+              </Link>
+            </p>
+          </>
+        );
+      case "extras":
+        return (
+          <div className={s.extras}>
+            {EXTRAS.map((x, i) => {
+              const on = b.extras.includes(x.id);
+              return (
+                <button key={x.id} type="button" className={cx(s.extra, on && s.on)} style={{ ["--i" as string]: i }} aria-pressed={on} onClick={() => toggle("extras", x.id)}>
+                  <span className={s.optTick} aria-hidden="true">
+                    {on ? <Check /> : "+"}
+                  </span>
+                  <b>{x.name}</b>
+                  <span>{x.note}</span>
+                </button>
+              );
+            })}
+          </div>
+        );
+      case "order":
+        return (
+          <div className={s.order}>
+            <div className={s.plans}>
+              {brief.questions.plan.options.map((o) => (
+                <button key={o.id} type="button" className={cx(s.planCard, b.plan === o.id && s.on)} aria-pressed={b.plan === o.id} onClick={() => set({ plan: o.id })}>
+                  <b>{o.label}</b>
+                  {o.price && <em>{o.price}</em>}
+                  {o.time && <span>{o.time}</span>}
+                </button>
+              ))}
+            </div>
+            <div className={s.receipt} key={`${b.plan}-${b.extras.length}`}>
+              <div className={s.receiptTop}>
+                <b>Order #{order}</b>
+                <span>{name}</span>
+              </div>
+              <ul>
+                {[
+                  ["Business", trade.label],
+                  ["Colours", palName],
+                  ["Type", type.name],
+                  ["Nav bar", lab(NAVS, b.nav)],
+                  ["Hero", lab(HEROES, b.hero)],
+                  ["Features", b.features.length ? b.features.map((f) => lab(FEATURES, f)).join(", ") : "None"],
+                  ["Page changes", lab(MOTIONS, b.motion)],
+                  ["Footer", lab(FOOTERS, b.footer)],
+                  ["Extras", b.extras.length ? b.extras.map((e) => lab(EXTRAS, e)).join(", ") : "None"],
+                ].map(([k, v], i) => (
+                  <li key={k} style={{ ["--i" as string]: i }}>
+                    <span>{k}</span>
+                    <b>{v}</b>
+                  </li>
+                ))}
+              </ul>
+              <div className={s.sums}>
+                <p>
+                  <span>{planOpt.label}</span>
+                  <b>{planOpt.price || "We'll work it out together"}</b>
+                </p>
+                {needsCms && cms && (
+                  <p>
+                    <span>{cms.name} (for prices and posts)</span>
+                    <b>+€{cms.price}</b>
+                  </p>
+                )}
+                {needsAdmin && admin && (
+                  <p>
+                    <span>{admin.name}</span>
+                    <b>+€{admin.price}</b>
+                  </p>
+                )}
+                {(b.plan === "launch" || b.plan === "site") && hosting && (
+                  <p>
+                    <span>{hosting.name}</span>
+                    <b>€{hosting.monthly}/month</b>
+                  </p>
+                )}
+                {base > 0 && (
+                  <p className={s.total}>
+                    <span>From</span>
+                    <b>€{(base + addOns).toLocaleString("en-GB")}</b>
+                  </p>
+                )}
+                {b.plan === "partner" && (
+                  <p className={s.total}>
+                    <span>From</span>
+                    <b>€250/month{addOns ? ` + €${addOns}` : ""}</b>
+                  </p>
+                )}
+              </div>
+              <p className={s.fine}>Starting prices. Sam reads every build himself and confirms the scope on a short call.</p>
+            </div>
+            <div className={s.sendRow}>
+              <Link className={s.send} href={sendHref}>
+                Send my build to Sam <ArrowRight aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                className={s.ghostBtn}
+                onClick={() => {
+                  navigator.clipboard?.writeText(summary).catch(() => {});
+                  setCopied(true);
+                  window.setTimeout(() => setCopied(false), 1600);
+                }}
+              >
+                {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />} {copied ? "Copied" : "Copy my build"}
+              </button>
+              <button type="button" className={s.ghostBtn} onClick={startOver}>
+                <RotateCcw aria-hidden="true" /> Start over
+              </button>
+            </div>
+          </div>
+        );
+    }
+  })();
+
+  // The layers of the build, stacked like the order on the counter.
+  const layers = [
+    { k: "nav", v: lab(NAVS, b.nav), from: 5 },
+    { k: "hero", v: lab(HEROES, b.hero), from: 6 },
+    ...b.features.map((f) => ({ k: `f-${f}`, v: lab(FEATURES, f), from: 7 })),
+    ...b.extras.slice(0, 3).map((e) => ({ k: `x-${e}`, v: lab(EXTRAS, e), from: 10 })),
+    ...(b.extras.length > 3 ? [{ k: "x-more", v: `+${b.extras.length - 3} more`, from: 10 }] : []),
+    { k: "footer", v: lab(FOOTERS, b.footer), from: 9 },
+  ].filter((l) => seen >= l.from || step >= l.from);
+
+  const isLast = step === STEPS.length - 1;
+
+  const stage = (
+    <>
+      <div className={s.stageBar}>
+        <span className={s.devices} role="group" aria-label="Preview size">
+          <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>
+            <Monitor aria-hidden="true" /> <span>Desktop</span>
+          </button>
+          <button type="button" aria-pressed={device === "phone"} onClick={() => setDevice("phone")}>
+            <Smartphone aria-hidden="true" /> <span>Phone</span>
+          </button>
+        </span>
+        <span className={s.layers} aria-label="Your build so far">
+          {layers.map((l) => (
+            <i key={l.k}>{l.v}</i>
+          ))}
+        </span>
+        <button type="button" className={s.sheetClose} onClick={() => setSheet(false)} aria-label="Close preview">
+          <X aria-hidden="true" />
+        </button>
+      </div>
+      <div className={s.screen} style={{ background: tokens.bg === "#ffffff" ? "#ececea" : undefined }}>
+        <Preview b={b} tokens={tokens} trade={trade} type={type} media={media} device={device} focus={FOCUS[current.id] ?? null} />
+      </div>
+    </>
+  );
+
+  return (
+    <div className={cx(s.root, fontClass)} data-builder>
+      <nav className={s.rail} aria-label="Steps">
+        {STEPS.map((st, i) => (
+          <button
+            key={st.id}
+            type="button"
+            className={cx(s.railStep, i === step && s.on, i <= seen && s.done)}
+            aria-current={i === step ? "step" : undefined}
+            disabled={i > seen + 1 && i > step}
+            onClick={() => goStep(i)}
+          >
+            <i>{i < step || (i <= seen && i !== step) ? <Check aria-hidden="true" /> : i + 1}</i>
+            <span>{st.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className={s.body}>
+        <section className={s.counter}>
+          <div key={current.id} className={s.stepIn} style={{ ["--dir" as string]: dir }}>
+            <p className={s.kicker}>
+              Step {step + 1} of {STEPS.length} · {current.kicker}
+            </p>
+            <h1 className={s.title}>{current.title}</h1>
+            {body}
+          </div>
+
+          <div className={s.actions}>
+            <button type="button" className={s.back} onClick={() => goStep(step - 1)} disabled={step === 0}>
+              <ArrowLeft aria-hidden="true" /> Back
+            </button>
+            {current.id !== "order" && (
+              <button type="button" className={s.dice} onClick={surprise} title="Surprise me">
+                <Dices aria-hidden="true" /> <span>{current.id === "start" ? "Surprise me" : "Shuffle"}</span>
+              </button>
+            )}
+            <button type="button" className={s.peekSite} onClick={() => setSheet(true)}>
+              <Eye aria-hidden="true" /> My site
+            </button>
+            {!isLast && (
+              <button type="button" className={s.next} onClick={() => goStep(step + 1)}>
+                {step === STEPS.length - 2 ? "See my order" : current.id === "start" ? "Skip" : "Next"} <ArrowRight aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </section>
+
+        <aside className={cx(s.stage, sheet && s.stageOpen)}>{stage}</aside>
+      </div>
+
+      {peek && <Peek id={peek.id} name={peek.name} fontClass={fontClass} onClose={() => setPeek(null)} />}
+    </div>
+  );
+}

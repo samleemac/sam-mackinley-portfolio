@@ -1,9 +1,10 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "homepage" | "navbars" | "footers" | "transitions" | "features";
+export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
+  { id: "build", href: "/build", label: "Build your site" },
   { id: "homepage", href: "/templates", label: "Your homepage" },
   { id: "navbars", href: "/navbars", label: "Nav bars" },
   { id: "footers", href: "/footers", label: "Footers" },
@@ -17,7 +18,13 @@ function Glyph({ id }: { id: TemplatePage }) {
   return (
     <svg className={styles.glyph} viewBox="0 0 28 22" aria-hidden="true">
       <rect x="1" y="1" width="26" height="20" rx="4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      {id === "homepage" ? (
+      {id === "build" ? (
+        <>
+          <rect x="5" y="4.5" width="18" height="2.6" rx="1.3" fill="currentColor" />
+          <rect x="5" y="9.7" width="18" height="2.6" rx="1.3" fill="currentColor" opacity=".55" />
+          <rect x="5" y="14.9" width="18" height="2.6" rx="1.3" fill="currentColor" />
+        </>
+      ) : id === "homepage" ? (
         <>
           <rect x="5" y="5" width="18" height="2.4" rx="1.2" fill="currentColor" />
           <rect x="5" y="10" width="11" height="7" rx="1.6" fill="currentColor" opacity=".55" />

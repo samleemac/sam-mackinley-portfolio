@@ -1,0 +1,1063 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- the visitor's own photos, from their device */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { cx } from "@/lib/cx";
+import { onColour, mix, type Build, type Tokens, type Trade, type TypeSet } from "./data";
+import p from "./preview.module.css";
+
+export type Media = { logo: string | null; video: string | null; photos: string[] };
+type PageId = "home" | "services" | "about" | "contact";
+const PAGES: PageId[] = ["home", "services", "about", "contact"];
+const LABELS: Record<"en" | "es", Record<PageId, string>> = {
+  en: { home: "Home", services: "Services", about: "About", contact: "Contact" },
+  es: { home: "Inicio", services: "Servicios", about: "Nosotros", contact: "Contacto" },
+};
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]/g, "") || "yourname";
+
+/** Scroll progress (0 at entering, 1 at leaving) of a section, written as --p. */
+function useSectionProgress(scroller: React.RefObject<HTMLDivElement | null>, el: React.RefObject<HTMLElement | null>, apply?: (p: number) => void) {
+  const applyRef = useRef(apply);
+  useEffect(() => {
+    applyRef.current = apply;
+  });
+  useEffect(() => {
+    const sc = scroller.current;
+    const node = el.current;
+    if (!sc || !node) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const top = node.offsetTop - sc.scrollTop;
+      const total = sc.clientHeight + node.offsetHeight;
+      const prog = Math.min(1, Math.max(0, (sc.clientHeight - top) / total));
+      node.style.setProperty("--p", prog.toFixed(4));
+      applyRef.current?.(prog);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    sc.addEventListener("scroll", onScroll, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(node);
+    return () => {
+      sc.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [scroller, el]);
+}
+
+/** A picture: one of theirs if they added any, otherwise a tinted tile. */
+function Pic({ photos, i, label, className }: { photos: string[]; i: number; label?: string; className?: string }) {
+  if (photos.length) return <img className={cx(p.pic, className)} src={photos[i % photos.length]} alt="" />;
+  return (
+    <span className={cx(p.pic, p.tile, className)} style={{ ["--t" as string]: `${(i * 37) % 100}` }}>
+      {label ? <em>{label}</em> : null}
+    </span>
+  );
+}
+
+type Ctx = {
+  b: Build;
+  trade: Trade;
+  media: Media;
+  name: string;
+  lang: "en" | "es";
+  go: (to: PageId, e?: React.MouseEvent) => void;
+  scroller: React.RefObject<HTMLDivElement | null>;
+  phone: boolean;
+};
+
+/* ---------------- Nav bars ---------------- */
+
+function Logo({ c }: { c: Ctx }) {
+  return (
+    <button type="button" className={p.logo} onClick={(e) => c.go("home", e)}>
+      {c.media.logo ? <img src={c.media.logo} alt="" /> : <i>{c.name.slice(0, 1)}</i>}
+      <span>{c.name}</span>
+    </button>
+  );
+}
+
+function Links({ c, page, className }: { c: Ctx; page: PageId; className?: string }) {
+  return (
+    <span className={cx(p.links, className)}>
+      {PAGES.slice(1).map((id) => (
+        <button key={id} type="button" aria-current={page === id ? "page" : undefined} onClick={(e) => c.go(id, e)}>
+          {LABELS[c.lang][id]}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function LangSwitch({ c, setLang }: { c: Ctx; setLang: (l: "en" | "es") => void }) {
+  if (!c.b.extras.includes("languages")) return null;
+  return (
+    <span className={p.lang}>
+      {(["en", "es"] as const).map((l) => (
+        <button key={l} type="button" aria-pressed={c.lang === l} onClick={() => setLang(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrolled: boolean; down: boolean; setLang: (l: "en" | "es") => void }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const cta = (
+    <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+      {c.trade.cta}
+    </button>
+  );
+  const kind = c.b.nav;
+
+  if (kind === "island") {
+    return (
+      <div className={p.islandWrap}>
+        <nav className={cx(p.island, open && p.islandOpen)} onPointerEnter={() => setOpen(true)} onPointerLeave={() => setOpen(false)} onClick={() => setOpen(true)}>
+          <span className={p.islandIdle}>
+            <i>{c.name.slice(0, 1)}</i>
+            {LABELS[c.lang][page]}
+          </span>
+          <span className={p.islandLinks}>
+            {PAGES.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={page === id ? "page" : undefined}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen(false);
+                  c.go(id, e);
+                }}
+              >
+                {LABELS[c.lang][id]}
+              </button>
+            ))}
+          </span>
+        </nav>
+      </div>
+    );
+  }
+
+  if (kind === "fullmenu") {
+    return (
+      <>
+        <nav className={cx(p.bar, p.barPlain, open && p.barOnMenu)}>
+          <Logo c={c} />
+          <span className={p.barRight}>
+            <LangSwitch c={c} setLang={setLang} />
+            <button type="button" className={p.menuBtn} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+              {open ? "Close" : "Menu"} <i />
+            </button>
+          </span>
+        </nav>
+        <div className={cx(p.room, open && p.roomOpen)}>
+          {PAGES.map((id, i) => (
+            <button
+              key={id}
+              type="button"
+              style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
+              onClick={(e) => {
+                setOpen(false);
+                c.go(id, e);
+              }}
+            >
+              <small>0{i + 1}</small>
+              {LABELS[c.lang][id]}
+            </button>
+          ))}
+        </div>
+      </>
+    );
+  }
+
+  if (kind === "search") {
+    const k = q.trim().toLowerCase();
+    const hits = k
+      ? [
+          ...c.trade.services.filter((s) => `${s[0]} ${s[1]}`.toLowerCase().includes(k)).map((s) => ({ t: s[0], h: `${s[1]} · ${s[2]}`, to: "services" as PageId })),
+          ...PAGES.filter((id) => LABELS[c.lang][id].toLowerCase().includes(k)).map((id) => ({ t: LABELS[c.lang][id], h: "Page", to: id })),
+        ].slice(0, 5)
+      : [];
+    return (
+      <nav className={cx(p.bar, p.barSolid)}>
+        <Logo c={c} />
+        <label className={p.search}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13 L17 17" />
+          </svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${c.name}`} />
+          {k && (
+            <span className={p.searchPanel}>
+              {hits.length ? (
+                hits.map((h) => (
+                  <button
+                    key={h.t}
+                    type="button"
+                    onClick={(e) => {
+                      setQ("");
+                      c.go(h.to, e);
+                    }}
+                  >
+                    <b>{h.t}</b>
+                    <small>{h.h}</small>
+                  </button>
+                ))
+              ) : (
+                <small className={p.searchNone}>Nothing yet. Try “{c.trade.services[0][0].toLowerCase()}”.</small>
+              )}
+            </span>
+          )}
+        </label>
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          {cta}
+        </span>
+      </nav>
+    );
+  }
+
+  // Storefront, smart sticky and thumb bar share a top bar.
+  const hidden = kind === "sticky" && scrolled && down;
+  return (
+    <>
+      {kind === "storefront" && !scrolled && <div className={p.announce}>{c.trade.kick}</div>}
+      <nav
+        className={cx(
+          p.bar,
+          kind === "storefront" && (scrolled ? p.barFloat : p.barClear),
+          kind === "sticky" && (scrolled ? p.barSolid : p.barClear),
+          kind === "thumb" && p.barSolid,
+          hidden && p.barHidden,
+          kind === "storefront" && !scrolled && p.barUnder,
+        )}
+      >
+        <Logo c={c} />
+        {!(kind === "thumb" && c.phone) && <Links c={c} page={page} />}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          {cta}
+        </span>
+      </nav>
+      {kind === "sticky" && (
+        <button type="button" className={cx(p.stickyPill, hidden && p.stickyPillOn)} onClick={(e) => c.go("contact", e)}>
+          <i /> {c.trade.cta} →
+        </button>
+      )}
+      {kind === "thumb" && c.phone && (
+        <nav className={cx(p.tabs, scrolled && down && p.tabsHidden)}>
+          {PAGES.map((id) => (
+            <button key={id} type="button" aria-current={page === id ? "page" : undefined} onClick={(e) => c.go(id, e)}>
+              <i />
+              {LABELS[c.lang][id]}
+            </button>
+          ))}
+        </nav>
+      )}
+    </>
+  );
+}
+
+/* ---------------- Heroes ---------------- */
+
+function Headline({ c }: { c: Ctx }) {
+  const [a, mark, z] = c.trade.hero;
+  return (
+    <h1 className={p.h1}>
+      {c.b.tagline.trim() ? (
+        c.b.tagline
+      ) : (
+        <>
+          {a}
+          <em>{mark}</em>
+          {z}
+        </>
+      )}
+    </h1>
+  );
+}
+
+function Ctas({ c }: { c: Ctx }) {
+  return (
+    <span className={p.ctas}>
+      <button type="button" className={p.btn} onClick={(e) => c.go("contact", e)}>
+        {c.trade.cta}
+      </button>
+      <button type="button" className={p.btnGhost} onClick={(e) => c.go("services", e)}>
+        {c.trade.cta2}
+      </button>
+    </span>
+  );
+}
+
+function LiveWords({ words }: { words: string[] }) {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(words[0].length);
+  useEffect(() => {
+    let alive = true;
+    let timer = 0;
+    const word = (k: number) => words[k % words.length];
+    const run = (k: number, len: number, deleting: boolean) => {
+      if (!alive) return;
+      if (!deleting && len === word(k).length) timer = window.setTimeout(() => run(k, len, true), 1800);
+      else if (deleting && len === 0) {
+        setI(k + 1);
+        timer = window.setTimeout(() => run(k + 1, 0, false), 200);
+      } else {
+        const next = len + (deleting ? -1 : 1);
+        setN(next);
+        timer = window.setTimeout(() => run(k, next, deleting), deleting ? 30 : 65);
+      }
+    };
+    timer = window.setTimeout(() => run(0, words[0].length, false), 600);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [words]);
+  return (
+    <em className={p.liveWord}>
+      {words[i % words.length].slice(0, n) || "​"}
+      <i />
+    </em>
+  );
+}
+
+function Hero({ c }: { c: Ctx }) {
+  const { media, trade } = c;
+  const kind = c.b.hero;
+  const video = media.video ? <video className={p.media} src={media.video} autoPlay muted loop playsInline /> : null;
+
+  if (kind === "video") {
+    return (
+      <section data-sec="hero" className={cx(p.hero, p.heroVideo)}>
+        {video ?? <span className={p.mesh} aria-hidden="true" />}
+        <span className={p.shade} aria-hidden="true" />
+        <div className={p.heroIn}>
+          <p className={p.kick}>{trade.kick}</p>
+          <Headline c={c} />
+          <Ctas c={c} />
+        </div>
+        {!video && <span className={p.addHint}>Your video plays here</span>}
+      </section>
+    );
+  }
+  if (kind === "bigtype") {
+    return (
+      <section data-sec="hero" className={cx(p.hero, p.heroBig)}>
+        <p className={p.kick}>{trade.kick}</p>
+        <h1 className={p.giant}>{c.name}</h1>
+        <div className={p.bigRow}>
+          <p className={p.lede}>{c.b.tagline.trim() || trade.lede}</p>
+          <Ctas c={c} />
+        </div>
+      </section>
+    );
+  }
+  if (kind === "liveroom") {
+    return (
+      <section data-sec="hero" className={cx(p.hero, p.heroLive)}>
+        <i className={p.dots} aria-hidden="true" />
+        <h1 className={p.h1}>
+          A website that
+          <br />
+          <LiveWords words={trade.words} />
+        </h1>
+        <p className={p.lede}>{trade.lede}</p>
+        <Ctas c={c} />
+        <span className={cx(p.cursor, p.cur1)} aria-hidden="true">
+          <svg viewBox="0 0 20 20">
+            <path d="M2 2 L6 18 L10 12.5 L18 11 Z" />
+          </svg>
+          <b>Customer</b>
+        </span>
+        <span className={cx(p.cursor, p.cur2)} aria-hidden="true">
+          <svg viewBox="0 0 20 20">
+            <path d="M2 2 L6 18 L10 12.5 L18 11 Z" />
+          </svg>
+          <b>{c.name.split(" ")[0]}</b>
+        </span>
+        <span className={cx(p.cursor, p.cur3)} aria-hidden="true">
+          <svg viewBox="0 0 20 20">
+            <path d="M2 2 L6 18 L10 12.5 L18 11 Z" />
+          </svg>
+          <b>Google</b>
+        </span>
+      </section>
+    );
+  }
+  if (kind === "stack") {
+    return (
+      <section data-sec="hero" className={cx(p.hero, p.heroStack)}>
+        <div className={p.heroIn}>
+          <p className={p.kick}>{trade.kick}</p>
+          <Headline c={c} />
+          <p className={p.lede}>{trade.lede}</p>
+          <Ctas c={c} />
+        </div>
+        <div className={p.fan}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} style={{ ["--i" as string]: i - 2 }}>
+              <Pic photos={media.photos} i={i} label={trade.services[i % 4][0]} />
+            </span>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  // Split.
+  return (
+    <section data-sec="hero" className={cx(p.hero, p.heroSplit)}>
+      <div className={p.heroIn}>
+        <p className={p.kick}>{trade.kick}</p>
+        <Headline c={c} />
+        <p className={p.lede}>{trade.lede}</p>
+        <Ctas c={c} />
+      </div>
+      <div className={p.splitMedia}>{video ?? <Pic photos={media.photos} i={0} label={trade.services[0][0]} />}</div>
+    </section>
+  );
+}
+
+/* ---------------- Features ---------------- */
+
+function HoverList({ c }: { c: Ctx }) {
+  const [on, setOn] = useState(0);
+  return (
+    <section data-sec="features" className={p.hl}>
+      <p className={p.secKick}>What we do</p>
+      <div className={p.hlRow}>
+        <ul>
+          {c.trade.services.map((s, i) => (
+            <li key={s[0]} className={on === i ? p.on : undefined} onPointerEnter={() => setOn(i)} onClick={() => setOn(i)}>
+              {s[0]}
+              <small>{s[2]}</small>
+            </li>
+          ))}
+        </ul>
+        <div className={p.hlPic}>
+          <span key={on} className={p.hlWipe}>
+            <Pic photos={c.media.photos} i={on} label={c.trade.services[on][0]} />
+          </span>
+          <p>{c.trade.services[on][1]}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PhotoColumn({ c }: { c: Ctx }) {
+  const ref = useRef<HTMLElement>(null);
+  useSectionProgress(c.scroller, ref);
+  return (
+    <section ref={ref} data-sec="features" className={p.pc}>
+      <div className={p.pcText}>
+        <p className={p.secKick}>Why {c.name}</p>
+        <h2 className={p.h2}>{c.trade.lede}</h2>
+        <ul>
+          {c.trade.services.slice(0, 3).map((s) => (
+            <li key={s[0]}>
+              <b>{s[0]}</b> {s[1]}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={p.pcCol}>
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <Pic key={i} photos={c.media.photos} i={i} label={c.trade.services[i % 4][0]} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Scatter({ c }: { c: Ctx }) {
+  const ref = useRef<HTMLElement>(null);
+  useSectionProgress(c.scroller, ref);
+  const spots = [
+    [-34, -26],
+    [30, -30],
+    [-38, 18],
+    [36, 20],
+    [-12, 34],
+    [14, -38],
+  ];
+  return (
+    <section ref={ref} data-sec="features" className={p.sc}>
+      <div className={p.scStage}>
+        {spots.map(([x, y], i) => (
+          <span key={i} className={p.scItem} style={{ ["--x" as string]: x, ["--y" as string]: y, ["--d" as string]: i * 0.04 }}>
+            <Pic photos={c.media.photos} i={i + 1} label={c.trade.services[i % 4][0]} />
+          </span>
+        ))}
+        <div className={p.scTitle}>
+          <p className={p.secKick}>Inside {c.name}</p>
+          <h2 className={p.h2}>{c.trade.line}</h2>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServicesGrid({ c }: { c: Ctx }) {
+  return (
+    <section data-sec="features" className={p.grid}>
+      <p className={p.secKick}>{c.trade.cta2}</p>
+      <div>
+        {c.trade.services.map((s, i) => (
+          <article key={s[0]}>
+            <Pic photos={c.media.photos} i={i} />
+            <b>{s[0]}</b>
+            <span>{s[1]}</span>
+            <em>{s[2]}</em>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Extras ---------------- */
+
+function Extras({ c }: { c: Ctx }) {
+  const x = c.b.extras;
+  const [slot, setSlot] = useState<number | null>(null);
+  const [joined, setJoined] = useState(false);
+  const [sent, setSent] = useState(false);
+  return (
+    <>
+      {x.includes("booking") && (
+        <section data-sec="extras" className={cx(p.block, p.booking)}>
+          <h2 className={p.h2}>{c.trade.cta}</h2>
+          <div>
+            {["Tomorrow 10:00", "Tomorrow 14:30", "Friday 11:00", "Saturday 09:30"].map((t, i) => (
+              <button key={t} type="button" className={slot === i ? p.on : undefined} onClick={() => setSlot(i)}>
+                {slot === i ? "Booked ✓" : t}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("prices") && (
+        <section data-sec="extras" className={cx(p.block, p.prices)}>
+          <h2 className={p.h2}>{c.trade.cta2}</h2>
+          {c.trade.services.map((s) => (
+            <p key={s[0]}>
+              <b>{s[0]}</b>
+              <i />
+              <span>{s[2]}</span>
+            </p>
+          ))}
+        </section>
+      )}
+      {x.includes("reviews") && (
+        <section data-sec="extras" className={cx(p.block, p.reviews)}>
+          <h2 className={p.h2}>What people say</h2>
+          <div>
+            {["Your best review goes here, in your customer's own words.", "A second review, so people see it wasn't a one-off.", "And a third, with a name and a star rating."].map((r, i) => (
+              <blockquote key={i}>
+                <span>★★★★★</span>
+                {r}
+                <cite>Customer name</cite>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("gallery") && (
+        <section data-sec="extras" className={cx(p.block, p.gallery)}>
+          <h2 className={p.h2}>Gallery</h2>
+          <div>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <Pic key={i} photos={c.media.photos} i={i} />
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("quote") && (
+        <section data-sec="extras" className={cx(p.block, p.quote)}>
+          <h2 className={p.h2}>{sent ? "Thanks, we'll be in touch today." : "Get a quote"}</h2>
+          {!sent && (
+            <div>
+              <input placeholder="What do you need?" />
+              <input placeholder="Your postcode" />
+              <input placeholder="Phone or email" />
+              <button type="button" className={p.btn} onClick={() => setSent(true)}>
+                Send
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+      {x.includes("news") && (
+        <section data-sec="extras" className={cx(p.block, p.news)}>
+          <h2 className={p.h2}>News</h2>
+          <div>
+            {["What's new this month", "Behind the scenes", "A few tips from us"].map((t, i) => (
+              <article key={t}>
+                <Pic photos={c.media.photos} i={i + 2} />
+                <small>Post 0{i + 1}</small>
+                <b>{t}</b>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("instagram") && (
+        <section data-sec="extras" className={cx(p.block, p.insta)}>
+          <h2 className={p.h2}>@{slug(c.name)}</h2>
+          <div>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <Pic key={i} photos={c.media.photos} i={i + 3} />
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("hours") && (
+        <section data-sec="extras" className={cx(p.block, p.hours)}>
+          <div className={p.map} aria-hidden="true">
+            <i />
+          </div>
+          <div>
+            <h2 className={p.h2}>Find us</h2>
+            {c.trade.hours.map(([d, h]) => (
+              <p key={d}>
+                <b>{d}</b> {h}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+      {x.includes("newsletter") && (
+        <section data-sec="extras" className={cx(p.block, p.newsletter)}>
+          <h2 className={p.h2}>{joined ? "You're on the list." : "News, now and then"}</h2>
+          {!joined && (
+            <div>
+              <input placeholder="Your email" />
+              <button type="button" className={p.btn} onClick={() => setJoined(true)}>
+                Sign up
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+    </>
+  );
+}
+
+/* ---------------- Footers ---------------- */
+
+function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement | null> }) {
+  const kind = c.b.footer;
+  const lettersRef = useRef<Array<HTMLSpanElement | null>>([]);
+  const [hoverLink, setHoverLink] = useState<number | null>(null);
+  const followRef = useRef<HTMLSpanElement>(null);
+  const [seen, setSeen] = useState(false);
+  useSectionProgress(c.scroller, footRef, (prog) => {
+    if (prog > 0.15 && !seen) setSeen(true);
+  });
+  const links = PAGES.map((id) => LABELS[c.lang][id]);
+  const name = c.name;
+
+  const stretch = (e: React.PointerEvent) => {
+    lettersRef.current.forEach((el) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(e.clientX - (r.left + r.width / 2)) / (r.width * 2.4);
+      el.style.setProperty("--s", Math.max(1, 1.7 - d).toFixed(3));
+    });
+  };
+
+  const info = (
+    <div className={p.footInfo}>
+      <span>
+        <small>Say hello</small>hello@{slug(name)}.com
+      </span>
+      <span>
+        <small>Open</small>
+        {c.trade.hours[0].join(", ")}
+      </span>
+      <span className={p.footLinks}>
+        {PAGES.map((id, i) => (
+          <button key={id} type="button" onClick={(e) => c.go(id, e)}>
+            {links[i]}
+          </button>
+        ))}
+      </span>
+    </div>
+  );
+
+  return (
+    <footer
+      ref={footRef}
+      data-sec="footer"
+      className={cx(p.foot, p[`foot_${kind}`], seen && p.footSeen)}
+      onPointerMove={(e) => {
+        if (kind === "stretch") stretch(e);
+        if (kind === "hover" && followRef.current) {
+          const box = e.currentTarget.getBoundingClientRect();
+          const k = e.currentTarget.offsetWidth / (box.width || 1);
+          followRef.current.style.transform = `translate3d(${(e.clientX - box.left) * k}px, ${(e.clientY - box.top) * k}px, 0)`;
+        }
+      }}
+      onPointerLeave={() => {
+        lettersRef.current.forEach((el) => el?.style.setProperty("--s", "1"));
+        setHoverLink(null);
+      }}
+    >
+      {kind === "stretch" && (
+        <h2 className={p.stretch} aria-label={name}>
+          {Array.from(name).map((ch, i) => (
+            <span
+              key={i}
+              ref={(el) => {
+                lettersRef.current[i] = el;
+              }}
+              aria-hidden="true"
+            >
+              {ch === " " ? " " : ch}
+            </span>
+          ))}
+        </h2>
+      )}
+      {kind === "blur" && <h2 className={p.blurName}>{name}</h2>}
+      {kind === "parallax" && (
+        <div className={p.para}>
+          <h2>{c.trade.line}</h2>
+          <h2>{c.trade.line}</h2>
+          <h2>{c.trade.line}</h2>
+        </div>
+      )}
+      {kind === "stairs" && (
+        <div className={p.stairs}>
+          {links.map((l, i) => (
+            <button key={l} type="button" style={{ ["--i" as string]: i }} onClick={(e) => c.go(PAGES[i], e)}>
+              {l} <span>↗</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {kind === "hover" && (
+        <div className={p.hoverLinks}>
+          {links.map((l, i) => (
+            <button
+              key={l}
+              type="button"
+              className={hoverLink === i ? p.on : undefined}
+              onPointerEnter={() => setHoverLink(i)}
+              onClick={(e) => c.go(PAGES[i], e)}
+            >
+              {l}
+            </button>
+          ))}
+          <span ref={followRef} className={cx(p.follow, hoverLink !== null && p.followOn)} aria-hidden="true">
+            <Pic photos={c.media.photos} i={hoverLink ?? 0} label={links[hoverLink ?? 0]} />
+          </span>
+        </div>
+      )}
+      {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
+      {info}
+      <p className={p.made}>
+        © 2026 {name} · Site by Sam MacKinley Studio
+      </p>
+    </footer>
+  );
+}
+
+/* ---------------- Inner pages ---------------- */
+
+function Inner({ c, page }: { c: Ctx; page: PageId }) {
+  if (page === "services")
+    return (
+      <section className={p.page}>
+        <p className={p.secKick}>{LABELS[c.lang].services}</p>
+        <h1 className={p.h1}>{c.trade.cta2}</h1>
+        <div className={p.svcList}>
+          {c.trade.services.map((s, i) => (
+            <article key={s[0]}>
+              <Pic photos={c.media.photos} i={i} label={s[0]} />
+              <div>
+                <b>{s[0]}</b>
+                <span>{s[1]}</span>
+              </div>
+              <em>{s[2]}</em>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  if (page === "about")
+    return (
+      <section className={cx(p.page, p.about)}>
+        <div>
+          <p className={p.secKick}>{LABELS[c.lang].about}</p>
+          <h1 className={p.h1}>Hello, we&rsquo;re {c.name}.</h1>
+          <p className={p.lede}>{c.trade.lede} Your story goes here: who you are, why you started and what people can expect.</p>
+        </div>
+        {c.media.video ? <video className={p.aboutMedia} src={c.media.video} autoPlay muted loop playsInline /> : <Pic photos={c.media.photos} i={1} className={p.aboutMedia} />}
+      </section>
+    );
+  return (
+    <section className={cx(p.page, p.contact)}>
+      <p className={p.secKick}>{LABELS[c.lang].contact}</p>
+      <h1 className={p.h1}>{c.trade.line}</h1>
+      <div className={p.contactRow}>
+        <div>
+          <small>Email</small>
+          <b>hello@{slug(c.name)}.com</b>
+        </div>
+        {c.trade.hours.map(([d, h]) => (
+          <div key={d}>
+            <small>{d}</small>
+            <b>{h}</b>
+          </div>
+        ))}
+      </div>
+      <button type="button" className={p.btn}>
+        {c.trade.cta}
+      </button>
+    </section>
+  );
+}
+
+/* ---------------- The whole site ---------------- */
+
+type Props = {
+  b: Build;
+  tokens: Tokens;
+  trade: Trade;
+  type: TypeSet;
+  media: Media;
+  device: "desktop" | "phone";
+  focus: string | null;
+};
+
+export function Preview({ b, tokens, trade, type, media, device, focus }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const footRef = useRef<HTMLElement>(null);
+  const stickerRef = useRef<HTMLSpanElement>(null);
+  const [scale, setScale] = useState(1);
+  const [boxH, setBoxH] = useState(800);
+  const [page, setPage] = useState<PageId>("home");
+  const [leaving, setLeaving] = useState<{ page: PageId; key: number } | null>(null);
+  const [cover, setCover] = useState<{ x: number; y: number; label: string; key: number } | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [down, setDown] = useState(false);
+  const [lang, setLang] = useState<"en" | "es">("en");
+  const [flash, setFlash] = useState<string | null>(null);
+  const lastTop = useRef(0);
+  const turn = useRef(0);
+  const [turnKey, setTurnKey] = useState(0);
+
+  const phone = device === "phone";
+  const W = phone ? 390 : 1280;
+  const name = b.name.trim() || trade.name;
+
+  // Fit the site's design width into the box.
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const fit = () => {
+      const bw = box.clientWidth;
+      const bh = box.clientHeight;
+      if (phone) {
+        const k = Math.min((bw - 24) / W, (bh - 24) / 800, 1.1);
+        setScale(k);
+        setBoxH(800);
+      } else {
+        const k = bw / W;
+        setScale(k);
+        setBoxH(bh / k);
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [W, phone]);
+
+  const go = useCallback(
+    (to: PageId, e?: React.MouseEvent) => {
+      if (to === page) {
+        scroller.current?.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      turn.current += 1;
+      const key = turn.current;
+      setTurnKey(key);
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : b.motion;
+      const swap = () => {
+        setPage(to);
+        if (scroller.current) scroller.current.scrollTop = 0;
+        lastTop.current = 0;
+        setScrolled(false);
+        setDown(false);
+      };
+      if (motion === "cover") {
+        const root = rootRef.current;
+        let x = W / 2;
+        let y = 200;
+        if (root && e) {
+          const r = root.getBoundingClientRect();
+          x = (e.clientX - r.left) / scale;
+          y = (e.clientY - r.top) / scale;
+        }
+        setCover({ x, y, label: LABELS[lang][to], key });
+        window.setTimeout(swap, 420);
+        window.setTimeout(() => setCover((cv) => (cv?.key === key ? null : cv)), 1000);
+        return;
+      }
+      if (motion === "rise") {
+        setLeaving({ page, key });
+        swap();
+        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), 950);
+        return;
+      }
+      swap();
+    },
+    [page, b.motion, W, scale, lang],
+  );
+
+  // When a step changes, bring that part of the site into view and mark it.
+  useEffect(() => {
+    if (!focus) return;
+    const sc = scroller.current;
+    const id = window.setTimeout(() => {
+      if (page !== "home") setPage("home");
+      const el = sc?.querySelector<HTMLElement>(`[data-sec="${focus}"]`);
+      if (sc && el) sc.scrollTo({ top: Math.max(0, el.offsetTop - 70), behavior: "smooth" });
+      else if (sc && focus === "nav") sc.scrollTo({ top: 0, behavior: "smooth" });
+      setFlash(focus);
+    }, 60);
+    const off = window.setTimeout(() => setFlash(null), 1600);
+    return () => {
+      window.clearTimeout(id);
+      window.clearTimeout(off);
+    };
+    // Only when the step changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus]);
+
+  const vars = useMemo(() => {
+    const on = onColour(tokens.accent);
+    return {
+      ["--bg" as string]: tokens.bg,
+      ["--surface" as string]: tokens.surface,
+      ["--ink" as string]: tokens.ink,
+      ["--muted" as string]: tokens.muted,
+      ["--acc" as string]: tokens.accent,
+      ["--on" as string]: on,
+      ["--line" as string]: mix(tokens.bg, tokens.ink, 0.14),
+      ["--deep" as string]: mix(tokens.ink, tokens.accent, 0.12),
+      ["--fd" as string]: type.display,
+      ["--fb" as string]: type.body,
+      ["--fw" as string]: type.weight,
+      ["--ft" as string]: type.upper ? "uppercase" : "none",
+      ["--ls" as string]: type.tight,
+      ["--vh" as string]: `${boxH}px`,
+      width: W,
+      height: boxH,
+      transform: `scale(${scale})`,
+    } as React.CSSProperties;
+  }, [tokens, type, W, boxH, scale]);
+
+  const c: Ctx = { b, trade, media, name, lang, go, scroller, phone };
+  const sticker = b.features.includes("sticker");
+
+  const body = (pg: PageId) =>
+    pg === "home" ? (
+      <>
+        <Hero c={c} />
+        {!b.features.includes("hoverlist") && <ServicesGrid c={c} />}
+        {b.features.map((f) =>
+          f === "hoverlist" ? <HoverList key={f} c={c} /> : f === "photocolumn" ? <PhotoColumn key={f} c={c} /> : f === "scatter" ? <Scatter key={f} c={c} /> : null,
+        )}
+        <Extras c={c} />
+      </>
+    ) : (
+      <Inner c={c} page={pg} />
+    );
+
+  return (
+    <div ref={boxRef} className={cx(p.box, phone && p.boxPhone)}>
+      <div
+        ref={rootRef}
+        className={cx(p.site, phone && p.phone, flash && p[`flash_${flash}`], sticker && p.hasSticker)}
+        style={vars}
+        onPointerMove={(e) => {
+          if (!sticker || !stickerRef.current || !rootRef.current) return;
+          const r = rootRef.current.getBoundingClientRect();
+          stickerRef.current.style.transform = `translate3d(${(e.clientX - r.left) / scale}px, ${(e.clientY - r.top) / scale}px, 0)`;
+          stickerRef.current.style.opacity = "1";
+        }}
+        onPointerLeave={() => stickerRef.current && (stickerRef.current.style.opacity = "0")}
+      >
+        <div
+          ref={scroller}
+          className={p.scroll}
+          onScroll={(e) => {
+            const top = e.currentTarget.scrollTop;
+            const d = top - lastTop.current;
+            lastTop.current = top;
+            setScrolled(top > 40);
+            if (Math.abs(d) > 3) setDown(d > 0);
+          }}
+        >
+          <div className={cx(p.main, b.footer === "reveal" && p.mainLift)}>
+            <div key={`${page}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && p.rising)}>
+              {body(page)}
+            </div>
+          </div>
+          <Footer c={c} footRef={footRef} />
+        </div>
+
+        {leaving && (
+          <div key={leaving.key} className={p.sinking} aria-hidden="true">
+            {body(leaving.page)}
+          </div>
+        )}
+
+        <div className={p.navLayer}>
+          <Nav c={c} page={page} scrolled={scrolled} down={down} setLang={setLang} />
+        </div>
+
+        {b.extras.includes("whatsapp") && (
+          <button type="button" className={cx(p.whatsapp, b.nav === "sticky" && p.whatsappHigh)} aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" />
+            </svg>
+          </button>
+        )}
+
+        {cover && (
+          <div key={cover.key} className={p.cover} style={{ ["--x" as string]: `${cover.x}px`, ["--y" as string]: `${cover.y}px` }} aria-hidden="true">
+            <b>{cover.label}</b>
+          </div>
+        )}
+
+        {sticker && (
+          <span ref={stickerRef} className={p.sticker} aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 3 L24.6 14.2 L36.8 15 L27.4 22.8 L30.4 34.6 L20 28.2 L9.6 34.6 L12.6 22.8 L3.2 15 L15.4 14.2 Z" />
+            </svg>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
