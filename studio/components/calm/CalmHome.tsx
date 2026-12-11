@@ -64,7 +64,7 @@ export function CalmHome() {
         </section>
 
         {/* Latest work */}
-        <section id="work" aria-labelledby="calm-work" className={styles.rule}>
+        <section id="work" aria-labelledby="calm-work" className={cx(styles.rule, styles.projects)}>
           <div className={styles.sectionHead}>
             <h2 id="calm-work" className={styles.serifTitle}>
               Latest work
@@ -73,7 +73,7 @@ export function CalmHome() {
           {projects.map((item) => {
             const g = item.gallery!;
             return (
-              <article key={item.title} className={styles.project}>
+              <article key={item.title} className={styles.project} data-total={String(projects.length).padStart(2, "0")}>
                 <Rail
                   label={item.title}
                   head={
