@@ -19,10 +19,11 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
 
 ## Footers and Stack your homepage
 
-- `/templates` opens with the homepage builder ("Make it yours"). Pills (`components/TemplatePills.tsx`) link it to `/navbars`, `/footers` and `/transitions`. The old `/stack` address redirects here.
+- `/templates` opens with the homepage builder ("Make it yours"). Pills (`components/TemplatePills.tsx`) link it to `/navbars`, `/footers`, `/transitions` and `/features`. The old `/stack` address redirects here.
 - `/navbars` (`components/TemplateLibrary.tsx`): the nav bar templates from `Templates/`, with a name box and looks to re-skin them.
 - `/footers` (`components/footers/`): six interactive footers clients can test drive and pick.
 - `/transitions` (`components/transitions/`): eight live section and page transitions (copied from a reference reel), each a small made-up site in a card with Replay and Open full size. Section demos are scroll-linked; page demos play on click. Measurements are in the commit that added them.
+- `/features` (`components/features/`): four small features copied from two reference reels, using my own projects: Cursor interactions (sticker cursor, hover list) and Media showcase (photo column, scatter entrance). Both galleries use `components/DemoGallery.tsx` for the cards, Replay and Open full size.
 - The homepage builder (`components/stack/`): **Send this to Sam** posts the visitor's homepage, picks, note and photos to `/api/brief` in the portfolio project (Resend, like `/api/idea`), so it arrives in Sam's inbox with no email app. If that fails, it offers an email or the brief instead. Only works under sammackinley.com, because the studio is served there by a rewrite.
    `stack-app.js` is plain DOM code mounted by `StackBuilder.tsx` into the shell in `markup.ts`; its styles in `stack.css` are all scoped under `.sk`. Screenshots it uses live in `public/stack/`.
 - The site footer (`components/Footer.tsx`, `components/site-footer.css`) is the curtain: the page lifts to show a wall of client sites, then the footer card slides up. On `/templates` it also shows the visitor's stacked homepage and sends it with the brief. Studio hours in the footer are weekdays 9 to 6, Spain time.

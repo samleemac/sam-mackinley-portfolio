@@ -1,13 +1,14 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "homepage" | "navbars" | "footers" | "transitions";
+export type TemplatePage = "homepage" | "navbars" | "footers" | "transitions" | "features";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "homepage", href: "/templates", label: "Your homepage" },
   { id: "navbars", href: "/navbars", label: "Nav bars" },
   { id: "footers", href: "/footers", label: "Footers" },
   { id: "transitions", href: "/transitions", label: "Transitions" },
+  { id: "features", href: "/features", label: "Features" },
 ];
 
 // Small line drawings: a whole page, a page with its bar on top, a page with
@@ -29,6 +30,11 @@ function Glyph({ id }: { id: TemplatePage }) {
           <rect x="4.5" y="3.2" width="5" height="1.8" rx=".9" fill="currentColor" />
           <rect x="16" y="3.2" width="3" height="1.8" rx=".9" fill="currentColor" opacity=".55" />
           <rect x="20.5" y="3.2" width="3" height="1.8" rx=".9" fill="currentColor" opacity=".55" />
+        </>
+      ) : id === "features" ? (
+        <>
+          <rect x="4.5" y="5" width="8" height="8" rx="1.4" fill="currentColor" opacity=".55" />
+          <path d="M16 8 L16 18 L18.6 15.6 L20.4 19.4 L22 18.6 L20.2 14.9 L23.6 14.6 Z" fill="currentColor" />
         </>
       ) : id === "transitions" ? (
         <>
