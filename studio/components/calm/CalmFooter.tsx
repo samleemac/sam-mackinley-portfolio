@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { about, calm, site } from "@/content";
-import type { View } from "@/lib/view";
-import { ViewSwitch } from "@/components/ViewSwitch";
 import { Arrow } from "./bits";
 import styles from "./calm.module.css";
 
-export function CalmFooter({ view }: { view: View }) {
+export function CalmFooter() {
   return (
     <footer className={styles.foot} data-site-footer>
       <p className={styles.footCta}>{calm.cta}</p>
@@ -47,7 +45,6 @@ export function CalmFooter({ view }: { view: View }) {
       </div>
       <div className={styles.footBottom}>
         <span>© {site.name} {new Date().getFullYear()}</span>
-        <ViewSwitch current={view} />
       </div>
     </footer>
   );

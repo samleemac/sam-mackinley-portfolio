@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { VIEWS, VIEW_COOKIE, VIEW_MAX_AGE, type View } from "@/lib/view";
 import { cx } from "@/lib/cx";
@@ -10,7 +10,32 @@ function saveView(view: View) {
   document.cookie = `${VIEW_COOKIE}=${view}; path=/; max-age=${VIEW_MAX_AGE}; samesite=lax`;
 }
 
-/** Saves the choice, fades the page out and asks the server for the other view. */
+/** Resolves once the server has sent the other view and React has put it on the page. */
+function whenViewIs(view: View, timeout = 4000) {
+  return new Promise<void>((resolve) => {
+    const html = document.documentElement;
+    if (html.dataset.view === view) return resolve();
+    const observer = new MutationObserver(() => {
+      if (html.dataset.view === view) finish();
+    });
+    const timer = window.setTimeout(finish, timeout);
+    function finish() {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      // No requestAnimationFrame here: the browser holds rendering while a
+      // view transition waits, so a frame callback would never come.
+      resolve();
+    }
+    observer.observe(html, { attributes: true, attributeFilter: ["data-view"] });
+  });
+}
+
+/**
+ * Saves the choice and swaps the page for the other view.
+ * Where the browser supports it, the new view rises up over the old one,
+ * which sinks back and dims: the "page rises over page" transition from the
+ * reference reel. Elsewhere, or with reduced motion, it fades.
+ */
 export function useSwitchView(current: View) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -22,92 +47,156 @@ export function useSwitchView(current: View) {
   function switchTo(view: View) {
     saveView(view);
     if (view === current) return;
-    document.documentElement.setAttribute("data-view-switching", "");
-    startTransition(() => router.refresh());
+    const html = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const refresh = () => startTransition(() => router.refresh());
+
+    if (reduce || typeof document.startViewTransition !== "function") {
+      html.setAttribute("data-view-switching", "");
+      refresh();
+      return;
+    }
+
+    html.dataset.vt = "rise";
+    const transition = document.startViewTransition(async () => {
+      refresh();
+      await whenViewIs(view);
+    });
+    transition.finished.finally(() => {
+      delete html.dataset.vt;
+    });
   }
 
   return { pending, switchTo };
 }
 
-type Props = {
-  current: View;
-  /** "bar" sits in a header or footer; "menu" fills a mobile menu row. */
-  variant?: "bar" | "menu";
-  className?: string;
-  onSwitch?: () => void;
-};
-
-export function ViewSwitch({ current, variant = "bar", className, onSwitch }: Props) {
-  const { pending, switchTo } = useSwitchView(current);
-
-  return (
-    <div
-      role="group"
-      aria-label="How to view this site"
-      className={cx(styles.switch, variant === "menu" && styles.menu, className)}
-      aria-busy={pending || undefined}
-    >
-      <span className={styles.label} aria-hidden="true">
-        View
-      </span>
-      {VIEWS.map((view) => (
-        <button
-          key={view.id}
-          type="button"
-          className={cx(styles.option, view.id === current && styles.on)}
-          aria-pressed={view.id === current}
-          title={view.hint}
-          onClick={() => {
-            switchTo(view.id);
-            onSwitch?.();
-          }}
-        >
-          {view.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 const HIDE_ON = [/^\/gate/, /^\/templates\/[^/]+$/];
 
 /**
- * First visit only: a small card that asks how they'd like to see the site.
- * It never blocks the page, and any answer (including "Not now") is remembered.
+ * The one place to choose how to see the site, the same in both views:
+ * a small glass dock in the corner. On a first visit it opens with the
+ * question; after that it's a two-way switch. It leans and catches the
+ * light as the pointer comes near.
  */
-export function ViewChooser({ current }: { current: View }) {
+export function ViewDock({ current, ask }: { current: View; ask: boolean }) {
   const pathname = usePathname();
-  const { switchTo } = useSwitchView(current);
-  const [open, setOpen] = useState(true);
+  const { pending, switchTo } = useSwitchView(current);
+  const [open, setOpen] = useState(ask);
+  const dock = useRef<HTMLDivElement>(null);
 
-  if (!open || HIDE_ON.some((pattern) => pattern.test(pathname))) return null;
+  // Proximity: within ~240px the dock tilts toward the pointer and a soft
+  // highlight follows it. Nothing happens on touch or with reduced motion.
+  useEffect(() => {
+    const el = dock.current;
+    if (!el) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduce) return;
+
+    let frame = 0;
+    let last: PointerEvent | null = null;
+    const RANGE = 240;
+
+    function paint() {
+      frame = 0;
+      if (!el || !last) return;
+      const box = el.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      const dx = last.clientX - cx;
+      const dy = last.clientY - cy;
+      const gapX = Math.max(0, Math.abs(dx) - box.width / 2);
+      const gapY = Math.max(0, Math.abs(dy) - box.height / 2);
+      const near = Math.max(0, 1 - Math.hypot(gapX, gapY) / RANGE);
+      el.style.setProperty("--near", near.toFixed(3));
+      el.style.setProperty("--mx", `${last.clientX - box.left}px`);
+      el.style.setProperty("--my", `${last.clientY - box.top}px`);
+      el.style.setProperty("--tx", (Math.max(-1, Math.min(1, dx / box.width)) * near).toFixed(3));
+      el.style.setProperty("--ty", (Math.max(-1, Math.min(1, dy / box.height)) * near).toFixed(3));
+    }
+
+    function onMove(event: PointerEvent) {
+      last = event;
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    function onLeave() {
+      el?.style.setProperty("--near", "0");
+      el?.style.setProperty("--tx", "0");
+      el?.style.setProperty("--ty", "0");
+    }
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  if (HIDE_ON.some((pattern) => pattern.test(pathname))) return null;
+
+  const index = VIEWS.findIndex((view) => view.id === current);
 
   function pick(view: View) {
-    switchTo(view);
     setOpen(false);
+    switchTo(view);
   }
 
   return (
-    <aside className={styles.chooser} aria-labelledby="view-chooser-title">
-      <p className={styles.chooserTitle} id="view-chooser-title">
-        How would you like to see this site?
-      </p>
-      <div className={styles.choices}>
-        {VIEWS.map((view) => (
-          <button
-            key={view.id}
-            type="button"
-            className={cx(styles.choice, view.id === current && styles.choiceOn)}
-            onClick={() => pick(view.id)}
-          >
-            <span className={styles.choiceName}>{view.label}</span>
-            <span className={styles.choiceHint}>{view.hint}</span>
+    <div ref={dock} className={cx(styles.dock, open && styles.open)} data-view-dock>
+      <div className={styles.glass} aria-hidden="true" />
+      <div className={styles.ask} aria-hidden={!open} inert={!open}>
+        <div className={styles.askInner}>
+          <p className={styles.askTitle} id="view-dock-title">
+            How would you like to see this site?
+          </p>
+          <ul className={styles.askList}>
+            {VIEWS.map((view) => (
+              <li key={view.id}>
+                <button
+                  type="button"
+                  className={cx(styles.askOption, view.id === current && styles.askOn)}
+                  onClick={() => pick(view.id)}
+                >
+                  <span className={styles.askName}>{view.label}</span>
+                  <span className={styles.askHint}>{view.hint}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className={styles.later} onClick={() => pick(current)}>
+            Keep this one
           </button>
-        ))}
+        </div>
       </div>
-      <button type="button" className={styles.later} onClick={() => pick(current)}>
-        Keep this one
-      </button>
-    </aside>
+      <div
+        role="group"
+        aria-label="How to view this site"
+        aria-busy={pending || undefined}
+        className={styles.bar}
+        style={{ ["--i" as string]: index, ["--n" as string]: VIEWS.length }}
+      >
+        <span className={styles.label} aria-hidden="true">
+          View
+        </span>
+        <span className={styles.track}>
+          <span className={styles.thumb} aria-hidden="true" />
+          {VIEWS.map((view) => (
+            <button
+              key={view.id}
+              type="button"
+              className={cx(styles.option, view.id === current && styles.on)}
+              aria-pressed={view.id === current}
+              title={view.hint}
+              onClick={() => pick(view.id)}
+            >
+              {view.label}
+            </button>
+          ))}
+        </span>
+      </div>
+    </div>
   );
 }

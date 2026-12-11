@@ -3,7 +3,7 @@ import { Instrument_Serif, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { CalmHeader } from "@/components/calm/CalmHeader";
-import { ViewChooser } from "@/components/ViewSwitch";
+import { ViewDock } from "@/components/ViewSwitch";
 import { getChosenView } from "@/lib/view-server";
 import { DEFAULT_VIEW } from "@/lib/view";
 import { site } from "@/content";
@@ -61,9 +61,9 @@ export default async function RootLayout({
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        {view === "calm" ? <CalmHeader view={view} /> : <Header view={view} />}
+        {view === "calm" ? <CalmHeader /> : <Header />}
         {children}
-        {!chosen && <ViewChooser current={view} />}
+        <ViewDock current={view} ask={!chosen} />
       </body>
     </html>
   );

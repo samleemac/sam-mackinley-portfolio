@@ -31,9 +31,10 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
 Visitors choose how to see the site. **Playful** is the original (moving demos, the chat, the pick-and-mix plans). **Calm** is the same studio said quietly: one scrolling page with the work as image rails, reviews, three plans, the process, about and FAQ (`components/calm/`).
 
 - The choice is the `studio_view` cookie (`lib/view.ts`), read on the server (`lib/view-server.ts`), so the right view renders first time. `DEFAULT_VIEW` is what a new visitor sees.
-- First visit: a small card asks which they'd like (`ViewChooser`). After that, the **View** switch sits in the Calm header and footer and in the Playful menu.
+- One glass **view dock** in the bottom-left corner does the choosing in both views (`ViewDock` in `components/ViewSwitch.tsx`). On a first visit it opens with the question; after that it's a two-way switch with a sliding thumb. It leans and catches the light as the pointer comes near (not on touch or with reduced motion).
+- Switching uses the View Transitions API: the new view rises over the old, which sinks back and dims (`html[data-vt="rise"]` in `globals.css`). Without support, or with reduced motion, the page fades.
 - `?view=calm` or `?view=playful` on any URL opens that view and remembers it (`proxy.ts`).
-- Calm uses Sam's own colours (paper, ink, lilac, lime), Satoshi, Inter and Instrument Serif. The tool pages (templates, nav bars, footers) keep their tools and take the Calm header, footer and page titles. The `/contact` brief keeps its own look in both views.
+- Calm uses paper, ink, mist and lime, with Sam's New York photo darkened to about 20% behind the hero, scrolling at 40% speed, Satoshi, Inter and Instrument Serif. The tool pages (templates, nav bars, footers) keep their tools and take the Calm header, footer and page titles. The `/contact` brief keeps its own look in both views.
 - A third view later means one more entry in `VIEWS`, plus its header, footer and home page.
 
 ## Deployment

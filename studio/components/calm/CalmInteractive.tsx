@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./calm.module.css";
 import { Arrow } from "./bits";
 
@@ -71,5 +71,48 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         </span>
       </div>
     </figure>
+  );
+}
+
+/**
+ * The hero's background photo, scrolling at about 40% of the page's speed.
+ * Moves only while the hero is on screen; still with reduced motion.
+ */
+export function ParallaxPhoto({ src, className }: { src: string; className: string }) {
+  const layer = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = layer.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hero = el.parentElement;
+    let frame = 0;
+
+    function paint() {
+      frame = 0;
+      if (!el || !hero) return;
+      const box = hero.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      el.style.transform = `translate3d(0, ${(-box.top * 0.4).toFixed(1)}px, 0)`;
+    }
+
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={layer} className={className} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- decorative, already sized */}
+      <img src={src} alt="" fetchPriority="high" />
+    </div>
   );
 }

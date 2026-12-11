@@ -537,7 +537,7 @@ export const work: {
   note: string;
   // Extra shots for the Calm view's image rail: the site on a phone (shown on
   // a tinted tile) and a section further down the page.
-  gallery?: { phone: string; inner: string; tint: "lilac" | "lime" | "stone" };
+  gallery?: { phone: string; inner: string; tint: "mist" | "lime" | "stone" };
 }[] = [
   {
     title: "Elle Vie",
@@ -547,7 +547,7 @@ export const work: {
     live: true,
     for: "hair",
     note: "A calm, premium front door for a local salon. Make a reservation is the first thing you can do.",
-    gallery: { phone: "/work/ellevie-phone.jpg", inner: "/work/ellevie-inner.jpg", tint: "lilac" },
+    gallery: { phone: "/work/ellevie-phone.jpg", inner: "/work/ellevie-inner.jpg", tint: "mist" },
   },
   {
     title: "James Agro",
@@ -575,7 +575,7 @@ export const work: {
     href: "https://www.routes2change.co.uk",
     live: true,
     note: "A warm, clear multi-page site for a community interest company, built from two reference sites and a few ideas.",
-    gallery: { phone: "/work/routes2change-phone.jpg", inner: "/work/routes2change-inner.jpg", tint: "lilac" },
+    gallery: { phone: "/work/routes2change-phone.jpg", inner: "/work/routes2change-inner.jpg", tint: "mist" },
   },
   {
     title: "Recipy",
@@ -694,6 +694,8 @@ export const about = {
 // process, FAQ, reviews and work all come from the sections above.
 export const calm = {
   status: "Taking on new projects",
+  // Sam's own photo (New York), shown at about 20% brightness behind the hero.
+  heroPhoto: "/calm-hero.jpg",
   nav: [
     { label: "Work", href: "#work" },
     { label: "Plans", href: "#plans" },

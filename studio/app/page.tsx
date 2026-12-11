@@ -29,7 +29,7 @@ export default async function HomePage() {
     return (
       <>
         <CalmHome />
-        <CalmFooter view={view} />
+        <CalmFooter />
       </>
     );
   }

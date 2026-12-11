@@ -1,5 +1,5 @@
 /* The Calm view. 1rem = 10px on this site.
-   Paper, ink and lilac/lime from Sam's own brand colours; Satoshi for
+   Paper, ink, mist and lime, with a darkened photo behind the hero; Satoshi for
    headings, Inter for body, Instrument Serif for the quiet accents. */
 
 :global(html[data-view="calm"]) {
@@ -7,10 +7,12 @@
   --c-ink: #19171c;
   --c-muted: #57535e;
   --c-line: #19171c;
-  --c-lilac: #e3dcf9;
+  --c-mist: #dde2df;
   --c-lime: #eef3c3;
   --c-stone: #ebe7df;
-  --c-violet: #6a35d9;
+  --c-accent: #8c4a2f;
+  --c-night: #0c0b0d;
+  --c-on-night: #f4f1ea;
   --c-serif: var(--font-serif), Georgia, serif;
   --c-sans: var(--font-display), var(--font-body), sans-serif;
   --c-body: var(--font-body), Inter, sans-serif;
@@ -47,7 +49,7 @@
 }
 
 .page a:hover {
-  color: var(--c-violet);
+  color: var(--c-accent);
 }
 
 .serifTitle {
@@ -111,7 +113,7 @@
 }
 
 .btn:hover {
-  background: var(--c-violet);
+  background: var(--c-accent);
 }
 
 .btn:active {
@@ -160,9 +162,15 @@
   top: 0;
   left: 0;
   right: 0;
+  color: var(--c-on-night);
+}
+
+.headOver .headNav a:hover {
+  color: #fff;
 }
 
 .headOpen {
+  color: var(--c-ink);
   background: var(--c-paper);
   box-shadow: 0 1.2rem 3rem rgb(25 23 28 / 0.12);
 }
@@ -218,7 +226,7 @@
 }
 
 .headNav a:hover {
-  color: var(--c-violet);
+  color: var(--c-accent);
 }
 
 .menuBtn {
@@ -296,10 +304,69 @@
 }
 
 /* ---------- Hero ---------- */
+/* A photo darkened to about 20% brightness, drifting slower than the page. */
 .hero {
-  background: var(--c-lilac);
+  position: relative;
+  isolation: isolate;
+  background: var(--c-night);
+  color: var(--c-on-night);
   padding: 13rem 0 4.4rem;
   overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: -12%;
+  height: 124%;
+  will-change: transform;
+}
+
+.heroBg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+
+.heroBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(12 11 13 / 0.35), transparent 30%, transparent 70%, rgb(12 11 13 / 0.5)),
+    rgb(12 11 13 / 0.8);
+}
+
+.hero .lede,
+.hero .starts {
+  color: rgb(244 241 234 / 0.78);
+}
+
+.hero .starts a,
+.hero .startsLabel,
+.hero .textLink {
+  color: var(--c-on-night);
+}
+
+.hero a:hover {
+  color: #fff;
+}
+
+.hero .btn {
+  background: var(--c-on-night);
+  color: var(--c-night) !important;
+}
+
+.hero .btn:hover {
+  background: #fff;
+}
+
+.hero .strip img {
+  box-shadow: 0 1.6rem 4rem rgb(0 0 0 / 0.45);
 }
 
 .heroTop {
@@ -444,7 +511,7 @@
 }
 
 .scrollBtn:hover {
-  color: var(--c-violet);
+  color: var(--c-accent);
 }
 
 .rail {
@@ -507,8 +574,8 @@
   display: block;
 }
 
-.tint_lilac {
-  background: var(--c-lilac);
+.tint_mist {
+  background: var(--c-mist);
 }
 
 .tint_lime {
@@ -840,7 +907,7 @@
 }
 
 .foot a:hover {
-  color: var(--c-violet);
+  color: var(--c-accent);
 }
 
 .footCta {
