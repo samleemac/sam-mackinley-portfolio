@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
+import { DM_Sans, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
-import { TemplateLibrary } from "@/components/TemplateLibrary";
+import { NavGallery } from "@/components/navs/NavGallery";
 import { site } from "@/content";
-import { getTemplates, toTemplateCard } from "@/lib/templates";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--tx-serif",
+  display: "swap",
+});
+const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: `Nav bars - ${site.name}`,
   description:
-    "A real, working nav bar. Type your business name, pick a look and watch it turn into yours.",
+    "Three working nav bars to watch or try: a shop nav you can make your own, an island that changes shape, and a full-screen menu.",
 };
 
 export default function NavBarsPage() {
-  const templates = getTemplates()
-    .filter((template) => template.kind === "nav")
-    .map(toTemplateCard);
-
+  const fonts = `${newsreader.variable} ${dmSans.variable}`;
   return (
     <>
-      <main id="main">
-        <TemplateLibrary templates={templates} />
+      <main id="main" className={fonts}>
+        <NavGallery fontClass={fonts} />
       </main>
       <SiteFooter />
     </>
