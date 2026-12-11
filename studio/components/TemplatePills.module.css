@@ -68,6 +68,11 @@
     gap: 0.6rem;
   }
 
+  /* Five pills: the whole homepage gets the full first row. */
+  .pill:first-child {
+    grid-column: 1 / -1;
+  }
+
   .pill {
     flex-direction: column;
     justify-content: center;

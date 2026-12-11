@@ -24,7 +24,7 @@ export default function TransitionsPage() {
   return (
     <>
       <main id="main" className={`${newsreader.variable} ${dmSans.variable}`}>
-        <TransitionGallery />
+        <TransitionGallery fontClass={`${newsreader.variable} ${dmSans.variable}`} />
       </main>
       <SiteFooter />
     </>
