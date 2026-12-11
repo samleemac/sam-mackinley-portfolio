@@ -71,7 +71,7 @@ const DEMOS: Demo[] = [
     group: "page",
     title: "Rise and reveal",
     tags: ["Click", "0.67 s"],
-    desc: "The next page rises from below while the old one drifts up into shadow, then the headline slides up line by line.",
+    desc: "The calm one. The next page rises from below with a straight edge while the old one drifts up into shadow, then the headline slides up line by line once it lands.",
     who: "Larkspur, an interior design studio",
     Component: RiseStraightDemo,
   },
@@ -80,7 +80,7 @@ const DEMOS: Demo[] = [
     group: "page",
     title: "Quick cover",
     tags: ["Click", "0.4 s"],
-    desc: "A fast, dark cover: the next page sweeps up in under half a second and its content settles a touch after it lands.",
+    desc: "The quick one. A thin white edge leads a dark page up in under half a second, with no headline reveal, and the content settles a touch after it lands.",
     who: "Larkspur, an interior design studio",
     Component: RiseFastDemo,
   },
@@ -89,7 +89,7 @@ const DEMOS: Demo[] = [
     group: "page",
     title: "Tilted rise",
     tags: ["Click", "0.67 s"],
-    desc: "The next page comes up with a tilted leading edge that straightens as it fills the screen, with the old page sinking into the dark.",
+    desc: "The angled one. The leading edge starts tilted, left side higher, and levels out three quarters of the way up, while the old page sinks hard into the dark.",
     who: "Larkspur, an interior design studio",
     Component: RiseTiltDemo,
   },
@@ -127,7 +127,7 @@ const GROUPS = [
   {
     id: "page" as const,
     title: "Page transitions",
-    text: "Between pages. Click a link inside the demo and the next page takes over.",
+    text: "Between pages. Click a link inside the demo and the next page takes over. The last three come from one agency site in the reel: the same rising page, tuned three ways.",
   },
 ];
 
