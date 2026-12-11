@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Maximize2, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Maximize2, Mouse, MousePointer2, RotateCcw, X } from "lucide-react";
 import { TemplatePills, type TemplatePage } from "@/components/TemplatePills";
 import { cx } from "@/lib/cx";
 import styles from "./transitions/TransitionGallery.module.css";
@@ -22,6 +22,9 @@ export type Demo = {
   desc: string;
   who: string;
   Component: ComponentType<DemoProps>;
+  /** If set, the demo gets a "Try it yourself" button: it opens full size
+      without the replay, and this hint shows until the visitor has a go. */
+  tryHint?: { kind: "pointer" | "scroll"; mouse: string; touch: string };
 };
 
 export type DemoGroup = { id: string; title: string; text: string };
@@ -68,6 +71,45 @@ function Scaled({ children }: { children: ReactNode }) {
   );
 }
 
+/** The hint shown in "Try it yourself" until the visitor moves or scrolls. */
+function TryHint({ hint, stageRef }: { hint: NonNullable<Demo["tryHint"]>; stageRef: React.RefObject<HTMLDivElement | null> }) {
+  const [gone, setGone] = useState(false);
+  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || gone) return;
+    let travelled = 0;
+    let last: { x: number; y: number } | null = null;
+    const done = () => setGone(true);
+    const onMove = (e: PointerEvent) => {
+      if (hint.kind !== "pointer") return;
+      if (last) travelled += Math.hypot(e.clientX - last.x, e.clientY - last.y);
+      last = { x: e.clientX, y: e.clientY };
+      if (travelled > 80) done();
+    };
+    const onScroll = () => {
+      if (hint.kind === "scroll") done();
+    };
+    stage.addEventListener("pointermove", onMove, { passive: true });
+    stage.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("scroll", onScroll, { capture: true });
+    };
+  }, [stageRef, hint.kind, gone]);
+
+  const Icon = touch ? Hand : hint.kind === "scroll" ? Mouse : MousePointer2;
+  return (
+    <div className={cx(styles.hint, gone && styles.hintGone, hint.kind === "scroll" ? styles.hintScroll : styles.hintPoint)} aria-live="polite">
+      <span className={styles.hintIcon}>
+        <Icon aria-hidden="true" />
+      </span>
+      {touch ? hint.touch : hint.mouse}
+    </div>
+  );
+}
+
 export function DemoGallery({
   demos: DEMOS,
   groups: GROUPS,
@@ -85,6 +127,8 @@ export function DemoGallery({
   const [keys, setKeys] = useState<Record<string, number>>({});
   const [openId, setOpenId] = useState<string | null>(null);
   const [liveKey, setLiveKey] = useState(0);
+  const [trying, setTrying] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const cards = useRef<Record<string, HTMLDivElement | null>>({});
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
@@ -118,11 +162,15 @@ export function DemoGallery({
   const index = openId ? DEMOS.findIndex((d) => d.id === openId) : -1;
   const current = index >= 0 ? DEMOS[index] : null;
 
-  const open = useCallback((id: string) => {
-    returnFocus.current = `${idPrefix}-open-${id}`;
-    setOpenId(id);
-    setLiveKey((k) => k + 1);
-  }, [idPrefix]);
+  const open = useCallback(
+    (id: string, tryIt = false) => {
+      returnFocus.current = `${idPrefix}-${tryIt ? "try" : "open"}-${id}`;
+      setOpenId(id);
+      setTrying(tryIt);
+      setLiveKey((k) => k + 1);
+    },
+    [idPrefix],
+  );
 
   const close = useCallback(() => setOpenId(null), []);
 
@@ -132,6 +180,7 @@ export function DemoGallery({
       const next = DEMOS[(index + delta + DEMOS.length) % DEMOS.length];
       returnFocus.current = `${idPrefix}-open-${next.id}`;
       setOpenId(next.id);
+      if (!next.tryHint) setTrying(false);
       setLiveKey((k) => k + 1);
     },
     [index, DEMOS, idPrefix],
@@ -213,6 +262,17 @@ export function DemoGallery({
                         <RotateCcw aria-hidden="true" />
                         Replay
                       </button>
+                      {d.tryHint ? (
+                        <button
+                          id={`${idPrefix}-try-${d.id}`}
+                          type="button"
+                          className={cx(styles.btn, styles.ghost)}
+                          onClick={() => open(d.id, true)}
+                        >
+                          <Hand aria-hidden="true" />
+                          Try it yourself
+                        </button>
+                      ) : null}
                       <button
                         id={`${idPrefix}-open-${d.id}`}
                         type="button"
@@ -268,17 +328,41 @@ export function DemoGallery({
                     <ChevronRight aria-hidden="true" />
                   </button>
                 </div>
+                {current.tryHint ? (
+                  <button
+                    type="button"
+                    className={cx(styles.btn, trying ? styles.try : styles.ghost, styles.replay, styles.tryBtn)}
+                    aria-pressed={trying}
+                    onClick={() => {
+                      setTrying(true);
+                      setLiveKey((k) => k + 1);
+                    }}
+                  >
+                    <Hand aria-hidden="true" />
+                    <span>Try it yourself</span>
+                  </button>
+                ) : null}
                 <button
                   type="button"
-                  className={cx(styles.btn, styles.try, styles.replay)}
-                  onClick={() => setLiveKey((k) => k + 1)}
+                  className={cx(styles.btn, trying ? styles.ghost : styles.try, styles.replay)}
+                  onClick={() => {
+                    setTrying(false);
+                    setLiveKey((k) => k + 1);
+                  }}
                 >
                   <RotateCcw aria-hidden="true" />
                   <span>Replay</span>
                 </button>
               </div>
-              <div className={styles.stage}>
-                <current.Component key={current.id} playKey={liveKey} full />
+              <div ref={stageRef} className={styles.stage}>
+                {trying && current.tryHint ? (
+                  <>
+                    <current.Component key={`${current.id}-try-${liveKey}`} playKey={0} full />
+                    <TryHint key={`hint-${current.id}-${liveKey}`} hint={current.tryHint} stageRef={stageRef} />
+                  </>
+                ) : (
+                  <current.Component key={current.id} playKey={liveKey} full />
+                )}
               </div>
             </div>,
             document.body,

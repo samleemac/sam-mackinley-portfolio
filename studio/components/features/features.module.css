@@ -20,6 +20,12 @@
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
 }
 
+/* Full size on a touch screen: dragging a finger drives the demo instead of
+   scrolling the page. */
+.touchFree {
+  touch-action: none;
+}
+
 /* ---------- C1 Sticker cursor ---------- */
 
 .c1 {
@@ -30,6 +36,7 @@
 
 .c1big {
   margin: 1.2cqh 0 0 1.6cqw;
+  display: flex;
   font-family: var(--ft-display), "Anton", Impact, sans-serif;
   font-weight: 400;
   font-size: 22cqw;
@@ -37,6 +44,12 @@
   letter-spacing: -0.005em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.c1ch {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  will-change: transform;
 }
 
 .c1sticker {
@@ -50,8 +63,12 @@
   font-size: max(0.9rem, 1.05cqw);
   font-weight: 600;
   transform: rotate(-5deg);
-  box-shadow: 0 0.4cqh 1.4cqh rgb(0 0 0 / 0.12);
+  box-shadow:
+    0 0.2cqh 0.4cqh rgb(0 0 0 / 0.08),
+    0 0.8cqh 2cqh rgb(0 0 0 / 0.1),
+    inset 0 -0.2cqh 0 rgb(0 0 0 / 0.06);
   white-space: nowrap;
+  will-change: transform;
 }
 
 .c1tab {
@@ -94,8 +111,15 @@
 
 .c1mail {
   margin: 0 0 1.8cqh;
+  width: max-content;
   font-size: max(1rem, 1.9cqw);
   letter-spacing: -0.02em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c1mail:hover {
+  background-size: 100% 1px;
 }
 
 .c1pill {
@@ -116,10 +140,16 @@
 }
 
 .c1links li {
+  width: max-content;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--ft-display), "Anton", Impact, sans-serif;
   font-size: max(0.9rem, 1.35cqw);
   line-height: 1.25;
   text-transform: uppercase;
+}
+
+.c1links li[data-cursor]:hover {
+  transform: translateX(0.5cqw);
 }
 
 .c1small,
@@ -169,20 +199,90 @@
 .c1star {
   position: absolute;
   z-index: 40;
-  left: -2cqw;
-  top: -2cqw;
-  width: 4cqw;
-  height: 4cqw;
+  left: -1.2cqw;
+  top: -1.2cqw;
+  width: 4.4cqw;
+  height: 4.4cqw;
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  filter: drop-shadow(0 0.6cqh 1.2cqh rgb(242 95 168 / 0.45));
 }
 
-.c1star svg {
+.c1shape {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s;
+  filter: drop-shadow(0 0.5cqh 0.9cqh rgb(238 79 156 / 0.4)) drop-shadow(0 0.1cqh 0.15cqh rgb(0 0 0 / 0.15));
+}
+
+.c1shape svg,
+.c1stamp svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* Over a link the star turns into a round label. */
+.c1badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8.6cqw;
+  height: 8.6cqw;
+  margin: -4.3cqw 0 0 -4.3cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0 1cqw;
+  box-sizing: border-box;
+  text-align: center;
+  background: radial-gradient(circle at 35% 30%, #ffb3d9, #ee4f9c 70%);
+  color: #fff;
+  font-size: max(0.7rem, 0.95cqw);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  box-shadow: 0 0.8cqh 2.4cqh rgb(238 79 156 / 0.4);
+  transform: scale(0) rotate(-25deg);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+
+.c1morph .c1shape {
+  transform: scale(0.2) rotate(90deg);
+  opacity: 0;
+}
+
+.c1morph .c1badge {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+/* A star stuck down with a click: it slaps on with a little overshoot. */
+.c1stamp {
+  position: absolute;
+  z-index: 30;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  margin: -2.2cqw 0 0 -2.2cqw;
+  pointer-events: none;
+  filter: drop-shadow(0 0.3cqh 0.5cqh rgb(0 0 0 / 0.18));
+  transform: rotate(var(--r)) scale(var(--k));
+  animation: c1slap 0.5s cubic-bezier(0.34, 1.7, 0.5, 1) both;
+}
+
+@keyframes c1slap {
+  from {
+    transform: rotate(calc(var(--r) - 40deg)) scale(calc(var(--k) * 1.8));
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
 }
 
 /* ---------- C2 Hover list ---------- */
@@ -231,22 +331,34 @@
 .c2preview {
   position: absolute;
   left: 2.4cqw;
-  top: 27cqh;
+  top: 0;
   width: 22cqw;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .c2frame {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  border-radius: 0.5cqw;
   background: #eee;
+  box-shadow: 0 1.4cqh 3.4cqh rgb(0 0 0 / 0.12);
 }
 
 .c2shot {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  animation: c2wipe 0.55s cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: c2wipe 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.c2up {
+  animation-name: c2wipeUp;
+}
+
+.c2up img {
+  animation-name: c2zoomUp;
 }
 
 .c2shot:first-child:last-child {
@@ -259,7 +371,7 @@
   object-fit: cover;
   object-position: left top;
   display: block;
-  animation: c2zoom 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: c2zoom 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .c2shot:first-child:last-child img {
@@ -275,25 +387,61 @@
   }
 }
 
-@keyframes c2zoom {
+@keyframes c2wipeUp {
   from {
-    transform: scale(1.18) translateY(6%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
+@keyframes c2zoom {
+  from {
+    transform: scale(1.22) translateY(8%);
+  }
+}
+
+@keyframes c2zoomUp {
+  from {
+    transform: scale(1.22) translateY(-8%);
+  }
+}
+
+.c2meta {
+  margin-top: 1.6cqh;
+  max-width: 21cqw;
+}
+
+.c2name {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+  margin: 0 0 0.6cqh;
+  font-size: max(0.65rem, 0.85cqw);
+  font-weight: 700;
+  color: #111;
+  animation: c2fade 0.5s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.c2count {
+  font-weight: 500;
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}
+
 .c2caption {
-  margin: 1.6cqh 0 0;
-  max-width: 19cqw;
+  margin: 0;
   font-size: max(0.65rem, 0.82cqw);
   line-height: 1.45;
-  color: #333;
-  animation: c2fade 0.45s 0.12s both;
+  color: #555;
+  animation: c2fade 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes c2fade {
   from {
     opacity: 0;
-    transform: translateY(0.8cqh);
+    transform: translateY(1cqh);
   }
 }
 
@@ -307,20 +455,61 @@
 }
 
 .c2word {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1cqw;
   font-family: var(--tx-sans), "DM Sans", system-ui, sans-serif;
   font-weight: 800;
   font-size: 8.4cqw;
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #c6c6c6;
+  color: #c9c9c9;
   cursor: pointer;
-  transition: color 0.3s;
   width: max-content;
+  transition:
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.c2on {
+.c2hovering .c2word {
+  color: #dcdcdc;
+}
+
+.c2num {
+  margin-top: 1.2cqh;
+  font-size: max(0.55rem, 0.7cqw);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #aaa;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.45s;
+}
+
+.c2arrow {
+  align-self: center;
+  font-size: 3.6cqw;
+  font-weight: 400;
+  opacity: 0;
+  transform: translate3d(-1.6cqw, 1.6cqw, 0) rotate(-10deg);
+  transition:
+    opacity 0.35s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c2word.c2on {
   color: #111;
+  transform: translateX(1.4cqw);
+}
+
+.c2on .c2num {
+  color: #111;
+}
+
+.c2on .c2arrow {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- M1 Photo column ---------- */
@@ -361,20 +550,53 @@
 }
 
 .m1list div {
+  --fill: 0;
+  position: relative;
   padding: 1.4cqh 0;
-  border-top: 1px solid rgb(235 230 222 / 0.14);
+  border-top: 1px solid rgb(235 230 222 / 0.12);
+}
+
+/* A line fills along the top of each point as you scroll through it. */
+.m1list div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: #ebe6de;
+  transform: scaleX(var(--fill));
+  transform-origin: left;
 }
 
 .m1list dt {
+  display: flex;
+  gap: 1cqw;
   font-size: max(0.6rem, 0.72cqw);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: rgb(235 230 222 / 0.45);
+  transition: color 0.5s;
+}
+
+.m1list dt span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
 }
 
 .m1list dd {
   margin: 0.6cqh 0 0;
   font-size: max(0.65rem, 0.82cqw);
-  color: rgb(235 230 222 / 0.55);
+  color: rgb(235 230 222 / 0.3);
+  transition: color 0.5s;
+}
+
+.m1list .m1lit dt {
+  color: #ebe6de;
+}
+
+.m1list .m1lit dd {
+  color: rgb(235 230 222 / 0.7);
 }
 
 .m1btn {
@@ -407,13 +629,15 @@
   top: 0;
   width: 26cqw;
   height: 100%;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 
 .m1col {
   display: flex;
   flex-direction: column;
-  gap: 3.4cqh;
-  padding-top: 8cqh;
+  gap: 5.5cqh;
+  padding-top: 10cqh;
   will-change: transform;
 }
 
@@ -421,6 +645,8 @@
   display: block;
   object-fit: cover;
   object-position: center top;
+  border-radius: 0.4cqw;
+  will-change: transform, opacity;
 }
 
 .m1bar {
@@ -487,18 +713,34 @@
   overflow: hidden;
 }
 
-.m2shots img {
+.m2shot {
   position: absolute;
   left: 50%;
   top: 50%;
-  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.22);
+  will-change: transform, opacity;
+}
+
+.m2shot img {
+  display: block;
+  width: 100%;
   object-fit: cover;
   object-position: center top;
-  display: block;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.3);
-  will-change: transform, opacity;
-  box-shadow: 0 0.6cqh 2cqh rgb(43 38 33 / 0.12);
+  border-radius: 0.4cqw;
+  box-shadow:
+    0 0.3cqh 0.6cqh rgb(43 38 33 / 0.08),
+    0 1.2cqh 3cqh rgb(43 38 33 / 0.14);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s;
+}
+
+.m2shot img:hover {
+  transform: scale(1.06) rotate(-1deg);
+  box-shadow:
+    0 0.4cqh 0.8cqh rgb(43 38 33 / 0.1),
+    0 2.4cqh 5cqh rgb(43 38 33 / 0.2);
 }
 
 .m2center {
@@ -511,6 +753,8 @@
   align-items: center;
   gap: 1.4cqh;
   text-align: center;
+  z-index: 6;
+  will-change: transform;
 }
 
 .m2label {
@@ -545,7 +789,16 @@
 @media (prefers-reduced-motion: reduce) {
   .c2shot,
   .c2shot img,
-  .c2caption {
+  .c2caption,
+  .c2name,
+  .c1stamp {
     animation: none;
+  }
+
+  .c2preview,
+  .c2word,
+  .c1badge,
+  .c1shape {
+    transition: none;
   }
 }
