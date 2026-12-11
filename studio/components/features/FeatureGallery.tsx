@@ -12,36 +12,40 @@ const DEMOS: Demo[] = [
     group: "cursor",
     title: "Sticker cursor",
     tags: ["Hover", "Footer"],
-    desc: "A pink star sticker follows your pointer around a big contact footer, a beat behind it, leaning into the turns.",
+    desc: "A pink star sticker follows your pointer on a spring, leaning into the turns. Letters lift as it passes, and over a link it turns into a label.",
     who: "Sam's own contact footer",
     Component: StickerDemo,
+    tryHint: { kind: "pointer", mouse: "Move your mouse around, then click to stick a star", touch: "Drag your finger around, tap to stick a star" },
   },
   {
     id: "hover-list",
     group: "cursor",
     title: "Hover list",
     tags: ["Hover", "Preview"],
-    desc: "Big grey words. The one under your pointer turns black and the preview beside it wipes up to that project.",
+    desc: "Big grey words. The one under your pointer turns black and slides over, and the preview glides alongside and wipes to that project.",
     who: "Sam's projects by line of work",
     Component: HoverListDemo,
+    tryHint: { kind: "pointer", mouse: "Run your mouse down the list", touch: "Drag your finger down the list" },
   },
   {
     id: "photo-column",
     group: "media",
     title: "Photo column",
     tags: ["Scroll", "Parallax"],
-    desc: "On a dark section the words hold still while a column of pictures runs up past them, faster than the page.",
+    desc: "On a dark section the words hold still while a column of pictures glides up past them, each one brightening as it crosses the middle.",
     who: "Sam's client sites",
     Component: PhotoColumnDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down inside the page", touch: "Swipe up inside the page" },
   },
   {
     id: "scatter",
     group: "media",
     title: "Scatter entrance",
     tags: ["Scroll", "Entrance"],
-    desc: "Pictures burst out from behind a centred title as the section scrolls in, then keep drifting gently apart.",
+    desc: "Pictures burst out from behind a centred title and untwist as they land. Each sits at its own depth, so they shift with your mouse.",
     who: "Sam's client sites",
     Component: ScatterDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down, then move your mouse", touch: "Swipe up inside the page" },
   },
 ];
 
@@ -49,7 +53,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "cursor",
     title: "Cursor interactions",
-    text: "Parts of the page that answer your pointer. Move your mouse over them, or press Replay to watch.",
+    text: "Parts of the page that answer your pointer. Press Replay to watch, or Try it yourself to have a go.",
   },
   {
     id: "media",
@@ -66,7 +70,7 @@ export function FeatureGallery({ fontClass }: { fontClass?: string }) {
       pill="features"
       noun="Feature"
       heading="Little features that feel expensive"
-      intro="Cursor touches and photo showcases, shown with my own projects. Move your mouse over them, replay them, or open them full size."
+      intro="Cursor touches and photo showcases, shown with my own projects. Watch them play, or try each one yourself full size."
       note="Shown with Sam's real client sites."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your photos and colours, and a calmer version for visitors who prefer less movement."

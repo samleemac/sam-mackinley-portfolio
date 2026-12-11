@@ -318,6 +318,103 @@
   background: var(--color-neutral);
 }
 
+.tryBtn[aria-pressed="true"] {
+  cursor: default;
+}
+
+/* "Try it yourself": a hint that floats over the demo until you have a go. */
+.hint {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  bottom: max(2.4rem, 5%);
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem 1rem 1rem;
+  border-radius: 99rem;
+  background: rgb(20 18 22 / 0.78);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: #fff;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.25);
+  transform: translateX(-50%);
+  animation: hintIn 0.6s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hintGone {
+  opacity: 0;
+  transform: translate(-50%, 1.2rem) scale(0.96);
+}
+
+.hintIcon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--color-violet-400);
+  color: #111;
+}
+
+.hintIcon svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.hintPoint .hintIcon svg {
+  animation: hintWiggle 1.8s ease-in-out infinite;
+}
+
+.hintScroll .hintIcon svg {
+  animation: hintBob 1.4s ease-in-out infinite;
+}
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 1.6rem) scale(0.94);
+  }
+}
+
+@keyframes hintWiggle {
+  0%,
+  100% {
+    transform: translate(-2px, 1px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(3px, -2px) rotate(6deg);
+  }
+}
+
+@keyframes hintBob {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hint {
+    width: max-content;
+    max-width: calc(100% - 3.2rem);
+    white-space: normal;
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+}
+
 @media (max-width: 760px) {
   .tdCount {
     display: none;
@@ -343,6 +440,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hint,
+  .hintIcon svg {
+    animation: none;
+  }
+
   .btn,
   .ib {
     transition: none;
