@@ -2,7 +2,8 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { ArchDemo, GlowDemo, PixelDemo, TiltStackDemo } from "./SectionDemos";
-import { RiseFastDemo, RiseStraightDemo, RiseTiltDemo, ShuffleDemo } from "./PageDemos";
+import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
+import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -54,19 +55,21 @@ const DEMOS: Demo[] = [
     id: "rise",
     group: "page",
     title: "Rise and reveal",
-    tags: ["Click", "0.67 s"],
-    desc: "The calm one. The next page rises from below with a straight edge while the old one drifts up into shadow, then the headline slides up line by line once it lands.",
-    who: "Larkspur, an interior design studio",
-    Component: RiseStraightDemo,
+    tags: ["Click", "1 s"],
+    desc: "Click a project and its picture grows into the next page's hero as that page rises underneath, rounded at the top, while the old page sinks back into the dark. The headline slides up line by line. Back reverses it into the same card.",
+    who: "Sam's own work page",
+    Component: RevealDemo,
+    tryHint: { kind: "click", mouse: "Click a project, then try Next and All work", touch: "Tap a project, then try Next and All work" },
   },
   {
     id: "cover",
     group: "page",
     title: "Quick cover",
-    tags: ["Click", "0.4 s"],
-    desc: "The quick one. A thin white edge leads a dark page up in under half a second, with no headline reveal, and the content settles a touch after it lands.",
-    who: "Larkspur, an interior design studio",
-    Component: RiseFastDemo,
+    tags: ["Click", "0.9 s"],
+    desc: "The next page's colour bursts out from exactly where you clicked, its name flicks up in the middle, then the colour lifts away and the new page settles in.",
+    who: "Sam's studio pages",
+    Component: CoverDemo,
+    tryHint: { kind: "click", mouse: "Click any link or button, anywhere", touch: "Tap any link or button" },
   },
   {
     id: "tilt-rise",

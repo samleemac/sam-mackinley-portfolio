@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Hand, Maximize2, Mouse, MousePointer2, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Maximize2, Mouse, MousePointer2, MousePointerClick, RotateCcw, X } from "lucide-react";
 import { TemplatePills, type TemplatePage } from "@/components/TemplatePills";
 import { cx } from "@/lib/cx";
 import styles from "./transitions/TransitionGallery.module.css";
@@ -24,7 +24,7 @@ export type Demo = {
   Component: ComponentType<DemoProps>;
   /** If set, the demo gets a "Try it yourself" button: it opens full size
       without the replay, and this hint shows until the visitor has a go. */
-  tryHint?: { kind: "pointer" | "scroll"; mouse: string; touch: string };
+  tryHint?: { kind: "pointer" | "scroll" | "click"; mouse: string; touch: string };
 };
 
 export type DemoGroup = { id: string; title: string; text: string };
@@ -91,15 +91,20 @@ function TryHint({ hint, stageRef }: { hint: NonNullable<Demo["tryHint"]>; stage
     const onScroll = () => {
       if (hint.kind === "scroll") done();
     };
+    const onDown = () => {
+      if (hint.kind === "click") done();
+    };
+    stage.addEventListener("pointerdown", onDown, { passive: true });
     stage.addEventListener("pointermove", onMove, { passive: true });
     stage.addEventListener("scroll", onScroll, { capture: true, passive: true });
     return () => {
       stage.removeEventListener("pointermove", onMove);
+      stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("scroll", onScroll, { capture: true });
     };
   }, [stageRef, hint.kind, gone]);
 
-  const Icon = touch ? Hand : hint.kind === "scroll" ? Mouse : MousePointer2;
+  const Icon = touch ? Hand : hint.kind === "scroll" ? Mouse : hint.kind === "click" ? MousePointerClick : MousePointer2;
   return (
     <div className={cx(styles.hint, gone && styles.hintGone, hint.kind === "scroll" ? styles.hintScroll : styles.hintPoint)} aria-live="polite">
       <span className={styles.hintIcon}>

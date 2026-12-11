@@ -3,10 +3,21 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
+import { LiveRoomDemo } from "./HeroDemos";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
 const DEMOS: Demo[] = [
+  {
+    id: "live-room",
+    group: "hero",
+    title: "Live room",
+    tags: ["Hover", "Hero"],
+    desc: "A hero where named cursors are at work: Sam rewrites the coloured words, a customer books a call, Google reads the headline. Join in as You, and they say hi.",
+    who: "Sam's own homepage",
+    Component: LiveRoomDemo,
+    tryHint: { kind: "pointer", mouse: "Move near the cursors, click the coloured words or the lights", touch: "Drag near the cursors, tap the coloured words" },
+  },
   {
     id: "sticker",
     group: "cursor",
@@ -50,6 +61,11 @@ const DEMOS: Demo[] = [
 ];
 
 const GROUPS: DemoGroup[] = [
+  {
+    id: "hero",
+    title: "Hero sections",
+    text: "The first thing a visitor sees, made to feel alive. Press Replay to watch, or Try it yourself to join in.",
+  },
   {
     id: "cursor",
     title: "Cursor interactions",

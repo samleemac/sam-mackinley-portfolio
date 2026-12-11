@@ -1,0 +1,537 @@
+/* Rise and reveal, and Quick cover: two page transitions on mini versions
+   of Sam's own site. Sized in container units like the other demos. */
+
+/* ---------- Rise and reveal ---------- */
+
+.r {
+  background: #0b0a09;
+  color: #1a1816;
+}
+
+.rNav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.6cqh 3cqw;
+  font-size: max(0.75rem, 1.05cqw);
+  pointer-events: none;
+}
+
+.rNav b {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: max(0.85rem, 1.3cqw);
+}
+
+.rNav > span {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  pointer-events: auto;
+  color: #6b655e;
+}
+
+.rNav button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #1a1816;
+}
+
+.rNav button[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.rIndex,
+.rProject {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f3f0ea;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.rProject {
+  background: #f7f4ef;
+}
+
+.rVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rHead {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  top: 15cqh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.rHead h3 {
+  margin: 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 5.6cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.rHead p {
+  margin: 0;
+  max-width: 22cqw;
+  font-size: max(0.65rem, 0.9cqw);
+  line-height: 1.45;
+  color: #6b655e;
+}
+
+.rGrid {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  top: 37cqh;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6cqw;
+}
+
+.rCard {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rGrid:hover .rCard:not(:hover) {
+  opacity: 0.45;
+}
+
+.rPic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.6cqw;
+  background: #e2ddd4;
+}
+
+.rPic img,
+.rHero img,
+.rClone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  display: block;
+}
+
+.rPic img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rCard:hover .rPic img,
+.rCard:focus-visible .rPic img {
+  transform: scale(1.06);
+}
+
+.rCard:focus-visible .rPic {
+  outline: 2px solid #1a1816;
+  outline-offset: 3px;
+}
+
+.rView {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0.9cqh 1.2cqw;
+  border-radius: 99rem;
+  background: rgb(255 255 255 / 0.92);
+  font-size: max(0.65rem, 0.85cqw);
+  font-weight: 600;
+  color: #1a1816;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s;
+}
+
+.rCard:hover .rView,
+.rCard:focus-visible .rView {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.rName {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.4cqh 0 0.3cqh;
+  font-size: max(0.75rem, 1.15cqw);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rName i {
+  font-style: normal;
+  font-weight: 500;
+  color: #9a938a;
+  font-variant-numeric: tabular-nums;
+}
+
+.rType {
+  margin: 0;
+  font-size: max(0.6rem, 0.82cqw);
+  color: #6b655e;
+}
+
+.rClone {
+  position: absolute;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 2cqh 5cqh rgb(0 0 0 / 0.18);
+  will-change: left, top, width, height;
+}
+
+.rClone img {
+  will-change: transform;
+}
+
+.rHero {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  top: 10cqh;
+  height: 52cqh;
+  overflow: hidden;
+  border-radius: 0.8cqw;
+  background: #e2ddd4;
+}
+
+.rBody {
+  position: absolute;
+  left: 3cqw;
+  right: 3cqw;
+  top: 66cqh;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4cqw;
+  align-items: start;
+}
+
+.rKicker {
+  margin: 0 0 1.4cqh;
+  font-size: max(0.6rem, 0.8cqw);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8278;
+}
+
+.rTitle {
+  margin: 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 4.4cqw;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.rLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.rLine > span {
+  display: block;
+  transform-origin: 0 100%;
+}
+
+.rSide p {
+  margin: 0.6cqh 0 2.4cqh;
+  font-size: max(0.65rem, 0.95cqw);
+  line-height: 1.5;
+  color: #4d4740;
+}
+
+.rActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+}
+
+.rBack,
+.rNext {
+  appearance: none;
+  border: 0;
+  padding: 1cqh 1.4cqw;
+  border-radius: 99rem;
+  font-size: max(0.65rem, 0.85cqw);
+  font-weight: 600;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s;
+}
+
+.rBack {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #c9c2b8;
+  color: #1a1816;
+}
+
+.rNext {
+  background: #1a1816;
+  color: #f7f4ef;
+}
+
+.rBack:hover,
+.rNext:hover {
+  transform: translateY(-0.3cqh);
+}
+
+/* ---------- Quick cover ---------- */
+
+.q {
+  color: #1a1816;
+  transition: background 0.3s;
+}
+
+.qFull {
+  touch-action: manipulation;
+}
+
+.qNav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.6cqh 3cqw;
+  font-size: max(0.75rem, 1.05cqw);
+  transition: color 0.2s;
+}
+
+.qNav b {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: max(0.85rem, 1.3cqw);
+}
+
+.qNav > span {
+  display: flex;
+  gap: 0.4cqw;
+}
+
+.qNav button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.7cqh 1cqw;
+  border-radius: 99rem;
+  color: inherit;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.qNav button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.qNav button[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.2cqh;
+  width: 0.45cqw;
+  height: 0.45cqw;
+  margin-left: -0.225cqw;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.qPage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.qInner {
+  position: absolute;
+  inset: 0;
+  padding: 18cqh 3cqw 0 6cqw;
+  will-change: transform, opacity;
+}
+
+.qEyebrow {
+  margin: 0 0 2.4cqh;
+  font-size: max(0.6rem, 0.82cqw);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.qHuge {
+  margin: 0;
+  font-weight: 700;
+  font-size: 6.4cqw;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.qBig {
+  margin: 0 0 4cqh;
+  font-weight: 700;
+  font-size: 4.6cqw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.qGiant {
+  margin: 0;
+  font-weight: 800;
+  font-size: 14cqw;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.qText {
+  max-width: 36cqw;
+  margin: 3cqh 0 0;
+  font-size: max(0.7rem, 1.1cqw);
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.qMail {
+  margin: 3cqh 0 0;
+  font-size: max(0.9rem, 2.2cqw);
+  letter-spacing: -0.02em;
+}
+
+.qActs {
+  position: absolute;
+  left: 6cqw;
+  top: 72cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.qBtn {
+  appearance: none;
+  border: 0;
+  padding: 1.5cqh 2cqw;
+  border-radius: 99rem;
+  color: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-size: max(0.7rem, 1cqw);
+  font-weight: 700;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qBtn:hover {
+  transform: translateY(-0.4cqh) scale(1.03);
+}
+
+.qLink {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: max(0.7rem, 1cqw);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.qShots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqw;
+  margin-right: 3cqw;
+}
+
+.qShots figure {
+  margin: 0;
+}
+
+.qShots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 0.5cqw;
+  display: block;
+}
+
+.qShots figcaption {
+  margin-top: 1.2cqh;
+  font-size: max(0.65rem, 0.95cqw);
+  font-weight: 600;
+}
+
+.qPlans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4cqw;
+  margin-right: 3cqw;
+}
+
+.qPlans div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqh;
+  padding: 2.4cqh 1.6cqw;
+  border-radius: 1cqw;
+  background: rgb(23 33 10 / 0.08);
+}
+
+.qPlans b {
+  font-size: max(0.8rem, 1.4cqw);
+  letter-spacing: -0.02em;
+}
+
+.qPlans span {
+  font-size: max(0.6rem, 0.85cqw);
+  opacity: 0.75;
+}
+
+.qCover {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.qLabel {
+  display: flex;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 11cqw;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  padding-bottom: 0.06em;
+}
+
+.qLabel span {
+  display: block;
+  transform: translate3d(0, 110%, 0);
+}

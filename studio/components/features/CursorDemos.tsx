@@ -13,7 +13,7 @@ const img = (path: string) => `/studio${path}`;
 const clampN = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** The drawn pointer the replay moves around. */
-function Ghost({ ghostRef }: { ghostRef: React.RefObject<HTMLSpanElement | null> }) {
+export function Ghost({ ghostRef }: { ghostRef: React.RefObject<HTMLSpanElement | null> }) {
   return (
     <span ref={ghostRef} className={s.ghost} aria-hidden="true">
       <svg viewBox="0 0 16 22" width="16" height="22">
