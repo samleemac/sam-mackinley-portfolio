@@ -842,7 +842,7 @@ type Props = {
   trade: Trade;
   type: TypeSet;
   media: Media;
-  device: "desktop" | "phone";
+  device: "desktop" | "tablet" | "phone";
   /** Which part to bring into view; n changes every time, so a repeat pick still scrolls. */
   focus: { sec: string | null; part?: string; n: number } | null;
 };
@@ -866,7 +866,13 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [turnKey, setTurnKey] = useState(0);
 
   const phone = device === "phone";
-  const W = phone ? 390 : 1280;
+  const tablet = device === "tablet";
+  const framed = phone || tablet;
+  // Real screen sizes: a common phone, an iPad Air upright, a laptop.
+  const W = phone ? 390 : tablet ? 820 : 1280;
+  const FH = phone ? 800 : 1100;
+  // The device's bezel, drawn outside the screen, has to fit too.
+  const RING = phone ? 10 : 14;
   const name = b.name.trim() || trade.name;
 
   // Fit the site's design width into the box.
@@ -876,10 +882,11 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     const fit = () => {
       const bw = box.clientWidth;
       const bh = box.clientHeight;
-      if (phone) {
-        const k = Math.min((bw - 24) / W, (bh - 24) / 800, 1.1);
+      if (framed) {
+        const pad = 32;
+        const k = Math.min((bw - pad) / (W + RING * 2), (bh - pad) / (FH + RING * 2), 1.1);
         setScale(k);
-        setBoxH(800);
+        setBoxH(FH);
       } else {
         const k = bw / W;
         setScale(k);
@@ -890,7 +897,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     const ro = new ResizeObserver(fit);
     ro.observe(box);
     return () => ro.disconnect();
-  }, [W, phone]);
+  }, [W, framed, FH, RING]);
 
   const go = useCallback(
     (to: PageId, e?: React.MouseEvent) => {
@@ -990,11 +997,12 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
       ["--ft" as string]: type.upper ? "uppercase" : "none",
       ["--ls" as string]: type.tight,
       ["--vh" as string]: `${boxH}px`,
+      ...(framed ? { marginLeft: -W / 2, marginTop: -boxH / 2 } : {}),
       width: W,
       height: boxH,
       transform: `scale(${scale})`,
     } as React.CSSProperties;
-  }, [tokens, type, W, boxH, scale]);
+  }, [tokens, type, W, boxH, scale, framed]);
 
   const c: Ctx = { b, trade, media, name, lang, go, scroller, phone };
   const sticker = b.features.includes("sticker");
@@ -1014,10 +1022,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     );
 
   return (
-    <div ref={boxRef} className={cx(p.box, phone && p.boxPhone)}>
+    <div ref={boxRef} className={p.box}>
       <div
         ref={rootRef}
-        className={cx(p.site, phone && p.phone, sticker && p.hasSticker)}
+        className={cx(p.site, framed && p.framed, phone && p.phone, tablet && p.tablet, sticker && p.hasSticker)}
         style={vars}
         onPointerMove={(e) => {
           if (!sticker || !stickerRef.current || !rootRef.current) return;

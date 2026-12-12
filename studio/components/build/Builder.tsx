@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Copy, Dices, Eye, Monitor, Moon, Play, RotateCcw, Smartphone, Sun, Upload, Wand2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Dices, Eye, Monitor, Moon, Play, RotateCcw, Smartphone, Sun, Tablet, Upload, Wand2, X } from "lucide-react";
 import { cx } from "@/lib/cx";
 import { brief, pricing } from "@/content";
 import type { DemoProps } from "@/components/DemoGallery";
@@ -222,7 +222,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
   const [dir, setDir] = useState(1);
   const [seen, setSeen] = useState(0);
   const [media, setMedia] = useState<Media>({ logo: null, video: null, photos: [] });
-  const [device, setDevice] = useState<"desktop" | "phone">("desktop");
+  const [device, setDevice] = useState<"desktop" | "tablet" | "phone">("desktop");
   const [peek, setPeek] = useState<Part | null>(null);
   const [sheet, setSheet] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -817,6 +817,9 @@ export function Builder({ fontClass }: { fontClass?: string }) {
         <span className={s.devices} role="group" aria-label="Preview size">
           <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>
             <Monitor aria-hidden="true" /> <span>Desktop</span>
+          </button>
+          <button type="button" aria-pressed={device === "tablet"} onClick={() => setDevice("tablet")}>
+            <Tablet aria-hidden="true" /> <span>Tablet</span>
           </button>
           <button type="button" aria-pressed={device === "phone"} onClick={() => setDevice("phone")}>
             <Smartphone aria-hidden="true" /> <span>Phone</span>

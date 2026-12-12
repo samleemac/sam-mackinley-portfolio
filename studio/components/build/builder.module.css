@@ -1302,8 +1302,10 @@
 .stage {
   position: sticky;
   top: 9.6rem;
-  height: calc(100dvh - 11.2rem);
-  min-height: 52rem;
+  /* Short enough to sit fully on screen from the top of the page, under
+     the step rail, so the bottom of a phone or tablet is never cut off. */
+  height: calc(100dvh - 19.6rem);
+  min-height: 46rem;
   display: flex;
   flex-direction: column;
   border-radius: 2.4rem;
@@ -1612,6 +1614,10 @@
 
   .receipt li {
     grid-template-columns: 9rem 1fr;
+  }
+
+  .devices button span {
+    display: none;
   }
 }
 
