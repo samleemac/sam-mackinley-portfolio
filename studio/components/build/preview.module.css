@@ -1285,13 +1285,15 @@
   width: 280px;
   height: 200px;
   --v: clamp(0, calc((var(--p, 0) - 0.12 - var(--d)) * 3), 1);
-  transform: translate(-50%, -50%) translate(calc(var(--x) * 1% * var(--v) * 10), calc(var(--y) * 1% * var(--v) * 10)) rotate(calc((1 - var(--v)) * 14deg)) scale(calc(0.3 + 0.7 * var(--v)));
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--ux, 13px) * var(--v)), calc(var(--y) * var(--uy, 9px) * var(--v))) rotate(calc((1 - var(--v)) * 14deg)) scale(calc(0.3 + 0.7 * var(--v)));
   opacity: calc(var(--v) * 1.6);
   box-shadow: 0 20px 40px rgb(0 0 0 / 0.14);
   border-radius: 14px;
 }
 
 .phone .scItem {
+  --ux: 4.4px;
+  --uy: 7.5px;
   width: 130px;
   height: 100px;
 }
@@ -2060,15 +2062,10 @@
   }
 }
 
-/* ---------- "You're editing this" ---------- */
+/* ---------- "You just changed this" ---------- */
 
-.flash_nav .navLayer > nav,
-.flash_nav .islandWrap > nav,
-.flash_hero [data-sec="hero"],
-.flash_features [data-sec="features"],
-.flash_footer [data-sec="footer"],
-.flash_extras [data-sec="extras"] {
-  animation: flash 1.5s ease-out;
+.site [data-flash] {
+  animation: flash 1.6s ease-out;
 }
 
 @keyframes flash {

@@ -37,6 +37,7 @@ import {
   type Tokens,
 } from "./data";
 import { Preview, type Media } from "./Preview";
+import { logoColours } from "./logoColours";
 import s from "./builder.module.css";
 
 const STORE = "sm-build-v1";
@@ -227,6 +228,26 @@ export function Builder({ fontClass }: { fontClass?: string }) {
   const [copied, setCopied] = useState(false);
   const [order] = useState(() => 1000 + Math.floor(Math.random() * 9000));
   const loaded = useRef(false);
+  const [logoCols, setLogoCols] = useState<string[]>([]);
+
+  // Read the logo's colours on the device, only when there's a logo.
+  useEffect(() => {
+    let live = true;
+    const url = media.logo;
+    (url ? logoColours(url).catch(() => []) : Promise.resolve([] as string[])).then((cols) => {
+      if (live) setLogoCols(cols);
+    });
+    return () => {
+      live = false;
+    };
+  }, [media.logo]);
+
+  /** Use one of the logo's colours, nudged if needed so text stays readable. */
+  const applyLogoColour = (col: string) => {
+    const baseTone = b.custom.on ? b.custom.base : b.dark ? "dark" : "light";
+    const tuned = fixAccent(customTokens(col, baseTone));
+    set({ custom: { on: true, accent: tuned, base: baseTone } });
+  };
 
   const current = STEPS[step];
   const trade = TRADES.find((t) => t.id === b.trade) ?? TRADES[0];
@@ -258,20 +279,29 @@ export function Builder({ fontClass }: { fontClass?: string }) {
     } catch {}
   }, [b, step, seen]);
 
+  // What the preview should show next: a whole area when a step opens,
+  // or the exact part when something is picked.
+  const [focus, setFocus] = useState<{ sec: string | null; part?: string; n: number }>({ sec: null, n: 0 });
+  const show = useCallback((sec: string | null, part?: string) => setFocus((f) => ({ sec, part, n: f.n + 1 })), []);
+
   const goStep = useCallback(
     (i: number) => {
       const next = Math.max(0, Math.min(STEPS.length - 1, i));
       setDir(next >= step ? 1 : -1);
       setStep(next);
       setSeen((v) => Math.max(v, next));
+      show(FOCUS[STEPS[next].id] ?? null);
       // Each step starts at the top, with the step rail in view.
       if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
     },
-    [step],
+    [step, show],
   );
 
-  const toggle = (key: "features" | "extras", id: string) =>
+  const toggle = (key: "features" | "extras", id: string) => {
+    const adding = !b[key].includes(id);
     setB((x) => ({ ...x, [key]: x[key].includes(id) ? x[key].filter((v) => v !== id) : [...x[key], id] }));
+    if (adding) show(key, id === "sticker" ? undefined : id === "editor" ? undefined : id);
+  };
 
   const surprise = () => {
     const id = current.id;
@@ -294,7 +324,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       return;
     }
     if (id === "trade") set({ trade: pick(TRADES).id });
-    if (id === "colour") set({ palette: pick(PALETTES).id, dark: Math.random() < 0.35, custom: { ...b.custom, on: false } });
+    if (id === "colour") set({ palette: pick(PALETTES).id, dark: pick([true, false, false]), custom: { ...b.custom, on: false } });
     if (id === "type") set({ type: pick(TYPE).id });
     if (id === "nav") set({ nav: pick(NAVS).id });
     if (id === "hero") set({ hero: pick(HEROES).id });
@@ -479,12 +509,42 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 )}
               </Drop>
             </div>
+            {media.logo && logoCols.length > 0 && (
+              <div className={s.logoHint}>
+                <span className={s.logoCols}>
+                  {logoCols.slice(0, 3).map((col) => (
+                    <i key={col} style={{ background: col }} />
+                  ))}
+                </span>
+                <span>Want your site in your logo&rsquo;s colours?</span>
+                <button type="button" className={s.inline} onClick={() => applyLogoColour(logoCols[0])}>
+                  Use them
+                </button>
+              </div>
+            )}
             <p className={s.small}>Your files stay on your device: nothing is uploaded. Send them to Sam once you&rsquo;ve talked.</p>
           </div>
         );
       case "colour":
         return (
           <div className={s.colour}>
+            {media.logo && logoCols.length > 0 && (
+              <div className={s.fromLogo}>
+                <img src={media.logo} alt="Your logo" />
+                <div>
+                  <b>Match my logo</b>
+                  <span>Colours found in your logo. Pick one and the rest of the site is built around it.</span>
+                </div>
+                <span className={s.logoCols}>
+                  {logoCols.map((col) => {
+                    const on = b.custom.on && fixAccent(customTokens(col, b.custom.base)) === b.custom.accent;
+                    return (
+                      <button key={col} type="button" aria-pressed={on} className={on ? s.on : undefined} style={{ background: col }} title={col} aria-label={`Use ${col}`} onClick={() => applyLogoColour(col)} />
+                    );
+                  })}
+                </span>
+              </div>
+            )}
             <div className={s.modeRow}>
               <button type="button" aria-pressed={!b.dark} className={cx(!b.dark && s.on)} onClick={() => set({ dark: false })} disabled={b.custom.on}>
                 <Sun aria-hidden="true" /> Light
@@ -568,6 +628,9 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 >
                   {name}
                 </span>
+                <span className={s.typeBody} style={{ fontFamily: ty.body }}>
+                  {trade.lede}
+                </span>
                 <b>{ty.name}</b>
                 <span>{ty.note}</span>
               </button>
@@ -575,11 +638,17 @@ export function Builder({ fontClass }: { fontClass?: string }) {
           </div>
         );
       case "nav":
-        return <Options parts={NAVS} value={b.nav} onPick={(id) => set({ nav: id })} onPeek={setPeek} />;
+        return <Options parts={NAVS} value={b.nav} onPick={(id) => {
+                  set({ nav: id });
+                  show("nav", "nav");
+                }} onPeek={setPeek} />;
       case "hero":
         return (
           <>
-            <Options parts={HEROES} value={b.hero} onPick={(id) => set({ hero: id })} onPeek={setPeek} />
+            <Options parts={HEROES} value={b.hero} onPick={(id) => {
+                set({ hero: id });
+                show("hero", "hero");
+              }} onPeek={setPeek} />
             {(b.hero === "video" || b.hero === "split") && !media.video && (
               <p className={s.small}>
                 Tip: <button type="button" className={s.inline} onClick={() => goStep(2)}>add your own video</button> and it plays here.
@@ -604,7 +673,10 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       case "footer":
         return (
           <>
-            <Options parts={FOOTERS} value={b.footer} onPick={(id) => set({ footer: id })} onPeek={setPeek} />
+            <Options parts={FOOTERS} value={b.footer} onPick={(id) => {
+                set({ footer: id });
+                show("footer", "footer");
+              }} onPeek={setPeek} />
             <p className={s.small}>
               See the originals working full size on{" "}
               <Link href="/footers" target="_blank" className={s.inline}>
@@ -760,7 +832,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
         </button>
       </div>
       <div className={s.screen} style={{ background: tokens.bg === "#ffffff" ? "#ececea" : undefined }}>
-        <Preview b={b} tokens={tokens} trade={trade} type={type} media={media} device={device} focus={FOCUS[current.id] ?? null} />
+        <Preview b={b} tokens={tokens} trade={trade} type={type} media={media} device={device} focus={focus} />
       </div>
     </>
   );

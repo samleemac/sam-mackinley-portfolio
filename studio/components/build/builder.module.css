@@ -498,6 +498,96 @@
 
 /* ---------- Colour ---------- */
 
+.fromLogo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 2rem;
+  background: var(--pick-soft);
+  box-shadow: inset 0 0 0 1px rgb(122 64 237 / 0.2);
+  animation: cardIn 0.5s var(--out) both;
+}
+
+.fromLogo > img {
+  width: 5.2rem;
+  height: 5.2rem;
+  object-fit: contain;
+  border-radius: 1.2rem;
+  background: #fff;
+  padding: 0.4rem;
+}
+
+.fromLogo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 1.5rem;
+}
+
+.fromLogo > div span {
+  font-size: 1.3rem;
+  color: var(--soft);
+}
+
+.fromLogo .logoCols {
+  grid-column: 1 / -1;
+}
+
+.logoCols {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.logoCols button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0 0 0 var(--pick);
+  transition:
+    transform 0.35s var(--spring),
+    box-shadow 0.25s;
+}
+
+.logoCols button:hover {
+  transform: scale(1.1);
+}
+
+.logoCols button.on {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0 0 3px #fff,
+    0 0 0 5px var(--pick);
+}
+
+.logoCols i {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.logoHint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.4rem;
+  border-radius: 99rem;
+  background: var(--pick-soft);
+  font-size: 1.4rem;
+  font-weight: 600;
+  width: max-content;
+  max-width: 100%;
+  animation: cardIn 0.5s var(--out) both;
+}
+
 .colour {
   display: flex;
   flex-direction: column;
@@ -773,7 +863,7 @@
 
 .types {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -786,12 +876,23 @@
 }
 
 .typeSample {
-  margin-bottom: 1rem;
-  font-size: 3.4rem;
+  margin-bottom: 0.8rem;
+  font-size: 2.8rem;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.typeBody {
+  margin: -0.4rem 0 1.2rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .typeCard span:last-child {
@@ -1394,7 +1495,8 @@
     grid-template-columns: 1fr;
   }
 
-  .extras {
+  .extras,
+  .types {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
