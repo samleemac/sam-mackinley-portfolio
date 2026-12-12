@@ -313,6 +313,13 @@ export const TYPE: TypeSet[] = [
   { id: "bold", name: "Loud", note: "Tall, strong capitals", display: "var(--ft-display)", body: "var(--tx-sans)", weight: 400, upper: true, tight: "-0.01em" },
   { id: "friendly", name: "Friendly", note: "Round and warm", display: "var(--b-manrope)", body: "var(--b-manrope)", weight: 800, tight: "-0.04em" },
   { id: "classic", name: "Classic", note: "High-contrast and elegant", display: "var(--b-bodoni)", body: "var(--b-manrope)", weight: 500, tight: "-0.02em" },
+  { id: "swiss", name: "Swiss", note: "Neutral and very easy to read", display: "var(--b-intertight)", body: "var(--b-inter)", weight: 700, tight: "-0.04em" },
+  { id: "soft", name: "Soft serif", note: "Warm serif headings, clean text", display: "var(--b-fraunces)", body: "var(--b-inter)", weight: 600, tight: "-0.03em" },
+  { id: "grotesk", name: "Techy", note: "A quirky modern grotesk", display: "var(--b-spacegrotesk)", body: "var(--b-inter)", weight: 600, tight: "-0.04em" },
+  { id: "elegant", name: "Elegant", note: "Fine serif headings for calm brands", display: "var(--b-cormorant)", body: "var(--b-worksans)", weight: 600, tight: "-0.01em" },
+  { id: "rounded", name: "Rounded", note: "Soft, friendly and clear", display: "var(--b-nunito)", body: "var(--b-nunito)", weight: 800, tight: "-0.03em" },
+  { id: "studio", name: "Studio", note: "Wide and expressive", display: "var(--b-syne)", body: "var(--b-inter)", weight: 700, tight: "-0.03em" },
+  { id: "bookish", name: "Bookish", note: "Calm and literary", display: "var(--b-lora)", body: "var(--b-sourcesans)", weight: 600, tight: "-0.02em" },
 ];
 
 /* ---------- The parts ---------- */

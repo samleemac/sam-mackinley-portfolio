@@ -24,15 +24,100 @@
     color 0.5s;
 }
 
-.phone {
+/* Phone and tablet: centred in the box, inside a device bezel. The site's
+   own overflow and rounded corners keep everything inside the screen. */
+.framed {
   left: 50%;
   top: 50%;
-  margin: -400px 0 0 -195px;
   transform-origin: 50% 50%;
   border-radius: 44px;
   box-shadow:
     0 0 0 10px #111,
     0 30px 80px rgb(0 0 0 / 0.35);
+}
+
+.framed .scroll {
+  border-radius: inherit;
+}
+
+.tablet {
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 14px #111,
+    0 30px 80px rgb(0 0 0 / 0.3);
+}
+
+/* Tablet: the desktop layout, a little tighter. */
+.tablet .h1 {
+  font-size: 52px;
+}
+
+.tablet .heroSplit .h1 {
+  font-size: 44px;
+}
+
+.tablet .giant {
+  font-size: 104px;
+}
+
+.tablet .hero {
+  padding: 150px 48px 70px;
+  min-height: 760px;
+}
+
+.tablet .hl,
+.tablet .grid,
+.tablet .block,
+.tablet .page,
+.tablet .foot {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+.tablet .pc {
+  padding: 0 48px;
+  gap: 36px;
+}
+
+.tablet .grid > div {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tablet .insta > div {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tablet .hl li {
+  font-size: 54px;
+}
+
+.tablet .heroStack {
+  grid-template-columns: 1fr;
+}
+
+.tablet .fan {
+  height: 380px;
+}
+
+.tablet .barFloat {
+  left: 30px;
+  right: 30px;
+}
+
+.tablet .stretch,
+.tablet .blurName {
+  font-size: 96px;
+}
+
+.tablet .scItem {
+  --ux: 8px;
+  --uy: 9px;
+  width: 200px;
+  height: 150px;
+}
+
+.tablet .room button {
+  font-size: 60px;
 }
 
 .scroll {
@@ -1285,13 +1370,15 @@
   width: 280px;
   height: 200px;
   --v: clamp(0, calc((var(--p, 0) - 0.12 - var(--d)) * 3), 1);
-  transform: translate(-50%, -50%) translate(calc(var(--x) * 1% * var(--v) * 10), calc(var(--y) * 1% * var(--v) * 10)) rotate(calc((1 - var(--v)) * 14deg)) scale(calc(0.3 + 0.7 * var(--v)));
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--ux, 13px) * var(--v)), calc(var(--y) * var(--uy, 9px) * var(--v))) rotate(calc((1 - var(--v)) * 14deg)) scale(calc(0.3 + 0.7 * var(--v)));
   opacity: calc(var(--v) * 1.6);
   box-shadow: 0 20px 40px rgb(0 0 0 / 0.14);
   border-radius: 14px;
 }
 
 .phone .scItem {
+  --ux: 4.4px;
+  --uy: 7.5px;
   width: 130px;
   height: 100px;
 }
@@ -2060,15 +2147,10 @@
   }
 }
 
-/* ---------- "You're editing this" ---------- */
+/* ---------- "You just changed this" ---------- */
 
-.flash_nav .navLayer > nav,
-.flash_nav .islandWrap > nav,
-.flash_hero [data-sec="hero"],
-.flash_features [data-sec="features"],
-.flash_footer [data-sec="footer"],
-.flash_extras [data-sec="extras"] {
-  animation: flash 1.5s ease-out;
+.site [data-flash] {
+  animation: flash 1.6s ease-out;
 }
 
 @keyframes flash {

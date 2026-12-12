@@ -102,7 +102,7 @@ function Links({ c, page, className }: { c: Ctx; page: PageId; className?: strin
 function LangSwitch({ c, setLang }: { c: Ctx; setLang: (l: "en" | "es") => void }) {
   if (!c.b.extras.includes("languages")) return null;
   return (
-    <span className={p.lang}>
+    <span className={p.lang} data-part="languages">
       {(["en", "es"] as const).map((l) => (
         <button key={l} type="button" aria-pressed={c.lang === l} onClick={() => setLang(l)}>
           {l.toUpperCase()}
@@ -343,7 +343,7 @@ function Hero({ c }: { c: Ctx }) {
 
   if (kind === "video") {
     return (
-      <section data-sec="hero" className={cx(p.hero, p.heroVideo)}>
+      <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroVideo)}>
         {video ?? <span className={p.mesh} aria-hidden="true" />}
         <span className={p.shade} aria-hidden="true" />
         <div className={p.heroIn}>
@@ -357,7 +357,7 @@ function Hero({ c }: { c: Ctx }) {
   }
   if (kind === "bigtype") {
     return (
-      <section data-sec="hero" className={cx(p.hero, p.heroBig)}>
+      <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroBig)}>
         <p className={p.kick}>{trade.kick}</p>
         <h1 className={p.giant}>{c.name}</h1>
         <div className={p.bigRow}>
@@ -369,7 +369,7 @@ function Hero({ c }: { c: Ctx }) {
   }
   if (kind === "liveroom") {
     return (
-      <section data-sec="hero" className={cx(p.hero, p.heroLive)}>
+      <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroLive)}>
         <i className={p.dots} aria-hidden="true" />
         <h1 className={p.h1}>
           A website that
@@ -401,7 +401,7 @@ function Hero({ c }: { c: Ctx }) {
   }
   if (kind === "stack") {
     return (
-      <section data-sec="hero" className={cx(p.hero, p.heroStack)}>
+      <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroStack)}>
         <div className={p.heroIn}>
           <p className={p.kick}>{trade.kick}</p>
           <Headline c={c} />
@@ -420,7 +420,7 @@ function Hero({ c }: { c: Ctx }) {
   }
   // Split.
   return (
-    <section data-sec="hero" className={cx(p.hero, p.heroSplit)}>
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroSplit)}>
       <div className={p.heroIn}>
         <p className={p.kick}>{trade.kick}</p>
         <Headline c={c} />
@@ -437,7 +437,7 @@ function Hero({ c }: { c: Ctx }) {
 function HoverList({ c }: { c: Ctx }) {
   const [on, setOn] = useState(0);
   return (
-    <section data-sec="features" className={p.hl}>
+    <section data-sec="features" data-part="hoverlist" className={p.hl}>
       <p className={p.secKick}>What we do</p>
       <div className={p.hlRow}>
         <ul>
@@ -463,7 +463,7 @@ function PhotoColumn({ c }: { c: Ctx }) {
   const ref = useRef<HTMLElement>(null);
   useSectionProgress(c.scroller, ref);
   return (
-    <section ref={ref} data-sec="features" className={p.pc}>
+    <section ref={ref} data-sec="features" data-part="photocolumn" className={p.pc}>
       <div className={p.pcText}>
         <p className={p.secKick}>Why {c.name}</p>
         <h2 className={p.h2}>{c.trade.lede}</h2>
@@ -496,7 +496,7 @@ function Scatter({ c }: { c: Ctx }) {
     [14, -38],
   ];
   return (
-    <section ref={ref} data-sec="features" className={p.sc}>
+    <section ref={ref} data-sec="features" data-part="scatter" className={p.sc}>
       <div className={p.scStage}>
         {spots.map(([x, y], i) => (
           <span key={i} className={p.scItem} style={{ ["--x" as string]: x, ["--y" as string]: y, ["--d" as string]: i * 0.04 }}>
@@ -514,7 +514,7 @@ function Scatter({ c }: { c: Ctx }) {
 
 function ServicesGrid({ c }: { c: Ctx }) {
   return (
-    <section data-sec="features" className={p.grid}>
+    <section data-sec="features" data-part="grid" className={p.grid}>
       <p className={p.secKick}>{c.trade.cta2}</p>
       <div>
         {c.trade.services.map((s, i) => (
@@ -540,7 +540,7 @@ function Extras({ c }: { c: Ctx }) {
   return (
     <>
       {x.includes("booking") && (
-        <section data-sec="extras" className={cx(p.block, p.booking)}>
+        <section data-sec="extras" data-part="booking" className={cx(p.block, p.booking)}>
           <h2 className={p.h2}>{c.trade.cta}</h2>
           <div>
             {["Tomorrow 10:00", "Tomorrow 14:30", "Friday 11:00", "Saturday 09:30"].map((t, i) => (
@@ -552,7 +552,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("prices") && (
-        <section data-sec="extras" className={cx(p.block, p.prices)}>
+        <section data-sec="extras" data-part="prices" className={cx(p.block, p.prices)}>
           <h2 className={p.h2}>{c.trade.cta2}</h2>
           {c.trade.services.map((s) => (
             <p key={s[0]}>
@@ -564,7 +564,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("reviews") && (
-        <section data-sec="extras" className={cx(p.block, p.reviews)}>
+        <section data-sec="extras" data-part="reviews" className={cx(p.block, p.reviews)}>
           <h2 className={p.h2}>What people say</h2>
           <div>
             {["Your best review goes here, in your customer's own words.", "A second review, so people see it wasn't a one-off.", "And a third, with a name and a star rating."].map((r, i) => (
@@ -578,7 +578,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("gallery") && (
-        <section data-sec="extras" className={cx(p.block, p.gallery)}>
+        <section data-sec="extras" data-part="gallery" className={cx(p.block, p.gallery)}>
           <h2 className={p.h2}>Gallery</h2>
           <div>
             {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -588,7 +588,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("quote") && (
-        <section data-sec="extras" className={cx(p.block, p.quote)}>
+        <section data-sec="extras" data-part="quote" className={cx(p.block, p.quote)}>
           <h2 className={p.h2}>{sent ? "Thanks, we'll be in touch today." : "Get a quote"}</h2>
           {!sent && (
             <div>
@@ -603,7 +603,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("news") && (
-        <section data-sec="extras" className={cx(p.block, p.news)}>
+        <section data-sec="extras" data-part="news" className={cx(p.block, p.news)}>
           <h2 className={p.h2}>News</h2>
           <div>
             {["What's new this month", "Behind the scenes", "A few tips from us"].map((t, i) => (
@@ -617,7 +617,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("instagram") && (
-        <section data-sec="extras" className={cx(p.block, p.insta)}>
+        <section data-sec="extras" data-part="instagram" className={cx(p.block, p.insta)}>
           <h2 className={p.h2}>@{slug(c.name)}</h2>
           <div>
             {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -627,7 +627,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("hours") && (
-        <section data-sec="extras" className={cx(p.block, p.hours)}>
+        <section data-sec="extras" data-part="hours" className={cx(p.block, p.hours)}>
           <div className={p.map} aria-hidden="true">
             <i />
           </div>
@@ -642,7 +642,7 @@ function Extras({ c }: { c: Ctx }) {
         </section>
       )}
       {x.includes("newsletter") && (
-        <section data-sec="extras" className={cx(p.block, p.newsletter)}>
+        <section data-sec="extras" data-part="newsletter" className={cx(p.block, p.newsletter)}>
           <h2 className={p.h2}>{joined ? "You're on the list." : "News, now and then"}</h2>
           {!joined && (
             <div>
@@ -704,6 +704,7 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
     <footer
       ref={footRef}
       data-sec="footer"
+      data-part="footer"
       className={cx(p.foot, p[`foot_${kind}`], seen && p.footSeen)}
       onPointerMove={(e) => {
         if (kind === "stretch") stretch(e);
@@ -841,8 +842,9 @@ type Props = {
   trade: Trade;
   type: TypeSet;
   media: Media;
-  device: "desktop" | "phone";
-  focus: string | null;
+  device: "desktop" | "tablet" | "phone";
+  /** Which part to bring into view; n changes every time, so a repeat pick still scrolls. */
+  focus: { sec: string | null; part?: string; n: number } | null;
 };
 
 export function Preview({ b, tokens, trade, type, media, device, focus }: Props) {
@@ -859,13 +861,18 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [scrolled, setScrolled] = useState(false);
   const [down, setDown] = useState(false);
   const [lang, setLang] = useState<"en" | "es">("en");
-  const [flash, setFlash] = useState<string | null>(null);
   const lastTop = useRef(0);
   const turn = useRef(0);
   const [turnKey, setTurnKey] = useState(0);
 
   const phone = device === "phone";
-  const W = phone ? 390 : 1280;
+  const tablet = device === "tablet";
+  const framed = phone || tablet;
+  // Real screen sizes: a common phone, an iPad Air upright, a laptop.
+  const W = phone ? 390 : tablet ? 820 : 1280;
+  const FH = phone ? 800 : 1100;
+  // The device's bezel, drawn outside the screen, has to fit too.
+  const RING = phone ? 10 : 14;
   const name = b.name.trim() || trade.name;
 
   // Fit the site's design width into the box.
@@ -875,10 +882,11 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     const fit = () => {
       const bw = box.clientWidth;
       const bh = box.clientHeight;
-      if (phone) {
-        const k = Math.min((bw - 24) / W, (bh - 24) / 800, 1.1);
+      if (framed) {
+        const pad = 32;
+        const k = Math.min((bw - pad) / (W + RING * 2), (bh - pad) / (FH + RING * 2), 1.1);
         setScale(k);
-        setBoxH(800);
+        setBoxH(FH);
       } else {
         const k = bw / W;
         setScale(k);
@@ -889,7 +897,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     const ro = new ResizeObserver(fit);
     ro.observe(box);
     return () => ro.disconnect();
-  }, [W, phone]);
+  }, [W, framed, FH, RING]);
 
   const go = useCallback(
     (to: PageId, e?: React.MouseEvent) => {
@@ -933,25 +941,44 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     [page, b.motion, W, scale, lang],
   );
 
-  // When a step changes, bring that part of the site into view and mark it.
+  // When a step opens, or something is picked, bring that part of the site
+  // into view and mark it, so people see exactly what they just changed.
   useEffect(() => {
-    if (!focus) return;
+    if (!focus || (!focus.sec && !focus.part)) return;
     const sc = scroller.current;
+    const root = rootRef.current;
+    let marked: HTMLElement[] = [];
     const id = window.setTimeout(() => {
       if (page !== "home") setPage("home");
-      const el = sc?.querySelector<HTMLElement>(`[data-sec="${focus}"]`);
-      if (sc && el) sc.scrollTo({ top: Math.max(0, el.offsetTop - 70), behavior: "smooth" });
-      else if (sc && focus === "nav") sc.scrollTo({ top: 0, behavior: "smooth" });
-      setFlash(focus);
-    }, 60);
-    const off = window.setTimeout(() => setFlash(null), 1600);
+      // Wait a frame so a part that was just added has been drawn.
+      requestAnimationFrame(() => {
+        const part = focus.part ? root?.querySelector<HTMLElement>(`[data-part="${focus.part}"]`) : null;
+        const target = part ?? (focus.sec ? sc?.querySelector<HTMLElement>(`[data-sec="${focus.sec}"]`) : null);
+        const inPage = target && sc?.contains(target);
+        if (sc && inPage && target) {
+          // Scatter plays as it scrolls, so land part of the way in.
+          const into = focus.part === "scatter" ? Math.round(target.offsetHeight * 0.5) : 0;
+          sc.scrollTo({ top: Math.max(0, target.offsetTop - 70 + into), behavior: "smooth" });
+        } else if (sc && (focus.sec === "nav" || focus.part === "nav" || focus.part === "languages")) {
+          sc.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        marked = target ? [target] : focus.sec ? Array.from(root?.querySelectorAll<HTMLElement>(`[data-sec="${focus.sec}"]`) ?? []) : [];
+        if (focus.sec === "nav" && !part) marked = Array.from(root?.querySelectorAll<HTMLElement>('[data-part="nav"] nav') ?? []);
+        marked.forEach((el) => {
+          el.removeAttribute("data-flash");
+          void el.offsetWidth;
+          el.setAttribute("data-flash", "");
+        });
+      });
+    }, 80);
+    const off = window.setTimeout(() => marked.forEach((el) => el.removeAttribute("data-flash")), 1800);
     return () => {
       window.clearTimeout(id);
       window.clearTimeout(off);
     };
-    // Only when the step changes.
+    // Only when a new focus arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus]);
+  }, [focus?.n]);
 
   const vars = useMemo(() => {
     const on = onColour(tokens.accent);
@@ -970,11 +997,12 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
       ["--ft" as string]: type.upper ? "uppercase" : "none",
       ["--ls" as string]: type.tight,
       ["--vh" as string]: `${boxH}px`,
+      ...(framed ? { marginLeft: -W / 2, marginTop: -boxH / 2 } : {}),
       width: W,
       height: boxH,
       transform: `scale(${scale})`,
     } as React.CSSProperties;
-  }, [tokens, type, W, boxH, scale]);
+  }, [tokens, type, W, boxH, scale, framed]);
 
   const c: Ctx = { b, trade, media, name, lang, go, scroller, phone };
   const sticker = b.features.includes("sticker");
@@ -994,10 +1022,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
     );
 
   return (
-    <div ref={boxRef} className={cx(p.box, phone && p.boxPhone)}>
+    <div ref={boxRef} className={p.box}>
       <div
         ref={rootRef}
-        className={cx(p.site, phone && p.phone, flash && p[`flash_${flash}`], sticker && p.hasSticker)}
+        className={cx(p.site, framed && p.framed, phone && p.phone, tablet && p.tablet, sticker && p.hasSticker)}
         style={vars}
         onPointerMove={(e) => {
           if (!sticker || !stickerRef.current || !rootRef.current) return;
@@ -1032,12 +1060,12 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           </div>
         )}
 
-        <div className={p.navLayer}>
+        <div className={p.navLayer} data-part="nav">
           <Nav c={c} page={page} scrolled={scrolled} down={down} setLang={setLang} />
         </div>
 
         {b.extras.includes("whatsapp") && (
-          <button type="button" className={cx(p.whatsapp, b.nav === "sticky" && p.whatsappHigh)} aria-label="Chat on WhatsApp">
+          <button type="button" data-part="whatsapp" className={cx(p.whatsapp, b.nav === "sticky" && p.whatsappHigh)} aria-label="Chat on WhatsApp">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" />
             </svg>
