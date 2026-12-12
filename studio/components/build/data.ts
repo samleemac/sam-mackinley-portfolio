@@ -341,6 +341,23 @@ export const HEROES: Part[] = [
   { id: "bigtype", name: "Big name", note: "Your name, as big as the screen allows." },
   { id: "liveroom", name: "Live room", note: "Named cursors at work on your page.", tags: ["Playful"] },
   { id: "stack", name: "Photo stack", note: "Your photos fanned out like prints on a table." },
+  { id: "scatterhero", name: "Photo burst", note: "Your photos burst out around your headline, from the Scatter feature.", tags: ["From the gallery"] },
+  { id: "columnhero", name: "Photo column", note: "Words on one side, your photos gliding past on the other.", tags: ["From the gallery"] },
+  { id: "listhero", name: "Service list", note: "Your services as giant words. Hover one and its photo wipes in.", tags: ["From the gallery"] },
+];
+
+/* ---------- Pages ---------- */
+
+export const PAGE_OPTIONS: (Part & { es: string; always?: boolean })[] = [
+  { id: "services", name: "Services", es: "Servicios", note: "What you do, with prices if you like." },
+  { id: "about", name: "About", es: "Nosotros", note: "Your story and why people pick you." },
+  { id: "team", name: "Team", es: "Equipo", note: "The faces behind the business." },
+  { id: "gallery", name: "Gallery", es: "Galería", note: "Your work or your place, big." },
+  { id: "reviews", name: "Reviews", es: "Opiniones", note: "Every review in one place, with your rating." },
+  { id: "faq", name: "FAQ", es: "Preguntas", note: "Answers before people have to ask." },
+  { id: "shop", name: "Shop", es: "Tienda", note: "Sell gift cards or products." },
+  { id: "news", name: "News", es: "Noticias", note: "Posts and updates you write." },
+  { id: "contact", name: "Contact", es: "Contacto", note: "How to reach you. Every site has one.", always: true },
 ];
 
 export const FEATURES: Part[] = [
@@ -399,6 +416,9 @@ export type Build = {
   footer: string;
   extras: string[];
   plan: string;
+  pages: string[];
+  rating: { on: boolean; score: string; count: string; source: string };
+  shout: boolean;
 };
 
 export const BLANK: Build = {
@@ -416,6 +436,9 @@ export const BLANK: Build = {
   footer: "reveal",
   extras: [],
   plan: "site",
+  pages: ["services", "about", "contact"],
+  rating: { on: false, score: "4.9", count: "120", source: "Google" },
+  shout: false,
 };
 
 export const SIGNATURES: { id: string; name: string; for: string; note: string; build: Partial<Build> }[] = [
@@ -424,28 +447,28 @@ export const SIGNATURES: { id: string; name: string; for: string; note: string; 
     name: "The Booker",
     for: "Salons and studios",
     note: "Your video up top, services you can hover, booking that's never more than a tap away.",
-    build: { trade: "salon", palette: "lilac", type: "editorial", nav: "island", hero: "video", features: ["hoverlist", "sticker"], motion: "rise", footer: "hover", extras: ["booking", "reviews", "prices", "gallery"], plan: "site" },
+    build: { pages: ["services", "about", "team", "reviews", "contact"], rating: { on: true, score: "4.9", count: "120", source: "Google" }, trade: "salon", palette: "lilac", type: "editorial", nav: "island", hero: "video", features: ["hoverlist", "sticker"], motion: "rise", footer: "hover", extras: ["booking", "reviews", "prices", "gallery"], plan: "site" },
   },
   {
     id: "local",
     name: "The Local",
     for: "Cafés and shops",
     note: "Warm colours, a menu people can read, and photos that burst onto the page.",
-    build: { trade: "cafe", palette: "clay", type: "friendly", nav: "storefront", hero: "stack", features: ["scatter"], motion: "cover", footer: "stretch", extras: ["prices", "hours", "instagram"], plan: "launch" },
+    build: { pages: ["services", "about", "gallery", "shop", "contact"], trade: "cafe", palette: "clay", type: "friendly", nav: "storefront", hero: "stack", features: ["scatter"], motion: "cover", footer: "stretch", extras: ["prices", "hours", "instagram"], plan: "launch" },
   },
   {
     id: "quote",
     name: "The Quote Machine",
     for: "Trades and services",
     note: "A bar that keeps Get a quote on screen, proof that you're good, and a form that's quick to send.",
-    build: { trade: "trades", palette: "ocean", type: "modern", nav: "sticky", hero: "split", features: ["photocolumn"], motion: "fade", footer: "stairs", extras: ["quote", "reviews", "whatsapp", "hours"], plan: "partner" },
+    build: { pages: ["services", "about", "reviews", "faq", "contact"], rating: { on: true, score: "4.8", count: "86", source: "Google" }, trade: "trades", palette: "ocean", type: "modern", nav: "sticky", hero: "split", features: ["photocolumn"], motion: "fade", footer: "stairs", extras: ["quote", "reviews", "whatsapp", "hours"], plan: "partner" },
   },
   {
     id: "show",
     name: "The Showstopper",
     for: "Creatives and brands",
     note: "Dark, loud and alive: a full-screen menu, a hero with live cursors and every trick in the box.",
-    build: { trade: "creative", palette: "lime", dark: true, type: "bold", nav: "fullmenu", hero: "liveroom", features: ["scatter", "photocolumn", "sticker"], motion: "cover", footer: "blur", extras: ["gallery", "news"], plan: "site" },
+    build: { pages: ["services", "about", "gallery", "news", "contact"], trade: "creative", palette: "lime", dark: true, type: "bold", nav: "fullmenu", hero: "liveroom", features: ["scatter", "photocolumn", "sticker"], motion: "cover", footer: "blur", extras: ["gallery", "news"], plan: "site" },
   },
 ];
 
@@ -458,6 +481,7 @@ export const STEPS = [
   { id: "colour", label: "Colour", title: "Pick your colours", kicker: "The flavour" },
   { id: "type", label: "Type", title: "Choose your type", kicker: "The voice" },
   { id: "nav", label: "Nav bar", title: "How do people get around?", kicker: "The top layer" },
+  { id: "pages", label: "Pages", title: "Which pages do you need?", kicker: "The layers in between" },
   { id: "hero", label: "Hero", title: "The first thing they see", kicker: "The filling" },
   { id: "features", label: "Features", title: "Add some features", kicker: "Toppings, as many as you like" },
   { id: "motion", label: "Motion", title: "How pages change", kicker: "The finishing touch" },

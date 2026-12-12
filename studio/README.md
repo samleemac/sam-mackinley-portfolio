@@ -29,6 +29,18 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
    `stack-app.js` is plain DOM code mounted by `StackBuilder.tsx` into the shell in `markup.ts`; its styles in `stack.css` are all scoped under `.sk`. Screenshots it uses live in `public/stack/`.
 - The site footer (`components/Footer.tsx`, `components/site-footer.css`) is the curtain: the page lifts to show a wall of client sites, then the footer card slides up. On `/templates` it also shows the visitor's stacked homepage and sends it with the brief. Studio hours in the footer are weekdays 9 to 6, Spain time.
 
+## Prices, currency and the shout-out offer
+
+- Prices are stored in euros. `lib/money.ts` turns them into pounds at a fixed guide rate (`GBP_PER_EUR`, 0.834), rounded to the nearest £10 (nearest £1 under £50). The visitor's choice is kept in `localStorage` (`sm-currency`); on UK time the site starts in pounds. Use `<Money eur>`, `<MoneyLabel text>` and `<CurrencySwitch>` from `components/Money.tsx` for any new price. The `/contact` brief stays in euros and adds "(about £…)" when pounds are chosen.
+- **Half price for a shout-out** (`offer` in `content.ts`, `components/ShoutOut.tsx`): write one honest, clearly labelled post or article about the project and the second half of the build is free; on Partner, the first month is half price. It sits under the plans in both views, prices show the struck-through full price next to the half (`HalfPrice`), and `/build` has a toggle in the order. The rules follow UK ASA/CMA guidance on incentivised posts: label it as an ad, say what you really think, and never for Google or Trustpilot reviews.
+
+## Build your site (`/build`) extras
+
+- Pages step: visitors pick their inner pages (Services, About, Team, Gallery, Reviews, FAQ, Shop, News; Contact is always on). More than five links fold into a "More" menu.
+- Hero: three more heroes from the galleries (Photo burst, Photo column, Service list), and an optional star rating and reviews badge by the buttons that opens the reviews.
+- Footers: Watch it mounts the real footer from `/footers` (`createStage`/`mountInto`) with the visitor's name.
+- Undo and redo (buttons, or Ctrl/⌘+Z and Shift+Ctrl/⌘+Z), and Save plus Compare: up to four saved versions side by side, each a working preview.
+
 ## Two views: Calm and Playful
 
 Visitors choose how to see the site. **Playful** is the original (moving demos, the chat, the pick-and-mix plans). **Calm** is the same studio said quietly: one scrolling page with the work as image rails, reviews, three plans, the process, about and FAQ (`components/calm/`).

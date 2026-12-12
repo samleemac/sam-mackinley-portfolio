@@ -4,9 +4,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Copy, Dices, Eye, Monitor, Moon, Play, RotateCcw, Smartphone, Sun, Tablet, Upload, Wand2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Check, Columns2, Copy, Dices, Eye, Lock, Monitor, Moon, Play, Redo2, RotateCcw, Smartphone, Sun, Tablet, Trash2, Undo2, Upload, Wand2, X } from "lucide-react";
 import { cx } from "@/lib/cx";
-import { brief, pricing } from "@/content";
+import { brief, offer, pricing } from "@/content";
+import { useCurrency } from "@/lib/money";
+import { CurrencySwitch } from "@/components/Money";
+import { HalfPrice } from "@/components/ShoutOut";
+import { FOOTERS as GALLERY_FOOTERS } from "@/components/footers/demos";
+import { createStage, mountInto } from "@/components/footers/engine";
 import type { DemoProps } from "@/components/DemoGallery";
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "@/components/navs/NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "@/components/navs/ConvertNavDemos";
@@ -22,6 +27,7 @@ import {
   HEROES,
   MOTIONS,
   NAVS,
+  PAGE_OPTIONS,
   PALETTES,
   SIGNATURES,
   STEPS,
@@ -55,12 +61,15 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   photocolumn: PhotoColumnDemo,
   scatter: ScatterDemo,
   liveroom: LiveRoomDemo,
+  scatterhero: ScatterDemo,
+  columnhero: PhotoColumnDemo,
+  listhero: HoverListDemo,
   rise: RevealDemo,
   cover: CoverDemo,
 };
 
 // Which part of the site each step is about, so the preview can point at it.
-const FOCUS: Partial<Record<StepId, string>> = { nav: "nav", hero: "hero", features: "features", footer: "footer", extras: "extras" };
+const FOCUS: Partial<Record<StepId, string>> = { nav: "nav", pages: "nav", hero: "hero", features: "features", footer: "footer", extras: "extras" };
 
 const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 
@@ -93,9 +102,23 @@ function Swatch({ t }: { t: Tokens }) {
   );
 }
 
-function Peek({ id, name, onClose, fontClass }: { id: string; name: string; onClose: () => void; fontClass?: string }) {
+/** One of the real footers from /footers, running full size with their name on it. */
+function FooterLive({ id, brand }: { id: string; brand: string }) {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = host.current;
+    const footer = GALLERY_FOOTERS.find((f) => f.id === id);
+    if (!el || !footer) return;
+    const stage = createStage(el, "live");
+    mountInto(stage, footer, brand, 0);
+    return () => stage.dispose();
+  }, [id, brand]);
+  return <div ref={host} className={s.footerHost} />;
+}
+
+function Peek({ id, name, onClose, fontClass, footer, brand }: { id: string; name: string; onClose: () => void; fontClass?: string; footer?: boolean; brand: string }) {
   const [key, setKey] = useState(1);
-  const Demo = PEEKS[id];
+  const Demo = footer ? null : PEEKS[id];
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -105,13 +128,13 @@ function Peek({ id, name, onClose, fontClass }: { id: string; name: string; onCl
       document.documentElement.style.overflow = "";
     };
   }, [onClose]);
-  if (!Demo) return null;
+  if (!Demo && !footer) return null;
   return createPortal(
     <div className={cx(s.peek, fontClass)} role="dialog" aria-modal="true" aria-label={`${name}, playing`} onClick={onClose}>
       <div className={s.peekBox} onClick={(e) => e.stopPropagation()}>
         <div className={s.peekBar}>
           <b>{name}</b>
-          <span>Watch it, then have a go</span>
+          <span>{footer ? "The original, with your name. Scroll to the bottom." : "Watch it, then have a go"}</span>
           <button type="button" onClick={() => setKey((k) => k + 1)}>
             <RotateCcw aria-hidden="true" /> Replay
           </button>
@@ -119,9 +142,7 @@ function Peek({ id, name, onClose, fontClass }: { id: string; name: string; onCl
             <X aria-hidden="true" />
           </button>
         </div>
-        <div className={s.peekStage}>
-          <Demo key={key} playKey={key} full />
-        </div>
+        <div className={s.peekStage}>{footer ? <FooterLive key={key} id={id} brand={brand} /> : Demo ? <Demo key={key} playKey={key} full /> : null}</div>
       </div>
     </div>,
     document.body,
@@ -134,12 +155,14 @@ function Options({
   onPick,
   onPeek,
   multi,
+  peekAll,
 }: {
   parts: Part[];
   value: string | string[];
   onPick: (id: string) => void;
   onPeek: (p: Part) => void;
   multi?: boolean;
+  peekAll?: boolean;
 }) {
   return (
     <div className={s.opts}>
@@ -161,7 +184,7 @@ function Options({
                 </span>
               )}
             </button>
-            {PEEKS[p.id] && (
+            {(peekAll || PEEKS[p.id]) && (
               <button type="button" className={s.peekBtn} onClick={() => onPeek(p)}>
                 <Play aria-hidden="true" /> Watch it
               </button>
@@ -214,10 +237,148 @@ function Drop({
   );
 }
 
+/** Saved versions side by side, each a working copy of the site. */
+function Compare({
+  current,
+  versions,
+  media,
+  fontClass,
+  onUse,
+  onRemove,
+  onRename,
+  onClose,
+}: {
+  current: Build;
+  versions: { id: number; name: string; b: Build }[];
+  media: Media;
+  fontClass?: string;
+  onUse: (b: Build) => void;
+  onRemove: (id: number) => void;
+  onRename: (id: number, name: string) => void;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [onClose]);
+  const list = [{ id: 0, name: "Now", b: current }, ...versions];
+  return createPortal(
+    <div className={cx(s.compare, fontClass)} role="dialog" aria-modal="true" aria-label="Compare versions">
+      <div className={s.compareBar}>
+        <b>Compare versions</b>
+        <span>Every one works: click around, then keep the one you like.</span>
+        <button type="button" className={s.peekClose} onClick={onClose} aria-label="Close">
+          <X aria-hidden="true" />
+        </button>
+      </div>
+      <div className={s.compareGrid} style={{ ["--n" as string]: Math.min(list.length, 3) }}>
+        {list.map((v) => {
+          const tr = TRADES.find((t) => t.id === v.b.trade) ?? TRADES[0];
+          const ty = TYPE.find((t) => t.id === v.b.type) ?? TYPE[0];
+          return (
+            <div key={v.id} className={s.compareCard}>
+              <div className={s.compareHead}>
+                {v.id ? (
+                  <input value={v.name} maxLength={24} aria-label="Version name" onChange={(e) => onRename(v.id, e.target.value)} />
+                ) : (
+                  <b>Now</b>
+                )}
+                <span>
+                  {NAVS.find((x) => x.id === v.b.nav)?.name} · {HEROES.find((x) => x.id === v.b.hero)?.name} · {ty.name}
+                </span>
+              </div>
+              <div className={s.compareScreen}>
+                <Preview b={v.b} tokens={tokensFor(v.b)} trade={tr} type={ty} media={media} device="desktop" focus={null} />
+              </div>
+              {v.id ? (
+                <div className={s.compareActs}>
+                  <button type="button" className={s.useBtn} onClick={() => onUse(v.b)}>
+                    <Check aria-hidden="true" /> Use this one
+                  </button>
+                  <button type="button" className={s.ghostBtn} onClick={() => onRemove(v.id)} aria-label={`Remove ${v.name}`}>
+                    <Trash2 aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <p className={s.small}>What you have now. Using a version replaces it, and Undo brings it back.</p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 /* ------------------------------------------------------------------ */
 
 export function Builder({ fontClass }: { fontClass?: string }) {
-  const [b, setB] = useState<Build>(BLANK);
+  const [b, setBuild] = useState<Build>(BLANK);
+  // Undo and redo: every change keeps the build before it. Quick changes in
+  // a row (typing a name) count as one.
+  const bRef = useRef(b);
+  const past = useRef<Build[]>([]);
+  const future = useRef<Build[]>([]);
+  const lastPush = useRef(0);
+  const [hist, setHist] = useState({ undo: 0, redo: 0 });
+  const setB = useCallback((next: Build | ((x: Build) => Build), record = true) => {
+    const cur = bRef.current;
+    const n = typeof next === "function" ? next(cur) : next;
+    if (n === cur) return;
+    if (record) {
+      const now = Date.now();
+      if (now - lastPush.current > 700) {
+        past.current.push(cur);
+        if (past.current.length > 80) past.current.shift();
+      }
+      lastPush.current = now;
+      future.current = [];
+      setHist({ undo: past.current.length, redo: 0 });
+    }
+    bRef.current = n;
+    setBuild(n);
+  }, []);
+  const undo = useCallback(() => {
+    const prev = past.current.pop();
+    if (!prev) return;
+    future.current.push(bRef.current);
+    bRef.current = prev;
+    lastPush.current = 0;
+    setBuild(prev);
+    setHist({ undo: past.current.length, redo: future.current.length });
+  }, []);
+  const redo = useCallback(() => {
+    const next = future.current.pop();
+    if (!next) return;
+    past.current.push(bRef.current);
+    bRef.current = next;
+    lastPush.current = 0;
+    setBuild(next);
+    setHist({ undo: past.current.length, redo: future.current.length });
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
+      e.preventDefault();
+      if (e.shiftKey) redo();
+      else undo();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
+
+  // Saved versions to compare side by side.
+  const [versions, setVersions] = useState<{ id: number; name: string; b: Build }[]>([]);
+  const [comparing, setComparing] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [seen, setSeen] = useState(0);
@@ -253,7 +414,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
   const trade = TRADES.find((t) => t.id === b.trade) ?? TRADES[0];
   const type = TYPE.find((t) => t.id === b.type) ?? TYPE[0];
   const tokens = useMemo(() => tokensFor(b), [b]);
-  const set = useCallback((patch: Partial<Build>) => setB((x) => ({ ...x, ...patch })), []);
+  const set = useCallback((patch: Partial<Build>) => setB((x) => ({ ...x, ...patch })), [setB]);
 
   // Pick up where they left off (not their files: those stay with the page).
   useEffect(() => {
@@ -261,8 +422,9 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       try {
         const raw = localStorage.getItem(STORE);
         if (raw) {
-          const saved = JSON.parse(raw) as { b?: Partial<Build>; step?: number; seen?: number };
-          if (saved.b) setB({ ...BLANK, ...saved.b, custom: { ...BLANK.custom, ...(saved.b.custom ?? {}) } });
+          const saved = JSON.parse(raw) as { b?: Partial<Build>; step?: number; seen?: number; versions?: { id: number; name: string; b: Build }[] };
+          if (saved.b) setB({ ...BLANK, ...saved.b, custom: { ...BLANK.custom, ...(saved.b.custom ?? {}) }, rating: { ...BLANK.rating, ...(saved.b.rating ?? {}) } }, false);
+          if (Array.isArray(saved.versions)) setVersions(saved.versions.slice(0, 4).map((v) => ({ ...v, b: { ...BLANK, ...v.b } })));
           if (typeof saved.step === "number") setStep(Math.min(STEPS.length - 1, saved.step));
           if (typeof saved.seen === "number") setSeen(saved.seen);
         }
@@ -270,14 +432,14 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       loaded.current = true;
     }, 0);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [setB]);
 
   useEffect(() => {
     if (!loaded.current) return;
     try {
-      localStorage.setItem(STORE, JSON.stringify({ b, step, seen }));
+      localStorage.setItem(STORE, JSON.stringify({ b, step, seen, versions }));
     } catch {}
-  }, [b, step, seen]);
+  }, [b, step, seen, versions]);
 
   // What the preview should show next: a whole area when a step opens,
   // or the exact part when something is picked.
@@ -361,6 +523,10 @@ export function Builder({ fontClass }: { fontClass?: string }) {
 
   /* ---------- The order ---------- */
 
+  const { money, label: moneyLabel, currency } = useCurrency();
+  const at = (id: StepId) => STEPS.findIndex((x) => x.id === id);
+  const pageNames = ["Home", ...PAGE_OPTIONS.filter((x) => x.id !== "contact" && b.pages.includes(x.id)).map((x) => x.name), "Contact"];
+
   const name = b.name.trim() || trade.name;
   const planOpt = brief.questions.plan.options.find((o) => o.id === b.plan) ?? brief.questions.plan.options[1];
   const needsCms = b.extras.some((id) => EXTRAS.find((e) => e.id === id)?.cms);
@@ -375,8 +541,9 @@ export function Builder({ fontClass }: { fontClass?: string }) {
 
   const summary = [
     `Built on /build: a ${trade.label.toLowerCase()} site for "${name}".`,
+    b.shout ? offer.claimNote : "",
     `Colours: ${palName}. Type: ${type.name}.`,
-    `Nav: ${lab(NAVS, b.nav)}. Hero: ${lab(HEROES, b.hero)}.`,
+    `Nav: ${lab(NAVS, b.nav)}. Pages: ${pageNames.join(", ")}. Hero: ${lab(HEROES, b.hero)}${b.rating.on ? " with stars" : ""}.`,
     b.features.length ? `Features: ${b.features.map((f) => lab(FEATURES, f)).join(", ")}.` : "",
     `Pages change with: ${lab(MOTIONS, b.motion)}. Footer: ${lab(FOOTERS, b.footer)}.`,
     b.extras.length ? `Extras: ${b.extras.map((e) => lab(EXTRAS, e)).join(", ")}.` : "",
@@ -642,6 +809,40 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   set({ nav: id });
                   show("nav", "nav");
                 }} onPeek={setPeek} />;
+      case "pages":
+        return (
+          <>
+            <div className={s.extras}>
+              {PAGE_OPTIONS.map((pg, i) => {
+                const on = pg.always || b.pages.includes(pg.id);
+                return (
+                  <button
+                    key={pg.id}
+                    type="button"
+                    className={cx(s.extra, on && s.on, pg.always && s.locked)}
+                    style={{ ["--i" as string]: i }}
+                    aria-pressed={on}
+                    disabled={pg.always}
+                    onClick={() => {
+                      const adding = !b.pages.includes(pg.id);
+                      set({ pages: adding ? [...b.pages, pg.id] : b.pages.filter((x) => x !== pg.id) });
+                      show("nav", adding ? `page:${pg.id}` : "nav");
+                    }}
+                  >
+                    <span className={s.optTick} aria-hidden="true">
+                      {pg.always ? <Lock /> : on ? <Check /> : "+"}
+                    </span>
+                    <b>{pg.name}</b>
+                    <span>{pg.note}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className={s.small}>
+              {1 + b.pages.filter((x) => x !== "contact").length + 1} pages, with Home first and Contact last. Add one and your site opens it.
+            </p>
+          </>
+        );
       case "hero":
         return (
           <>
@@ -649,6 +850,43 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 set({ hero: id });
                 show("hero", "hero");
               }} onPeek={setPeek} />
+            <div className={cx(s.custom, b.rating.on && s.on)}>
+              <div className={s.customHead}>
+                <span>
+                  <b>Stars and reviews by your buttons</b>
+                  <small className={s.subtle}>Proof right where people decide. Clicking it opens your reviews.</small>
+                </span>
+                <button
+                  type="button"
+                  className={s.switch}
+                  aria-pressed={b.rating.on}
+                  aria-label="Stars and reviews in the hero"
+                  onClick={() => {
+                    set({ rating: { ...b.rating, on: !b.rating.on } });
+                    if (!b.rating.on) show("hero", "rating");
+                  }}
+                >
+                  <i />
+                </button>
+              </div>
+              {b.rating.on && (
+                <div className={s.ratingRow}>
+                  <label className={s.field}>
+                    <span>Your rating</span>
+                    <input value={b.rating.score} inputMode="decimal" maxLength={3} onChange={(e) => set({ rating: { ...b.rating, score: e.target.value } })} />
+                  </label>
+                  <label className={s.field}>
+                    <span>Number of reviews</span>
+                    <input value={b.rating.count} inputMode="numeric" maxLength={6} onChange={(e) => set({ rating: { ...b.rating, count: e.target.value } })} />
+                  </label>
+                  <label className={s.field}>
+                    <span>Where they&rsquo;re from</span>
+                    <input value={b.rating.source} maxLength={20} onChange={(e) => set({ rating: { ...b.rating, source: e.target.value } })} />
+                  </label>
+                  <p className={s.small}>Use your real numbers: shoppers check, and made-up ratings break advertising rules.</p>
+                </div>
+              )}
+            </div>
             {(b.hero === "video" || b.hero === "split") && !media.video && (
               <p className={s.small}>
                 Tip: <button type="button" className={s.inline} onClick={() => goStep(2)}>add your own video</button> and it plays here.
@@ -673,16 +911,11 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       case "footer":
         return (
           <>
-            <Options parts={FOOTERS} value={b.footer} onPick={(id) => {
+            <Options parts={FOOTERS} value={b.footer} peekAll onPick={(id) => {
                 set({ footer: id });
                 show("footer", "footer");
               }} onPeek={setPeek} />
-            <p className={s.small}>
-              See the originals working full size on{" "}
-              <Link href="/footers" target="_blank" className={s.inline}>
-                the footers page ↗
-              </Link>
-            </p>
+            <p className={s.small}>Watch it opens the original footer with your name on it. Your site shows it in your colours.</p>
           </>
         );
       case "extras":
@@ -705,15 +938,36 @@ export function Builder({ fontClass }: { fontClass?: string }) {
       case "order":
         return (
           <div className={s.order}>
+            <div className={s.orderTop}>
+              <span>Prices in</span>
+              <CurrencySwitch />
+            </div>
             <div className={s.plans}>
               {brief.questions.plan.options.map((o) => (
                 <button key={o.id} type="button" className={cx(s.planCard, b.plan === o.id && s.on)} aria-pressed={b.plan === o.id} onClick={() => set({ plan: o.id })}>
                   <b>{o.label}</b>
-                  {o.price && <em>{o.price}</em>}
+                  {o.price && <em>{moneyLabel(o.price)}</em>}
                   {o.time && <span>{o.time}</span>}
                 </button>
               ))}
             </div>
+            <button type="button" className={cx(s.shout, b.shout && s.on)} aria-pressed={b.shout} onClick={() => set({ shout: !b.shout })}>
+              <span className={s.shoutSticker} aria-hidden="true">
+                50%
+              </span>
+              <span className={s.shoutText}>
+                <b>{offer.name}</b>
+                <span>
+                  {offer.short} {offer.partner}{" "}
+                  <Link href="/#shout-out" target="_blank" className={s.inline} onClick={(e) => e.stopPropagation()}>
+                    How it works ↗
+                  </Link>
+                </span>
+              </span>
+              <span className={s.switch} aria-hidden="true" data-on={b.shout || undefined}>
+                <i />
+              </span>
+            </button>
             <div className={s.receipt} key={`${b.plan}-${b.extras.length}`}>
               <div className={s.receiptTop}>
                 <b>Order #{order}</b>
@@ -725,9 +979,10 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   ["Colours", palName],
                   ["Type", type.name],
                   ["Nav bar", lab(NAVS, b.nav)],
-                  ["Hero", lab(HEROES, b.hero)],
+                  ["Hero", `${lab(HEROES, b.hero)}${b.rating.on ? ", with stars and reviews" : ""}`],
                   ["Features", b.features.length ? b.features.map((f) => lab(FEATURES, f)).join(", ") : "None"],
                   ["Page changes", lab(MOTIONS, b.motion)],
+                  ["Pages", pageNames.join(", ")],
                   ["Footer", lab(FOOTERS, b.footer)],
                   ["Extras", b.extras.length ? b.extras.map((e) => lab(EXTRAS, e)).join(", ") : "None"],
                 ].map(([k, v], i) => (
@@ -740,40 +995,56 @@ export function Builder({ fontClass }: { fontClass?: string }) {
               <div className={s.sums}>
                 <p>
                   <span>{planOpt.label}</span>
-                  <b>{planOpt.price || "We'll work it out together"}</b>
+                  <b>{planOpt.price ? moneyLabel(planOpt.price) : "We'll work it out together"}</b>
                 </p>
                 {needsCms && cms && (
                   <p>
                     <span>{cms.name} (for prices and posts)</span>
-                    <b>+€{cms.price}</b>
+                    <b>+{money(cms.price ?? 0)}</b>
                   </p>
                 )}
                 {needsAdmin && admin && (
                   <p>
                     <span>{admin.name}</span>
-                    <b>+€{admin.price}</b>
+                    <b>+{money(admin.price ?? 0)}</b>
                   </p>
                 )}
                 {(b.plan === "launch" || b.plan === "site") && hosting && (
                   <p>
                     <span>{hosting.name}</span>
-                    <b>€{hosting.monthly}/month</b>
+                    <b>{money(hosting.monthly ?? 0)}/month</b>
+                  </p>
+                )}
+                {b.shout && (base > 0 || b.plan === "partner") && (
+                  <p className={s.shoutLine}>
+                    <span>Shout-out offer</span>
+                    <b>{b.plan === "partner" ? "First month half price" : "Half price"}</b>
                   </p>
                 )}
                 {base > 0 && (
                   <p className={s.total}>
                     <span>From</span>
-                    <b>€{(base + addOns).toLocaleString("en-GB")}</b>
+                    {b.shout ? <HalfPrice eur={base + addOns} /> : <b>{money(base + addOns)}</b>}
                   </p>
                 )}
                 {b.plan === "partner" && (
                   <p className={s.total}>
                     <span>From</span>
-                    <b>€250/month{addOns ? ` + €${addOns}` : ""}</b>
+                    <b>
+                      {money(250)}/month{addOns ? ` + ${money(addOns)}` : ""}
+                    </b>
+                  </p>
+                )}
+                {b.plan === "partner" && b.shout && (
+                  <p className={s.shoutLine}>
+                    <span>First month</span>
+                    <HalfPrice eur={250} small />
                   </p>
                 )}
               </div>
-              <p className={s.fine}>Starting prices. Sam reads every build himself and confirms the scope on a short call.</p>
+              <p className={s.fine}>
+                Starting prices{currency === "gbp" ? ", shown in pounds as a rough guide from euros" : ""}. Sam reads every build himself and confirms the scope on a short call.
+              </p>
             </div>
             <div className={s.sendRow}>
               <Link className={s.send} href={sendHref}>
@@ -801,12 +1072,13 @@ export function Builder({ fontClass }: { fontClass?: string }) {
 
   // The layers of the build, stacked like the order on the counter.
   const layers = [
-    { k: "nav", v: lab(NAVS, b.nav), from: 5 },
-    { k: "hero", v: lab(HEROES, b.hero), from: 6 },
-    ...b.features.map((f) => ({ k: `f-${f}`, v: lab(FEATURES, f), from: 7 })),
-    ...b.extras.slice(0, 3).map((e) => ({ k: `x-${e}`, v: lab(EXTRAS, e), from: 10 })),
-    ...(b.extras.length > 3 ? [{ k: "x-more", v: `+${b.extras.length - 3} more`, from: 10 }] : []),
-    { k: "footer", v: lab(FOOTERS, b.footer), from: 9 },
+    { k: "nav", v: lab(NAVS, b.nav), from: at("nav") },
+    { k: "pages", v: `${pageNames.length} pages`, from: at("pages") },
+    { k: "hero", v: lab(HEROES, b.hero), from: at("hero") },
+    ...b.features.map((f) => ({ k: `f-${f}`, v: lab(FEATURES, f), from: at("features") })),
+    ...b.extras.slice(0, 3).map((e) => ({ k: `x-${e}`, v: lab(EXTRAS, e), from: at("extras") })),
+    ...(b.extras.length > 3 ? [{ k: "x-more", v: `+${b.extras.length - 3} more`, from: at("extras") }] : []),
+    { k: "footer", v: lab(FOOTERS, b.footer), from: at("footer") },
   ].filter((l) => seen >= l.from || step >= l.from);
 
   const isLast = step === STEPS.length - 1;
@@ -829,6 +1101,22 @@ export function Builder({ fontClass }: { fontClass?: string }) {
           {layers.map((l) => (
             <i key={l.k}>{l.v}</i>
           ))}
+        </span>
+        <span className={s.versionBtns}>
+          <button
+            type="button"
+            onClick={() => {
+              setVersions((v) => [...v, { id: Date.now(), name: `Version ${v.length ? Math.max(...v.map((x) => Number(x.name.replace(/\D/g, "")) || 0)) + 1 : 1}`, b }].slice(-4));
+              setSavedFlash(true);
+              window.setTimeout(() => setSavedFlash(false), 1400);
+            }}
+            title="Save this version to compare later"
+          >
+            {savedFlash ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />} <span>{savedFlash ? "Saved" : "Save"}</span>
+          </button>
+          <button type="button" onClick={() => setComparing(true)} disabled={!versions.length} title="Compare your saved versions">
+            <Columns2 aria-hidden="true" /> <span>Compare{versions.length ? ` (${versions.length})` : ""}</span>
+          </button>
         </span>
         <button type="button" className={s.sheetClose} onClick={() => setSheet(false)} aria-label="Close preview">
           <X aria-hidden="true" />
@@ -869,8 +1157,16 @@ export function Builder({ fontClass }: { fontClass?: string }) {
           </div>
 
           <div className={s.actions}>
+            <span className={s.history}>
+              <button type="button" onClick={undo} disabled={!hist.undo} aria-label="Undo" title="Undo (Ctrl or ⌘ + Z)">
+                <Undo2 aria-hidden="true" />
+              </button>
+              <button type="button" onClick={redo} disabled={!hist.redo} aria-label="Redo" title="Redo (Shift + Ctrl or ⌘ + Z)">
+                <Redo2 aria-hidden="true" />
+              </button>
+            </span>
             <button type="button" className={s.back} onClick={() => goStep(step - 1)} disabled={step === 0}>
-              <ArrowLeft aria-hidden="true" /> Back
+              <ArrowLeft aria-hidden="true" /> <span>Back</span>
             </button>
             {current.id !== "order" && (
               <button type="button" className={s.dice} onClick={surprise} title="Surprise me">
@@ -891,7 +1187,22 @@ export function Builder({ fontClass }: { fontClass?: string }) {
         <aside className={cx(s.stage, sheet && s.stageOpen)}>{stage}</aside>
       </div>
 
-      {peek && <Peek id={peek.id} name={peek.name} fontClass={fontClass} onClose={() => setPeek(null)} />}
+      {comparing && (
+        <Compare
+          current={b}
+          versions={versions}
+          media={media}
+          fontClass={fontClass}
+          onUse={(v) => {
+            setB(v);
+            setComparing(false);
+          }}
+          onRemove={(id) => setVersions((list) => list.filter((x) => x.id !== id))}
+          onRename={(id, nm) => setVersions((list) => list.map((x) => (x.id === id ? { ...x, name: nm } : x)))}
+          onClose={() => setComparing(false)}
+        />
+      )}
+      {peek && <Peek id={peek.id} name={peek.name} fontClass={fontClass} footer={current.id === "footer"} brand={name} onClose={() => setPeek(null)} />}
     </div>
   );
 }

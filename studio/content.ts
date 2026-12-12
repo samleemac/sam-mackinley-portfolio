@@ -956,3 +956,29 @@ export const notFound = {
   home: "Take me home",
   work: "See the work",
 };
+
+// Half price for a shout-out. Shown on the homepage (both views), on the
+// plans, in Build your site and on /contact's notes. The rules follow the UK
+// ASA/CMA guidance on incentivised posts (label it as an ad, keep it honest)
+// and keep it off review sites, where incentivised reviews aren't allowed.
+export const offer = {
+  id: "shout-out",
+  name: "Half price for a shout-out",
+  sticker: "Half price",
+  short: "Post about working with me and your build is half price.",
+  lede: "Write one honest post or article about how your new site came together, and I knock half off the build. Fewer ads for me, a better price for you.",
+  steps: [
+    { title: "Say yes to the offer", body: "Tick it when you get in touch, or just mention it." },
+    { title: "Pay the usual 50% to book", body: "I design and build your site as normal." },
+    { title: "Post when it launches", body: "One post or article about the experience on Instagram, LinkedIn, TikTok, Facebook or your own blog." },
+    { title: "The second 50% is on me", body: "Your launch invoice is cancelled once it's up. That's half price." },
+  ],
+  partner: "On Partner, your first month is half price instead.",
+  rules: [
+    { title: "Label it as an ad", body: "Start with “Ad” or #ad, so people know you got a discount." },
+    { title: "Say what you really think", body: "It doesn't have to be glowing, and I won't ask to edit it." },
+    { title: "A post, not a review", body: "Please don't use it for Google or Trustpilot reviews: incentivised reviews aren't allowed there." },
+    { title: "Keep it up for 3 months", body: "One shout-out per project, within 30 days of launch." },
+  ],
+  claimNote: "I'd like the half-price shout-out offer.",
+};

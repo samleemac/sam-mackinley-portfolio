@@ -690,6 +690,7 @@
 }
 
 .switch {
+  flex: none;
   appearance: none;
   border: 0;
   cursor: pointer;
@@ -1600,8 +1601,19 @@
   }
 
   .back span,
-  .back {
+  .history button:disabled + button:disabled,
+  .history button:last-child:disabled {
+    display: none;
+  }
+
+  .back,
+  .dice {
     padding: 1.3rem;
+  }
+
+  .history button {
+    width: 3.4rem;
+    height: 3.4rem;
   }
 
   .actions {
@@ -1635,5 +1647,340 @@
   .layers i,
   .thumb {
     animation: none;
+  }
+}
+
+/* ---------- Pages, rating, offer, history, versions ---------- */
+
+.extra.locked {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.subtle {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--soft);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.ratingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.ratingRow input {
+  width: 100%;
+  min-width: 0;
+}
+
+.ratingRow .small {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.footerHost {
+  position: absolute;
+  inset: 0;
+  /* The gallery footers ask for these; the same fonts are already here under other names. */
+  --fx-newsreader: var(--tx-serif);
+  --fx-dmsans: var(--tx-sans);
+  --fx-anton: var(--ft-display);
+  --fx-manrope: var(--b-manrope);
+  --fx-bodoni: var(--b-bodoni);
+}
+
+.orderTop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.shout {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  border-radius: 2rem;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  transition: box-shadow 0.25s;
+}
+
+.shout.on {
+  box-shadow: inset 0 0 0 2px var(--pick);
+  background: var(--pick-soft);
+}
+
+.shoutSticker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: #ffd84d;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  font-weight: 800;
+  transform: rotate(-12deg);
+  transition: transform 0.5s var(--spring);
+}
+
+.shout:hover .shoutSticker,
+.shout.on .shoutSticker {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.shoutText {
+  flex: 1;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 1.3rem;
+  color: var(--soft);
+}
+
+.shoutText b {
+  color: var(--ink);
+  font-size: 1.6rem;
+}
+
+.shout .switch {
+  flex: none;
+}
+
+.switch[data-on] {
+  background: var(--pick);
+}
+
+.switch[data-on] i {
+  transform: translateX(1.8rem);
+}
+
+.sums .shoutLine b {
+  color: var(--pick);
+}
+
+.history {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 99rem;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.history button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+
+.history button:hover:not(:disabled) {
+  background: var(--color-neutral);
+}
+
+.history button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.history svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.versionBtns {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.versionBtns button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 99rem;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.versionBtns button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.versionBtns svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.compare {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  background: rgb(10 10 12 / 0.75);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.3s both;
+  overflow: auto;
+}
+
+.compareBar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.4rem 0.4rem 1.4rem 0.8rem;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.compareBar b {
+  font-size: 1.8rem;
+}
+
+.compareBar span {
+  opacity: 0.75;
+}
+
+.compareBar .peekClose {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+}
+
+.compareBar .peekClose svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.compareCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: 2rem;
+  background: var(--color-surface);
+  animation: peekIn 0.5s var(--out) both;
+}
+
+.compareHead {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 1.3rem;
+  color: var(--soft);
+}
+
+.compareHead b,
+.compareHead input {
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compareHead input {
+  border: 0;
+  padding: 0.2rem 0.4rem;
+  margin-left: -0.4rem;
+  border-radius: 0.6rem;
+  background: none;
+}
+
+.compareHead input:focus {
+  outline: 2px solid var(--pick);
+}
+
+.compareScreen {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: #e7e5e1;
+}
+
+.compareActs {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.useBtn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 99rem;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.useBtn svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ratingRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .versionBtns button span {
+    display: none;
   }
 }

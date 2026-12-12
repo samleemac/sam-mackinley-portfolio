@@ -767,3 +767,20 @@
     transform: none;
   }
 }
+
+/* Half price for a shout-out, under the prices. */
+.shout {
+  margin: 1rem 0 0;
+  font-size: 1.4rem;
+}
+
+.shout a {
+  margin-left: 0.4rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.currency {
+  margin-top: 1.6rem;
+}
