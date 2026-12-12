@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Plans } from "@/components/Plans";
 import { Process } from "@/components/Process";
-import { ShoutOut } from "@/components/ShoutOut";
+import { LaunchPartners } from "@/components/LaunchPartners";
 import { Work } from "@/components/Work";
 import { CalmFooter } from "@/components/calm/CalmFooter";
 import { CalmHome } from "@/components/calm/CalmHome";
@@ -46,7 +46,7 @@ export default async function HomePage() {
         <About />
         <Quote />
         <Plans />
-        <ShoutOut />
+        <LaunchPartners />
         <Process />
         <FAQ />
       </main>

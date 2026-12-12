@@ -9,7 +9,7 @@ import { cx } from "@/lib/cx";
 import { brief, offer, pricing } from "@/content";
 import { useCurrency } from "@/lib/money";
 import { CurrencySwitch } from "@/components/Money";
-import { HalfPrice } from "@/components/ShoutOut";
+import { HalfPrice } from "@/components/LaunchPartners";
 import { FOOTERS as GALLERY_FOOTERS } from "@/components/footers/demos";
 import { createStage, mountInto } from "@/components/footers/engine";
 import type { DemoProps } from "@/components/DemoGallery";
@@ -956,10 +956,10 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 50%
               </span>
               <span className={s.shoutText}>
-                <b>{offer.name}</b>
+                <b>{offer.name}: half price</b>
                 <span>
-                  {offer.short} {offer.partner}{" "}
-                  <Link href="/#shout-out" target="_blank" className={s.inline} onClick={(e) => e.stopPropagation()}>
+                  {offer.short}{" "}
+                  <Link href="/#launch-partners" target="_blank" className={s.inline} onClick={(e) => e.stopPropagation()}>
                     How it works ↗
                   </Link>
                 </span>
@@ -1017,7 +1017,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 )}
                 {b.shout && (base > 0 || b.plan === "partner") && (
                   <p className={s.shoutLine}>
-                    <span>Shout-out offer</span>
+                    <span>{offer.name}</span>
                     <b>{b.plan === "partner" ? "First month half price" : "Half price"}</b>
                   </p>
                 )}

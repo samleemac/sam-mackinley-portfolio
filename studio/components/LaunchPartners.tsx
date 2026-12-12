@@ -5,7 +5,7 @@ import { offer } from "@/content";
 import { cx } from "@/lib/cx";
 import { useCurrency } from "@/lib/money";
 import { CurrencySwitch } from "@/components/Money";
-import styles from "./ShoutOut.module.css";
+import styles from "./LaunchPartners.module.css";
 
 /** "€1,200" crossed out, then "€600" with a little sticker. */
 export function HalfPrice({ eur, suffix = "", className, small }: { eur: number; suffix?: string; className?: string; small?: boolean }) {
@@ -20,7 +20,7 @@ export function HalfPrice({ eur, suffix = "", className, small }: { eur: number;
         {money(Math.round(eur / 2))}
         {suffix}
       </b>
-      <span className={styles.tag}>with a shout-out</span>
+      <span className={styles.tag}>{offer.tag}</span>
     </span>
   );
 }
@@ -28,20 +28,33 @@ export function HalfPrice({ eur, suffix = "", className, small }: { eur: number;
 const claimHref = `/contact?note=${encodeURIComponent(offer.claimNote)}`;
 
 /** The offer, explained: on the homepage (both views). */
-export function ShoutOut({ tone = "playful" }: { tone?: "playful" | "calm" }) {
+export function LaunchPartners({ tone = "playful" }: { tone?: "playful" | "calm" }) {
   return (
-    <section id={offer.id} className={cx(styles.wrap, tone === "calm" && styles.calm)} aria-labelledby="shout-out-title">
+    <section id={offer.id} className={cx(styles.wrap, tone === "calm" && styles.calm)} aria-labelledby="launch-partners-title">
       <div className={styles.card}>
         <span className={styles.sticker} aria-hidden="true">
           <b>50%</b>
           <span>off</span>
         </span>
         <div className={styles.head}>
-          <p className={styles.kick}>An offer, while it lasts</p>
-          <h2 id="shout-out-title" className={styles.title}>
+          <p className={styles.kick}>{offer.kicker}</p>
+          <h2 id="launch-partners-title" className={styles.title}>
             {offer.name}
           </h2>
           <p className={styles.lede}>{offer.lede}</p>
+          <div className={styles.swap}>
+            <p>
+              <b>You</b>
+              {offer.you}
+            </p>
+            <span className={styles.swapIcon} aria-hidden="true">
+              ⇄
+            </span>
+            <p>
+              <b>Me</b>
+              {offer.me}
+            </p>
+          </div>
           <div className={styles.prices}>
             <HalfPrice eur={500} />
             <span className={styles.priceName}>One-page site</span>
@@ -51,7 +64,7 @@ export function ShoutOut({ tone = "playful" }: { tone?: "playful" | "calm" }) {
           <p className={styles.partner}>{offer.partner}</p>
           <div className={styles.acts}>
             <Link href={claimHref} className={styles.claim}>
-              I&rsquo;ll give you a shout-out <span aria-hidden="true">→</span>
+              {offer.cta} <span aria-hidden="true">→</span>
             </Link>
             <CurrencySwitch />
           </div>
