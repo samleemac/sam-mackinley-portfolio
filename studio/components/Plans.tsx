@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CurrencySwitch } from "@/components/Money";
-import { HalfPrice } from "@/components/ShoutOut";
+import { HalfPrice } from "@/components/LaunchPartners";
 import { PillTag } from "@/components/PillTag";
 import { pricing } from "@/content";
 import { cx } from "@/lib/cx";
@@ -204,7 +204,7 @@ export function Plans() {
                       built first, and hosting, SEO and upkeep are always included.
                     </p>
                     <p className={styles.shout}>
-                      First month <HalfPrice eur={tier.price} small /> <a href="#shout-out">How?</a>
+                      First month <HalfPrice eur={tier.price} small /> <a href="#launch-partners">How?</a>
                     </p>
                   </>
                 ) : (
@@ -324,7 +324,7 @@ export function Plans() {
               </div>
               {!mix.quote && mix.oneOff > 0 ? (
                 <p className={styles.shout}>
-                  <HalfPrice eur={mix.oneOff} small /> <a href="#shout-out">How?</a>
+                  <HalfPrice eur={mix.oneOff} small /> <a href="#launch-partners">How?</a>
                 </p>
               ) : null}
               {mix.monthly ? (

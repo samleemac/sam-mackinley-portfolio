@@ -96,6 +96,67 @@
   color: rgb(255 255 255 / 0.75);
 }
 
+/* The two-way deal: what each of us does. */
+.swap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.8rem;
+  margin: 0 0 2.4rem;
+  max-width: 56rem;
+}
+
+.swap p {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 1.2rem 1.4rem;
+  border-radius: 1.4rem;
+  background: rgb(255 255 255 / 0.08);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.swap b {
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-tertiary, #b79cff);
+}
+
+.swapIcon {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 1.8rem;
+  font-weight: 800;
+  animation: swapSpin 6s var(--ease-spring, ease) infinite;
+}
+
+@keyframes swapSpin {
+  0%,
+  80% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+.calm .swap b {
+  color: #dde2df;
+}
+
+.calm .swapIcon {
+  animation: none;
+}
+
 .prices {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -305,6 +366,16 @@
     grid-template-columns: 1fr;
   }
 
+  .swap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swapIcon {
+    justify-self: center;
+    transform: rotate(90deg);
+    animation: none;
+  }
+
   /* Name above its price, so neither gets squeezed. */
   .prices {
     grid-template-columns: 1fr;
@@ -330,7 +401,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sticker {
+  .sticker,
+  .swapIcon {
     animation: none;
   }
 }

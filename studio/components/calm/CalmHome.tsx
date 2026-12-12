@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { about, calm, faqs, hero, process, quote, reviews, testimonial, work } from "@/content";
 import { MoneyLabel } from "@/components/Money";
-import { HalfPrice, ShoutOut } from "@/components/ShoutOut";
+import { HalfPrice, LaunchPartners } from "@/components/LaunchPartners";
 import { cx } from "@/lib/cx";
 import { Arrow, asset } from "./bits";
 import { ParallaxPhoto, Rail, Reviews } from "./CalmInteractive";
@@ -154,7 +154,7 @@ export function CalmHome() {
           <p className={cx(styles.terms, styles.rule)}>{calm.terms}</p>
         </section>
 
-        <ShoutOut tone="calm" />
+        <LaunchPartners tone="calm" />
 
         {/* How it runs */}
         <section id="process" aria-labelledby="calm-process" className={cx(styles.section, styles.rule)}>
