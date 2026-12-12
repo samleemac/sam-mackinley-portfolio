@@ -16,7 +16,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-san
 export const metadata: Metadata = {
   title: `Nav bars - ${site.name}`,
   description:
-    "Nine working nav bars to watch or try, including six built around research: a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar and a you-are-here nav.",
+    "Eleven working nav bars to watch or try, including eight built around research: a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar, a you-are-here nav, a next-slot booking nav and an announcement bar.",
 };
 
 export default function NavBarsPage() {

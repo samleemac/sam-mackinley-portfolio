@@ -4,6 +4,7 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { ArchDemo, GlowDemo, PixelDemo, TiltStackDemo } from "./SectionDemos";
 import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
 import { CoverDemo, RevealDemo } from "./StudioPageDemos";
+import { ExpandDemo } from "./ExpandDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -80,6 +81,16 @@ const DEMOS: Demo[] = [
     who: "Larkspur, an interior design studio",
     Component: RiseTiltDemo,
   },
+  {
+    id: "expand",
+    group: "page",
+    title: "Card expand",
+    tags: ["Click", "Shared element"],
+    desc: "Click a card and it grows into the next page: its photo becomes the hero, the other cards fall away and the story rises underneath. Back shrinks it home to the same spot.",
+    who: "Casa Lume, a farmhouse stay",
+    Component: ExpandDemo,
+    tryHint: { kind: "click", mouse: "Click a room, then All rooms", touch: "Tap a room, then All rooms" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -103,7 +114,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Eight working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Nine working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

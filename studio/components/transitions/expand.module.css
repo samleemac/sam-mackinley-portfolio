@@ -1,0 +1,330 @@
+/* P5 Card expand: the clicked card grows into the next page. */
+
+.ex {
+  background: #f4efe7;
+  color: #231f1b;
+}
+
+.index {
+  position: absolute;
+  inset: 0;
+  padding: 3cqh 4cqw;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  font-size: max(0.7rem, 1.25cqw);
+}
+
+.top b {
+  margin-right: auto;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 2.2cqw;
+}
+
+.title {
+  margin: 7cqh 0 4cqh;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 4.6cqw;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6cqw;
+}
+
+.card {
+  display: grid;
+  gap: 0.6cqh;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    opacity 0.45s,
+    transform 0.6s cubic-bezier(0.65, 0, 0.15, 1);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.pic {
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ddd3c5;
+}
+
+.pic img,
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card:hover .pic img {
+  transform: scale(1.04);
+}
+
+.pic img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card b {
+  margin-top: 0.8cqh;
+  font-size: 1.6cqw;
+}
+
+.card small {
+  font-size: 1.15cqw;
+  opacity: 0.6;
+}
+
+/* Painted rooms: wall, a window with a view, floor and one piece of furniture. */
+.art {
+  --wall: #e9dcc8;
+  --sky: #f3d6a6;
+  --hill: #8a9a6a;
+  --floor: #b58a5e;
+  --thing: #7a5a44;
+  position: absolute;
+  inset: 0;
+  background: var(--wall);
+}
+
+.art i {
+  position: absolute;
+  display: block;
+}
+
+.win {
+  left: 22%;
+  right: 22%;
+  top: 14%;
+  height: 46%;
+  border-radius: 999px 999px 6px 6px;
+  background:
+    radial-gradient(40% 30% at 70% 30%, #fff6d8, transparent 70%),
+    radial-gradient(120% 60% at 30% 110%, var(--hill) 40%, transparent 41%),
+    linear-gradient(var(--sky), color-mix(in srgb, var(--sky), #fff 35%));
+  box-shadow: 0 0 0 0.6cqw color-mix(in srgb, var(--wall), #fff 45%), inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.floor {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: repeating-linear-gradient(90deg, var(--floor) 0 11%, color-mix(in srgb, var(--floor), #000 10%) 11% 11.6%);
+}
+
+.thing {
+  left: 14%;
+  right: 30%;
+  bottom: 18%;
+  height: 16%;
+  border-radius: 1cqw 1cqw 0.4cqw 0.4cqw;
+  background: var(--thing);
+  box-shadow: 0 1cqw 1.6cqw -0.6cqw rgb(0 0 0 / 0.3);
+}
+
+.art_garden {
+  --wall: #dfe6d6;
+  --sky: #cfe4ee;
+  --hill: #6f9a5a;
+  --floor: #c9a77e;
+  --thing: #e8e0d0;
+}
+
+.art_garden .win {
+  left: 12%;
+  right: 12%;
+  border-radius: 6px;
+  top: 10%;
+  height: 56%;
+}
+
+.art_tower {
+  --wall: #d9cbbd;
+  --sky: #b7c7dc;
+  --hill: #59705e;
+  --floor: #6e5242;
+  --thing: #9a3f32;
+}
+
+.art_tower .win {
+  left: 38%;
+  right: 38%;
+  top: 12%;
+  height: 40%;
+}
+
+.art_barn {
+  --wall: #c99d6c;
+  --sky: #f0c48a;
+  --hill: #7c8f55;
+  --floor: #8a6340;
+  --thing: #e8dccb;
+}
+
+.art_barn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 18%, rgb(70 45 25 / 0.35) 18% 20%);
+}
+
+.art_barn .win {
+  left: 30%;
+  right: 30%;
+  top: 22%;
+  height: 34%;
+  border-radius: 6px;
+}
+
+/* While a room is open, the other cards fall back and fade. */
+.isOpen .card:not(.picked) {
+  opacity: 0;
+  transform: translateY(4cqh) scale(0.94);
+}
+
+.isOpen .card.picked {
+  opacity: 0;
+  transition: none;
+}
+
+.isOpen .title,
+.isOpen .top {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.isLeaving .card:not(.picked) {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.15s + var(--i) * 40ms);
+}
+
+.isLeaving .title,
+.isLeaving .top {
+  opacity: 1;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 62%;
+  overflow: hidden;
+  background: #ddd3c5;
+}
+
+.back {
+  position: absolute;
+  top: 3cqh;
+  left: 4cqw;
+  z-index: 2;
+  padding: 1cqh 1.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(255 253 249 / 0.9);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  font: inherit;
+  font-size: max(0.7rem, 1.2cqw);
+  font-weight: 600;
+  pointer-events: auto;
+  animation: exUp 0.5s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.body {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  top: 62%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  grid-template-areas: "note text book" "name text book";
+  align-items: start;
+  gap: 0.6cqh 4cqw;
+  padding-top: 3.4cqh;
+  animation: exUp 0.6s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  pointer-events: auto;
+}
+
+.body small {
+  grid-area: note;
+  font-size: 1.2cqw;
+  opacity: 0.6;
+}
+
+.body h4 {
+  grid-area: name;
+  margin: 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: 4.4cqw;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.body p {
+  grid-area: text;
+  margin: 0;
+  font-size: 1.45cqw;
+  line-height: 1.5;
+}
+
+.book {
+  grid-area: book;
+  padding: 1.2cqh 1.8cqw;
+  border-radius: 99px;
+  background: #231f1b;
+  color: #fff;
+  font-size: 1.25cqw;
+  font-weight: 700;
+}
+
+.isLeaving .back,
+.isLeaving .body {
+  animation: exOut 0.25s both;
+}
+
+@keyframes exUp {
+  from {
+    opacity: 0;
+    transform: translateY(3cqh);
+  }
+}
+
+@keyframes exOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .body {
+    animation: none;
+  }
+}

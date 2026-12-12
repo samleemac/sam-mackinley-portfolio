@@ -4,6 +4,7 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
 import { LiveRoomDemo } from "./HeroDemos";
+import { BeforeAfterDemo } from "./BeforeAfterDemo";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -58,6 +59,16 @@ const DEMOS: Demo[] = [
     Component: ScatterDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down, then move your mouse", touch: "Swipe up inside the page" },
   },
+  {
+    id: "before-after",
+    group: "media",
+    title: "Before and after",
+    tags: ["Drag", "Proof"],
+    desc: "Your work, proved in one drag: the same view before and after, split by a handle that follows the mouse, a finger or the arrow keys. Shown here as a window clean, grime on one side, the view on the other.",
+    who: "a made-up window cleaner",
+    Component: BeforeAfterDemo,
+    tryHint: { kind: "pointer", mouse: "Move or drag across the window", touch: "Drag the handle across" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -74,7 +85,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "media",
     title: "Media showcase",
-    text: "Ways to give your photos and videos a proper entrance instead of a plain grid. These follow the scroll.",
+    text: "Ways to give your photos and videos a proper entrance instead of a plain grid, and to prove your work at a glance.",
   },
 ];
 

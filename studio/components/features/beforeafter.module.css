@@ -1,0 +1,206 @@
+/* Before and after slider, shown as a window being cleaned. */
+
+.ba {
+  --x: 50%;
+  background: #e9e4dc;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.view {
+  position: absolute;
+  inset: 4cqh 4cqw 4cqh 4cqw;
+  border-radius: 1.4cqw;
+  overflow: hidden;
+  background: #cfc8bd;
+  /* A painted window frame round the glass. */
+  box-shadow:
+    inset 0 0 0 1.4cqw #f4f1ec,
+    inset 0 0 0 1.6cqw #d6cfc4,
+    0 30px 60px -30px rgb(0 0 0 / 0.45);
+}
+
+.view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.after {
+  z-index: 0;
+}
+
+.before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+.before img {
+  filter: saturate(0.45) brightness(0.86) contrast(0.82) blur(1.6px);
+  transform: scale(1.02);
+}
+
+.before i {
+  position: absolute;
+  inset: 0;
+}
+
+/* Grime: a dull film that's thicker at the corners and bottom. */
+.grime {
+  background:
+    radial-gradient(70% 60% at 50% 45%, transparent 30%, rgb(120 105 80 / 0.35) 100%),
+    linear-gradient(transparent 55%, rgb(110 95 70 / 0.35)),
+    rgb(200 190 170 / 0.18);
+}
+
+/* Dried water spots. */
+.spots {
+  background:
+    radial-gradient(circle at 12% 22%, rgb(255 255 255 / 0.35) 0 0.5cqw, transparent 0.7cqw),
+    radial-gradient(circle at 34% 64%, rgb(255 255 255 / 0.3) 0 0.7cqw, transparent 0.9cqw),
+    radial-gradient(circle at 58% 30%, rgb(255 255 255 / 0.28) 0 0.4cqw, transparent 0.6cqw),
+    radial-gradient(circle at 76% 72%, rgb(255 255 255 / 0.3) 0 0.8cqw, transparent 1cqw),
+    radial-gradient(circle at 88% 18%, rgb(255 255 255 / 0.25) 0 0.5cqw, transparent 0.7cqw),
+    radial-gradient(circle at 22% 84%, rgb(255 255 255 / 0.3) 0 0.6cqw, transparent 0.8cqw),
+    radial-gradient(circle at 46% 12%, rgb(255 255 255 / 0.25) 0 0.45cqw, transparent 0.65cqw);
+  background-size: 50% 60%;
+  mix-blend-mode: screen;
+}
+
+/* Run marks from rain. */
+.streaks {
+  background: repeating-linear-gradient(
+    96deg,
+    transparent 0 3cqw,
+    rgb(90 80 60 / 0.12) 3cqw 3.2cqw,
+    transparent 3.2cqw 7.5cqw
+  );
+  mask-image: linear-gradient(transparent 20%, #000 70%);
+}
+
+.mullion {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.2cqw;
+  translate: -50% 0;
+  background: #f4f1ec;
+  box-shadow: 0 0 0 1px #d6cfc4;
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  z-index: 3;
+  top: 4cqh;
+  padding: 0.8cqh 1.2cqw;
+  border-radius: 99px;
+  background: rgb(20 18 16 / 0.6);
+  color: #fff;
+  font-size: max(0.65rem, 1.15cqw);
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s;
+}
+
+.tagL {
+  left: 3cqw;
+}
+
+.tagR {
+  right: 3cqw;
+}
+
+.handle {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 0.3cqw;
+  min-width: 2px;
+  translate: -50% 0;
+  background: #fff;
+  box-shadow: 0 0 12px rgb(0 0 0 / 0.35);
+  outline: none;
+}
+
+.handle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  min-width: 34px;
+  min-height: 34px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ba:active .handle span,
+.handle:focus-visible span {
+  scale: 1.12;
+}
+
+.handle:focus-visible span {
+  box-shadow: 0 0 0 3px #1f4d3a, 0 6px 20px rgb(0 0 0 / 0.3);
+}
+
+.handle svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: #1d1a17;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card {
+  position: absolute;
+  z-index: 5;
+  left: 7cqw;
+  bottom: 8cqh;
+  display: grid;
+  gap: 0.8cqh;
+  padding: 2cqh 2cqw;
+  border-radius: 1.4cqw;
+  background: rgb(255 253 249 / 0.92);
+  backdrop-filter: blur(10px);
+  color: #1d1a17;
+  pointer-events: none;
+}
+
+.card small {
+  font-size: 1.1cqw;
+  opacity: 0.6;
+}
+
+.card b {
+  font-size: 2.2cqw;
+  letter-spacing: -0.03em;
+}
+
+.cta {
+  justify-self: start;
+  margin-top: 0.6cqh;
+  padding: 0.9cqh 1.4cqw;
+  border-radius: 99px;
+  background: #1d1a17;
+  color: #fff;
+  font-size: 1.15cqw;
+  font-weight: 700;
+}

@@ -1,4 +1,4 @@
-// The six footers on /footers, ported from the prototype Sam approved.
+// The footers on /footers, ported from the prototype Sam approved.
 // Brands and copy are made up for the demo. Each footer builds its markup
 // as a string (the visitor's name is escaped) and wires its own scroll,
 // pointer and touch behaviour against the demo's scroll box.
@@ -186,5 +186,68 @@ export const FOOTERS: FooterDemo[] = [
    word.addEventListener('pointercancel',()=>{window.clearTimeout(tm);tm=window.setTimeout(()=>set(-1),900)})}
   return{fit(){fitTo(word,box,460)},start:()=>Math.max(0,c.top(foot)-c.H()*.55),update(){},
    auto(t){if(t<0){set(-1);return}const i=Math.floor(t/430)%(ls.length+3);set(i<ls.length?i:-1)}}}
+}
+,
+{id:'sign',title:'Signature',brand:'Ines Vale',who:'a wedding photographer',tags:['On scroll','Hand-drawn'],
+ desc:'Your name writes itself across the bottom of the page, stroke by stroke, as people scroll down. It ends on a personal sign-off rather than a wall of links.',
+ hint:'Scroll slowly to the bottom and watch the name write itself.',
+ pals:[{n:'Ivory',v:{'--bg':'#f5f0e8','--ink':'#2b2420','--acc':'#a5764b'}},{n:'Blush',v:{'--bg':'#f6e9e6','--ink':'#3a2326','--acc':'#b0606a'}},{n:'Night',v:{'--bg':'#1b1918','--ink':'#efe7dc','--acc':'#d5a76f'}}],
+ sw:p=>[p['--bg'],p['--ink'],p['--acc']],
+ build:(n,s)=>`<div class="g">
+<section class="g-pre"><p class="g-k">${esc(n)}, wedding and elopement photography</p><h3 class="g-h">Quiet moments, <em>kept.</em></h3>
+ <div class="g-pics"><i style="--c1:#d9c2a7;--c2:#8c6a52"></i><i style="--c1:#c9d2c4;--c2:#5f7462"></i><i style="--c1:#e6cfc6;--c2:#9a6a62"></i></div>
+ <p class="g-scroll">Keep scrolling</p></section>
+<footer class="g-foot">
+ <p class="g-note">Thank you for looking. If it feels like us, write to me and tell me about your day.</p>
+ <svg class="g-sig" viewBox="0 0 1000 240" aria-label="${esc(n)}" role="img"><text x="500" y="168" text-anchor="middle">${esc(n)}</text></svg>
+ <div class="g-row"><a class="g-btn">Tell me about your day</a><span><a>hello@${s}.photo</a><a>Instagram</a><a>Pinterest</a></span></div>
+ <div class="g-legal"><span>Booking 2027 weddings now</span><span>© 2026 ${esc(n)} Photography</span><span><a>Privacy</a><a>Cookies</a></span></div>
+</footer></div>`,
+ wire(root,vp,c){const foot=q(root,'.g-foot');
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.7),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight+c.H()*.25)).toFixed(3))}}}
+},
+{id:'ticket',title:'Ticket stub',brand:'Paloma',who:'a music venue',tags:['On scroll','Tap to tear'],
+ desc:'A ticket prints out of a slot as you reach the bottom, with the next show, the doors time and a barcode made from your name. Tap the stub and it tears off.',
+ hint:'Scroll to the bottom, then tap the stub on the right.',
+ pals:[{n:'Red',v:{'--bg':'#191514','--tk':'#f3ead8','--acc':'#e0462f','--ink':'#191514'}},{n:'Mint',v:{'--bg':'#13201c','--tk':'#eef4ea','--acc':'#2fa37a','--ink':'#13201c'}},{n:'Gold',v:{'--bg':'#1b1a24','--tk':'#f6eedc','--acc':'#d9a531','--ink':'#1b1a24'}}],
+ sw:p=>[p['--bg'],p['--tk'],p['--acc']],
+ build:(n,s)=>{const code=[...n].map(ch=>ch.charCodeAt(0));const bars=Array.from({length:34},(_,i)=>{const v=code[i%code.length]+i*7;return `<i style="width:${1+(v%4)}px;margin-right:${1+((v>>2)%3)}px"></i>`}).join('');
+ return `<div class="k">
+<section class="k-pre"><p class="k-kick">${esc(n)}, live music every night</p><h3>This week on stage</h3>
+ <ul class="k-gigs"><li><b>Marla Quinn</b><span>Thu 18</span><span>Folk</span></li><li><b>The Ferrymen</b><span>Fri 19</span><span>Indie</span></li><li><b>Okon</b><span>Sat 20</span><span>Afrobeat</span></li></ul><p class="k-scroll">Keep scrolling</p></section>
+<footer class="k-foot">
+ <div class="k-slot" aria-hidden="true"></div>
+ <div class="k-clip"><div class="k-ticket">
+  <div class="k-main"><small>Admit one</small><b>${esc(n)}</b><p>Next show: <strong>The Ferrymen</strong>, Friday 19 December</p><div class="k-meta"><span><small>Doors</small>8:00pm</span><span><small>Stage</small>9:30pm</span><span><small>Price</small>€18</span></div></div>
+  <button class="k-stub" type="button" aria-label="Tear off the stub"><small>No. 0419</small><div class="k-bars">${bars}</div><span>Tap to tear</span></button>
+ </div></div>
+ <div class="k-cols">${cols([['Shows',['This week','All listings','Private hire']],['Visit',['Getting here','Access','Bar and food']],['Follow',['Instagram','Spotify','Newsletter']]])}</div>
+ <div class="k-legal"><span>© 2026 ${esc(n)} Live</span><span>hola@${s}.live</span></div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.k-foot'),stub=q(root,'.k-stub');
+  if(mode==='live')stub.addEventListener('click',()=>root.classList.toggle('torn'));
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.55),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.9))).toFixed(3))},
+   auto(t){root.classList.toggle('torn',t>1400&&t<3600)}}}
+},
+{id:'tiles',title:'Tile wave',brand:'Azulejo',who:'a ceramics studio',tags:['On scroll','Hover'],
+ desc:'The footer is hidden under a wall of painted tiles. As people scroll, the tiles flip away in a wave to show the footer underneath. Point at the gap and a tile flips back for a look.',
+ hint:'Scroll to the bottom, then move over the footer.',
+ pals:[{n:'Cobalt',v:{'--bg':'#f4f1ea','--ink':'#14233f','--t1':'#1f4aa8','--t2':'#f7f4ec'}},{n:'Terracotta',v:{'--bg':'#f5ece2','--ink':'#3a1d12','--t1':'#b4532c','--t2':'#f6efe4'}},{n:'Sea',v:{'--bg':'#eef3f1','--ink':'#123330','--t1':'#1f7c74','--t2':'#f3f7f4'}}],
+ sw:p=>[p['--t1'],p['--t2'],p['--ink']],
+ build:(n,s)=>{const C=10,R=4;let tiles='';for(let r=0;r<R;r++)for(let k=0;k<C;k++){const d=((k/(C-1))*.65+((R-1-r)/(R-1))*.35).toFixed(3);tiles+=`<i style="--d:${d}" data-i="${r*C+k}"></i>`}
+ return `<div class="z">
+<section class="z-pre"><p class="z-k">${esc(n)}, hand-painted tiles</p><h3>Every tile painted<br>by hand.</h3><p class="z-p">Made to order in small batches: kitchens, bathrooms, house numbers and the odd swimming pool.</p><p class="z-scroll">Keep scrolling</p></section>
+<footer class="z-foot">
+ <div class="z-under">
+  <div class="z-top"><b class="z-name">${esc(n)}</b><a class="z-btn">Order a sample box</a></div>
+  <div class="z-cols">${cols([['Tiles',['Patterns','Plain colours','House numbers','Made to order']],['Studio',['Workshops','Visit us','Our story']],['Help',['Fitting guide','Delivery','Contact']]])}</div>
+  <div class="z-legal"><span>© 2026 ${esc(n)} Studio</span><span>ola@${s}.pt</span></div>
+ </div>
+ <div class="z-wall" aria-hidden="true">${tiles}</div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.z-foot'),wall=q(root,'.z-wall'),ts=[...root.querySelectorAll<HTMLElement>('.z-wall i')],timers=new Map<HTMLElement,number>();
+  if(mode==='live')foot.addEventListener('pointermove',e=>{const r=wall.getBoundingClientRect();if(!r.width)return;const k=Math.floor((e.clientX-r.left)/r.width*10),rr=Math.floor((e.clientY-r.top)/r.height*4);const t=ts[rr*10+k];if(!t)return;t.classList.add('back');window.clearTimeout(timers.get(t));timers.set(t,window.setTimeout(()=>t.classList.remove('back'),700))});
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.85)).toFixed(3))},
+   auto(t){ts.forEach((x,i)=>x.classList.toggle('back',t>800&&Math.abs(i-Math.floor(t/120)%40)<2))}}}
 }
 ];
