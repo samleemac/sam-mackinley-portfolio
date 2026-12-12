@@ -1,10 +1,10 @@
 "use client";
 
-import { gbpLabel, useUkVisitor } from "@/lib/money";
+import { gbpLabel, useCurrency } from "@/lib/money";
 
-/** For UK visitors, " (about £1,080)" after a euro price. Nothing for everyone else. */
+/** When the visitor has chosen pounds, " (about £1,000)" after a euro price. Nothing otherwise. */
 export function AboutGbp({ from }: { from: string }) {
-  const uk = useUkVisitor();
-  const gbp = uk ? gbpLabel(from) : null;
+  const { currency } = useCurrency();
+  const gbp = currency === "gbp" ? gbpLabel(from) : null;
   return gbp ? <span className="about-gbp"> (about {gbp})</span> : null;
 }

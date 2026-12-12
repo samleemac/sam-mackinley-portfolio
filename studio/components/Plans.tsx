@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { AboutGbp } from "@/components/AboutGbp";
+import { CurrencySwitch } from "@/components/Money";
+import { HalfPrice } from "@/components/ShoutOut";
 import { PillTag } from "@/components/PillTag";
 import { pricing } from "@/content";
 import { cx } from "@/lib/cx";
+import { useCurrency } from "@/lib/money";
 import styles from "./Plans.module.css";
 
 type Path = "partner" | "mix";
@@ -16,6 +18,7 @@ const tiers = pricing.partner.tiers;
 const BEYOND = tiers.length; // slider stop after the last tier = "25+"
 
 export function Plans() {
+  const { money } = useCurrency();
   const [path, setPath] = useState<Path>("partner");
   const [stop, setStop] = useState(1);
   const [pages, setPages] = useState<PagesId>("small");
@@ -92,6 +95,7 @@ export function Plans() {
             pieces you want. Prices are starting points; I confirm the number
             before anything is billed.
           </p>
+          <CurrencySwitch className={styles.currency} />
         </header>
 
         <div className={styles.paths} role="tablist" aria-label="How you’d like to pay">
@@ -173,7 +177,7 @@ export function Plans() {
                 step={1}
                 value={stop}
                 onChange={(event) => setStop(Number(event.target.value))}
-                aria-valuetext={tier ? `${tier.hours} hours, ${eur(tier.price)} a month` : "More than 25 hours, let’s talk"}
+                aria-valuetext={tier ? `${tier.hours} hours, ${money(tier.price)} a month` : "More than 25 hours, let’s talk"}
                 style={{ "--fill": `${(stop / BEYOND) * 100}%` } as React.CSSProperties}
               />
               <div className={styles.stops} aria-hidden="true">
@@ -191,13 +195,16 @@ export function Plans() {
                 {tier ? (
                   <>
                     <p className={styles.price}>
-                      {eur(tier.price)}
+                      {money(tier.price)}
                       <span>/month</span>
                     </p>
                     <p className={styles.priceNote}>
                       One flat fee for up to {tier.hours} hours a month
-                      <AboutGbp from={`${eur(tier.price)} a month`} />. Your site is
+                      . Your site is
                       built first, and hosting, SEO and upkeep are always included.
+                    </p>
+                    <p className={styles.shout}>
+                      First month <HalfPrice eur={tier.price} small /> <a href="#shout-out">How?</a>
                     </p>
                   </>
                 ) : (
@@ -244,10 +251,10 @@ export function Plans() {
                   const price = item.byPages
                     ? pages === "more"
                       ? "Quoted"
-                      : eur(item.byPages[pageIndex])
+                      : money(item.byPages[pageIndex])
                     : item.monthly
-                      ? `${eur(item.monthly)}/mo`
-                      : eur(item.price ?? 0);
+                      ? `${money(item.monthly)}/mo`
+                      : money(item.price ?? 0);
                   const needs = item.needs ? pricing.items.find((x) => x.id === item.needs)?.name : null;
                   return (
                     <li key={item.id}>
@@ -279,8 +286,8 @@ export function Plans() {
               <span className={styles.barTotal}>
                 <span>{mix.lines.length} picked</span>
                 <strong>
-                  {mix.quote ? "Quoted" : eur(mix.oneOff)}
-                  {mix.monthly ? ` + ${eur(mix.monthly)}/mo` : ""}
+                  {mix.quote ? "Quoted" : money(mix.oneOff)}
+                  {mix.monthly ? ` + ${money(mix.monthly)}/mo` : ""}
                 </strong>
               </span>
               <a href="#mix-receipt" className={styles.barBtn} tabIndex={-1}>
@@ -299,8 +306,8 @@ export function Plans() {
                         {line.oneOff === null
                           ? "Quoted"
                           : line.monthly
-                            ? `${eur(line.monthly)}/mo`
-                            : eur(line.oneOff)}
+                            ? `${money(line.monthly)}/mo`
+                            : money(line.oneOff)}
                       </span>
                     </li>
                   ))}
@@ -311,14 +318,19 @@ export function Plans() {
               <div className={styles.total}>
                 <span>One-off, from</span>
                 <strong>
-                  {mix.quote ? "Quoted" : eur(mix.oneOff)}
-                  {mix.quote ? null : <AboutGbp from={eur(mix.oneOff)} />}
+                  {mix.quote ? "Quoted" : money(mix.oneOff)}
+                  
                 </strong>
               </div>
+              {!mix.quote && mix.oneOff > 0 ? (
+                <p className={styles.shout}>
+                  <HalfPrice eur={mix.oneOff} small /> <a href="#shout-out">How?</a>
+                </p>
+              ) : null}
               {mix.monthly ? (
                 <div className={styles.total}>
                   <span>Monthly</span>
-                  <strong>{eur(mix.monthly)}/mo</strong>
+                  <strong>{money(mix.monthly)}/mo</strong>
                 </div>
               ) : null}
 

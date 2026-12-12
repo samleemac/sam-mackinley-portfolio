@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- small screenshots served as they are, like About's portrait */
 import Link from "next/link";
 import { about, calm, faqs, hero, process, quote, reviews, testimonial, work } from "@/content";
-import { AboutGbp } from "@/components/AboutGbp";
+import { MoneyLabel } from "@/components/Money";
+import { HalfPrice, ShoutOut } from "@/components/ShoutOut";
 import { cx } from "@/lib/cx";
 import { Arrow, asset } from "./bits";
 import { ParallaxPhoto, Rail, Reviews } from "./CalmInteractive";
@@ -138,8 +139,11 @@ export function CalmHome() {
                 <h3 className={styles.h3}>{way.name}</h3>
                 <p className={styles.wayBody}>{way.body}</p>
                 <p className={styles.price}>
-                  {way.price}
-                  <AboutGbp from={way.amount} />
+                  <MoneyLabel text={way.price} />
+                </p>
+                <p className={styles.wayShout}>
+                  {way.plan === "partner" ? "First month " : ""}
+                  <HalfPrice eur={Number(way.amount.replace(/[^\d]/g, ""))} small />
                 </p>
                 <Link href={`/contact?plan=${way.plan}`} className={styles.btnGhost}>
                   {way.cta} <Arrow className={styles.arrow} />
@@ -149,6 +153,8 @@ export function CalmHome() {
           </div>
           <p className={cx(styles.terms, styles.rule)}>{calm.terms}</p>
         </section>
+
+        <ShoutOut tone="calm" />
 
         {/* How it runs */}
         <section id="process" aria-labelledby="calm-process" className={cx(styles.section, styles.rule)}>

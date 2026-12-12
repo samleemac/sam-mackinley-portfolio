@@ -1,0 +1,336 @@
+.wrap {
+  padding: 6rem max(1.6rem, 4vw);
+}
+
+.card {
+  position: relative;
+  max-width: 120rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.2rem 4.8rem;
+  padding: clamp(2.4rem, 4vw, 5.6rem);
+  border-radius: 3.2rem;
+  background: var(--color-primary, #111);
+  color: #fff;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  right: -12rem;
+  top: -12rem;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(193 166 255 / 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.sticker {
+  position: absolute;
+  right: clamp(2rem, 4vw, 4.8rem);
+  top: clamp(2rem, 4vw, 4.8rem);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: var(--color-violet-400, #b598ff);
+  color: #111;
+  line-height: 1;
+  transform: rotate(12deg);
+  animation: wobble 4s ease-in-out infinite;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+}
+
+.sticker b {
+  font-family: var(--font-display), sans-serif;
+  font-size: 3.4rem;
+  letter-spacing: -0.04em;
+}
+
+.sticker span {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(-6deg) scale(1.05);
+  }
+}
+
+.head {
+  position: relative;
+}
+
+.kick {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-violet-400, #b598ff);
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0 0 1.6rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.6rem, 5vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  max-width: 48rem;
+  margin: 0 0 2.4rem;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.8rem 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.priceName {
+  font-size: 1.4rem;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.partner {
+  margin: 0 0 2.4rem;
+  font-size: 1.4rem;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.acts > span {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.acts > span button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+}
+
+.claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.6rem 2.4rem;
+  border-radius: 99rem;
+  background: #fff;
+  color: #111 !important; /* page-wide link colours (Calm) must not win here */
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.claim:hover {
+  transform: translateY(-0.2rem) rotate(-1deg);
+}
+
+.steps {
+  position: relative;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.2rem 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1.8rem;
+  background: rgb(255 255 255 / 0.07);
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.steps i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.steps b {
+  font-size: 1.6rem;
+}
+
+.steps span {
+  color: rgb(255 255 255 / 0.65);
+}
+
+.rules {
+  grid-column: 1 / -1;
+  padding-top: 2.4rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.rulesHead {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.rules ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.rules b {
+  color: #fff;
+}
+
+/* The price, crossed out, then halved. */
+.half {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+}
+
+.half s {
+  opacity: 0.55;
+  text-decoration-thickness: 0.12em;
+  text-decoration-color: var(--color-violet-400, #b598ff);
+}
+
+.half b {
+  font-family: var(--font-display), sans-serif;
+  font-size: 2.8rem;
+  letter-spacing: -0.03em;
+}
+
+.tag {
+  padding: 0.3rem 0.9rem;
+  border-radius: 99rem;
+  background: var(--color-violet-400, #b598ff);
+  color: #111;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transform: rotate(-3deg);
+}
+
+.halfSmall b {
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.halfSmall .tag {
+  font-size: 1.1rem;
+  padding: 0.2rem 0.7rem;
+}
+
+/* The calm view: the same offer, quieter. */
+.calm .card {
+  background: #1c0a14;
+  border-radius: 0.4rem;
+}
+
+.calm .title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.calm .sticker {
+  background: #dde2df;
+  animation: none;
+}
+
+.calm .tag {
+  background: #dde2df;
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .rules ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sticker {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .sticker b {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .rules ul {
+    grid-template-columns: 1fr;
+  }
+
+  /* Name above its price, so neither gets squeezed. */
+  .prices {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .priceName {
+    order: -1;
+    margin-top: 0.8rem;
+  }
+
+  .prices .priceName:nth-child(4) {
+    order: 1;
+  }
+
+  .prices > :nth-child(3) {
+    order: 2;
+  }
+
+  .title {
+    max-width: 9ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    animation: none;
+  }
+}
