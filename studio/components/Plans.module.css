@@ -784,3 +784,29 @@
 .currency {
   margin-top: 1.6rem;
 }
+
+/* "Something else?" under pick and mix */
+.other {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.6rem 0;
+  font-size: 1.3rem;
+  opacity: 0.85;
+}
+
+.other input {
+  width: 100%;
+  min-width: 0;
+  padding: 1.1rem 1.4rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 1.2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.4rem;
+}
+
+.other input:focus {
+  outline: none;
+  border-style: solid;
+}

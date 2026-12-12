@@ -419,6 +419,8 @@ export type Build = {
   pages: string[];
   rating: { on: boolean; score: string; count: string; source: string };
   shout: boolean;
+  /** "Something else?" notes, per step: their own font, feature, idea. */
+  other: Record<string, string>;
 };
 
 export const BLANK: Build = {
@@ -439,6 +441,7 @@ export const BLANK: Build = {
   pages: ["services", "about", "contact"],
   rating: { on: false, score: "4.9", count: "120", source: "Google" },
   shout: false,
+  other: {},
 };
 
 export const SIGNATURES: { id: string; name: string; for: string; note: string; build: Partial<Build> }[] = [

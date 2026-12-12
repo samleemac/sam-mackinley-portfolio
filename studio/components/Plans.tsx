@@ -66,6 +66,7 @@ export function Plans() {
     return { lines, quote, oneOff, monthly };
   }, [picked, pages, pageIndex, pagesLabel]);
 
+  const [mixOther, setMixOther] = useState("");
   const partnerNote = tier
     ? `Partner: up to ${tier.hours} hours a month (${eur(tier.price)}/month).`
     : "Partner: more than 25 hours a month — let’s talk.";
@@ -77,7 +78,8 @@ export function Plans() {
       }${mix.monthly ? ` + ${eur(mix.monthly)}/month` : ""}.`
     : "";
   const mixPlan = "site";
-  const mixHref = `/contact?plan=${mixPlan}${mixNote ? `&note=${encodeURIComponent(mixNote)}` : ""}`;
+  const mixNoteFull = [mixNote, mixOther.trim() ? `Something else: ${mixOther.trim()}` : ""].filter(Boolean).join(" ").slice(0, 600);
+  const mixHref = `/contact?plan=${mixPlan}${mixNoteFull ? `&note=${encodeURIComponent(mixNoteFull)}` : ""}`;
   const nudge = picked.has("hosting");
 
   return (
@@ -204,7 +206,7 @@ export function Plans() {
                       built first, and hosting, SEO and upkeep are always included.
                     </p>
                     <p className={styles.shout}>
-                      First month <HalfPrice eur={tier.price} small /> <a href="#launch-partners">How?</a>
+                      First 12 months <HalfPrice eur={tier.price} suffix="/mo" small /> <a href="#launch-partners">How?</a>
                     </p>
                   </>
                 ) : (
@@ -334,13 +336,20 @@ export function Plans() {
                 </div>
               ) : null}
 
+              <label className={styles.other}>
+                <span>
+                  <b>Something else?</b> Not on the list? Tell me what you need.
+                </span>
+                <input value={mixOther} maxLength={200} placeholder="A booking system, a shop, a quiz…" onChange={(e) => setMixOther(e.target.value)} />
+              </label>
+
               <Link
                 href={mixHref}
                 className={cx(styles.go, styles.goDark)}
-                aria-disabled={!mix.lines.length}
-                tabIndex={mix.lines.length ? undefined : -1}
+                aria-disabled={!mix.lines.length && !mixOther.trim()}
+                tabIndex={mix.lines.length || mixOther.trim() ? undefined : -1}
                 onClick={(event) => {
-                  if (!mix.lines.length) event.preventDefault();
+                  if (!mix.lines.length && !mixOther.trim()) event.preventDefault();
                 }}
               >
                 Send me this mix <span aria-hidden="true">→</span>

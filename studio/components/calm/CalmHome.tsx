@@ -142,7 +142,7 @@ export function CalmHome() {
                   <MoneyLabel text={way.price} />
                 </p>
                 <p className={styles.wayShout}>
-                  {way.plan === "partner" ? "First month " : ""}
+                  {way.plan === "partner" ? "First 12 months " : ""}
                   <HalfPrice eur={Number(way.amount.replace(/[^\d]/g, ""))} small />
                 </p>
                 <Link href={`/contact?plan=${way.plan}`} className={styles.btnGhost}>

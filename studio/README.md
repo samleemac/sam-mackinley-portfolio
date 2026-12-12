@@ -32,13 +32,15 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
 ## Prices, currency and the shout-out offer
 
 - Prices are stored in euros. `lib/money.ts` turns them into pounds at a fixed guide rate (`GBP_PER_EUR`, 0.834), rounded to the nearest £10 (nearest £1 under £50). The visitor's choice is kept in `localStorage` (`sm-currency`); on UK time the site starts in pounds. Use `<Money eur>`, `<MoneyLabel text>` and `<CurrencySwitch>` from `components/Money.tsx` for any new price. The `/contact` brief stays in euros and adds "(about £…)" when pounds are chosen.
-- **Launch partners** (`offer` in `content.ts`, `components/LaunchPartners.tsx`): a two-way launch. The client shares one honest, clearly labelled post about how their site came together, Sam features their business on his site and socials, and the second half of the build is free; on the Partner plan, the first month is half price. It sits under the plans in both views, prices show the struck-through full price next to the half (`HalfPrice`), and `/build` has a toggle in the order. The rules follow UK ASA/CMA guidance on incentivised posts: label it as an ad, say what you really think, and never for Google or Trustpilot reviews.
+- **Launch partners** (`offer` in `content.ts`, `components/LaunchPartners.tsx`): a two-way launch. The client shares one honest, clearly labelled post about how their site came together, Sam features their business on his site and socials, and the client pays half: half off a one-off build, or 50% off the Partner fee for the first 12 months. Two posts per project: one at launch, one six months later. It sits under the plans in both views, prices show the struck-through full price next to the half (`HalfPrice`), and `/build` has a toggle in the order. The rules follow UK ASA/CMA guidance on incentivised posts: label it as an ad, say what you really think, and never for Google or Trustpilot reviews.
 
 ## Build your site (`/build`) extras
 
 - Pages step: visitors pick their inner pages (Services, About, Team, Gallery, Reviews, FAQ, Shop, News; Contact is always on). More than five links fold into a "More" menu.
 - Hero: three more heroes from the galleries (Photo burst, Photo column, Service list), and an optional star rating and reviews badge by the buttons that opens the reviews.
 - Footers: Watch it mounts the real footer from `/footers` (`createStage`/`mountInto`) with the visitor's name.
+- Every option step ends with **Something else?**, a free-text box for their own font, feature, page or idea (`OTHER` in `Builder.tsx`). Notes show on the receipt and go in the brief note (trimmed to fit 600 characters; Copy my build has them all). Pick and mix has the same box.
+- Partner is one monthly fee with nothing on top: the order shows the CMS and admin login as Included.
 - Undo and redo (buttons, or Ctrl/⌘+Z and Shift+Ctrl/⌘+Z), and Save plus Compare: up to four saved versions side by side, each a working preview.
 
 ## Two views: Calm and Playful
