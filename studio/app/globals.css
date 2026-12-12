@@ -1,23 +1,27 @@
 :root {
-  --color-primary: #19171c;
-  --color-secondary: #6e6e73;
-  --color-tertiary: #7a40ed;
-  --color-neutral: #f2f1f3;
-  --color-surface: #ffffff;
+  /* Playful palette: Mushroom, Ink & Plum (December 2026). */
+  --color-page: #ece6df;
+  --color-primary: #262323;
+  --color-secondary: #6c6461;
+  --color-tertiary: #7a5860;
+  --color-neutral: #e2dbd2;
+  --color-surface: #f8f5f1;
   --color-error: #fd3456;
-  --color-ink-800: #2d2933;
-  --color-grey-100: #e5e4e7;
-  --color-grey-300: #d7d7db;
-  --color-grey-500: #97979b;
-  --color-violet-050: #f2ecfd;
-  --color-violet-300: #ae8bf4;
-  --color-violet-400: #b593ff;
-  --color-violet-900: #17082c;
-  --color-blue-050: #e6f4ff;
-  --color-blue-300: #50b8ff;
-  --color-blue-500: #29a9ff;
-  --color-cyan-500: #01b2fd;
-  --color-lime-400: #f5ff63;
+  --color-ink-800: #3a3434;
+  --color-grey-100: #ddd5cc;
+  --color-grey-300: #cfc6bc;
+  --color-grey-500: #978d86;
+  /* The "violet" names stay so nothing breaks; they now hold dusky plum and rose. */
+  --color-violet-050: #efe4e5;
+  --color-violet-300: #c9aab0;
+  --color-violet-400: #c9aab0;
+  --color-violet-900: #2b2627;
+  --color-blue-050: #e4e9ea;
+  --color-blue-300: #a9b9bc;
+  --color-blue-500: #7f969c;
+  --color-cyan-500: #7f969c;
+  /* Highlight: moss (was lime). */
+  --color-lime-400: #b9ba94;
   --ease-overshoot-linear: linear(
     0,
     0.255,
@@ -141,7 +145,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
-  background-color: #fff;
+  background-color: var(--color-page);
   height: 100%;
   font-size: 10px;
   scroll-behavior: smooth;
@@ -152,8 +156,8 @@ html {
 body {
   margin: 0;
   color: var(--color-primary);
-  background-color: #fff;
-  background: #fff;
+  background-color: var(--color-page);
+  background: var(--color-page);
   font-family: var(--font-body), Inter, sans-serif;
   font-size: 1.8rem;
   font-weight: 400;
@@ -550,4 +554,10 @@ html[data-vt="rise"]::view-transition-group(view-dock) {
     transform: translateY(0);
     clip-path: inset(0 round 0);
   }
+}
+
+/* The Calm view keeps its own paper. */
+html[data-view="calm"],
+html[data-view="calm"] body {
+  background: #fff;
 }
