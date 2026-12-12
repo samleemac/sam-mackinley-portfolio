@@ -3,7 +3,7 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
-import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
+import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -108,6 +108,26 @@ const DEMOS: Demo[] = [
     Component: YouAreHereDemo,
     tryHint: { kind: "scroll", mouse: "Scroll, then click a section", touch: "Swipe, then tap a section" },
   },
+  {
+    id: "next-slot",
+    group: "found",
+    title: "Next-slot nav",
+    tags: ["Bookings", "Two taps"],
+    desc: "The Book button tells people when: “next free: Tue 10:30”. Tap it and a three-day strip of free times drops down, soonest marked, so booking takes two taps from any page.",
+    who: "a made-up physio clinic",
+    Component: NextSlotDemo,
+    tryHint: { kind: "click", mouse: "Click Book, pick a time, then Request it", touch: "Tap Book, pick a time, then Request it" },
+  },
+  {
+    id: "announcement",
+    group: "found",
+    title: "Announcement bar",
+    tags: ["News", "Closable"],
+    desc: "A slim bar above the nav that takes turns between short messages, each with one action. It pauses while you read, has arrows to flick through, and folds away for good when closed.",
+    who: "a made-up deli",
+    Component: AnnouncementDemo,
+    tryHint: { kind: "pointer", mouse: "Hover the green bar, use the arrows, then close it", touch: "Tap the arrows, then close the bar" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -141,7 +161,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Nine working nav bars, six of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Eleven working nav bars, eight of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

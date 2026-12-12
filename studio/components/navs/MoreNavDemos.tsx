@@ -520,3 +520,278 @@ export function YouAreHereDemo({ playKey, full }: DemoProps) {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* N10. Next-slot nav. Research: booking tools that show the soonest   */
+/* free time right away fill more appointments, because people don't  */
+/* have to dig through a calendar. Here the Book button itself says   */
+/* when, and opens a three-day strip you can book from in two taps.    */
+/* ------------------------------------------------------------------ */
+
+type Day = { key: string; label: string; slots: string[] };
+
+/** The next three working days, with made-up free times. */
+function nextDays(now: Date): Day[] {
+  const out: Day[] = [];
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const pattern = [
+    ["09:15", "11:30", "16:00"],
+    ["10:30", "13:45", "17:30", "18:15"],
+    ["08:45", "12:00", "15:30"],
+  ];
+  const d = new Date(now);
+  let k = 0;
+  while (out.length < 3 && k < 10) {
+    d.setDate(d.getDate() + (k === 0 ? 0 : 1));
+    k++;
+    if (d.getDay() === 0) continue;
+    let slots = pattern[out.length % pattern.length];
+    // Today: only times still to come.
+    if (k === 1) slots = slots.filter((t) => Number(t.slice(0, 2)) > now.getHours() + 1);
+    if (!slots.length) continue;
+    const label = k === 1 ? "Today" : k === 2 ? "Tomorrow" : `${names[d.getDay()]} ${d.getDate()}`;
+    out.push({ key: `${d.getMonth()}-${d.getDate()}`, label, slots });
+  }
+  return out;
+}
+
+export function NextSlotDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const bookRef = useRef<HTMLButtonElement>(null);
+  const slotRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const confirmRef = useRef<HTMLButtonElement>(null);
+  const [days, setDays] = useState<Day[]>([]);
+  const [open, setOpen] = useState(false);
+  const [pick, setPick] = useState<{ day: string; time: string } | null>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDays(nextDays(new Date())), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setOpen(false);
+      setPick(null);
+      setDone(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(700);
+    await g.move(bookRef.current, 900);
+    await g.click();
+    await g.wait(1000);
+    const target = days[1] ? `${days[1].key}|${days[1].slots[1] ?? days[1].slots[0]}` : null;
+    await g.move(target ? slotRefs.current[target] ?? null : null, 800);
+    await g.click();
+    await g.wait(700);
+    await g.move(confirmRef.current, 700);
+    await g.click();
+    await g.wait(2200);
+  });
+
+  const first = days[0];
+  const soonest = first ? `${first.label} ${first.slots[0]}` : "…";
+
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.ns)}>
+      <header className={s.nsBar}>
+        <b className={s.nsLogo}>Kinetic</b>
+        <nav className={s.nsLinks}>
+          <span>Treatments</span>
+          <span>Team</span>
+          <span>Prices</span>
+        </nav>
+        <button
+          ref={bookRef}
+          type="button"
+          className={cx(s.nsBook, done && s.nsDone)}
+          aria-expanded={open}
+          onClick={() => {
+            if (done) return;
+            setOpen((o) => !o);
+          }}
+        >
+          {done && pick ? (
+            <>
+              <span aria-hidden="true">✓</span> {pick.day} {pick.time} requested
+            </>
+          ) : (
+            <>
+              Book <em>next free: {soonest}</em>
+            </>
+          )}
+        </button>
+
+        <div className={cx(s.nsDrop, open && s.nsDropOn)}>
+          <div className={s.nsDays}>
+            {days.map((d, di) => (
+              <div key={d.key} className={s.nsDay}>
+                <small>{d.label}</small>
+                {d.slots.map((time, ti) => {
+                  const id = `${d.key}|${time}`;
+                  const on = pick?.day === d.label && pick.time === time;
+                  return (
+                    <button
+                      key={time}
+                      ref={(el) => {
+                        slotRefs.current[id] = el;
+                      }}
+                      type="button"
+                      className={cx(s.nsSlot, on && s.on, di === 0 && ti === 0 && s.nsSoon)}
+                      aria-pressed={on}
+                      onClick={() => setPick({ day: d.label, time })}
+                    >
+                      {time}
+                      {di === 0 && ti === 0 && <i>Soonest</i>}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <div className={s.nsFoot}>
+            <span>{pick ? `${pick.day} at ${pick.time}, 45 min with Ana` : "Pick a time. You can add details after."}</span>
+            <button
+              ref={confirmRef}
+              type="button"
+              disabled={!pick}
+              onClick={() => {
+                setDone(true);
+                setOpen(false);
+              }}
+            >
+              Request it
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={cx(s.nsPage, open && s.pmDim)}>
+        <p>Sports physio and massage</p>
+        <h3>{done ? "Booked from the nav bar." : "Back to moving well."}</h3>
+        <div className={s.pmGhostRows}>
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* N11. Announcement bar. Research: a slim bar above the nav is the    */
+/* calm way to share news, as long as it stays short, has one clear    */
+/* action and can be closed. This one takes turns between messages,   */
+/* pauses while you read, and folds away for good when you close it.   */
+/* ------------------------------------------------------------------ */
+
+const NEWS = [
+  { text: "Free local delivery on orders over €40 this week", act: "Order now" },
+  { text: "New: Sunday brunch boxes. Order by Friday noon", act: "See the box" },
+  { text: "We're closed 25–26 December. Merry Christmas!", act: "Holiday hours" },
+];
+
+export function AnnouncementDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [closed, setClosed] = useState(false);
+
+  useEffect(() => {
+    if (paused || closed) return;
+    const id = window.setInterval(() => setI((x) => (x + 1) % NEWS.length), 3200);
+    return () => window.clearInterval(id);
+  }, [paused, closed]);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setI(0);
+      setPaused(false);
+      setClosed(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(3800);
+    await g.move(barRef.current, 900);
+    setPaused(true);
+    await g.wait(1200);
+    await g.move(nextRef.current, 600);
+    await g.click();
+    await g.wait(1300);
+    await g.move(closeRef.current, 700);
+    await g.click();
+    setPaused(false);
+    await g.wait(1800);
+  });
+
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.an)}>
+      <div className={cx(s.anWrap, closed && s.anGone)}>
+        <div
+          ref={barRef}
+          className={s.anBar}
+          role="region"
+          aria-label="Announcements"
+          onPointerEnter={() => setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <button type="button" className={s.anArrow} aria-label="Previous message" onClick={() => setI((x) => (x + NEWS.length - 1) % NEWS.length)}>
+            ‹
+          </button>
+          <div className={s.anTrack} aria-live="polite">
+            {NEWS.map((n, k) => (
+              <p key={n.text} className={cx(s.anMsg, k === i && s.on, k === (i + NEWS.length - 1) % NEWS.length && s.anOut)} aria-hidden={k !== i}>
+                {n.text} <u>{n.act} →</u>
+              </p>
+            ))}
+          </div>
+          <button ref={nextRef} type="button" className={s.anArrow} aria-label="Next message" onClick={() => setI((x) => (x + 1) % NEWS.length)}>
+            ›
+          </button>
+          <span className={s.anDots} aria-hidden="true">
+            {NEWS.map((n, k) => (
+              <i key={n.act} className={cx(k === i && s.on, k === i && !paused && s.anRun)} />
+            ))}
+          </span>
+          <button ref={closeRef} type="button" className={s.anClose} aria-label="Close announcements" onClick={() => setClosed(true)}>
+            ×
+          </button>
+        </div>
+      </div>
+      <header className={s.anNav}>
+        <b>Pantry &amp; Co.</b>
+        <span>Shop</span>
+        <span>Boxes</span>
+        <span>Visit</span>
+        <em>Basket (2)</em>
+      </header>
+      <div className={s.anPage}>
+        <p>A neighbourhood deli</p>
+        <h3>{closed ? "Closed. It stays out of your way." : paused ? "Paused while you read." : "News takes turns up top."}</h3>
+        <div className={s.pmGhostRows}>
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
