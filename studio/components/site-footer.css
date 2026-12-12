@@ -39,7 +39,7 @@
     z-index: 1;
     background: var(--color-surface);
     border-radius: 0 0 clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px);
-    box-shadow: 0 40px 60px -40px rgb(23 8 44 / 0.5);
+    box-shadow: 0 40px 60px -40px rgb(38 35 35 / 0.5);
   }
 
   .site-foot {
@@ -66,7 +66,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 62% 56% at 50% 50%, rgb(23 8 44 / 0.62), rgb(23 8 44 / 0.9) 78%);
+  background: radial-gradient(ellipse 62% 56% at 50% 50%, rgb(38 35 35 / 0.62), rgb(38 35 35 / 0.9) 78%);
 }
 
 .sr-wall {
@@ -114,14 +114,14 @@
   align-items: center;
   height: 22px;
   padding: 0 10px;
-  background: #f2f1f3;
+  background: var(--color-neutral);
 }
 
 .sr-card i b {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #d7d7db;
+  background: var(--color-grey-300);
 }
 
 .sr-card img {
@@ -223,7 +223,7 @@
   border-radius: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) 0 0;
   margin-top: -14vh;
   padding: clamp(32px, 4.5vw, 64px) max(18px, 3vw) 18px;
-  box-shadow: 0 -30px 60px -30px rgb(23 8 44 / 0.5);
+  box-shadow: 0 -30px 60px -30px rgb(38 35 35 / 0.5);
 }
 
 .sf-in {
@@ -267,7 +267,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #bdb9c4;
+  background: var(--color-grey-500);
   flex: none;
 }
 

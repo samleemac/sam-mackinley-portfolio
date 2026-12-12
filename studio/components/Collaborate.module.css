@@ -291,7 +291,7 @@
 
   .columnSam {
     transform: translateY(-1.2rem);
-    box-shadow: 0 3rem 6rem -2.4rem #17082c80;
+    box-shadow: 0 3rem 6rem -2.4rem var(--color-violet-900)80;
   }
 }
 

@@ -360,16 +360,16 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 0 0 #f5ff63b3;
+  box-shadow: 0 0 0 0 var(--color-lime-400)b3;
   animation: pulse 2s var(--ease-standard) infinite;
 }
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 1.6rem #f5ff6300;
+    box-shadow: 0 0 0 1.6rem var(--color-lime-400)00;
   }
   100% {
-    box-shadow: 0 0 0 0 #f5ff6300;
+    box-shadow: 0 0 0 0 var(--color-lime-400)00;
   }
 }
 

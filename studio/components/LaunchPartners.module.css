@@ -24,7 +24,7 @@
   width: 40rem;
   height: 40rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(193 166 255 / 0.35), transparent 70%);
+  background: radial-gradient(circle, rgb(201 170 176 / 0.28), transparent 70%);
   pointer-events: none;
 }
 
@@ -38,7 +38,7 @@
   width: 11rem;
   height: 11rem;
   border-radius: 50%;
-  background: var(--color-violet-400, #b598ff);
+  background: var(--color-lime-400, #b9ba94);
   color: #111;
   line-height: 1;
   transform: rotate(12deg);
@@ -122,7 +122,7 @@
   font-size: 1.2rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-tertiary, #b79cff);
+  color: var(--color-lime-400, #b9ba94);
 }
 
 .swapIcon {
