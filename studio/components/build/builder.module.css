@@ -1984,3 +1984,97 @@
     display: none;
   }
 }
+
+/* ---------- "Something else?" on every step ---------- */
+
+.other {
+  margin-top: 1.4rem;
+  border-radius: 1.8rem;
+  border: 1.5px dashed var(--color-grey-300);
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.other.on {
+  border-style: solid;
+  border-color: var(--pick);
+  background: var(--color-surface);
+}
+
+.otherBtn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 1.4rem;
+  text-align: left;
+}
+
+.otherBtn b {
+  color: var(--ink);
+}
+
+.otherBtn > span:first-child {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--pick-soft);
+  color: var(--pick);
+  font-size: 1.8rem;
+  font-weight: 700;
+  transition: transform 0.4s var(--spring);
+}
+
+.otherBtn:hover > span:first-child {
+  transform: rotate(90deg);
+}
+
+.otherField {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.4rem 1.6rem;
+  font-size: 1.4rem;
+  color: var(--soft);
+}
+
+.otherField b {
+  color: var(--ink);
+}
+
+.otherField textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: 1.2rem 1.4rem;
+  border: 0;
+  border-radius: 1.2rem;
+  background: var(--color-neutral);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.otherField textarea:focus {
+  outline: 2px solid var(--pick);
+}
+
+.otherField small {
+  font-size: 1.2rem;
+}
+
+.fineLine {
+  margin: 0.8rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--soft);
+}

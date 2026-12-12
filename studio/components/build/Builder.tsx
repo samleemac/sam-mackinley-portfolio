@@ -237,6 +237,53 @@ function Drop({
   );
 }
 
+/** Every choice is a starting point: what each step's "Something else?" box asks for. */
+const OTHER: Partial<Record<StepId, { label: string; hint: string }>> = {
+  trade: { label: "What you do", hint: "Not listed? Tell me what your business does." },
+  colour: { label: "Colours", hint: "Your brand colours, a hex code, or a site whose colours you love." },
+  type: { label: "Fonts", hint: "A font you already use or love, like the one on your logo." },
+  nav: { label: "Nav bar", hint: "A menu you've seen somewhere else, or how you'd like it to work." },
+  pages: { label: "Pages", hint: "Any other page: Events, Courses, Careers, a members' area..." },
+  hero: { label: "Hero", hint: "Describe the first screen you picture, or link one you like." },
+  features: { label: "Features", hint: "Anything else it should do: bookings, quizzes, a map, a calculator..." },
+  motion: { label: "Motion", hint: "An effect you've seen on another site." },
+  footer: { label: "Footer", hint: "What you'd like at the bottom: a newsletter, opening hours, a big sign-off..." },
+  extras: { label: "Extras", hint: "Any other tool or service: shop, payments, a booking system you already use..." },
+};
+
+/** "Not seeing it? Add your own": a note that goes to Sam with the build. */
+function Other({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(Boolean(value));
+  return (
+    <div className={cx(s.other, (open || value) && s.on)}>
+      {!open && !value ? (
+        <button type="button" className={s.otherBtn} onClick={() => setOpen(true)}>
+          <span aria-hidden="true">+</span>
+          <span>
+            <b>Something else?</b> These are starting points, not limits. Add your own.
+          </span>
+        </button>
+      ) : (
+        <label className={s.otherField}>
+          <span>
+            <b>Something else? </b>
+            {hint}
+          </span>
+          <textarea
+            value={value}
+            rows={2}
+            maxLength={240}
+            autoFocus={!value}
+            placeholder={`Your own ${label.toLowerCase()}, in your words`}
+            onChange={(e) => onChange(e.target.value)}
+          />
+          <small>{value ? "Saved with your build. Sam reads it when you send it." : "Sam reads this with your build."}</small>
+        </label>
+      )}
+    </div>
+  );
+}
+
 /** Saved versions side by side, each a working copy of the site. */
 function Compare({
   current,
@@ -423,7 +470,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
         const raw = localStorage.getItem(STORE);
         if (raw) {
           const saved = JSON.parse(raw) as { b?: Partial<Build>; step?: number; seen?: number; versions?: { id: number; name: string; b: Build }[] };
-          if (saved.b) setB({ ...BLANK, ...saved.b, custom: { ...BLANK.custom, ...(saved.b.custom ?? {}) }, rating: { ...BLANK.rating, ...(saved.b.rating ?? {}) } }, false);
+          if (saved.b) setB({ ...BLANK, ...saved.b, custom: { ...BLANK.custom, ...(saved.b.custom ?? {}) }, rating: { ...BLANK.rating, ...(saved.b.rating ?? {}) }, other: { ...(saved.b.other ?? {}) } }, false);
           if (Array.isArray(saved.versions)) setVersions(saved.versions.slice(0, 4).map((v) => ({ ...v, b: { ...BLANK, ...v.b } })));
           if (typeof saved.step === "number") setStep(Math.min(STEPS.length - 1, saved.step));
           if (typeof saved.seen === "number") setSeen(saved.seen);
@@ -539,7 +586,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
   const lab = (list: Part[], id: string) => list.find((x) => x.id === id)?.name ?? id;
   const palName = b.custom.on ? `Custom ${b.custom.accent}` : `${PALETTES.find((x) => x.id === b.palette)?.name}${b.dark ? " (dark)" : ""}`;
 
-  const summary = [
+  const fullSummary = [
     `Built on /build: a ${trade.label.toLowerCase()} site for "${name}".`,
     b.shout ? offer.claimNote : "",
     `Colours: ${palName}. Type: ${type.name}.`,
@@ -548,10 +595,14 @@ export function Builder({ fontClass }: { fontClass?: string }) {
     `Pages change with: ${lab(MOTIONS, b.motion)}. Footer: ${lab(FOOTERS, b.footer)}.`,
     b.extras.length ? `Extras: ${b.extras.map((e) => lab(EXTRAS, e)).join(", ")}.` : "",
     media.video || media.photos.length ? "I have my own video/photos to send." : "",
+    ...Object.entries(OTHER)
+      .filter(([id]) => b.other[id]?.trim())
+      .map(([id, o]) => `${o!.label}, my own idea: ${b.other[id].trim()}`),
   ]
     .filter(Boolean)
-    .join(" ")
-    .slice(0, 600);
+    .join(" ");
+  // The brief's note holds 600 characters; Copy my build has everything.
+  const summary = fullSummary.length > 600 ? `${fullSummary.slice(0, 560).trimEnd()}… (more to follow)` : fullSummary;
 
   const sendHref = `/contact?${new URLSearchParams({
     ...(b.plan !== "unsure" ? { plan: b.plan } : {}),
@@ -985,6 +1036,9 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   ["Pages", pageNames.join(", ")],
                   ["Footer", lab(FOOTERS, b.footer)],
                   ["Extras", b.extras.length ? b.extras.map((e) => lab(EXTRAS, e)).join(", ") : "None"],
+                  ...Object.entries(OTHER)
+                    .filter(([id]) => b.other[id]?.trim())
+                    .map(([id, o]) => [`Your ${o!.label.toLowerCase()}`, b.other[id].trim()]),
                 ].map(([k, v], i) => (
                   <li key={k} style={{ ["--i" as string]: i }}>
                     <span>{k}</span>
@@ -1000,13 +1054,13 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 {needsCms && cms && (
                   <p>
                     <span>{cms.name} (for prices and posts)</span>
-                    <b>+{money(cms.price ?? 0)}</b>
+                    <b>{b.plan === "partner" ? "Included" : `+${money(cms.price ?? 0)}`}</b>
                   </p>
                 )}
                 {needsAdmin && admin && (
                   <p>
                     <span>{admin.name}</span>
-                    <b>+{money(admin.price ?? 0)}</b>
+                    <b>{b.plan === "partner" ? "Included" : `+${money(admin.price ?? 0)}`}</b>
                   </p>
                 )}
                 {(b.plan === "launch" || b.plan === "site") && hosting && (
@@ -1018,7 +1072,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 {b.shout && (base > 0 || b.plan === "partner") && (
                   <p className={s.shoutLine}>
                     <span>{offer.name}</span>
-                    <b>{b.plan === "partner" ? "First month half price" : "Half price"}</b>
+                    <b>{b.plan === "partner" ? "50% off for 12 months" : "Half price"}</b>
                   </p>
                 )}
                 {base > 0 && (
@@ -1030,15 +1084,12 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 {b.plan === "partner" && (
                   <p className={s.total}>
                     <span>From</span>
-                    <b>
-                      {money(250)}/month{addOns ? ` + ${money(addOns)}` : ""}
-                    </b>
+                    {b.shout ? <HalfPrice eur={250} suffix="/month" /> : <b>{money(250)}/month</b>}
                   </p>
                 )}
-                {b.plan === "partner" && b.shout && (
-                  <p className={s.shoutLine}>
-                    <span>First month</span>
-                    <HalfPrice eur={250} small />
+                {b.plan === "partner" && (
+                  <p className={s.fineLine}>
+                    {b.shout ? "Half price for your first 12 months, then " + money(250) + "/month. " : ""}Your build, hosting, CMS and admin login are all in the monthly fee: nothing on top.
                   </p>
                 )}
               </div>
@@ -1054,7 +1105,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 type="button"
                 className={s.ghostBtn}
                 onClick={() => {
-                  navigator.clipboard?.writeText(summary).catch(() => {});
+                  navigator.clipboard?.writeText(fullSummary).catch(() => {});
                   setCopied(true);
                   window.setTimeout(() => setCopied(false), 1600);
                 }}
@@ -1154,6 +1205,14 @@ export function Builder({ fontClass }: { fontClass?: string }) {
             </p>
             <h1 className={s.title}>{current.title}</h1>
             {body}
+            {OTHER[current.id] && (
+              <Other
+                key={current.id}
+                {...OTHER[current.id]!}
+                value={b.other[current.id] ?? ""}
+                onChange={(v) => set({ other: { ...b.other, [current.id]: v } })}
+              />
+            )}
           </div>
 
           <div className={s.actions}>
