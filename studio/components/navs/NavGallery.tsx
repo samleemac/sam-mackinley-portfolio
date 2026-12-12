@@ -3,6 +3,7 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
+import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -77,6 +78,36 @@ const DEMOS: Demo[] = [
     Component: SearchNavDemo,
     tryHint: { kind: "click", mouse: "Click the search and type, or press /", touch: "Tap the search and type" },
   },
+  {
+    id: "picture-menu",
+    group: "found",
+    title: "Picture menu",
+    tags: ["Hover", "Pictures"],
+    desc: "A mega menu where every link has a picture, and the big preview on the right wipes to the page you're pointing at, so you see it before you click. It waits a beat before opening and stays open on the way down to it.",
+    who: "Sam's studio site",
+    Component: PictureMenuDemo,
+    tryHint: { kind: "pointer", mouse: "Hover Work and Services, then point at the links", touch: "Tap Work or Services, then a link" },
+  },
+  {
+    id: "open-now",
+    group: "found",
+    title: "Open-now bar",
+    tags: ["Local", "Tap to call"],
+    desc: "For shops, salons and cafés: a strip that says if you're open right now, worked out live from your hours, with Call, Find us and Book one tap away. It folds into a slim bar as you scroll.",
+    who: "a made-up salon",
+    Component: OpenNowDemo,
+    tryHint: { kind: "click", mouse: "Click the opening hours, scroll, then Call", touch: "Tap the hours, scroll, then Call" },
+  },
+  {
+    id: "you-are-here",
+    group: "found",
+    title: "You-are-here nav",
+    tags: ["Scroll", "One-page sites"],
+    desc: "Made for one-page sites. A dark pill slides to the section you're reading and each label fills in as you read it. Tap one to glide there. On a phone it folds into “2 of 5” with the section name.",
+    who: "a made-up bakery",
+    Component: YouAreHereDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll, then click a section", touch: "Swipe, then tap a section" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -95,6 +126,11 @@ const GROUPS: DemoGroup[] = [
     title: "Built to convert",
     text: "Three patterns the research backs: a header that gets out of the way but keeps the main button on screen, tabs where thumbs reach, and search you can see.",
   },
+  {
+    id: "found",
+    title: "Easy to find, easy to reach",
+    text: "Menus with pictures beat plain dropdowns, local customers want your hours and a number to tap, and people like knowing where they are on the page.",
+  },
 ];
 
 export function NavGallery({ fontClass }: { fontClass?: string }) {
@@ -105,7 +141,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Six working nav bars, three of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Nine working nav bars, six of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
