@@ -5,6 +5,7 @@ import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
 import { BasketNavDemo } from "./BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "./MoreNavDemos2";
+import { DockNavDemo, PushNavDemo } from "./MoreNavDemos3";
 import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
@@ -160,6 +161,26 @@ const DEMOS: Demo[] = [
     Component: CallbackNavDemo,
     tryHint: { kind: "click", mouse: "Press Call me back, type a number, pick Now or Later", touch: "Tap Call me back, type a number, pick Now or Later" },
   },
+  {
+    id: "dock",
+    group: "found",
+    title: "Dock nav",
+    tags: ["Pointer", "Playful"],
+    desc: "The dock everyone knows from a Mac: a floating bar where the icons swell as the pointer passes, so the one you're about to click is the biggest, with a label popping up over it. It sits at the bottom, where thumbs reach on a phone.",
+    who: "a made-up photographer",
+    Component: DockNavDemo,
+    tryHint: { kind: "pointer", mouse: "Move along the dock, then click an icon", touch: "Tap the icons in the dock" },
+  },
+  {
+    id: "push",
+    group: "found",
+    title: "Push-aside menu",
+    tags: ["Click", "Big links"],
+    desc: "Open the menu and the page you're on slides aside and tilts back like a card, so you never lose your place. The menu fills the room it leaves, with big links and a picture for each that slides in as you point. Click the page to close.",
+    who: "a made-up farmhouse stay",
+    Component: PushNavDemo,
+    tryHint: { kind: "click", mouse: "Open the menu, point at the links, click the page", touch: "Open the menu, tap the page to close" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -193,7 +214,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Fourteen working nav bars, ten of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Sixteen working nav bars, ten of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

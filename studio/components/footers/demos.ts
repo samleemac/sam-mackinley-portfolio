@@ -331,5 +331,50 @@ export const FOOTERS: FooterDemo[] = [
   let done=-1;
   return{start:()=>Math.max(0,c.top(foot)-c.H()*.7),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.85)).toFixed(3))},
    auto(t){if(t<0){if(done!==-1){done=-1;ts.forEach(x=>{x.classList.remove('ig-like');if(x.dataset.liked){delete x.dataset.liked;const b=x.querySelector('b');if(b)b.textContent=String(Number(b.textContent)-1)}})}return}const k=Math.floor((t-300)/600);if(k>done&&k<3&&t>300){done=k;like(ts[[1,3,4][k]])}}}}
+},
+{id:'hours',title:'Opening hours dial',brand:'Miga',who:'a neighbourhood bakery',tags:['On scroll','Live'],
+ desc:'The hours people look for most, drawn as a clock. Today\'s opening hours light up as an arc as you arrive, a hand points at now, and the middle says it plainly: open, and for how long. The week sits beside it with today picked out.',
+ hint:'Scroll to the bottom and watch today\'s hours draw in.',
+ pals:[{n:'Crust',v:{'--bg':'#f4ece0','--ink':'#2b1f17','--acc':'#c8692f','--foot':'#2b1f17','--fink':'#f4ece0'}},{n:'Sage',v:{'--bg':'#eef0e8','--ink':'#1e2a22','--acc':'#5b8a5a','--foot':'#1e2a22','--fink':'#eef0e8'}},{n:'Paper',v:{'--bg':'#f6f4ef','--ink':'#161616','--acc':'#d23c2c','--foot':'#ffffff','--fink':'#161616'}}],
+ sw:p=>[p['--foot'],p['--acc'],p['--bg']],
+ build:(n,s)=>{const W=[['Mon','Closed'],['Tue','08:00 to 14:00'],['Wed','08:00 to 14:00'],['Thu','08:00 to 14:00'],['Fri','08:00 to 18:00'],['Sat','08:00 to 14:00'],['Sun','09:00 to 13:00']];
+ const ticks=Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2-Math.PI/2,r1=i%6?92:86;return `<line x1="${(100+Math.cos(a)*r1).toFixed(1)}" y1="${(100+Math.sin(a)*r1).toFixed(1)}" x2="${(100+Math.cos(a)*97).toFixed(1)}" y2="${(100+Math.sin(a)*97).toFixed(1)}"/>`}).join('');
+ const nums=[0,6,12,18].map(h=>{const a=h/24*Math.PI*2-Math.PI/2;return `<text x="${(100+Math.cos(a)*74).toFixed(1)}" y="${(100+Math.sin(a)*74+3).toFixed(1)}">${String(h).padStart(2,'0')}</text>`}).join('');
+ return `<div class="hd">
+<section class="hd-pre"><p class="hd-k">${esc(n)}, a neighbourhood bakery</p><h3>Bread worth<br>getting up for.</h3><p class="hd-p">Sourdough from five in the morning, pastries out at eight. When the trays are empty we close the door.</p><p class="hd-scroll">Keep scrolling</p></section>
+<footer class="hd-foot">
+ <div class="hd-dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="hd-face" cx="100" cy="100" r="98"/><g class="hd-ticks">${ticks}</g><g class="hd-nums">${nums}</g><circle class="hd-track" cx="100" cy="100" r="62"/><circle class="hd-arc" cx="100" cy="100" r="62" pathLength="100"/><line class="hd-hand" x1="100" y1="100" x2="100" y2="22"/><circle class="hd-pin" cx="100" cy="100" r="4"/></svg>
+  <span class="hd-mid"><b class="hd-state">Open now</b><small class="hd-left">closes at 14:00</small></span></div>
+ <div class="hd-side"><small>Opening hours</small><h4>Come by while it's warm.</h4><ul class="hd-week">${W.map(([d,h])=>`<li data-d="${d}"><span>${d}</span><span>${h}</span></li>`).join('')}</ul><p class="hd-note">Closed 25 and 26 December · Calle del Horno 4 · hola@${s}.es</p></div>
+ <div class="hd-legal"><span>© 2026 ${esc(n)}</span><span><a>Order a cake</a><a>Instagram</a><a>Privacy</a></span></div>
+</footer></div>`},
+ wire(root,vp,c){const foot=q(root,'.hd-foot'),arc=q(root,'.hd-arc'),hand=q(root,'.hd-hand'),st=q(root,'.hd-state'),left=q(root,'.hd-left');
+  const now=new Date(),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][now.getDay()],hours:Record<string,[number,number]|null>={Mon:null,Tue:[8,14],Wed:[8,14],Thu:[8,14],Fri:[8,18],Sat:[8,14],Sun:[9,13]};
+  const today=hours[dn],h=now.getHours()+now.getMinutes()/60;
+  root.querySelector(`[data-d="${dn}"]`)?.classList.add('hd-today');
+  const [a,b]=today??[0,0];arc.style.setProperty('--a0',String(a/24*100));arc.style.setProperty('--len',String((b-a)/24*100));
+  hand.style.transform=`rotate(${h/24*360}deg)`;
+  if(!today){st.textContent='Closed today';left.textContent='open tomorrow from 08:00'}
+  else if(h<a){st.textContent='Opens at '+String(a).padStart(2,'0')+':00';left.textContent=`in ${Math.ceil((a-h)*60)} min`}
+  else if(h<b){st.textContent='Open now';const mm=Math.round((b-h)*60);left.textContent=`closes in ${Math.floor(mm/60)} h ${mm%60} min`}
+  else{st.textContent='Closed for today';left.textContent='back tomorrow morning'}
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.8))).toFixed(3))}}}
+},
+{id:'neon',title:'Neon sign',brand:'Lúa',who:'a late-night bar',tags:['On scroll','Hover'],
+ desc:'Your name as a neon sign on a brick wall. As people reach the bottom it stutters on, tube by tube, with the glow spilling onto the wall, and a little OPEN sign hums beside it. Point at it and it flickers.',
+ hint:'Scroll to the bottom, then point at the sign.',
+ pals:[{n:'Pink',v:{'--neon':'#ff4fa8','--neon2':'#56f0ff','--wall':'#2a1416'}},{n:'Amber',v:{'--neon':'#ffb347','--neon2':'#ff5a3c','--wall':'#1d1612'}},{n:'Ice',v:{'--neon':'#7cf7ff','--neon2':'#b38cff','--wall':'#111827'}}],
+ sw:p=>[p['--wall'],p['--neon'],p['--neon2']],
+ build:(n,s)=>`<div class="ne">
+<section class="ne-pre"><p class="ne-k">${esc(n)}, cocktails till late</p><h3>Small bar,<br>long nights.</h3><p class="ne-p">Twelve stools, a record player and a menu that changes with the season. Walk-ins only after ten.</p><p class="ne-scroll">Keep scrolling</p></section>
+<footer class="ne-foot">
+ <div class="ne-wall"><p class="ne-sign" aria-label="${esc(n)}">${[...n].map((ch,i)=>`<span style="--i:${i}">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('')}</p><p class="ne-open"><span>OPEN</span></p><p class="ne-sub">Thursday to Sunday · 19:00 till 2</p></div>
+ <div class="ne-row"><span>Rúa da Raíña 7</span><span><a>Menu</a><a>Private hire</a><a>hola@${s}.bar</a><a>Instagram</a></span></div>
+ <div class="ne-legal"><span>© 2026 ${esc(n)} · Please drink responsibly</span><span><a>Privacy</a></span></div>
+</footer></div>`,
+ wire(root,vp,c,mode){const foot=q(root,'.ne-foot'),sign=q(root,'.ne-sign');
+  if(mode==='live')sign.addEventListener('pointerenter',()=>{root.classList.remove('ne-flick');void root.offsetWidth;root.classList.add('ne-flick')});
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){const p=reducedMotion()?1:c.end(foot.offsetHeight*.7);root.classList.toggle('ne-on',p>.55)},
+   auto(t){if(t>1500&&t<1600){root.classList.remove('ne-flick');void root.offsetWidth;root.classList.add('ne-flick')}}}}
 }
 ];

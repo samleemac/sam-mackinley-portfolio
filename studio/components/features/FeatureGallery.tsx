@@ -6,6 +6,7 @@ import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
 import { BeforeAfterDemo } from "./BeforeAfterDemo";
 import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
 import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
+import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -130,6 +131,26 @@ const DEMOS: Demo[] = [
     Component: ClassesDemo,
     tryHint: { kind: "click", mouse: "Pick a day and book a class", touch: "Tap a day and book a class" },
   },
+  {
+    id: "faq",
+    group: "sell",
+    title: "Answers as you type",
+    tags: ["Search", "Fewer calls"],
+    desc: "Most people would rather find the answer than ask. One search box narrows the questions with every letter and highlights the words that matched; popular questions sit as chips, and if nothing fits there's WhatsApp with a real reply time.",
+    who: "Brightside, a made-up window cleaner",
+    Component: FaqDemo,
+    tryHint: { kind: "click", mouse: "Type a word like dog or rain", touch: "Type a word like dog or rain" },
+  },
+  {
+    id: "loyalty",
+    group: "sell",
+    title: "Loyalty card",
+    tags: ["Repeat visits", "Wallet"],
+    desc: "The paper stamp card without the paper to lose. Each visit thuds a stamp on, the bar says how close the free one is, and the last stamp turns the card over to a reward to show at the counter.",
+    who: "Hoja, a made-up coffee house",
+    Component: LoyaltyDemo,
+    tryHint: { kind: "click", mouse: "Buy a few coffees", touch: "Tap Buy a coffee a few times" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -146,7 +167,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "sell",
     title: "Features that sell",
-    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu and a class to book.",
+    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu, a class to book, answers and a reason to come back.",
   },
 ];
 

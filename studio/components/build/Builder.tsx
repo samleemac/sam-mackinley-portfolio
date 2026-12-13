@@ -24,6 +24,7 @@ import {
   EXTRAS,
   FEATURES,
   FOOTERS,
+  CONTACTS,
   HEROES,
   MOTIONS,
   NAVS,
@@ -54,7 +55,11 @@ import { BasketNavDemo } from "@/components/navs/BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "@/components/navs/MoreNavDemos2";
 import { BlindsDemo, PageTurnDemo } from "@/components/transitions/TurnDemos";
 import { ClassesDemo, MenuDemo } from "@/components/features/MoreClientDemos";
-import { CafeHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
+import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
+import { DockNavDemo, PushNavDemo } from "@/components/navs/MoreNavDemos3";
+import { ApertureDemo, ZoomThroughDemo } from "@/components/transitions/LensDemos";
+import { FaqDemo, LoyaltyDemo } from "@/components/features/MoreClientDemos2";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, ReasonContactDemo } from "@/components/contacts/ContactDemos";
 
 const STORE = "sm-build-v1";
 
@@ -88,6 +93,19 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   archhero: CafeHeroDemo,
   wipehero: WindowHeroDemo,
   storyhero: TripsHeroDemo,
+  checkhero: GroundHeroDemo,
+  stayhero: StayHeroDemo,
+  dock: DockNavDemo,
+  push: PushNavDemo,
+  aperture: ApertureDemo,
+  zoom: ZoomThroughDemo,
+  faq: FaqDemo,
+  loyalty: LoyaltyDemo,
+  "contact-chat": ChatContactDemo,
+  "contact-reasons": ReasonContactDemo,
+  "contact-call": CallContactDemo,
+  "contact-map": MapContactDemo,
+  "contact-letter": LetterContactDemo,
   picture: PictureMenuDemo,
   opennow: OpenNowDemo,
   youarehere: YouAreHereDemo,
@@ -625,7 +643,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
     `Colours: ${palName}. Type: ${type.name}.`,
     `Nav: ${lab(NAVS, b.nav)}. Pages: ${pageNames.join(", ")}. Hero: ${lab(HEROES, b.hero)}${b.rating.on ? " with stars" : ""}.`,
     b.features.length ? `Features: ${b.features.map((f) => lab(FEATURES, f)).join(", ")}.` : "",
-    `Pages change with: ${lab(MOTIONS, b.motion)}. Footer: ${lab(FOOTERS, b.footer)}.`,
+    `Pages change with: ${lab(MOTIONS, b.motion)}. Footer: ${lab(FOOTERS, b.footer)}. Contact page: ${lab(CONTACTS, b.contact)}.`,
     b.extras.length ? `Extras: ${b.extras.map((e) => lab(EXTRAS, e)).join(", ")}.` : "",
     media.video || media.photos.length ? "I have my own video/photos to send." : "",
     ...Object.entries(OTHER)
@@ -925,6 +943,18 @@ export function Builder({ fontClass }: { fontClass?: string }) {
             <p className={s.small}>
               {1 + b.pages.filter((x) => x !== "contact").length + 1} pages, with Home first and Contact last. Add one and your site opens it.
             </p>
+            <p className={s.small}>
+              <b>Your contact page.</b> Pick how people get in touch; your site opens it.
+            </p>
+            <Options
+              parts={CONTACTS.map((x) => ({ ...x, id: `contact-${x.id}` }))}
+              value={`contact-${b.contact}`}
+              onPick={(id) => {
+                set({ contact: id.replace("contact-", "") });
+                show("nav", "page:contact");
+              }}
+              onPeek={setPeek}
+            />
           </>
         );
       case "hero":
