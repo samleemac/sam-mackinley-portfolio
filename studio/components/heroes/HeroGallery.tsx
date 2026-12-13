@@ -2,7 +2,7 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
-import { CamerasHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
+import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "./HeroDemos";
 
 const DEMOS: Demo[] = [
@@ -117,6 +117,16 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "click", mouse: "Flick the cameras, Look through it, press the shutter", touch: "Swipe the cameras, tap Look through it, tap the shutter" },
   },
   {
+    id: "darkroom",
+    group: "photo",
+    title: "Darkroom",
+    tags: ["Hold to reveal", "Hand-made"],
+    desc: "A sheet of paper lies in the developer tray under a red safelight. Rock the tray by moving over it, or press and hold, and the picture comes up out of the white while the liquid wobbles. When it's done it's pegged on the line to dry and a fresh sheet goes in. Click a print on the line to see it big and buy it. Press-and-hold reveals are a favourite on award sites; this one is about the craft itself.",
+    who: "Plata, a made-up film photographer",
+    Component: DarkroomHeroDemo,
+    tryHint: { kind: "pointer", mouse: "Move over the tray, or press and hold on it", touch: "Press and hold on the tray" },
+  },
+  {
     id: "live-room",
     group: "play",
     title: "Live room",
@@ -137,7 +147,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "photo",
     title: "Heroes for photographers",
-    text: "Four ways to put the photos first, all made from the same set of real travel photos: Madrid, Lisbon, Sofia, Paris, Copenhagen, New York, Boston and the Galician coast.",
+    text: "Five ways to put the photos first, all made from the same set of real travel photos: Madrid, Lisbon, Sofia, Paris, Copenhagen, New York, Boston and the Galician coast.",
   },
   {
     id: "play",
@@ -154,7 +164,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer, plus four more just for photographers. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer, plus five more just for photographers. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."
