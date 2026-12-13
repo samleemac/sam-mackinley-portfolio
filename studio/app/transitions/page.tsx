@@ -17,7 +17,7 @@ const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-san
 export const metadata: Metadata = {
   title: `Transitions - ${site.name}`,
   description:
-    "Eight working section and page transitions to try: arch reveals, tilted card stacks, pixel dissolves, glowing domes, card shuffles and rising pages.",
+    "Ten working section and page transitions to try: arch reveals, tilted card stacks, pixel dissolves, glowing domes, card shuffles, rising pages, a card that grows into a page and a phone-style swipe back.",
 };
 
 export default function TransitionsPage() {

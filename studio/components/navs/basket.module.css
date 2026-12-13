@@ -1,0 +1,365 @@
+/* N12 Basket nav: the bake flies into the basket. */
+
+.bk {
+  background: #f3ede3;
+  color: #2a211b;
+}
+
+.bake {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14%;
+  background: url("/studio/media/cafe-bakery.webp") var(--x) var(--y) / 666.7% auto no-repeat;
+}
+
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 2.6cqw;
+  height: 10cqh;
+  padding: 0 3cqw;
+  background: #fffaf2;
+  box-shadow: 0 1px 0 #e8dfd0;
+  font-size: 1.3cqw;
+}
+
+.logo {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2.6cqw;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.links {
+  display: flex;
+  gap: 2cqw;
+  opacity: 0.8;
+}
+
+.links .on {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  margin-left: auto;
+  font-size: 1.15cqw;
+  opacity: 0.7;
+}
+
+.pick i {
+  width: 0.7cqw;
+  height: 0.7cqw;
+  border-radius: 50%;
+  background: #3a9a5b;
+}
+
+.bag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 5cqh;
+  min-height: 34px;
+  padding: 0 1.1cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #2a211b;
+  color: #fff;
+  font-weight: 700;
+  transition: gap 0.4s, padding 0.4s;
+}
+
+.bag svg {
+  width: 2cqw;
+  height: 2cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.total {
+  max-width: 0;
+  overflow: hidden;
+  font-size: 1.25cqw;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: max-width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.full {
+  gap: 0.8cqw;
+  padding: 0 1.4cqw 0 1.2cqw;
+}
+
+.full .total {
+  max-width: 8cqw;
+}
+
+.count {
+  position: absolute;
+  top: -0.6cqw;
+  right: -0.6cqw;
+  display: grid;
+  place-items: center;
+  min-width: 2cqw;
+  height: 2cqw;
+  padding: 0 0.4cqw;
+  border-radius: 99px;
+  background: #e2643a;
+  color: #fff;
+  font-size: 1.05cqw;
+  font-style: normal;
+  box-shadow: 0 0 0 2px #fffaf2;
+  animation: bump 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes bump {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+.mini {
+  position: absolute;
+  top: calc(100% + 1.2cqh);
+  right: 3cqw;
+  display: grid;
+  gap: 1.2cqh;
+  width: 30cqw;
+  padding: 2cqh 1.6cqw;
+  border-radius: 1.6cqw;
+  background: #fffaf2;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5), 0 0 0 1px #eadfce;
+  opacity: 0;
+  transform: translateY(-1cqh) scale(0.97);
+  transform-origin: 90% 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.miniOn {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.miniHead {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 800;
+}
+
+.miniHead small {
+  font-weight: 500;
+  opacity: 0.55;
+}
+
+.empty {
+  margin: 0;
+  opacity: 0.6;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 4cqw 1fr auto;
+  align-items: center;
+  gap: 1cqw;
+}
+
+.line > .bake {
+  height: 4cqw;
+}
+
+.line span {
+  display: grid;
+}
+
+.line small {
+  opacity: 0.6;
+}
+
+.stepper {
+  display: flex !important;
+  align-items: center;
+  gap: 0.8cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border: 0;
+  border-radius: 50%;
+  background: #efe6d8;
+  color: inherit;
+  font-size: 1.3cqw;
+  line-height: 1;
+}
+
+.slot {
+  display: flex;
+  gap: 0.5cqw;
+  margin: 0;
+  padding-top: 1cqh;
+  border-top: 1px solid #eadfce;
+}
+
+.slot span {
+  margin-left: auto;
+  color: #b4502d;
+  font-weight: 600;
+}
+
+.checkout {
+  padding: 1.3cqh 0;
+  border-radius: 99px;
+  background: #2a211b;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.note {
+  position: absolute;
+  top: 12cqh;
+  right: 3cqw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin: 0;
+  padding: 1.1cqh 1.4cqw;
+  border-radius: 99px;
+  background: #2a211b;
+  color: #fff;
+  font-size: 1.2cqw;
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.5);
+  animation: noteIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.2) both, noteOut 0.4s ease-in 2.8s forwards;
+}
+
+.note b {
+  color: #8fd6a5;
+}
+
+.note span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+    transform: translateY(-1.4cqh);
+  }
+}
+
+@keyframes noteOut {
+  to {
+    opacity: 0;
+    transform: translateY(-1cqh);
+  }
+}
+
+.page {
+  padding: 4cqh 3cqw 0;
+}
+
+.page header small {
+  font-size: 1.15cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b4502d;
+}
+
+.page h3 {
+  margin: 0.8cqh 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 4.4cqw;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.page p {
+  margin: 0;
+  font-size: 1.3cqw;
+  opacity: 0.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6cqw;
+  margin-top: 3cqh;
+}
+
+.card {
+  display: grid;
+  gap: 1cqh;
+  padding: 1cqw;
+  border-radius: 1.6cqw;
+  background: #fffaf2;
+  box-shadow: 0 1px 0 #e8dfd0;
+  font-size: 1.3cqw;
+}
+
+.picBox {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row small {
+  font-size: 1.25cqw;
+  opacity: 0.7;
+}
+
+.add {
+  min-width: 7cqw;
+  padding: 0.9cqh 1.2cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #e2643a;
+  color: #fff;
+  font-size: 1.2cqw;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.added {
+  background: #3a9a5b;
+}
+
+.flyX {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.flyY {
+  box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count,
+  .note {
+    animation: none;
+  }
+}

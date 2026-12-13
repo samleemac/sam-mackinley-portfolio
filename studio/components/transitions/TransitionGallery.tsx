@@ -5,6 +5,7 @@ import { ArchDemo, GlowDemo, PixelDemo, TiltStackDemo } from "./SectionDemos";
 import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
 import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 import { ExpandDemo } from "./ExpandDemo";
+import { StackDemo } from "./StackDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -91,6 +92,16 @@ const DEMOS: Demo[] = [
     Component: ExpandDemo,
     tryHint: { kind: "click", mouse: "Click a room, then All rooms", touch: "Tap a room, then All rooms" },
   },
+  {
+    id: "swipe-back",
+    group: "page",
+    title: "Swipe back",
+    tags: ["Click", "Drag", "Like a phone"],
+    desc: "The move everyone knows from their phone. The next page slides in from the right while the last one drifts a third of the way left and dims. Drag the page right from anywhere and it follows you; let go past a third, or flick it, and you're back.",
+    who: "Sendero, a walking and kayak trips company",
+    Component: StackDemo,
+    tryHint: { kind: "click", mouse: "Click a trip, then drag the page to the right", touch: "Tap a trip, then swipe the page to the right" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -114,7 +125,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Nine working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Ten working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

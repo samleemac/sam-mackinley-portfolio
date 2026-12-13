@@ -115,6 +115,9 @@ export type GhostApi = {
   /** Glide to an element's centre (or a fraction of the frame). */
   move: (target: Element | null | [number, number], ms?: number) => Promise<void>;
   click: () => Promise<void>;
+  /** Press and release, for drags: press, move, then release. */
+  down: () => void;
+  up: () => void;
   wait: (ms: number) => Promise<void>;
   /** Take the pointer off whatever it's over. */
   leave: () => void;
@@ -220,6 +223,18 @@ export function useGhostScript(
           send("click", over, null);
         }
         await api.wait(120);
+      },
+      down: () => {
+        check();
+        ghost.animate([{ scale: "1" }, { scale: "0.85" }], { duration: 160, fill: "forwards" });
+        hitTest();
+        if (over) send("pointerdown", over, null);
+      },
+      up: () => {
+        check();
+        ghost.animate([{ scale: "0.85" }, { scale: "1" }], { duration: 160, fill: "forwards" });
+        hitTest();
+        if (over) send("pointerup", over, null);
       },
       leave: () => {
         if (over) send("pointerout", over, null);

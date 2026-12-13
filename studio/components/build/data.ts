@@ -338,6 +338,7 @@ export const NAVS: Part[] = [
   { id: "youarehere", name: "You-are-here", note: "A pill slides to the page people are on.", tags: ["New"] },
   { id: "nextslot", name: "Next-slot", note: "The Book button shows your next free time.", tags: ["New", "Bookings"] },
   { id: "announce", name: "Announcement bar", note: "Short news above the nav, taking turns. Closable.", tags: ["New"] },
+  { id: "basket", name: "Basket nav", note: "Add something and it flies into the basket, which shows the total.", tags: ["New", "Shops"] },
 ];
 
 export const HEROES: Part[] = [
@@ -384,6 +385,7 @@ export const MOTIONS: Part[] = [
   { id: "fade", name: "Soft fade", note: "A calm cross-fade with the text lifting in." },
   { id: "slide", name: "Slide", note: "Pages slide sideways, like turning a card." },
   { id: "expand", name: "Card expand", note: "What you click grows into the next page.", tags: ["New"] },
+  { id: "swipe", name: "Swipe back", note: "Pages slide in like on a phone. Drag one right to go back.", tags: ["New"] },
   { id: "none", name: "Straight cut", note: "No animation. Instant, and kind to slow phones." },
 ];
 
@@ -397,6 +399,7 @@ export const FOOTERS: Part[] = [
   { id: "sign", name: "Signature", note: "Your name writes itself as people arrive.", tags: ["New"] },
   { id: "ticket", name: "Ticket stub", note: "A ticket prints out, with a stub to tear.", tags: ["New"] },
   { id: "tiles", name: "Tile wave", note: "Painted tiles flip away to show the footer.", tags: ["New"] },
+  { id: "letterbox", name: "Letterbox", note: "Your front door, with a sign-up that posts itself through the slot.", tags: ["New", "Sign-ups"] },
 ];
 
 export const EXTRAS: (Part & { cms?: boolean; admin?: boolean })[] = [
