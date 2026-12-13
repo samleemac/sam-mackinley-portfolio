@@ -414,6 +414,450 @@ function NewNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" 
   );
 }
 
+/* ---------------- Wordmark and call-back navs ---------------- */
+
+/** Wordmark nav: the name set like a masthead, shrinking into the bar as the page scrolls. */
+function WordmarkNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sc = c.scroller.current;
+    const el = ref.current;
+    if (!sc || !el) return;
+    const on = () => el.style.setProperty("--k", Math.min(1, sc.scrollTop / 220).toFixed(3));
+    on();
+    sc.addEventListener("scroll", on, { passive: true });
+    return () => sc.removeEventListener("scroll", on);
+  }, [c.scroller]);
+  const size = Math.round(Math.min(c.phone ? 92 : 230, (c.phone ? 350 : 1180) / Math.max(4, c.name.length * 0.52)));
+  return (
+    <nav ref={ref} className={cx(p.wmkBar)} style={{ ["--k" as string]: 0, ["--fs" as string]: `${size}px`, ["--fsn" as string]: size }}>
+      <button type="button" className={p.wmkName} onClick={(e) => c.go("home", e)}>
+        {c.name}
+      </button>
+      <span className={p.wmkRight}>
+        {!c.phone && <Links c={c} page={page} />}
+        <LangSwitch c={c} setLang={setLang} />
+        <button type="button" className={cx(p.cta, p.wmkCta)} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+      </span>
+    </nav>
+  );
+}
+
+/** Call-back nav: one line in the bar for a number, now or later, then a countdown. */
+function CallbackNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const [open, setOpen] = useState(false);
+  const [num, setNum] = useState("");
+  const [later, setLater] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [left, setLeft] = useState(45);
+  const [bad, setBad] = useState(false);
+  useEffect(() => {
+    if (!sent || later) return;
+    const id = window.setInterval(() => setLeft((x) => Math.max(0, x - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [sent, later]);
+  const C = 2 * Math.PI * 15;
+  return (
+    <nav className={cx(p.bar, p.barSolid, p.cbkBar)}>
+      <Logo c={c} />
+      {!c.phone && !open && <Links c={c} page={page} />}
+      <span className={p.barRight}>
+        {!open && <LangSwitch c={c} setLang={setLang} />}
+        {!open && (
+          <button type="button" className={cx(p.cta, p.cbkBtn)} onClick={() => setOpen(true)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" />
+            </svg>
+            {es(c, "Call me back", "Llámame")}
+          </button>
+        )}
+        {open && !sent && (
+          <form
+            className={cx(p.cbkForm, bad && p.cbkBad)}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (num.replace(/\D/g, "").length < 9) {
+                setBad(false);
+                window.setTimeout(() => setBad(true), 0);
+                return;
+              }
+              setSent(true);
+            }}
+          >
+            <input inputMode="tel" value={num} placeholder={es(c, "Your number", "Tu número")} aria-label="Phone" onChange={(e) => setNum(e.target.value)} />
+            <span className={p.cbkWhen}>
+              <button type="button" className={!later ? p.on : undefined} onClick={() => setLater(false)}>
+                {es(c, "Now", "Ahora")}
+              </button>
+              <button type="button" className={later ? p.on : undefined} onClick={() => setLater(true)}>
+                {es(c, "Tomorrow 9:00", "Mañana 9:00")}
+              </button>
+            </span>
+            <button type="submit" className={p.cta}>
+              {es(c, "Ring me", "Llamadme")}
+            </button>
+            <button type="button" className={p.cbkX} aria-label="Close" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </form>
+        )}
+        {sent && (
+          <span className={p.cbkDone} role="status">
+            {!later && (
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="15" className={p.cbkTrack} />
+                <circle cx="18" cy="18" r="15" className={p.cbkRing} style={{ strokeDasharray: C, strokeDashoffset: C * (1 - left / 45) }} />
+              </svg>
+            )}
+            <b>{later ? es(c, "✓ We'll ring tomorrow at 9:00", "✓ Te llamamos mañana a las 9:00") : `${es(c, "Ringing you in", "Te llamamos en")} ${left}s`}</b>
+          </span>
+        )}
+      </span>
+    </nav>
+  );
+}
+
+/* ---------------- Heroes for three kinds of business ---------------- */
+
+/** Arch and ticker: your place in an arch, a photo floating in front, services ticking past. */
+function ArchHero({ c }: { c: Ctx }) {
+  const ref = useRef<HTMLElement>(null);
+  const [done, setDone] = useState(false);
+  const sv = c.trade.services;
+  return (
+    <section
+      ref={ref}
+      data-sec="hero"
+      data-part="hero"
+      className={cx(p.hero, p.ahHero)}
+      onPointerMove={(e) => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      }}
+    >
+      <div className={p.ahCopy}>
+        <p className={p.kick}>{c.trade.kick}</p>
+        <Headline c={c} />
+        <p className={p.lede}>{c.trade.lede}</p>
+        <span className={p.ctas}>
+          <button type="button" className={cx(p.btn, done && p.ahDone)} onClick={() => setDone(true)}>
+            {done ? es(c, "✓ We'll be in touch today", "✓ Te escribimos hoy") : c.trade.cta}
+          </button>
+          <button type="button" className={p.btnGhost} onClick={(e) => c.go(c.pages.includes("services") ? "services" : "contact", e)}>
+            {c.trade.cta2}
+          </button>
+        </span>
+        {c.b.rating.on && <Rating c={c} />}
+      </div>
+      <div className={p.ahArt}>
+        <span className={p.ahArch}>
+          <Pic photos={c.media.photos} i={0} label={sv[0][0]} />
+        </span>
+        <span className={p.ahBubble}>
+          <Pic photos={c.media.photos} i={1} label={sv[1][0]} />
+        </span>
+        <svg className={p.ahStamp} viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <path id="ah-ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
+          </defs>
+          <circle cx="50" cy="50" r="48" />
+          <text>
+            <textPath href="#ah-ring">{`${c.name} · ${c.trade.hours[0][0]} · `}</textPath>
+          </text>
+          <text x="50" y="57" textAnchor="middle" className={p.ahStampBig}>
+            {c.trade.hours[0][1].split(/[ –-]/)[0]}
+          </text>
+        </svg>
+      </div>
+      <div className={p.ahTicker} aria-hidden="true">
+        <div>
+          {[...sv, ...sv, ...sv].map((s, i) => (
+            <span key={i}>
+              <i />
+              {s[0]} <em>{s[2]}</em>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Wipe to reveal: misted glass over the photo; visitors wipe it clear. A price sits beside it. */
+function WipeHero({ c }: { c: Ctx }) {
+  const cvRef = useRef<HTMLCanvasElement>(null);
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const [svc, setSvc] = useState(0);
+  const [clean, setClean] = useState(0);
+  const timer = useRef(0);
+  const sv = c.trade.services;
+  useEffect(() => {
+    const cv = cvRef.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    cv.width = 1200;
+    cv.height = 700;
+    const g = ctx.createLinearGradient(0, 0, 1200, 700);
+    g.addColorStop(0, "rgba(235,238,240,0.9)");
+    g.addColorStop(1, "rgba(205,212,218,0.9)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1200, 700);
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 160; i++) {
+      const x = rnd() * 1200;
+      const y = rnd() * 700;
+      const r = 2 + rnd() * 9;
+      ctx.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.4})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, []);
+  const wipe = (e: React.PointerEvent) => {
+    const cv = cvRef.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    const r = cv.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * cv.width;
+    const y = ((e.clientY - r.top) / r.height) * cv.height;
+    const a = last.current ?? { x, y };
+    last.current = { x, y };
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.strokeStyle = "#000";
+    ctx.lineCap = "round";
+    ctx.lineWidth = 70;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let n = 0;
+      let k = 0;
+      for (let i = 3; i < d.length; i += 4 * 89) {
+        n++;
+        if (d[i] < 40) k++;
+      }
+      setClean(Math.round((k / n) * 100));
+    }, 90);
+  };
+  return (
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.whHero)}>
+      <span className={p.whPhoto}>
+        <Pic photos={c.media.photos} i={0} label={sv[0][0]} />
+      </span>
+      <canvas ref={cvRef} className={p.whGlass} onPointerMove={wipe} onPointerLeave={() => (last.current = null)} />
+      <div className={p.whCopy}>
+        <p className={p.kick}>{c.trade.kick}</p>
+        <Headline c={c} />
+        <p className={p.whHint}>
+          <i style={{ ["--c" as string]: `${clean}%` }} />
+          {clean > 50 ? es(c, "That's the difference we make.", "Esa es la diferencia.") : c.phone ? es(c, "Drag across the glass to clear it", "Desliza para limpiar el cristal") : es(c, "Move over the glass to wipe it clear", "Pasa el ratón para limpiar el cristal")}
+        </p>
+      </div>
+      <aside className={p.whCard}>
+        <b>{es(c, "Your price", "Tu precio")}</b>
+        <span className={p.whList}>
+          {sv.slice(0, 3).map((s, i) => (
+            <button key={s[0]} type="button" className={svc === i ? p.on : undefined} onClick={() => setSvc(i)}>
+              {s[0]}
+            </button>
+          ))}
+        </span>
+        <strong key={svc}>{sv[svc][2]}</strong>
+        <small>{sv[svc][1]}</small>
+        <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+        {c.b.rating.on && <Rating c={c} />}
+      </aside>
+    </section>
+  );
+}
+
+/** Story slides: photos full screen one after another, a big title each, bars for what's next. */
+function StoryHero({ c }: { c: Ctx }) {
+  const sv = c.trade.services;
+  const n = Math.min(4, sv.length);
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold) return;
+    const id = window.setTimeout(() => setI((x) => (x + 1) % n), 5000);
+    return () => window.clearTimeout(id);
+  }, [i, hold, n]);
+  return (
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.shHero, hold && p.shHold)} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
+      {Array.from({ length: n }, (_, k) => (
+        <span key={k === i ? `on-${i}` : `off-${k}`} className={cx(p.shPic, k === i && p.on)}>
+          <Pic photos={c.media.photos} i={k} label={sv[k][0]} />
+        </span>
+      ))}
+      <span className={p.shShade} aria-hidden="true" />
+      <span className={p.shBars} aria-hidden="true">
+        {Array.from({ length: n }, (_, k) => (
+          <i key={k} className={cx(k < i && p.shPast, k === i && p.shNow)}>
+            <b key={k === i ? `b${i}` : k} />
+          </i>
+        ))}
+      </span>
+      <div key={i} className={p.shCopy}>
+        <p className={p.kick}>
+          {c.trade.kick} · {sv[i][2]}
+        </p>
+        <h1 className={p.shTitle}>
+          <span>{sv[i][0]}</span>
+        </h1>
+        <p className={p.lede}>{sv[i][1]}</p>
+        <button type="button" className={p.btn} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+        {c.b.rating.on && <Rating c={c} />}
+      </div>
+      {!c.phone && (
+        <div className={p.shThumbs}>
+          {Array.from({ length: n }, (_, k) => (
+            <button key={k} type="button" className={k === i ? p.on : undefined} onClick={() => setI(k)}>
+              <Pic photos={c.media.photos} i={k} label="" />
+              <span>{sv[k][0]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ---------------- Menu and timetable ---------------- */
+
+const DISHES: { n: string; es: string; p: string; diet: string[]; al: string[] }[] = [
+  { n: "Toast with tomato", es: "Tostada con tomate", p: "4.50", diet: ["V", "VG"], al: ["Gluten"] },
+  { n: "Roast vegetable bowl", es: "Bol de verduras asadas", p: "9.50", diet: ["V", "VG", "GF"], al: ["Sesame"] },
+  { n: "Eggs on the griddle", es: "Huevos a la plancha", p: "8.00", diet: ["V", "GF"], al: ["Eggs"] },
+  { n: "Almond and orange cake", es: "Tarta de almendra y naranja", p: "3.50", diet: ["V", "GF"], al: ["Nuts", "Eggs"] },
+  { n: "Croissant", es: "Cruasán", p: "2.80", diet: ["V"], al: ["Gluten", "Milk", "Eggs"] },
+  { n: "Tuna empanada", es: "Empanada de atún", p: "5.50", diet: [], al: ["Gluten", "Fish", "Eggs"] },
+];
+
+function MenuFilter({ c }: { c: Ctx }) {
+  const [diet, setDiet] = useState("");
+  const [avoid, setAvoid] = useState<string[]>([]);
+  const fits = (d: (typeof DISHES)[number]) => (!diet || d.diet.includes(diet)) && !d.al.some((a) => avoid.includes(a));
+  const count = DISHES.filter(fits).length;
+  return (
+    <section data-sec="features" data-part="menu" className={p.mf}>
+      <div className={p.mfSide}>
+        <p className={p.secKick}>{es(c, "The menu", "La carta")}</p>
+        <h2 className={p.mfTitle}>{es(c, "Find what suits you", "Encuentra lo tuyo")}</h2>
+        <span className={p.mfChips}>
+          {[["", es(c, "All", "Todo")], ["V", es(c, "Vegetarian", "Vegetariano")], ["VG", es(c, "Vegan", "Vegano")], ["GF", es(c, "Gluten-free", "Sin gluten")]].map(([id, l]) => (
+            <button key={id} type="button" className={diet === id ? p.on : undefined} onClick={() => setDiet(id)}>
+              {l}
+            </button>
+          ))}
+        </span>
+        <small>{es(c, "Leave out", "Sin")}</small>
+        <span className={p.mfChips}>
+          {["Gluten", "Milk", "Eggs", "Nuts"].map((a) => (
+            <button key={a} type="button" className={cx(p.mfAvoid, avoid.includes(a) && p.on)} onClick={() => setAvoid((x) => (x.includes(a) ? x.filter((y) => y !== a) : [...x, a]))}>
+              {avoid.includes(a) ? "✕ " : ""}
+              {a}
+            </button>
+          ))}
+        </span>
+        <p className={p.mfCount}>
+          <b key={count}>{count}</b> {es(c, `of ${DISHES.length} dishes suit you`, `de ${DISHES.length} platos son para ti`)}
+        </p>
+      </div>
+      <div className={p.mfList}>
+        {DISHES.map((d) => (
+          <div key={d.n} className={cx(p.mfRow, !fits(d) && p.mfGone)}>
+            <div>
+              <span>
+                <b>{c.lang === "es" ? d.es : d.n}</b>
+                <small>{d.al.join(", ")}</small>
+              </span>
+              <span className={p.mfTags}>
+                {d.diet.map((x) => (
+                  <em key={x}>{x}</em>
+                ))}
+              </span>
+              <strong>€{d.p}</strong>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Timetable({ c }: { c: Ctx }) {
+  const sv = c.trade.services;
+  const days = c.lang === "es" ? ["Lun", "Mar", "Mié"] : ["Mon", "Tue", "Wed"];
+  const [day, setDay] = useState(0);
+  const [mine, setMine] = useState<string[]>([]);
+  const [wait, setWait] = useState<string[]>([]);
+  const slots = [
+    ["09:00", 10, 6],
+    ["12:30", 8, 7],
+    ["18:00", 12, 12],
+    ["19:30", 10, 4],
+  ] as const;
+  const rows = slots.map(([time, cap, taken], k) => ({ id: `${day}-${k}`, time, cap, taken: Math.min(cap, taken + ((day + k) % 3) - 1), name: sv[(k + day) % sv.length][0] }));
+  return (
+    <section data-sec="features" data-part="classes" className={p.ct}>
+      <div className={p.ctHead}>
+        <div>
+          <p className={p.secKick}>{es(c, "Book a place", "Reserva tu plaza")}</p>
+          <h2 className={p.mfTitle}>{es(c, "This week", "Esta semana")}</h2>
+        </div>
+        <span className={p.ctDays}>
+          {days.map((d, i) => (
+            <button key={d} type="button" className={day === i ? p.on : undefined} onClick={() => setDay(i)}>
+              {d}
+            </button>
+          ))}
+        </span>
+      </div>
+      <div key={day} className={p.ctList}>
+        {rows.map((r, i) => {
+          const me = mine.includes(r.id);
+          const left = r.cap - r.taken - (me ? 1 : 0);
+          const full = r.cap - r.taken <= 0;
+          return (
+            <div key={r.id} className={cx(p.ctRow, me && p.on)} style={{ ["--i" as string]: i }}>
+              <b>{r.time}</b>
+              <span>{r.name}</span>
+              <span className={p.ctSeats} aria-hidden="true">
+                {Array.from({ length: r.cap }, (_, k) => (
+                  <i key={k} className={cx(k < r.taken && p.ctTaken, me && k === r.taken && p.ctYou)} />
+                ))}
+              </span>
+              <small className={cx(!me && left > 0 && left <= 2 && p.ctLow)}>
+                {me ? es(c, "You're in", "Estás dentro") : full ? es(c, "Full", "Completo") : left <= 2 ? es(c, `Only ${left} left`, `Quedan ${left}`) : es(c, `${left} spots left`, `${left} plazas`)}
+              </small>
+              <button
+                type="button"
+                className={cx(p.ctBook, me && p.on, full && p.ctWait)}
+                onClick={() => (full ? setWait((w) => (w.includes(r.id) ? w : [...w, r.id])) : setMine((x) => (x.includes(r.id) ? x.filter((y) => y !== r.id) : [...x, r.id])))}
+              >
+                {me ? es(c, "Booked ✓", "Reservado ✓") : full ? (wait.includes(r.id) ? es(c, "On the waitlist", "En lista de espera") : es(c, "Join waitlist", "Lista de espera")) : es(c, "Book", "Reservar")}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Basket nav: add from the menu and the item arcs into the basket, which grows to show the total. */
 function BasketNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
   const svc = c.trade.services.slice(0, 4);
@@ -548,6 +992,8 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
 
   if (["picture", "opennow", "youarehere", "nextslot", "announce"].includes(kind)) return <NewNav c={c} page={page} setLang={setLang} />;
   if (kind === "basket") return <BasketNav c={c} page={page} setLang={setLang} />;
+  if (kind === "wordmark") return <WordmarkNav c={c} page={page} setLang={setLang} />;
+  if (kind === "callback") return <CallbackNav c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -913,6 +1359,9 @@ function Hero({ c }: { c: Ctx }) {
     );
   }
   if (kind === "listhero") return <ListHero c={c} />;
+  if (kind === "archhero") return <ArchHero c={c} />;
+  if (kind === "wipehero") return <WipeHero c={c} />;
+  if (kind === "storyhero") return <StoryHero c={c} />;
   // Split.
   return (
     <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroSplit)}>
@@ -1613,6 +2062,9 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
   const name = c.name;
   const [torn, setTorn] = useState(false);
   const [mail, setMail] = useState("");
+  const [turned, setTurned] = useState(false);
+  const [liked, setLiked] = useState<number[]>([]);
+  const lastTap = useRef<Record<number, number>>({});
   const [posted, setPosted] = useState<"no" | "flying" | "in">("no");
   const [bad, setBad] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -1730,6 +2182,66 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
       )}
       {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
       {kind === "tiles" && <h2 className={p.tileName}>{name}</h2>}
+      {kind === "postcard" && (
+        <div className={p.pcdStage}>
+          <button type="button" className={cx(p.pcd, seen && p.pcdIn, (seen ? !turned : turned) && p.pcdBack)} onClick={() => setTurned((x) => !x)} aria-label="Turn the postcard over">
+            <span className={p.pcdFront}>
+              <Pic photos={c.media.photos} i={0} label={c.trade.services[0][0]} />
+              <b>
+                {es(c, "Greetings from", "Saludos desde")}
+                <em>{name}</em>
+              </b>
+            </span>
+            <span className={p.pcdRear}>
+              <span className={p.pcdMsg}>
+                <i>{es(c, "Dear friend,", "Querido amigo:")}</i>
+                <i>{c.trade.lede}</i>
+                <i className={p.pcdSig}>{name}</i>
+              </span>
+              <span className={p.pcdAddr}>
+                <span className={p.pcdStamp} />
+                <i>{name}</i>
+                <i>{c.trade.hours[0].join(", ")}</i>
+                <i>hello@{slug(name)}.com</i>
+              </span>
+            </span>
+          </button>
+        </div>
+      )}
+      {kind === "insta" && (
+        <div className={cx(p.igw, seen && p.igwIn)}>
+          <div className={p.igwHead}>
+            <span className={p.igwAv}>{name.slice(0, 1)}</span>
+            <span>
+              <b>@{slug(name)}</b>
+              <small>{es(c, "New photos most days", "Fotos nuevas casi a diario")}</small>
+            </span>
+            <span className={p.igwFollow}>{es(c, "Follow", "Seguir")}</span>
+          </div>
+          <div className={p.igwGrid}>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <button
+                key={i}
+                type="button"
+                className={cx(p.igwTile, liked.includes(i) && p.on)}
+                style={{ ["--i" as string]: i, ["--r" as string]: `${[-7, 4, -3, 6, -5, 3][i]}deg` }}
+                aria-label="Like"
+                onClick={(e) => {
+                  const now = e.timeStamp;
+                  if (now - (lastTap.current[i] ?? 0) < 380) setLiked((x) => [...x.filter((y) => y !== i), i]);
+                  lastTap.current[i] = now;
+                }}
+                onDoubleClick={() => setLiked((x) => [...x.filter((y) => y !== i), i])}
+              >
+                <Pic photos={c.media.photos} i={i} label="" />
+                <i key={liked.includes(i) ? "on" : "off"} aria-hidden="true">
+                  ♥
+                </i>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {kind === "letterbox" && (
         <div className={cx(p.lbTop, posted !== "no" && p.lbSent, posted === "in" && p.lbIn)} style={fly}>
           <div className={p.lbCopy}>
@@ -2057,6 +2569,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [page, setPage] = useState<PageId>("home");
   const [leaving, setLeaving] = useState<{ page: PageId; key: number } | null>(null);
   const [cover, setCover] = useState<{ x: number; y: number; label: string; key: number } | null>(null);
+  const [blinds, setBlinds] = useState<{ label: string; key: number } | null>(null);
   const [grow, setGrow] = useState<{ t: number; r: number; b: number; l: number; label: string; key: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [down, setDown] = useState(false);
@@ -2164,10 +2677,16 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           return;
         }
       }
-      if (motion === "rise" || motion === "swipe") {
+      if (motion === "blinds") {
+        setBlinds({ label: label(to), key });
+        window.setTimeout(swap, 600);
+        window.setTimeout(() => setBlinds((v) => (v?.key === key ? null : v)), 1380);
+        return;
+      }
+      if (motion === "rise" || motion === "swipe" || motion === "pageturn") {
         setLeaving({ page, key });
         swap();
-        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), motion === "swipe" ? 600 : 950);
+        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), motion === "swipe" ? 600 : motion === "pageturn" ? 1000 : 950);
         return;
       }
       swap();
@@ -2328,6 +2847,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             <QuickQuote key={f} c={c} />
           ) : f === "voucher" ? (
             <Voucher key={f} c={c} />
+          ) : f === "menu" ? (
+            <MenuFilter key={f} c={c} />
+          ) : f === "classes" ? (
+            <Timetable key={f} c={c} />
           ) : f === "findus" ? (
             <FindUs key={f} c={c} />
           ) : null,
@@ -2367,8 +2890,8 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             if (Math.abs(d) > 3) setDown(d > 0);
           }}
         >
-          <div className={cx(p.main, b.footer === "reveal" && p.mainLift)}>
-            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && (b.motion === "swipe" ? p.swIn : p.rising))}>
+          <div className={cx(p.main, b.footer === "reveal" && p.mainLift, b.nav === "wordmark" && p.mainMast)}>
+            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && (b.motion === "swipe" ? p.swIn : b.motion === "pageturn" ? null : p.rising))}>
               {body(shownPage)}
             </div>
           </div>
@@ -2376,7 +2899,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         </div>
 
         {leaving && (
-          <div key={leaving.key} className={cx(p.sinking, b.motion === "swipe" && p.swOut)} aria-hidden="true">
+          <div key={leaving.key} className={cx(p.sinking, b.motion === "swipe" && p.swOut, b.motion === "pageturn" && p.ptOut)} aria-hidden="true">
             {body(leaving.page)}
           </div>
         )}
@@ -2413,6 +2936,14 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             aria-hidden="true"
           >
             <b>{grow.label}</b>
+          </div>
+        )}
+        {blinds && (
+          <div key={blinds.key} className={p.blSlats} aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <i key={i} style={{ ["--i" as string]: i }} />
+            ))}
+            <b>{blinds.label}</b>
           </div>
         )}
         {cover && (

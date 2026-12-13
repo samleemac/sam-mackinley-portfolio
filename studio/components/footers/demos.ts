@@ -285,5 +285,51 @@ export const FOOTERS: FooterDemo[] = [
   const demo='marta@email.com';
   return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.8))).toFixed(3))},
    auto(t){if(t<0){reset();return}if(state==='sent')return;const n=Math.max(0,Math.min(demo.length,Math.floor((t-150)/55)));if(input.value!==demo.slice(0,n))input.value=demo.slice(0,n);if(t>1150)send()}}}
+},
+{id:'postcard',title:'Postcard',brand:'Casa Lume',who:'a farmhouse stay',tags:['On scroll','Tap to turn'],
+ desc:'A postcard drops onto the page as you reach the bottom, photo side up, then turns over by itself: a handwritten note, your address and a real-looking stamp and postmark. Tap it to turn it back.',
+ hint:'Scroll to the bottom, then tap the postcard.',
+ pals:[{n:'Linen',v:{'--bg':'#ece4d6','--ink':'#2f2a24','--card':'#fbf6ec','--acc':'#b5523b'}},{n:'Sea',v:{'--bg':'#dfe7e6','--ink':'#1f2e33','--card':'#f8f7f2','--acc':'#2d6f8e'}},{n:'Night',v:{'--bg':'#22201d','--ink':'#efe8dc','--card':'#f6efe2','--acc':'#d9894a'}}],
+ sw:p=>[p['--bg'],p['--card'],p['--acc']],
+ build:(n,s)=>`<div class="pc">
+<section class="pc-pre"><p class="pc-k">${esc(n)}, a farmhouse stay</p><h3>Four rooms, one old<br>stone farmhouse.</h3><p class="pc-p">Linen sheets, a fire laid every evening and breakfast from the garden. Two hours from anywhere busy.</p><p class="pc-scroll">Keep scrolling</p></section>
+<footer class="pc-foot">
+ <div class="pc-stage"><button class="pc-card" type="button" aria-label="Turn the postcard over">
+  <span class="pc-front"><img src="/studio/media/trip-galicia.webp" alt=""><b>Greetings from<em>${esc(n)}</em></b></span>
+  <span class="pc-back">
+   <span class="pc-msg"><i>Dear friend,</i><i>Come for the quiet, stay for breakfast. The fire is laid, the hens are laying and the river is two fields away.</i><i>Hope to see you soon,</i><i class="pc-sig">${esc(n)}</i><span class="pc-book">Check dates →</span></span>
+   <span class="pc-addr"><span class="pc-stamp"><span>€0.85</span></span><span class="pc-post">${esc(n).toUpperCase()} · 13 DEC 2026</span><i>${esc(n)}</i><i>Lugar da Fonte 2</i><i>Galicia, Spain</i><i>hola@${s}.es</i></span>
+  </span>
+ </button></div>
+ <div class="pc-cols">${cols([['Stay',['Rooms','Breakfast','Prices']],['Explore',['Walks','Beaches','Getting here']],['Say hello',['hola@'+s+'.es','Instagram','Gift a stay']]])}</div>
+ <div class="pc-legal"><span>© 2026 ${esc(n)}</span><span><a>Privacy</a><a>Terms</a></span></div>
+</footer></div>`,
+ wire(root,vp,c,mode){const foot=q(root,'.pc-foot'),card=q(root,'.pc-card');
+  if(mode==='live')card.addEventListener('click',()=>root.classList.toggle('pc-turn'));
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.7),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.9)).toFixed(3))},
+   auto(t){root.classList.toggle('pc-turn',t>1300&&t<2700)}}}
+},
+{id:'insta',title:'Photo wall',brand:'Hoja',who:'a coffee and matcha house',tags:['On scroll','Double-tap'],
+ desc:'Your latest photos are dealt onto the footer like prints as people arrive, with your handle and a Follow button. Double-tap one and a heart bursts out of it, just like the app people already know.',
+ hint:'Scroll to the bottom, then double-tap a photo.',
+ pals:[{n:'Matcha',v:{'--bg':'#f2efe6','--ink':'#1f2a1f','--acc':'#4f7a3a','--foot':'#e7e3d6','--fink':'#1f2a1f'}},{n:'Espresso',v:{'--bg':'#f4ede4','--ink':'#2b1c14','--acc':'#c46a3a','--foot':'#2b1c14','--fink':'#f4ede4'}},{n:'Mono',v:{'--bg':'#f5f5f2','--ink':'#141414','--acc':'#141414','--foot':'#ffffff','--fink':'#141414'}}],
+ sw:p=>[p['--foot'],p['--acc'],p['--ink']],
+ build:(n,s)=>{const P=[['cafe-house-a','',''],['cafe-bakery','27.6% 52.5%','666.7%'],['cafe-house-b','',''],['cafe-bakery','65.3% 56.9%','666.7%'],['cafe-bakery','',''],['cafe-bakery','49.4% 46.3%','666.7%']];
+ const likes=[412,388,297,521,604,350];
+ const tiles=P.map(([f,pos,size],i)=>`<button type="button" class="ig-t" style="--i:${i};--r:${[-7,4,-3,6,-5,3][i]}deg" aria-label="Like photo ${i+1}"><span class="ig-im" style="background-image:url(/studio/media/${f}.webp);${pos?`background-position:${pos};background-size:${size} auto`:''}"></span><span class="ig-heart" aria-hidden="true">♥</span><span class="ig-n">♥ <b>${likes[i]}</b></span></button>`).join('');
+ return `<div class="ig">
+<section class="ig-pre"><p class="ig-k">${esc(n)}, coffee and matcha</p><h3>Whisked to order,<br>every single cup.</h3><p class="ig-p">Ceremonial matcha, single-origin coffee and a counter of bakes. Come in, or see what we've been up to below.</p><p class="ig-scroll">Keep scrolling</p></section>
+<footer class="ig-foot">
+ <div class="ig-head"><span class="ig-av">${esc(n).slice(0,1)}</span><span><b>@${s}.cafe</b><small>12.4k followers · new photos most days</small></span><a class="ig-follow">Follow</a></div>
+ <div class="ig-grid">${tiles}</div>
+ <div class="ig-row"><span>Calle del Prado 9 · Open daily 8 to 8</span><span><a>Menu</a><a>Order ahead</a><a>hola@${s}.cafe</a></span></div>
+ <div class="ig-legal"><span>© 2026 ${esc(n)}</span><span><a>Privacy</a><a>Allergens</a></span></div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.ig-foot'),ts=[...root.querySelectorAll<HTMLElement>('.ig-t')];
+  const like=(t:HTMLElement)=>{t.classList.remove('ig-like');void t.offsetWidth;t.classList.add('ig-like');const b=t.querySelector('b');if(b&&!t.dataset.liked){t.dataset.liked='1';b.textContent=String(Number(b.textContent)+1)}};
+  if(mode==='live')ts.forEach(t=>{let last=0;t.addEventListener('click',e=>{const now=e.timeStamp;if(now-last<380)like(t);last=now});t.addEventListener('dblclick',()=>like(t))});
+  let done=-1;
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.7),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.85)).toFixed(3))},
+   auto(t){if(t<0){if(done!==-1){done=-1;ts.forEach(x=>{x.classList.remove('ig-like');if(x.dataset.liked){delete x.dataset.liked;const b=x.querySelector('b');if(b)b.textContent=String(Number(b.textContent)-1)}})}return}const k=Math.floor((t-300)/600);if(k>done&&k<3&&t>300){done=k;like(ts[[1,3,4][k]])}}}}
 }
 ];

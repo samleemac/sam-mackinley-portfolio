@@ -3,23 +3,13 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
-import { LiveRoomDemo } from "./HeroDemos";
 import { BeforeAfterDemo } from "./BeforeAfterDemo";
 import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
+import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
 const DEMOS: Demo[] = [
-  {
-    id: "live-room",
-    group: "hero",
-    title: "Live room",
-    tags: ["Hover", "Hero"],
-    desc: "A hero where named cursors are at work: Sam rewrites the coloured words, a customer books a call, Google reads the headline. Join in as You, and they say hi.",
-    who: "Sam's own homepage",
-    Component: LiveRoomDemo,
-    tryHint: { kind: "pointer", mouse: "Move near the cursors, click the coloured words or the lights", touch: "Drag near the cursors, tap the coloured words" },
-  },
   {
     id: "sticker",
     group: "cursor",
@@ -120,14 +110,29 @@ const DEMOS: Demo[] = [
     Component: ChatDemo,
     tryHint: { kind: "click", mouse: "Open the bubble and ask a question", touch: "Tap the bubble, then a question" },
   },
+  {
+    id: "menu",
+    group: "sell",
+    title: "Menu with filters",
+    tags: ["Food", "Allergens"],
+    desc: "The menu is the page food places get visited for. Pick a diet and tick what to leave out, and the dishes that don't suit fold neatly away, leaving only what you can eat. Tap a dish for its full allergen list.",
+    who: "Miga, a made-up bakery and kitchen",
+    Component: MenuDemo,
+    tryHint: { kind: "click", mouse: "Pick Vegan, tick a couple to leave out, then open a dish", touch: "Tap Vegan, a couple to leave out, then a dish" },
+  },
+  {
+    id: "classes",
+    group: "sell",
+    title: "Class timetable",
+    tags: ["Bookings", "Spots left"],
+    desc: "Every class shows its spots as a bar, who's teaching and the level. \"Only 2 left\" nudges people to book; full classes offer the waitlist instead of a dead end. Booking drops you into the bar and confirms the time.",
+    who: "Raíz, a made-up yoga and pilates studio",
+    Component: ClassesDemo,
+    tryHint: { kind: "click", mouse: "Pick a day and book a class", touch: "Tap a day and book a class" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
-  {
-    id: "hero",
-    title: "Hero sections",
-    text: "The first thing a visitor sees, made to feel alive. Press Replay to watch, or Try it yourself to join in.",
-  },
   {
     id: "cursor",
     title: "Cursor interactions",
@@ -141,7 +146,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "sell",
     title: "Features that sell",
-    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are and a quick way to ask.",
+    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu and a class to book.",
   },
 ];
 
@@ -153,7 +158,7 @@ export function FeatureGallery({ fontClass }: { fontClass?: string }) {
       pill="features"
       noun="Feature"
       heading="Little features that feel expensive"
-      intro="Hero sections, cursor touches, photo showcases and features that sell, shown with my own projects. Watch them play, or try each one yourself full size."
+      intro="Cursor touches, photo showcases and features that sell, shown with my own projects and some made-up businesses. Watch them play, or try each one yourself full size."
       note="Shown with Sam's real client sites."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your photos and colours, and a calmer version for visitors who prefer less movement."

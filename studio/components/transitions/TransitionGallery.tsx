@@ -6,6 +6,7 @@ import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
 import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 import { ExpandDemo } from "./ExpandDemo";
 import { StackDemo } from "./StackDemo";
+import { BlindsDemo, PageTurnDemo } from "./TurnDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -102,6 +103,26 @@ const DEMOS: Demo[] = [
     Component: StackDemo,
     tryHint: { kind: "click", mouse: "Click a trip, then drag the page to the right", touch: "Tap a trip, then swipe the page to the right" },
   },
+  {
+    id: "page-turn",
+    group: "page",
+    title: "Page turn",
+    tags: ["Click", "Drag the corner"],
+    desc: "A menu turned like a real one. The page lifts from the spine, catches the light as it bends over and lands on the other side, throwing a shadow on the page beneath. Grab a corner to turn it at your own speed: past halfway it falls over, short of it it settles back.",
+    who: "Hoja, a made-up café's menu",
+    Component: PageTurnDemo,
+    tryHint: { kind: "click", mouse: "Click the arrows, or drag a page corner across", touch: "Tap the arrows, or drag a page across" },
+  },
+  {
+    id: "blinds",
+    group: "page",
+    title: "Blinds",
+    tags: ["Click", "1.3 s"],
+    desc: "Like slatted blinds in a sunny room. Click a link and the slats tilt shut from the top down, catching the light, with the next page's name between them; then they tilt open onto it. Each slat lands a beat after the one above, so it reads as one sweep.",
+    who: "Lattice, a made-up interiors studio",
+    Component: BlindsDemo,
+    tryHint: { kind: "click", mouse: "Click Projects or Studio in the bar", touch: "Tap Projects or Studio in the bar" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -125,7 +146,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Ten working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Twelve working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

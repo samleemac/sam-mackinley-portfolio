@@ -339,6 +339,8 @@ export const NAVS: Part[] = [
   { id: "nextslot", name: "Next-slot", note: "The Book button shows your next free time.", tags: ["New", "Bookings"] },
   { id: "announce", name: "Announcement bar", note: "Short news above the nav, taking turns. Closable.", tags: ["New"] },
   { id: "basket", name: "Basket nav", note: "Add something and it flies into the basket, which shows the total.", tags: ["New", "Shops"] },
+  { id: "wordmark", name: "Wordmark nav", note: "Your name huge across the top, shrinking into the bar as people scroll.", tags: ["New"] },
+  { id: "callback", name: "Call-back nav", note: "A Call me back button that opens a number field right in the bar.", tags: ["New", "Leads"] },
 ];
 
 export const HEROES: Part[] = [
@@ -350,6 +352,9 @@ export const HEROES: Part[] = [
   { id: "scatterhero", name: "Photo burst", note: "Your photos burst out around your headline, from the Scatter feature.", tags: ["From the gallery"] },
   { id: "columnhero", name: "Photo column", note: "Words on one side, your photos gliding past on the other.", tags: ["From the gallery"] },
   { id: "listhero", name: "Service list", note: "Your services as giant words. Hover one and its photo wipes in.", tags: ["From the gallery"] },
+  { id: "archhero", name: "Arch and ticker", note: "Your place in an arch, a photo floating in front and your services ticking past.", tags: ["New", "Cafés and shops"] },
+  { id: "wipehero", name: "Wipe to reveal", note: "Your photo under misted glass that visitors wipe clean, with a price beside it.", tags: ["New", "Trades"] },
+  { id: "storyhero", name: "Story slides", note: "Your photos full screen one after another, with big titles and a Book button.", tags: ["New", "Trips and events"] },
 ];
 
 /* ---------- Pages ---------- */
@@ -377,6 +382,8 @@ export const FEATURES: Part[] = [
   { id: "voucher", name: "Gift voucher", note: "Design a voucher with a name and message, ready to buy.", tags: ["New", "Sells"] },
   { id: "findus", name: "Find us", note: "Open now, a little map with the route, and directions.", tags: ["New", "Sells"] },
   { id: "chat", name: "Chat button", note: "A bubble with common questions that carries on in WhatsApp.", tags: ["New", "Sells"] },
+  { id: "menu", name: "Menu with filters", note: "Pick a diet, tick what to leave out, and only the dishes that suit stay.", tags: ["New", "Food"] },
+  { id: "classes", name: "Class timetable", note: "Classes by day with spots left, Book and a waitlist when full.", tags: ["New", "Bookings"] },
 ];
 
 export const MOTIONS: Part[] = [
@@ -386,6 +393,8 @@ export const MOTIONS: Part[] = [
   { id: "slide", name: "Slide", note: "Pages slide sideways, like turning a card." },
   { id: "expand", name: "Card expand", note: "What you click grows into the next page.", tags: ["New"] },
   { id: "swipe", name: "Swipe back", note: "Pages slide in like on a phone. Drag one right to go back.", tags: ["New"] },
+  { id: "pageturn", name: "Page turn", note: "The page lifts from its edge and turns over like a book.", tags: ["New"] },
+  { id: "blinds", name: "Blinds", note: "Slats tilt shut and open again onto the next page.", tags: ["New"] },
   { id: "none", name: "Straight cut", note: "No animation. Instant, and kind to slow phones." },
 ];
 
@@ -400,6 +409,8 @@ export const FOOTERS: Part[] = [
   { id: "ticket", name: "Ticket stub", note: "A ticket prints out, with a stub to tear.", tags: ["New"] },
   { id: "tiles", name: "Tile wave", note: "Painted tiles flip away to show the footer.", tags: ["New"] },
   { id: "letterbox", name: "Letterbox", note: "Your front door, with a sign-up that posts itself through the slot.", tags: ["New", "Sign-ups"] },
+  { id: "postcard", name: "Postcard", note: "A postcard drops in and turns over to your note and address.", tags: ["New"] },
+  { id: "insta", name: "Photo wall", note: "Your latest photos dealt in like prints, with a Follow button.", tags: ["New", "Social"] },
 ];
 
 export const EXTRAS: (Part & { cms?: boolean; admin?: boolean })[] = [
