@@ -88,3 +88,10 @@ Deployed on Vercel as the `sam-mackinley-studio` project with root directory `st
 - Transitions (`transitions/LensDemos.tsx`): Aperture (eight blades, `aperture`) and Zoom through (`zoom`, scales from the click point).
 - Features (`features/MoreClientDemos2.tsx`): Answers as you type (`faq`) and Loyalty card (`loyalty`).
 - Heroes: Do we cover you? (`checkhero`, town check and count-ups) and Book direct (`stayhero`, dates, guests and a live price).
+
+## Contact page redo and two more of each (Dec 2026)
+
+- Chat, Pick a reason, Book a call and Map and hours (`components/contacts`) were rebuilt on the letter's layout: a wide photo or map with a floating card and larger type. Answers as you type (`MoreClientDemos2`) is now a help-centre layout with a photo band, a big search, popular chips and a WhatsApp pill.
+- New contact pages: WhatsApp first (topic chips write the message) and One big question (keyword hints, then the email field).
+- Navs: Sticky book bar and Command menu (`navs/MoreNavDemos4.tsx`). Footers: Big marquee and Corkboard (`footers/demos.ts`). Transitions: Brush stroke and Lift doors (`transitions/PaintDemos.tsx`). Features: Pricing plans and Project gallery (`features/MoreClientDemos3.tsx`). Heroes: Tonight (restaurant) and Film strip (photographer).
+- Every one is in Build your site too: ids `bookbar`, `command`, `marquee`, `corkboard`, `brush`, `doors`, `pricing`, `projects`, `tonighthero`, `striphero`, and contact pages `whatsapp`, `question`.

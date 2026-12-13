@@ -788,3 +788,279 @@ export function StayHeroDemo({ playKey }: DemoProps) {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* H6. Tonight. For a restaurant the question is "can we eat there     */
+/* tonight?", so the hero answers it: how many of you, then the times  */
+/* still free tonight with the full ones struck through, and a button  */
+/* that says exactly what you're booking. Tonight's special sits by it. */
+/* ------------------------------------------------------------------ */
+
+const SLOTS = [
+  { t: "19:30", free: [2, 3, 4] },
+  { t: "20:00", free: [2] },
+  { t: "20:30", free: [2, 3, 4, 5] },
+  { t: "21:00", free: [] as number[] },
+  { t: "21:30", free: [2, 3, 4, 5] },
+  { t: "22:15", free: [2, 3] },
+];
+
+export function TonightHeroDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const sizeRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const slotRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const bookRef = useRef<HTMLButtonElement>(null);
+  const [size, setSize] = useState(2);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setSize(2);
+      setSlot(null);
+      setDone(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1500);
+    await g.move(sizeRefs.current[2], 900);
+    await g.click();
+    await g.wait(700);
+    await g.move(slotRefs.current[2], 800);
+    await g.click();
+    await g.wait(600);
+    await g.move(bookRef.current, 700);
+    await g.click();
+    await g.wait(1800);
+  });
+
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.tn)}>
+      <img className={s.tnPic} src={m("cafe-house-b")} alt="" />
+      <span className={s.tnShade} aria-hidden="true" />
+      <header className={s.tnBar}>
+        <b>Lúa</b>
+        <span>Menu</span>
+        <span>Wine</span>
+        <span>Private dining</span>
+        <em>
+          <span className={s.stars}>★★★★★</span> 4.8 · 1,020 reviews
+        </em>
+      </header>
+      <div className={s.tnCopy}>
+        <small>Bistro · Santiago · open till late</small>
+        <h3>
+          Dinner
+          <br />
+          <em>tonight?</em>
+        </h3>
+      </div>
+      <div className={s.tnBook}>
+        <p className={s.tnLab}>How many of you?</p>
+        <div className={s.tnSizes}>
+          {[1, 2, 3, 4, 5].map((n, i) => (
+            <button
+              key={n}
+              ref={(el) => {
+                sizeRefs.current[i] = el;
+              }}
+              type="button"
+              className={cx(size === n && s.on)}
+              onClick={() => {
+                setSize(n);
+                setDone(false);
+                if (slot && !SLOTS.find((x) => x.t === slot)?.free.includes(n)) setSlot(null);
+              }}
+            >
+              {n === 5 ? "5+" : n}
+            </button>
+          ))}
+        </div>
+        <p className={s.tnLab}>Free tonight</p>
+        <div className={s.tnSlots}>
+          {SLOTS.map((x, i) => {
+            const ok = x.free.includes(Math.min(size, 5)) || (size === 1 && x.free.length > 0);
+            return (
+              <button
+                key={x.t}
+                ref={(el) => {
+                  slotRefs.current[i] = el;
+                }}
+                type="button"
+                disabled={!ok}
+                className={cx(slot === x.t && s.on)}
+                onClick={() => {
+                  setSlot(x.t);
+                  setDone(false);
+                }}
+              >
+                {x.t}
+              </button>
+            );
+          })}
+        </div>
+        <button ref={bookRef} type="button" className={cx(s.tnGo, done && s.done)} disabled={!slot} onClick={() => setDone(true)}>
+          {done ? `✓ Table for ${size} at ${slot}. See you!` : slot ? `Book a table for ${size} at ${slot}` : "Pick a time"}
+        </button>
+      </div>
+      <aside className={s.tnSpecial}>
+        <img src={m("cafe-bakery")} alt="" />
+        <span>
+          <small>Tonight&apos;s special</small>
+          <b>Hake, clams and green sauce</b>
+        </span>
+      </aside>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* H7. Film strip. A photographer's work should be the hero, big. The  */
+/* photos sit on a strip you drag sideways with a flick that coasts to */
+/* a stop; the one in the middle comes forward and its story shows.    */
+/* The booking button and the next free date never move.              */
+/* ------------------------------------------------------------------ */
+
+const SHOTS = [
+  { pic: "trip-hero", cap: "Forest, first light", where: "Fragas do Eume" },
+  { pic: "trip-kayak", cap: "The cove at noon", where: "Costa da Morte" },
+  { pic: "trip-galicia", cap: "After the rain", where: "Terra Chá" },
+  { pic: "trip-peaks", cap: "Last walk of the day", where: "Serra da Capelada" },
+  { pic: "cafe-house-b", cap: "A quiet room", where: "Santiago" },
+  { pic: "clearline-view", cap: "Big sky, small house", where: "On assignment" },
+];
+
+export function StripHeroDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pos = useRef(0);
+  const vel = useRef(0);
+  const drag = useRef<{ x: number; p: number; t: number } | null>(null);
+  const raf = useRef(0);
+  const [mid, setMid] = useState(0);
+
+  /** Place the strip: pos is in "photos", 0 = the first one centred. */
+  const place = () => {
+    const tr = trackRef.current;
+    if (!tr) return;
+    const max = SHOTS.length - 1;
+    const p = Math.max(-0.4, Math.min(max + 0.4, pos.current));
+    tr.style.setProperty("--pos", p.toFixed(4));
+    Array.from(tr.children).forEach((el, i) => {
+      const d = Math.min(1, Math.abs(i - p));
+      (el as HTMLElement).style.setProperty("--d", d.toFixed(3));
+    });
+    const k = Math.round(Math.max(0, Math.min(max, p)));
+    setMid((x) => (x === k ? x : k));
+  };
+
+  const coast = () => {
+    cancelAnimationFrame(raf.current);
+    const step = () => {
+      if (drag.current) return;
+      const target = Math.round(Math.max(0, Math.min(SHOTS.length - 1, pos.current + vel.current * 8)));
+      vel.current *= 0.85;
+      pos.current += (target - pos.current) * 0.12;
+      place();
+      if (Math.abs(target - pos.current) > 0.002 || Math.abs(vel.current) > 0.001) raf.current = requestAnimationFrame(step);
+      else {
+        pos.current = target;
+        place();
+      }
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+
+  useEffect(() => {
+    place();
+    return () => cancelAnimationFrame(raf.current);
+  }, []);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      pos.current = 0;
+      vel.current = 0;
+      place();
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  const w = () => (frameRef.current?.getBoundingClientRect().width ?? 1000) * 0.34;
+  const onDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    cancelAnimationFrame(raf.current);
+    drag.current = { x: e.clientX, p: pos.current, t: e.timeStamp };
+    vel.current = 0;
+    if (e.isTrusted) (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const np = d.p - (e.clientX - d.x) / w();
+    const dt = Math.max(1, e.timeStamp - d.t);
+    vel.current = ((np - pos.current) / dt) * 16;
+    d.t = e.timeStamp;
+    pos.current = np;
+    place();
+  };
+  const onUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    coast();
+  };
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1300);
+    await g.move([0.7, 0.52], 700);
+    g.down();
+    await g.move([0.35, 0.53], 700);
+    g.up();
+    await g.wait(1800);
+    await g.move([0.72, 0.5], 700);
+    g.down();
+    await g.move([0.5, 0.5], 450);
+    g.up();
+    await g.wait(1800);
+  });
+
+  const sh = SHOTS[mid];
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.fs)} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <header className={s.fsBar}>
+        <b>Faro</b>
+        <span>Weddings</span>
+        <span>Places</span>
+        <span>Prints</span>
+        <em>Next free date: Sat 10 Jan</em>
+      </header>
+      <div ref={trackRef} className={s.fsTrack} style={{ ["--n" as string]: SHOTS.length }}>
+        {SHOTS.map((x, i) => (
+          <figure key={x.pic} className={s.fsShot} style={{ ["--i" as string]: i }}>
+            <img src={m(x.pic)} alt="" draggable={false} />
+          </figure>
+        ))}
+      </div>
+      <div key={mid} className={s.fsCap}>
+        <small>
+          {String(mid + 1).padStart(2, "0")} / {String(SHOTS.length).padStart(2, "0")} · {sh.where}
+        </small>
+        <b>{sh.cap}</b>
+      </div>
+      <div className={s.fsFoot}>
+        <h3>Photographs that feel like being there.</h3>
+        <button type="button" className={s.fsGo}>
+          Book a shoot
+        </button>
+        <span className={s.fsHint}>← Drag the photos →</span>
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}

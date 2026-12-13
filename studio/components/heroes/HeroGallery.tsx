@@ -2,7 +2,7 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
-import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, TripsHeroDemo, WindowHeroDemo } from "./HeroDemos";
+import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "./HeroDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -56,6 +56,26 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "click", mouse: "Open the dates, pick two days, then Book direct", touch: "Tap the dates, pick two days, then Book direct" },
   },
   {
+    id: "tonight",
+    group: "sell",
+    title: "Tonight hero",
+    tags: ["Tables", "One tap"],
+    desc: "For a restaurant the question is \"can we eat there tonight?\" The hero answers it: how many of you, then tonight's free times with the full ones struck through, and a button that says exactly what you're booking. Tonight's special sits beside it.",
+    who: "Lúa, a made-up bistro",
+    Component: TonightHeroDemo,
+    tryHint: { kind: "click", mouse: "Pick how many and a time, then book", touch: "Tap how many and a time, then book" },
+  },
+  {
+    id: "strip",
+    group: "sell",
+    title: "Film strip hero",
+    tags: ["Drag", "Photographers"],
+    desc: "The work is the hero, big. Photos sit on a strip you drag sideways with a flick that coasts to a stop; the one in the middle comes forward and its story shows. The booking button and next free date never move.",
+    who: "Faro, a made-up photographer",
+    Component: StripHeroDemo,
+    tryHint: { kind: "pointer", mouse: "Drag the photos sideways and let go", touch: "Swipe the photos sideways" },
+  },
+  {
     id: "live-room",
     group: "play",
     title: "Live room",
@@ -88,7 +108,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm and a guesthouse. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."

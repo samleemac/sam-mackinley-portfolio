@@ -8,6 +8,7 @@ import { ExpandDemo } from "./ExpandDemo";
 import { StackDemo } from "./StackDemo";
 import { BlindsDemo, PageTurnDemo } from "./TurnDemos";
 import { ApertureDemo, ZoomThroughDemo } from "./LensDemos";
+import { BrushDemo, DoorsDemo } from "./PaintDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -144,6 +145,26 @@ const DEMOS: Demo[] = [
     Component: ZoomThroughDemo,
     tryHint: { kind: "click", mouse: "Click a project, then All work", touch: "Tap a project, then All work" },
   },
+  {
+    id: "brush",
+    group: "page",
+    title: "Brush stroke",
+    tags: ["Click", "Hand-made"],
+    desc: "A loaded brush sweeps back and forth across the screen in fat, rough strokes in the next page's colour, then wipes away the same way to show it. For anyone who works with their hands.",
+    who: "Tinta, a made-up painting studio",
+    Component: BrushDemo,
+    tryHint: { kind: "click", mouse: "Click the links in the bar", touch: "Tap the links in the bar" },
+  },
+  {
+    id: "doors",
+    group: "page",
+    title: "Lift doors",
+    tags: ["Click", "Playful"],
+    desc: "Each page is a floor. Press a button and the brushed-steel doors slide shut, the number above ticks over floor by floor with its little arrow, and the doors part on the new floor. A hotel with a rooftop bar was made for this.",
+    who: "Hotel Faro, made up",
+    Component: DoorsDemo,
+    tryHint: { kind: "click", mouse: "Press a floor button", touch: "Tap a floor button" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -167,7 +188,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Fourteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Sixteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

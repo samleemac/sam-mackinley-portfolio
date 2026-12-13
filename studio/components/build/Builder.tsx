@@ -55,11 +55,14 @@ import { BasketNavDemo } from "@/components/navs/BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "@/components/navs/MoreNavDemos2";
 import { BlindsDemo, PageTurnDemo } from "@/components/transitions/TurnDemos";
 import { ClassesDemo, MenuDemo } from "@/components/features/MoreClientDemos";
-import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
+import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
 import { DockNavDemo, PushNavDemo } from "@/components/navs/MoreNavDemos3";
 import { ApertureDemo, ZoomThroughDemo } from "@/components/transitions/LensDemos";
 import { FaqDemo, LoyaltyDemo } from "@/components/features/MoreClientDemos2";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, ReasonContactDemo } from "@/components/contacts/ContactDemos";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, ReasonContactDemo, WhatsAppContactDemo } from "@/components/contacts/ContactDemos";
+import { CommandNavDemo, StickyBookDemo } from "@/components/navs/MoreNavDemos4";
+import { BrushDemo, DoorsDemo } from "@/components/transitions/PaintDemos";
+import { PricingDemo, ProjectsDemo } from "@/components/features/MoreClientDemos3";
 
 const STORE = "sm-build-v1";
 
@@ -106,6 +109,16 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   "contact-call": CallContactDemo,
   "contact-map": MapContactDemo,
   "contact-letter": LetterContactDemo,
+  "contact-whatsapp": WhatsAppContactDemo,
+  "contact-question": QuestionContactDemo,
+  bookbar: StickyBookDemo,
+  command: CommandNavDemo,
+  brush: BrushDemo,
+  doors: DoorsDemo,
+  pricing: PricingDemo,
+  projects: ProjectsDemo,
+  tonighthero: TonightHeroDemo,
+  striphero: StripHeroDemo,
   picture: PictureMenuDemo,
   opennow: OpenNowDemo,
   youarehere: YouAreHereDemo,

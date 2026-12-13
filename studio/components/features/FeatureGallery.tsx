@@ -7,6 +7,7 @@ import { BeforeAfterDemo } from "./BeforeAfterDemo";
 import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
 import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
 import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
+import { PricingDemo, ProjectsDemo } from "./MoreClientDemos3";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -151,6 +152,26 @@ const DEMOS: Demo[] = [
     Component: LoyaltyDemo,
     tryHint: { kind: "click", mouse: "Buy a few coffees", touch: "Tap Buy a coffee a few times" },
   },
+  {
+    id: "pricing",
+    group: "sell",
+    title: "Pricing plans",
+    tags: ["Prices", "Monthly or yearly"],
+    desc: "Three plans side by side, the middle one lifted as the one most people pick. Switch to yearly and the prices roll to their new numbers, with the saving in euros. What's included is in plain words, with no joining fee hiding at the bottom.",
+    who: "Raíz, a made-up yoga studio",
+    Component: PricingDemo,
+    tryHint: { kind: "click", mouse: "Switch to yearly, then pick a plan", touch: "Tap Yearly, then pick a plan" },
+  },
+  {
+    id: "projects",
+    group: "sell",
+    title: "Project gallery",
+    tags: ["Filters", "Lightbox"],
+    desc: "People want to see work like theirs. Filter by kind of job and the photos rearrange smoothly instead of jumping. Open one and it fills the screen with where, how long it took and a button to price one like it.",
+    who: "Terra, a made-up building firm",
+    Component: ProjectsDemo,
+    tryHint: { kind: "click", mouse: "Pick a kind of job, then open a photo", touch: "Tap a kind of job, then a photo" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -167,7 +188,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "sell",
     title: "Features that sell",
-    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu, a class to book, answers and a reason to come back.",
+    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu, a class to book, answers, a reason to come back, clear prices and work like theirs.",
   },
 ];
 

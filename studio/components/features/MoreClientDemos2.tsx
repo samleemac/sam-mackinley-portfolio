@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- demo photos, sized by their boxes */
+
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { DemoProps } from "@/components/DemoGallery";
@@ -74,8 +76,14 @@ export function FaqDemo({ playKey }: DemoProps) {
   return (
     <div ref={frameRef} className={cx(t.frame, s.fq)}>
       <div className={s.fqHead}>
-        <small>Brightside · questions</small>
-        <h3>Ask us anything.</h3>
+        <img src="/studio/media/clearline-view.webp" alt="" />
+        <div>
+          <small>Brightside · help</small>
+          <h3>Ask us anything.</h3>
+          <p>Answers to what people ask most, before you have to wait for us.</p>
+        </div>
+      </div>
+      <div className={s.fqBody}>
         <label className={s.fqSearch}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -85,14 +93,16 @@ export function FaqDemo({ playKey }: DemoProps) {
               setQ(e.target.value);
               setOpen(null);
             }} />
-          {q && (
+          {q ? (
             <button type="button" aria-label="Clear" onClick={() => setQ("")}>
               ×
             </button>
+          ) : (
+            <span className={s.fqCount}>{FAQ.length} answers</span>
           )}
         </label>
         <div className={s.fqChips}>
-          <span>Popular:</span>
+          <span>Popular</span>
           {POPULAR.map((p, i) => (
             <button
               key={p}
@@ -100,6 +110,7 @@ export function FaqDemo({ playKey }: DemoProps) {
                 chipRefs.current[i] = el;
               }}
               type="button"
+              className={cx(q === p && s.on)}
               onClick={() => {
                 setQ(p);
                 setOpen(null);
@@ -109,21 +120,21 @@ export function FaqDemo({ playKey }: DemoProps) {
             </button>
           ))}
         </div>
-      </div>
-      <div className={s.fqList} aria-live="polite">
-        {list.map(({ f, i }, k) => (
-          <div key={f.q} className={cx(s.fqItem, shown === i && s.on)} style={{ ["--k" as string]: k }}>
-            <button type="button" aria-expanded={shown === i} onClick={() => setOpen((o) => (o === i ? null : i))}>
-              {mark(f.q, words)}
-              <i aria-hidden="true">+</i>
-            </button>
-            <p>{mark(f.a, words)}</p>
-          </div>
-        ))}
-        {words.length > 0 && !list.length && <p className={s.fqNone}>Nothing on that yet. Ask us below and we&apos;ll add it.</p>}
+        <div className={s.fqList} aria-live="polite">
+          {list.slice(0, 3).map(({ f, i }, k) => (
+            <div key={f.q} className={cx(s.fqItem, shown === i && s.on)} style={{ ["--k" as string]: k }}>
+              <button type="button" aria-expanded={shown === i} onClick={() => setOpen((o) => (o === i ? null : i))}>
+                <span>{mark(f.q, words)}</span>
+                <i aria-hidden="true">+</i>
+              </button>
+              <p>{mark(f.a, words)}</p>
+            </div>
+          ))}
+          {words.length > 0 && !list.length && <p className={s.fqNone}>Nothing on that yet. Ask us and we&apos;ll add it.</p>}
+        </div>
         <div className={s.fqAsk}>
           <span>
-            <b>Still stuck?</b> Message us. Replies in about 10 minutes, 8:00 to 20:00.
+            <b>Still stuck?</b> Replies in about 10 minutes, 8:00 to 20:00.
           </span>
           <span className={s.fqWa}>WhatsApp us</span>
         </div>

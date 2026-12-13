@@ -6,6 +6,7 @@ import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos"
 import { BasketNavDemo } from "./BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "./MoreNavDemos2";
 import { DockNavDemo, PushNavDemo } from "./MoreNavDemos3";
+import { CommandNavDemo, StickyBookDemo } from "./MoreNavDemos4";
 import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
@@ -181,6 +182,26 @@ const DEMOS: Demo[] = [
     Component: PushNavDemo,
     tryHint: { kind: "click", mouse: "Open the menu, point at the links, click the page", touch: "Open the menu, tap the page to close" },
   },
+  {
+    id: "sticky-book",
+    group: "found",
+    title: "Sticky book bar",
+    tags: ["Scroll", "Converts"],
+    desc: "The moment the hero's Book button scrolls out of sight, a slim bar rises from the bottom with the offer, the next free class and the same button, so saying yes is never more than a thumb away. It hides when you're back at the top, and closes for good if you ask.",
+    who: "a made-up yoga studio",
+    Component: StickyBookDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll past the hero, then book", touch: "Swipe past the hero, then book" },
+  },
+  {
+    id: "command",
+    group: "found",
+    title: "Command menu",
+    tags: ["Search", "Keyboard"],
+    desc: "One box that jumps anywhere: pages, the things people come to do (book, call, get directions) and short answers, all narrowing as you type. Arrow keys and Enter work too, the way people get around apps every day.",
+    who: "a made-up bistro",
+    Component: CommandNavDemo,
+    tryHint: { kind: "click", mouse: "Open the search, type veg or parking, press Enter", touch: "Tap the search and type veg or parking" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -214,7 +235,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Sixteen working nav bars, ten of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Eighteen working nav bars, eleven of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
