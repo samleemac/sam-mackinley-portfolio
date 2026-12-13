@@ -51,6 +51,10 @@ import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "@/
 import { ExpandDemo } from "@/components/transitions/ExpandDemo";
 import { StackDemo } from "@/components/transitions/StackDemo";
 import { BasketNavDemo } from "@/components/navs/BasketNavDemo";
+import { CallbackNavDemo, WordmarkNavDemo } from "@/components/navs/MoreNavDemos2";
+import { BlindsDemo, PageTurnDemo } from "@/components/transitions/TurnDemos";
+import { ClassesDemo, MenuDemo } from "@/components/features/MoreClientDemos";
+import { CafeHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
 
 const STORE = "sm-build-v1";
 
@@ -75,6 +79,15 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   expand: ExpandDemo,
   swipe: StackDemo,
   basket: BasketNavDemo,
+  wordmark: WordmarkNavDemo,
+  callback: CallbackNavDemo,
+  pageturn: PageTurnDemo,
+  blinds: BlindsDemo,
+  menu: MenuDemo,
+  classes: ClassesDemo,
+  archhero: CafeHeroDemo,
+  wipehero: WindowHeroDemo,
+  storyhero: TripsHeroDemo,
   picture: PictureMenuDemo,
   opennow: OpenNowDemo,
   youarehere: YouAreHereDemo,

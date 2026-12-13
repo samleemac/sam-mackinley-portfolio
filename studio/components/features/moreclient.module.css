@@ -1,0 +1,509 @@
+/* F6 Menu with filters and F7 Class timetable. */
+
+.on {
+  --on: 1;
+}
+
+/* ---------- Menu ---------- */
+
+.mn {
+  display: grid;
+  grid-template-columns: 30cqw 1fr;
+  background: #f5efe4;
+  color: #2b211a;
+}
+
+.mnSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqh;
+  padding: 4cqh 2.6cqw;
+  background: #2f3d2c;
+  color: #f2ead9;
+}
+
+.mnSide > small {
+  font-size: 1.1cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.mnSide h3 {
+  margin: 0 0 1.4cqh;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 4.4cqw;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.mnLab {
+  margin: 1cqh 0 0;
+  font-size: 1.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.mnChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6cqw;
+}
+
+.mnChips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.9cqh 1.2cqw;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(242 234 217 / 0.12);
+  color: inherit;
+  font-size: 1.2cqw;
+  font-weight: 600;
+  transition: background 0.25s, color 0.25s;
+}
+
+.mnChips button.on {
+  background: #f2ead9;
+  color: #2f3d2c;
+}
+
+.mnAvoid.on {
+  background: #e7a17a !important;
+  color: #2b211a !important;
+}
+
+.mnAvoid i {
+  font-size: 0.9cqw;
+  font-style: normal;
+}
+
+.mnCount {
+  margin: auto 0 0;
+  font-size: 1.3cqw;
+}
+
+.mnCount b {
+  display: inline-block;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 3cqw;
+  font-weight: 400;
+  animation: mnBump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes mnBump {
+  from {
+    transform: translateY(-1cqh) scale(1.3);
+    opacity: 0.3;
+  }
+}
+
+.mnNote {
+  margin: 0;
+  font-size: 1cqw;
+  opacity: 0.6;
+}
+
+.mnList {
+  overflow: hidden;
+  padding: 3.4cqh 3cqw;
+}
+
+.mnGroup {
+  display: grid;
+  grid-template-rows: auto;
+  transition: opacity 0.4s;
+}
+
+.mnGroup.gone {
+  opacity: 0.35;
+}
+
+.mnGroup h4 {
+  margin: 0 0 0.6cqh;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Rows fold shut with the grid-rows trick, so nothing jumps. */
+.mnRow {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s;
+}
+
+.mnRow.gone {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.mnIn {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mnDish {
+  display: grid;
+  grid-template-columns: 4.2cqw 1fr auto auto;
+  align-items: center;
+  gap: 1.2cqw;
+  width: 100%;
+  padding: 0.9cqh 0;
+  border: 0;
+  border-bottom: 1px solid rgb(43 33 26 / 0.12);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.mnPic,
+.mnDot {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 0.8cqw;
+}
+
+.mnPic {
+  background: url("/studio/media/cafe-bakery.webp") var(--x) var(--y) / 666.7% auto no-repeat;
+}
+
+.mnDot {
+  background: radial-gradient(circle, #d8cbb3 0 30%, transparent 32%), #ece3d3;
+}
+
+.mnDish span {
+  display: grid;
+}
+
+.mnDish b {
+  font-size: 1.35cqw;
+}
+
+.mnDish small {
+  font-size: 1.05cqw;
+  opacity: 0.6;
+}
+
+.mnTags {
+  display: flex !important;
+  gap: 0.3cqw;
+}
+
+.mnTags em {
+  padding: 0.3cqh 0.5cqw;
+  border-radius: 0.4cqw;
+  font-size: 0.9cqw;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.t_V {
+  background: #e2ecd4;
+  color: #3e5a22;
+}
+
+.t_VG {
+  background: #cfe6cf;
+  color: #1f5a2c;
+}
+
+.t_GF {
+  background: #f3e1b8;
+  color: #6b4b0a;
+}
+
+.mnDish strong {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 1.5cqw;
+  font-weight: 400;
+}
+
+.mnAl {
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding-left: 5.4cqw;
+  font-size: 1.1cqw;
+  transition: max-height 0.4s, padding 0.4s;
+}
+
+.mnAl.on {
+  max-height: 8cqh;
+  padding-top: 0.8cqh;
+  padding-bottom: 0.8cqh;
+}
+
+.mnAl b {
+  color: #b2512a;
+}
+
+.mnAl span {
+  opacity: 0.55;
+}
+
+/* ---------- Classes ---------- */
+
+.cl {
+  display: flex;
+  flex-direction: column;
+  background: #f4f0ea;
+  color: #23201c;
+}
+
+.clHead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.4cqh 2cqw;
+  padding: 4cqh 3.4cqw 2cqh;
+}
+
+.clHead small {
+  font-size: 1.1cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.clHead h3 {
+  margin: 0.4cqh 0 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 4.4cqw;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.clLive {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  margin: 0;
+  font-size: 1.15cqw;
+  opacity: 0.75;
+}
+
+.clLive i {
+  width: 0.8cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: #d9622b;
+  animation: clPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes clPulse {
+  50% {
+    box-shadow: 0 0 0 0.6cqw rgb(217 98 43 / 0);
+    opacity: 0.6;
+  }
+  0% {
+    box-shadow: 0 0 0 0 rgb(217 98 43 / 0.5);
+  }
+}
+
+.clDays {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.8cqw;
+}
+
+.clDays button {
+  display: grid;
+  min-width: 8cqw;
+  padding: 1cqh 1.4cqw;
+  border: 0;
+  border-radius: 1cqw;
+  background: #fff;
+  color: inherit;
+  font-size: 1.35cqw;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px #e7e0d5;
+  transition: background 0.25s, color 0.25s;
+}
+
+.clDays button small {
+  font-size: 1cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.clDays button.on {
+  background: #23201c;
+  color: #fff;
+  box-shadow: none;
+}
+
+.clList {
+  display: grid;
+  gap: 1cqh;
+  padding: 0 3.4cqw;
+}
+
+.clRow {
+  display: grid;
+  grid-template-columns: 8cqw 1fr 24cqw 13cqw;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 1.4cqh 1.6cqw;
+  border-radius: 1.2cqw;
+  background: #fff;
+  box-shadow: 0 1px 0 #e7e0d5;
+  animation: clIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 50ms);
+  transition: box-shadow 0.3s, background 0.3s;
+}
+
+.clRow.mine {
+  background: #fbf3e8;
+  box-shadow: inset 0 0 0 2px #d9622b;
+}
+
+@keyframes clIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.4cqh);
+  }
+}
+
+.clTime {
+  display: grid;
+  font-size: 1.8cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.clTime small,
+.clName small {
+  font-size: 1.05cqw;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.clName {
+  display: grid;
+}
+
+.clName b {
+  font-size: 1.5cqw;
+}
+
+.clCap {
+  display: grid;
+  gap: 0.6cqh;
+}
+
+.clSeats {
+  display: flex;
+  gap: 0.3cqw;
+}
+
+.clSeats i {
+  flex: 1;
+  height: 1cqh;
+  min-height: 5px;
+  border-radius: 99px;
+  background: #e9e3d9;
+  transition: background 0.3s;
+}
+
+.clSeats i.taken {
+  background: #8e8a83;
+}
+
+.clSeats i.you {
+  background: #d9622b;
+  animation: clYou 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes clYou {
+  from {
+    transform: scaleY(3);
+  }
+}
+
+.clCap small {
+  font-size: 1.1cqw;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.clCap small.low {
+  color: #c2410c;
+  opacity: 1;
+}
+
+.clCap small.full {
+  opacity: 0.5;
+}
+
+.clBook {
+  padding: 1.1cqh 0;
+  border: 0;
+  border-radius: 99px;
+  background: #23201c;
+  color: #fff;
+  font-size: 1.25cqw;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.clBook.booked {
+  background: #d9622b;
+}
+
+.clBook.wait {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px #23201c;
+}
+
+.clNote {
+  position: absolute;
+  left: 50%;
+  bottom: 3cqh;
+  max-width: 70cqw;
+  margin: 0;
+  padding: 1.2cqh 2cqw;
+  border-radius: 99px;
+  background: #23201c;
+  color: #fff;
+  font-size: 1.2cqw;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: clNote 3.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes clNote {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 2cqh);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnCount b,
+  .clLive i,
+  .clRow,
+  .clSeats i.you,
+  .clNote {
+    animation: none;
+  }
+}

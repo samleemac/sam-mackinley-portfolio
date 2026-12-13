@@ -4,6 +4,7 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
 import { BasketNavDemo } from "./BasketNavDemo";
+import { CallbackNavDemo, WordmarkNavDemo } from "./MoreNavDemos2";
 import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
@@ -139,6 +140,26 @@ const DEMOS: Demo[] = [
     Component: BasketNavDemo,
     tryHint: { kind: "click", mouse: "Add a few bakes, then open the basket", touch: "Tap Add on a few bakes, then the basket" },
   },
+  {
+    id: "wordmark",
+    group: "found",
+    title: "Wordmark nav",
+    tags: ["Scroll", "Brand first"],
+    desc: "Opens like a magazine: your name set huge across the top like a masthead. As people scroll it shrinks smoothly into the corner of a slim frosted bar instead of vanishing, so the brand is the first thing seen and never lost.",
+    who: "a made-up florist",
+    Component: WordmarkNavDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down and back up", touch: "Swipe down and back up" },
+  },
+  {
+    id: "callback",
+    group: "found",
+    title: "Call-back nav",
+    tags: ["Leads", "Trades"],
+    desc: "Lots of people would rather be rung than fill in a form. The nav's button opens one line right there: your number, and now or later. Out of hours it offers a time instead of pretending someone's in, then a ring counts down to the call.",
+    who: "a made-up groundworks firm",
+    Component: CallbackNavDemo,
+    tryHint: { kind: "click", mouse: "Press Call me back, type a number, pick Now or Later", touch: "Tap Call me back, type a number, pick Now or Later" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -172,7 +193,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Twelve working nav bars, nine of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Fourteen working nav bars, ten of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { Anton, DM_Sans, Newsreader } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { HeroGallery } from "@/components/heroes/HeroGallery";
+import { site } from "@/content";
+
+// Typefaces the demo sites use, handed to them as CSS variables.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--tx-serif",
+  display: "swap",
+});
+const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display", display: "swap" });
+
+export const metadata: Metadata = {
+  title: `Hero sections - ${site.name}`,
+  description:
+    "Hero sections that pop and convert, to watch or try: a café hero with order-ahead, a window cleaner's hero you wipe clean with an instant price, and a cinematic story hero for a trips company.",
+};
+
+export default function HeroesPage() {
+  return (
+    <>
+      <main id="main" className={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
+        <HeroGallery fontClass={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
