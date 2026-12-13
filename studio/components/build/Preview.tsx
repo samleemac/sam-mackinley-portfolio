@@ -833,6 +833,303 @@ function ListHero({ c }: { c: Ctx }) {
 
 /* ---------------- Features ---------------- */
 
+/* ---------------- Features that sell ---------------- */
+
+const priceOf = (s: string) => Number((s.match(/\d+/) ?? ["40"])[0]);
+const es = (c: Ctx, en: string, sp: string) => (c.lang === "es" ? sp : en);
+
+function ReviewWall({ c }: { c: Ctx }) {
+  const score = c.b.rating.on ? c.b.rating.score : "4.9";
+  const count = c.b.rating.on ? c.b.rating.count : "120";
+  const source = c.b.rating.on ? c.b.rating.source : "Google";
+  const tags = ["All", ...c.trade.services.slice(0, 2).map((s) => s[0])];
+  const [tag, setTag] = useState("All");
+  const people = ["Lucía M.", "Tom R.", "Ines P.", "Mark D.", "Ana G.", "Pieter V."];
+  const lines = [
+    "Friendly, on time and properly good at what they do. Already booked again.",
+    "Exactly what I asked for. Clear about the price from the start.",
+    "Lovely people. You can tell they care about the little things.",
+    "Recommended by a friend and now I see why.",
+  ];
+  const cards = people.slice(0, 4).map((n, i) => ({
+    n,
+    svc: c.trade.services[i % 2][0],
+    when: ["2 days ago", "5 days ago", "1 week ago", "3 weeks ago"][i],
+    text: lines[i],
+    reply: i === 0 || i === 2,
+  }));
+  const shown = cards.filter((x) => tag === "All" || x.svc === tag);
+  return (
+    <section data-sec="features" data-part="reviewwall" className={p.rvw}>
+      <div className={p.rvwSum}>
+        <p className={p.secKick}>{es(c, "What people say", "Lo que dicen")}</p>
+        <b>{score}</b>
+        <Stars score={score} />
+        <small>
+          {count} {source} {es(c, "reviews", "opiniones")}
+        </small>
+        <span className={p.rvwFresh}>
+          <i aria-hidden="true" /> {es(c, "Newest review 2 days ago", "La más reciente hace 2 días")}
+        </span>
+      </div>
+      <div>
+        <div className={p.rvwChips}>
+          {tags.map((x) => (
+            <button key={x} type="button" className={tag === x ? p.on : undefined} onClick={() => setTag(x)}>
+              {x === "All" ? es(c, "All", "Todas") : x}
+            </button>
+          ))}
+        </div>
+        <div className={p.rvwGrid}>
+          {shown.map((r, i) => (
+            <article key={r.n} style={{ ["--i" as string]: i }}>
+              <header>
+                <i aria-hidden="true">{r.n[0]}</i>
+                <span>
+                  <b>{r.n}</b>
+                  <small>
+                    {r.when} · {r.svc}
+                  </small>
+                </span>
+                <Stars score="5" />
+              </header>
+              <p>{r.text}</p>
+              {r.reply && (
+                <p className={p.rvwReply}>
+                  <b>
+                    {es(c, "Reply from", "Respuesta de")} {c.name}
+                  </b>
+                  {es(c, "Thank you, see you soon!", "¡Gracias, hasta pronto!")}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QuickQuote({ c }: { c: Ctx }) {
+  const [job, setJob] = useState(0);
+  const [size, setSize] = useState(0);
+  const [extra, setExtra] = useState(false);
+  const [sent, setSent] = useState(false);
+  const svc = c.trade.services;
+  const base = priceOf(svc[job][2]);
+  const low = Math.round(base * [1, 1.7, 2.6][size] * (extra ? 1.2 : 1));
+  const high = Math.round(low * 1.2);
+  return (
+    <section data-sec="features" data-part="quote" className={p.qq}>
+      <div>
+        <p className={p.secKick}>{es(c, "Instant quote", "Presupuesto al momento")}</p>
+        <h2 className={p.h2}>{es(c, "See a price in 30 seconds.", "Tu precio en 30 segundos.")}</h2>
+        <small className={p.qqLab}>{es(c, "1 · What do you need?", "1 · ¿Qué necesitas?")}</small>
+        <div className={p.qqJobs}>
+          {svc.map((s, i) => (
+            <button key={s[0]} type="button" className={job === i ? p.on : undefined} onClick={() => setJob(i)}>
+              <b>{s[0]}</b>
+              <small>{s[1]}</small>
+            </button>
+          ))}
+        </div>
+        <small className={p.qqLab}>{es(c, "2 · How much?", "2 · ¿Cuánto?")}</small>
+        <div className={p.qqChips}>
+          {[es(c, "Small", "Pequeño"), es(c, "Medium", "Mediano"), es(c, "Large", "Grande")].map((x, i) => (
+            <button key={x} type="button" className={size === i ? p.on : undefined} onClick={() => setSize(i)}>
+              {x}
+            </button>
+          ))}
+          <button type="button" className={extra ? p.on : undefined} onClick={() => setExtra((e) => !e)}>
+            {extra ? "✓ " : "+ "}
+            {es(c, "Weekend or evening", "Fin de semana o tarde")}
+          </button>
+        </div>
+      </div>
+      <div className={p.qqResult}>
+        <small>{es(c, "Your estimate", "Tu estimación")}</small>
+        <b key={`${low}-${high}`}>
+          €{low} – €{high}
+        </b>
+        <span>{es(c, "Confirmed before we start. No surprises.", "Confirmado antes de empezar. Sin sorpresas.")}</span>
+        <button type="button" onClick={() => setSent(true)}>
+          {sent ? `✓ ${es(c, "Request sent", "Solicitud enviada")}` : c.trade.cta}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Voucher({ c }: { c: Ctx }) {
+  const [amount, setAmount] = useState(50);
+  const [to, setTo] = useState("");
+  const [flip, setFlip] = useState(false);
+  return (
+    <section data-sec="features" data-part="voucher" className={p.gv}>
+      <button type="button" className={cx(p.gvCard, flip && p.gvFlip)} onClick={() => setFlip((f) => !f)} aria-label="Gift voucher. Tap to turn over">
+        <span className={p.gvFront}>
+          <Pic photos={c.media.photos} i={2} />
+          <i className={p.gvShade} />
+          <span className={p.gvName}>
+            <b>{c.name}</b>
+            <small>{es(c, "Gift voucher", "Tarjeta regalo")}</small>
+          </span>
+          <span key={amount} className={p.gvAmt}>
+            €{amount}
+          </span>
+          <span className={p.gvTo}>{to ? `${es(c, "For", "Para")} ${to}` : es(c, "For someone lovely", "Para alguien especial")}</span>
+        </span>
+        <span className={p.gvBack}>
+          <small>{es(c, "Your code", "Tu código")}</small>
+          <b>
+            {slug(c.name).slice(0, 5).toUpperCase()}-{amount}-7Q4K
+          </b>
+          <span>{es(c, "Use it in one go or bit by bit. Valid for 12 months.", "Úsalo de una vez o poco a poco. Válido 12 meses.")}</span>
+        </span>
+      </button>
+      <div className={p.gvForm}>
+        <p className={p.secKick}>{es(c, "Gift vouchers", "Tarjetas regalo")}</p>
+        <h2 className={p.h2}>{es(c, "Give them something they'll love.", "Regala algo que les encante.")}</h2>
+        <div className={p.qqChips}>
+          {[25, 50, 100].map((a) => (
+            <button key={a} type="button" className={amount === a ? p.on : undefined} onClick={() => setAmount(a)}>
+              €{a}
+            </button>
+          ))}
+        </div>
+        <input className={p.gvInput} value={to} maxLength={20} placeholder={es(c, "Who is it for?", "¿Para quién es?")} onChange={(e) => setTo(e.target.value)} />
+        <button type="button" className={p.cta} onClick={(e) => c.go(c.pages.includes("shop") ? "shop" : "contact", e)}>
+          {es(c, "Buy the", "Comprar la tarjeta de")} €{amount} {es(c, "voucher", "")}
+        </button>
+        <small className={p.gvNote}>{es(c, "Arrives by email in a minute, ready to print or forward.", "Llega por email en un minuto, lista para imprimir o reenviar.")}</small>
+      </div>
+    </section>
+  );
+}
+
+function FindUs({ c }: { c: Ctx }) {
+  const [mode, setMode] = useState(0);
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const id = window.setTimeout(() => setNow(new Date()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  const st = now ? openNow(now) : null;
+  const modes = [
+    [es(c, "Walk", "A pie"), 9],
+    [es(c, "Bike", "Bici"), 4],
+    [es(c, "Drive", "Coche"), 6],
+  ] as const;
+  return (
+    <section data-sec="features" data-part="findus" className={p.fu}>
+      <div className={p.fuMap} aria-hidden="true">
+        <svg viewBox="0 0 100 70" preserveAspectRatio="none">
+          <rect width="100" height="70" className={p.fuLand} />
+          <path d="M -5 52 C 20 44, 40 60, 60 50 S 90 40, 105 46" className={p.fuWater} />
+          <ellipse cx="44" cy="30" rx="13" ry="8" className={p.fuPark} />
+          {[16, 34, 56, 80].map((x) => (
+            <line key={x} x1={x} y1="0" x2={x - 5} y2="70" className={p.fuStreet} />
+          ))}
+          {[14, 36, 62].map((y) => (
+            <line key={y} x1="0" y1={y} x2="100" y2={y + 3} className={p.fuStreet} />
+          ))}
+          <path key={mode} d="M 88 62 C 80 50, 76 30, 62 24" className={cx(p.fuRoute, p[`fuRoute${mode}`])} pathLength={1} />
+        </svg>
+        <span className={p.fuPin} style={{ left: "62%", top: "34%" }}>
+          <i />
+          <b>{c.name}</b>
+        </span>
+        <span className={p.fuYou} style={{ left: "88%", top: "88%" }}>
+          {es(c, "You", "Tú")}
+        </span>
+      </div>
+      <div className={p.fuCard}>
+        <p className={p.secKick}>{es(c, "Find us", "Dónde estamos")}</p>
+        <p className={cx(p.fuStatus, st?.open ? p.statusOpen : p.statusShut)}>
+          <i aria-hidden="true" />
+          {st ? st.text : es(c, "Opening hours", "Horario")}
+        </p>
+        <ul className={p.fuHours}>
+          {c.trade.hours.map(([d, h]) => (
+            <li key={d}>
+              <span>{d}</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={p.fuModes}>
+          {modes.map(([n, mins], i) => (
+            <button key={n} type="button" className={mode === i ? p.on : undefined} onClick={() => setMode(i)}>
+              {n} <b>{mins} min</b>
+            </button>
+          ))}
+        </div>
+        <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+          {es(c, "Directions", "Cómo llegar")} · {modes[mode][1]} min
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function ChatBubble({ c }: { c: Ctx }) {
+  const [open, setOpen] = useState(false);
+  const [asked, setAsked] = useState<number | null>(null);
+  const [typing, setTyping] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const svc = c.trade.services;
+  const qs = [
+    [es(c, "Any space this week?", "¿Hay hueco esta semana?"), es(c, "Yes, a few spots on Thursday and Friday. Want me to hold one?", "Sí, quedan huecos jueves y viernes. ¿Te guardo uno?")],
+    [`${es(c, "How much is", "¿Cuánto cuesta")} ${svc[0][0].toLowerCase()}?`, `${svc[0][0]}: ${svc[0][2]}. ${svc[0][1]}.`],
+    [es(c, "When are you open?", "¿Qué horario tenéis?"), c.trade.hours.map((h) => h.join(" ")).join(", ") + "."],
+  ];
+  return (
+    <div className={p.chat}>
+      <div className={cx(p.chatPanel, open && p.chatOpen)} aria-hidden={!open}>
+        <header>
+          <i aria-hidden="true">{c.name.slice(0, 1)}</i>
+          <span>
+            <b>{c.name}</b>
+            <small>{es(c, "Usually replies in 10 minutes", "Suele responder en 10 minutos")}</small>
+          </span>
+        </header>
+        <div className={p.chatBody}>
+          <p className={p.chatThem}>{es(c, "Hi! 👋 What would you like to know?", "¡Hola! 👋 ¿Qué quieres saber?")}</p>
+          {asked !== null && <p className={p.chatMe}>{qs[asked][0]}</p>}
+          {typing && <p className={cx(p.chatThem, p.chatDots)}>• • •</p>}
+          {asked !== null && !typing && <p className={p.chatThem}>{qs[asked][1]}</p>}
+        </div>
+        <div className={p.chatQs}>
+          {qs.map(([q], i) => (
+            <button
+              key={q}
+              type="button"
+              tabIndex={open ? 0 : -1}
+              onClick={() => {
+                setAsked(i);
+                setTyping(true);
+                window.clearTimeout(timer.current);
+                timer.current = window.setTimeout(() => setTyping(false), 900);
+              }}
+            >
+              {q}
+            </button>
+          ))}
+        </div>
+        <span className={p.chatWa}>{asked !== null ? es(c, "Carry on in WhatsApp", "Seguir en WhatsApp") : es(c, "Message us on WhatsApp", "Escríbenos por WhatsApp")}</span>
+      </div>
+      <button type="button" data-part="chat" className={cx(p.chatFab, open && p.chatOpen)} aria-expanded={open} aria-label={open ? "Close chat" : "Open chat"} onClick={() => setOpen((o) => !o)}>
+        {open ? "×" : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16v11H9l-5 4z" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
+
 /** Before and after: drag a line across your work. */
 function BeforeAfter({ c }: { c: Ctx }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -1725,7 +2022,17 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         <Hero c={c} />
         {!b.features.includes("hoverlist") && <ServicesGrid c={c} />}
         {b.features.map((f) =>
-          f === "hoverlist" ? <HoverList key={f} c={c} /> : f === "photocolumn" ? <PhotoColumn key={f} c={c} /> : f === "scatter" ? <Scatter key={f} c={c} /> : f === "beforeafter" ? <BeforeAfter key={f} c={c} /> : null,
+          f === "hoverlist" ? <HoverList key={f} c={c} /> : f === "photocolumn" ? <PhotoColumn key={f} c={c} /> : f === "scatter" ? <Scatter key={f} c={c} /> : f === "beforeafter" ? (
+            <BeforeAfter key={f} c={c} />
+          ) : f === "reviewwall" ? (
+            <ReviewWall key={f} c={c} />
+          ) : f === "quote" ? (
+            <QuickQuote key={f} c={c} />
+          ) : f === "voucher" ? (
+            <Voucher key={f} c={c} />
+          ) : f === "findus" ? (
+            <FindUs key={f} c={c} />
+          ) : null,
         )}
         <Extras c={c} />
       </>
@@ -1800,6 +2107,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           </div>
         )}
 
+        {b.features.includes("chat") && <ChatBubble c={c} />}
         {sticker && (
           <span ref={stickerRef} className={p.sticker} aria-hidden="true">
             <svg viewBox="0 0 40 40">

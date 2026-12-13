@@ -93,7 +93,8 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
     if (f && !owned.current) setX(px / f.offsetWidth);
   });
 
-  const img = "/studio/404/valley.webp";
+  const after = "/studio/media/clearline-view.webp";
+  const before = "/studio/media/clearline-dirty.webp";
   const pct = `${(x * 100).toFixed(2)}%`;
 
   return (
@@ -119,12 +120,9 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
       }}
     >
       <div className={s.view}>
-        <img src={img} alt="A mountain valley seen through a clean window" className={s.after} draggable={false} />
+        <img src={after} alt="A mountain valley seen through a clean window" className={s.after} draggable={false} />
         <div className={s.before} aria-hidden="true">
-          <img src={img} alt="" draggable={false} />
-          <i className={s.grime} />
-          <i className={s.spots} />
-          <i className={s.streaks} />
+          <img src={before} alt="" draggable={false} />
         </div>
         <span className={cx(s.tag, s.tagL)}>Before</span>
         <span className={cx(s.tag, s.tagR)}>After</span>
