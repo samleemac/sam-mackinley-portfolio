@@ -414,6 +414,623 @@ function NewNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" 
   );
 }
 
+/* ---------------- Dock and push-aside navs ---------------- */
+
+const DOCK_ICON: Record<string, string> = {
+  home: "M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z",
+  services: "M5 6h14M5 12h14M5 18h9",
+  about: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  team: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 11a3 3 0 1 0 0-6M3 20a6 6 0 0 1 12 0M15 14a6 6 0 0 1 6 6",
+  gallery: "M4 6h16v12H4zM4 14l4-4 4 4 3-3 5 5",
+  reviews: "M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z",
+  faq: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19v.01",
+  shop: "M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0",
+  news: "M5 5h12v14H5zM17 9h2v8a2 2 0 0 1-2 2M8 9h6M8 13h6",
+  contact: "M4 6h16v12H4zM4 7l8 6 8-6",
+};
+
+/** Dock nav: a floating dock at the bottom whose icons swell under the pointer. */
+function DockNav({ c, page }: { c: Ctx; page: PageId }) {
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const swell = (x: number | null) =>
+    refs.current.forEach((el) => {
+      if (!el) return;
+      if (x === null) return el.style.setProperty("--s", "1");
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(x - (r.left + r.width / 2)) / r.width;
+      el.style.setProperty("--s", (1 + Math.max(0, 1 - d / 2.2) * 0.85).toFixed(3));
+    });
+  return (
+    <nav className={p.dkNav} onPointerMove={(e) => swell(e.clientX)} onPointerLeave={() => swell(null)}>
+      {c.pages.map((id, i) => (
+        <button
+          key={id}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          type="button"
+          className={cx(p.dkIt, page === id && p.on, id === "contact" && p.dkCta)}
+          aria-label={c.label(id)}
+          onClick={(e) => c.go(id, e)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={DOCK_ICON[id] ?? DOCK_ICON.home} />
+          </svg>
+          <span>{c.label(id)}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+/** Push-aside menu: the page slides aside and tilts back; big links fill the room it leaves. */
+function PushNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const [open, setOpen] = useState(false);
+  const [hot, setHot] = useState(0);
+  useEffect(() => {
+    const sc = c.scroller.current;
+    if (!sc) return;
+    const box = sc.parentElement;
+    Object.assign(sc.style, {
+      transition: "transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), border-radius 0.8s, box-shadow 0.8s",
+      transformOrigin: "0 50%",
+      transform: open ? "perspective(1600px) translateX(52%) rotateY(-12deg) scale(0.82)" : "",
+      borderRadius: open ? "28px" : "",
+      boxShadow: open ? "-40px 0 80px rgb(0 0 0 / 0.45)" : "",
+      overflow: open ? "hidden" : "",
+    });
+    if (box) box.style.setProperty("background", open ? "var(--deep)" : "");
+    if (!open) return;
+    const close = (e: Event) => {
+      e.stopPropagation();
+      e.preventDefault();
+      setOpen(false);
+    };
+    sc.addEventListener("click", close, { capture: true });
+    return () => sc.removeEventListener("click", close, { capture: true });
+  }, [open, c.scroller]);
+  useEffect(
+    () => () => {
+      const sc = c.scroller.current;
+      if (sc) Object.assign(sc.style, { transform: "", borderRadius: "", boxShadow: "", transition: "" });
+      sc?.parentElement?.style.setProperty("background", "");
+    },
+    [c.scroller],
+  );
+  return (
+    <>
+      <nav className={cx(p.bar, p.barSolid, p.paBar2, open && p.paHide)}>
+        <Logo c={c} />
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          <button type="button" className={p.paBtn2} aria-expanded={open} onClick={() => setOpen(true)}>
+            <i aria-hidden="true" />
+            {es(c, "Menu", "Menú")}
+          </button>
+        </span>
+      </nav>
+      <div className={cx(p.paPanel, open && p.on)} aria-hidden={!open}>
+        <small>{c.name}</small>
+        {c.pages.map((id, i) => (
+          <button
+            key={id}
+            type="button"
+            tabIndex={open ? 0 : -1}
+            className={cx(hot === i && p.on, page === id && p.paHere)}
+            style={{ ["--i" as string]: i }}
+            onPointerEnter={() => setHot(i)}
+            onClick={(e) => {
+              setOpen(false);
+              window.setTimeout(() => c.go(id, e), 500);
+            }}
+          >
+            {c.label(id)}
+          </button>
+        ))}
+        <span className={p.paPic}>
+          <Pic photos={c.media.photos} i={hot} label={c.label(c.pages[hot] ?? "home")} />
+        </span>
+        <button type="button" className={p.paClose} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+          ← {es(c, "Back to the page", "Volver a la página")}
+        </button>
+      </div>
+    </>
+  );
+}
+
+/* ---------------- Do-we-cover-you and book-direct heroes ---------------- */
+
+function useCountUp(to: number, ms = 1400) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return v;
+}
+
+function CheckHero({ c }: { c: Ctx }) {
+  const [town, setTown] = useState("");
+  const [res, setRes] = useState<string | null>(null);
+  const jobs = useCountUp(320);
+  const years = useCountUp(10, 1000);
+  const n = (s: string) => 6 + ((s.length * 7) % 30);
+  return (
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.chkHero)}>
+      <span className={p.chkPic}>
+        <Pic photos={c.media.photos} i={0} label={c.trade.services[0][0]} />
+      </span>
+      <div className={p.chkCopy}>
+        <p className={p.kick}>{c.trade.kick}</p>
+        <Headline c={c} />
+        <p className={p.lede}>{c.trade.lede}</p>
+        <form
+          className={p.chkForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (town.trim()) setRes(town.trim().replace(/^./, (x) => x.toUpperCase()));
+          }}
+        >
+          <label>
+            <small>{es(c, "Do we cover you?", "¿Llegamos a tu zona?")}</small>
+            <input value={town} placeholder={es(c, "Your town", "Tu pueblo o ciudad")} onChange={(e) => {
+              setTown(e.target.value);
+              setRes(null);
+            }} />
+          </label>
+          <button type="submit">{es(c, "Check", "Comprobar")}</button>
+        </form>
+        <p key={res ?? "x"} className={cx(p.chkRes, res && p.on)}>
+          {res
+            ? es(c, `✓ Yes, we cover ${res}: ${n(res)} jobs done nearby. Next free visit this week.`, `✓ Sí, llegamos a ${res}: ${n(res)} trabajos cerca. Próxima visita esta semana.`)
+            : es(c, "Free visit, usually within the week.", "Visita gratis, normalmente esta semana.")}
+        </p>
+      </div>
+      <div className={p.chkStats}>
+        <span>
+          <b>{jobs}</b>
+          {es(c, "jobs done", "trabajos")}
+        </span>
+        <span>
+          <b>{years}</b>
+          {es(c, "years", "años")}
+        </span>
+        <span>
+          <b>{c.b.rating.on ? c.b.rating.score : "4.9"}</b>★
+        </span>
+      </div>
+    </section>
+  );
+}
+
+function StayHero({ c }: { c: Ctx }) {
+  const [nights, setNights] = useState(2);
+  const [guests, setGuests] = useState(2);
+  const [held, setHeld] = useState(false);
+  const rate = priceOf(c.trade.services[0][2]) * 3 || 120;
+  return (
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.styHero)}>
+      <span className={p.styPic}>
+        <Pic photos={c.media.photos} i={0} label={c.trade.services[0][0]} />
+      </span>
+      <span className={p.shShade} aria-hidden="true" />
+      <div className={p.styCopy}>
+        <p className={p.kick}>{c.trade.kick}</p>
+        <Headline c={c} />
+        {c.b.rating.on && <Rating c={c} />}
+      </div>
+      <div className={p.styBar}>
+        <span>
+          <small>{es(c, "Nights", "Noches")}</small>
+          <span className={p.styStep}>
+            <button type="button" aria-label="-" onClick={() => setNights((x) => Math.max(1, x - 1))}>
+              −
+            </button>
+            <b>{nights}</b>
+            <button type="button" aria-label="+" onClick={() => setNights((x) => Math.min(14, x + 1))}>
+              +
+            </button>
+          </span>
+        </span>
+        <span>
+          <small>{es(c, "Guests", "Personas")}</small>
+          <span className={p.styStep}>
+            <button type="button" aria-label="-" onClick={() => setGuests((x) => Math.max(1, x - 1))}>
+              −
+            </button>
+            <b>{guests}</b>
+            <button type="button" aria-label="+" onClick={() => setGuests((x) => Math.min(8, x + 1))}>
+              +
+            </button>
+          </span>
+        </span>
+        <span>
+          <small>{es(c, "Total", "Total")}</small>
+          <b key={`${nights}-${guests}`} className={p.styTotal}>
+            €{nights * (rate + (guests > 2 ? 30 : 0))}
+          </b>
+        </span>
+        <button type="button" className={cx(p.cta, held && p.ahDone)} onClick={() => setHeld(true)}>
+          {held ? es(c, "✓ Held for 15 min", "✓ Reservado 15 min") : es(c, "Book direct", "Reservar directo")}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Answers as you type and loyalty card ---------------- */
+
+function FaqSearch({ c }: { c: Ctx }) {
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState<number | null>(0);
+  const list: [string, string][] = [...FAQS.default, ...c.trade.services.slice(0, 3).map((s) => [`${es(c, "How much is", "¿Cuánto cuesta")} ${s[0].toLowerCase()}?`, `${s[0]}: ${s[2]}. ${s[1]}.`] as [string, string])];
+  const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+  const hits = list.map((f, i) => ({ f, i, n: words.reduce((n, w) => n + (f[0].toLowerCase().includes(w) ? 2 : 0) + (f[1].toLowerCase().includes(w) ? 1 : 0), 0) })).filter((x) => !words.length || x.n > 0).sort((a, b) => b.n - a.n);
+  const shown = words.length ? hits[0]?.i : open;
+  const hl = (t: string) => {
+    if (!words.length) return t;
+    const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+    return t.split(re).map((x, i) => (i % 2 ? <mark key={i}>{x}</mark> : x));
+  };
+  return (
+    <section data-sec="features" data-part="faq" className={p.fqs}>
+      <div className={p.fqsHead}>
+        <p className={p.secKick}>{es(c, "Questions", "Preguntas")}</p>
+        <h2 className={p.mfTitle}>{es(c, "Ask us anything", "Pregúntanos lo que sea")}</h2>
+        <input value={q} placeholder={es(c, "Type a word, like price or book", "Escribe una palabra, como precio")} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
+      </div>
+      <div className={p.fqsList}>
+        {hits.map(({ f, i }) => (
+          <div key={f[0]} className={cx(p.fqsItem, shown === i && p.on)}>
+            <button type="button" onClick={() => setOpen((o) => (o === i ? null : i))}>
+              {hl(f[0])}
+              <i aria-hidden="true">+</i>
+            </button>
+            <p>{hl(f[1])}</p>
+          </div>
+        ))}
+        {words.length > 0 && !hits.length && <p className={p.small}>{es(c, "Nothing on that yet. Message us below.", "Nada sobre eso aún. Escríbenos.")}</p>}
+        <div className={p.fqsAsk}>
+          <span>
+            <b>{es(c, "Still stuck?", "¿Sigues con dudas?")}</b> {es(c, "We reply in about 10 minutes.", "Respondemos en unos 10 minutos.")}
+          </span>
+          <button type="button" onClick={(e) => c.go("contact", e)}>
+            {es(c, "Message us", "Escríbenos")}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LoyaltyCard({ c }: { c: Ctx }) {
+  const [n, setN] = useState(5);
+  const [last, setLast] = useState(-1);
+  const done = n >= 8;
+  return (
+    <section data-sec="features" data-part="loyalty" className={p.loy}>
+      <div className={p.loyCopy}>
+        <p className={p.secKick}>{es(c, "Come back soon", "Vuelve pronto")}</p>
+        <h2 className={p.mfTitle}>{es(c, "Your eighth visit is on us.", "Tu octava visita, invitamos.")}</h2>
+        <p className={p.lede}>{es(c, "No paper card to lose: it lives on your phone.", "Sin tarjeta de papel: vive en tu móvil.")}</p>
+        <button
+          type="button"
+          className={p.cta}
+          onClick={() => {
+            if (done) {
+              setN(0);
+              setLast(-1);
+            } else {
+              setLast(n);
+              setN(n + 1);
+            }
+          }}
+        >
+          {done ? es(c, "Start a new card", "Nueva tarjeta") : es(c, "Add a visit (demo)", "Añadir visita (demo)")}
+        </button>
+      </div>
+      <div className={cx(p.loyCard, done && p.loyFlip)}>
+        <div className={p.loyFront}>
+          <b>{c.name}</b>
+          <span className={p.loyGrid}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <i key={i} className={cx(i < n && p.on, i === last && p.loyThud)}>
+                {i < n ? "★" : i === 7 ? es(c, "Free", "Gratis") : ""}
+              </i>
+            ))}
+          </span>
+          <small>{done ? es(c, "Card full!", "¡Completa!") : es(c, `${8 - n} more to go`, `Faltan ${8 - n}`)}</small>
+        </div>
+        <div className={p.loyBack}>
+          <small>{es(c, "Reward", "Premio")}</small>
+          <b>{c.trade.services[0][0]}</b>
+          <span>{es(c, "On us. Show this at the counter.", "Invitamos. Enséñalo en el mostrador.")}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Contact pages ---------------- */
+
+function ContactPage({ c }: { c: Ctx }) {
+  const kind = c.b.contact;
+  const sv = c.trade.services;
+  const [step, setStep] = useState(0);
+  const [ans, setAns] = useState<string[]>([]);
+  const [val, setVal] = useState("");
+  const [reason, setReason] = useState<number | null>(null);
+  const [sent, setSent] = useState(false);
+  const [now, setNow] = useState<Date | null>(null);
+  const [day, setDay] = useState(0);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>("walk");
+  const [gaps, setGaps] = useState(["", "", "", ""]);
+  useEffect(() => {
+    const id = window.setTimeout(() => setNow(new Date()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  const email = `hello@${slug(c.name)}.com`;
+  const ways = (
+    <p className={p.cpWays}>
+      <span>{email}</span>
+      <span>{c.trade.hours[0].join(", ")}</span>
+    </p>
+  );
+
+  if (kind === "chat") {
+    const asks = [
+      es(c, `Hi! Thanks for getting in touch with ${c.name}. What's your name?`, `¡Hola! Gracias por escribir a ${c.name}. ¿Cómo te llamas?`),
+      es(c, `Nice to meet you, ${ans[0] ?? ""}. What can we help with?`, `Encantados, ${ans[0] ?? ""}. ¿En qué te ayudamos?`),
+      es(c, "Lovely. Where should we reply?", "Genial. ¿Dónde te respondemos?"),
+    ];
+    const answer = (v: string) => {
+      if (!v.trim()) return;
+      if (step === 2 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) return;
+      setAns((a) => [...a, v.trim()]);
+      setVal("");
+      setStep((s) => s + 1);
+    };
+    return (
+      <section className={cx(p.page, p.cpChat)}>
+        <div className={p.cpChatSide}>
+          <p className={p.secKick}>{c.label("contact")}</p>
+          <h1 className={p.h1}>{es(c, "Let's talk.", "Hablemos.")}</h1>
+          <p className={p.cpLive}>
+            <i aria-hidden="true" /> {es(c, "We usually reply within an hour.", "Solemos responder en una hora.")}
+          </p>
+          {ways}
+        </div>
+        <div className={p.cpChatBox}>
+          {asks.slice(0, Math.min(step + 1, 3)).map((a, i) => (
+            <div key={i} className={p.cpPair}>
+              <p className={p.cpThem}>{a}</p>
+              {ans[i] && <p className={p.cpMe}>{ans[i]}</p>}
+            </div>
+          ))}
+          {step >= 3 ? (
+            <p className={p.cpThem}>{es(c, `Perfect, ${ans[0]}. We'll email ${ans[2]} today. ✓`, `Perfecto, ${ans[0]}. Te escribimos a ${ans[2]} hoy. ✓`)}</p>
+          ) : step === 1 ? (
+            <span className={p.cpChips}>
+              {sv.slice(0, 3).map((s) => (
+                <button key={s[0]} type="button" onClick={() => answer(s[0])}>
+                  {s[0]}
+                </button>
+              ))}
+              <button type="button" onClick={() => answer(es(c, "Just a question", "Solo una pregunta"))}>
+                {es(c, "Just a question", "Solo una pregunta")}
+              </button>
+            </span>
+          ) : (
+            <form
+              className={p.cpSend}
+              onSubmit={(e) => {
+                e.preventDefault();
+                answer(val);
+              }}
+            >
+              <input value={val} type={step === 2 ? "email" : "text"} placeholder={step === 2 ? "you@email.com" : es(c, "Your name", "Tu nombre")} onChange={(e) => setVal(e.target.value)} />
+              <button type="submit" aria-label="Send">
+                ↑
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  if (kind === "reasons") {
+    const R = [
+      [c.trade.cta, es(c, "We confirm within the hour", "Confirmamos en una hora")],
+      [es(c, "Ask for a price", "Pedir precio"), es(c, "Prices back the same day", "Precio el mismo día")],
+      [es(c, "A question", "Una pregunta"), es(c, "Answered the same day", "Respondemos el mismo día")],
+      [es(c, "Something's wrong", "Algo va mal"), es(c, "We call within 2 hours", "Te llamamos en 2 horas")],
+    ];
+    return (
+      <section className={cx(p.page, p.cpReasons)}>
+        <p className={p.secKick}>{c.label("contact")}</p>
+        <h1 className={p.h1}>{reason === null ? es(c, "What can we help with?", "¿En qué te ayudamos?") : R[reason][0]}</h1>
+        {reason === null ? (
+          <div className={p.cpTiles}>
+            {R.map(([l, tm], i) => (
+              <button key={l} type="button" style={{ ["--i" as string]: i }} onClick={() => setReason(i)}>
+                <b>{l}</b>
+                <small>{tm}</small>
+              </button>
+            ))}
+          </div>
+        ) : sent ? (
+          <p className={p.cpDone}>✓ {es(c, "Got it.", "Recibido.")} {R[reason][1]}.</p>
+        ) : (
+          <form
+            className={p.cpForm}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSent(true);
+            }}
+          >
+            <p className={p.cpTime}>⏱ {R[reason][1]}</p>
+            <input placeholder={es(c, "Your name", "Tu nombre")} />
+            <input placeholder={es(c, "Phone or email", "Teléfono o email")} />
+            <textarea placeholder={es(c, "A few words", "Unas palabras")} rows={3} />
+            <span>
+              <button type="button" className={p.btnGhost} onClick={() => setReason(null)}>
+                ← {es(c, "Something else", "Otra cosa")}
+              </button>
+              <button type="submit" className={p.cta}>
+                {es(c, "Send", "Enviar")}
+              </button>
+            </span>
+          </form>
+        )}
+        {ways}
+      </section>
+    );
+  }
+
+  if (kind === "call") {
+    const days = now ? previewSlots(now) : [];
+    const d = days[day];
+    return (
+      <section className={cx(p.page, p.cpCall)}>
+        <div>
+          <p className={p.secKick}>{c.label("contact")}</p>
+          <h1 className={p.h1}>{es(c, "Book a free 15-minute call.", "Reserva una llamada gratis de 15 minutos.")}</h1>
+          <p className={p.lede}>{es(c, "Tell us what you need; we'll say honestly if we can help. No hard sell.", "Cuéntanos qué necesitas y te diremos con sinceridad si podemos ayudarte.")}</p>
+          {ways}
+        </div>
+        {sent && d && slot ? (
+          <div className={p.cpTicket}>
+            <small>{es(c, "Booked", "Reservado")}</small>
+            <b>{d.day}</b>
+            <strong>{slot}</strong>
+            <span>{es(c, "We'll ring you", "Te llamamos")}</span>
+          </div>
+        ) : (
+          <div className={p.cpCal}>
+            <span className={p.cpDays}>
+              {days.map((x, i) => (
+                <button key={x.day} type="button" className={day === i ? p.on : undefined} onClick={() => {
+                  setDay(i);
+                  setSlot(null);
+                }}>
+                  {x.day}
+                </button>
+              ))}
+            </span>
+            <span className={p.cpSlots}>
+              {d?.times.map((tm) => (
+                <button key={tm} type="button" className={slot === tm ? p.on : undefined} onClick={() => setSlot(tm)}>
+                  {tm}
+                </button>
+              ))}
+            </span>
+            <input placeholder={es(c, "Your name and phone", "Tu nombre y teléfono")} />
+            <button type="button" className={p.cta} disabled={!slot} onClick={() => setSent(true)}>
+              {slot && d ? `${es(c, "Book", "Reservar")} ${d.day} ${slot}` : es(c, "Pick a time", "Elige una hora")}
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  if (kind === "map") {
+    const st = now ? openNow(now) : null;
+    return (
+      <section className={cx(p.page, p.cpMap)}>
+        <div className={p.cpMapBox}>
+          <CityMap className={p.fuCity} pins={[{ id: "h", node: "3,1", label: c.name }]} active="h" mode={mode} />
+        </div>
+        <div className={p.cpMapCard}>
+          <p className={p.secKick}>{c.label("contact")}</p>
+          <h1 className={p.h1}>{es(c, "Come and see us.", "Ven a vernos.")}</h1>
+          <p className={cx(p.fuStatus, st?.open ? p.statusOpen : p.statusShut)}>
+            <i aria-hidden="true" />
+            {st ? st.text : "…"}
+          </p>
+          <div className={p.fuModes}>
+            {(["walk", "bike", "car"] as Mode[]).map((x) => (
+              <button key={x} type="button" className={mode === x ? p.on : undefined} onClick={() => setMode(x)}>
+                {x === "walk" ? es(c, "Walk", "A pie") : x === "bike" ? es(c, "Bike", "Bici") : es(c, "Drive", "Coche")} <b>{minutesTo("7,6", "3,1", x)} min</b>
+              </button>
+            ))}
+          </div>
+          <ul className={p.fuHours}>
+            {c.trade.hours.map(([dd, hh]) => (
+              <li key={dd}>
+                <span>{dd}</span>
+                <span>{hh}</span>
+              </li>
+            ))}
+          </ul>
+          <span className={p.cpBig}>
+            <button type="button" className={p.cta}>
+              {es(c, "Call", "Llamar")}
+            </button>
+            <button type="button" className={p.cpWa}>
+              WhatsApp
+            </button>
+            <button type="button" className={p.btnGhost}>
+              Email
+            </button>
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  if (kind === "letter") {
+    const put = (i: number, v: string) => setGaps((g) => g.map((x, k) => (k === i ? v : x)));
+    const gap = (i: number, ph: string, w: number) => (
+      <input value={gaps[i]} placeholder={ph} style={{ width: `${Math.max(w, gaps[i].length + 1)}ch` }} onChange={(e) => put(i, e.target.value)} />
+    );
+    return (
+      <section className={cx(p.page, p.cpLetter, sent && p.cpSent)}>
+        <div>
+          <p className={p.secKick}>{c.label("contact")}</p>
+          <h1 className={p.h1}>{es(c, "Write to us.", "Escríbenos.")}</h1>
+          <p className={p.lede}>{es(c, "We read every letter and usually reply the same day.", "Leemos cada carta y solemos responder el mismo día.")}</p>
+          {ways}
+        </div>
+        {sent ? (
+          <p className={p.cpDone}>✓ {es(c, `Posted. We'll write back to ${gaps[3]} soon.`, `Enviada. Te responderemos a ${gaps[3]} pronto.`)}</p>
+        ) : (
+          <form
+            className={p.cpPaper}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (gaps[0] && /@/.test(gaps[3])) setSent(true);
+            }}
+          >
+            <p>{es(c, `Dear ${c.name},`, `Hola, ${c.name}:`)}</p>
+            <p>
+              {es(c, "My name is", "Me llamo")} {gap(0, es(c, "your name", "tu nombre"), 8)} {es(c, "and I'd like", "y me gustaría")} {gap(1, sv[0][0].toLowerCase(), 12)}{" "}
+              {es(c, "around", "hacia")} {gap(2, es(c, "when", "cuándo"), 8)}.
+            </p>
+            <p>
+              {es(c, "You can write back to me at", "Podéis responderme a")} {gap(3, es(c, "your email", "tu email"), 14)}.
+            </p>
+            <p className={p.cpSign}>{gaps[0] || "…"}</p>
+            <button type="submit" className={p.cta}>
+              {es(c, "Send the letter", "Enviar la carta")}
+            </button>
+          </form>
+        )}
+      </section>
+    );
+  }
+  return null;
+}
+
 /* ---------------- Wordmark and call-back navs ---------------- */
 
 /** Wordmark nav: the name set like a masthead, shrinking into the bar as the page scrolls. */
@@ -994,6 +1611,19 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
   if (kind === "basket") return <BasketNav c={c} page={page} setLang={setLang} />;
   if (kind === "wordmark") return <WordmarkNav c={c} page={page} setLang={setLang} />;
   if (kind === "callback") return <CallbackNav c={c} page={page} setLang={setLang} />;
+  if (kind === "dock")
+    return (
+      <>
+        <nav className={cx(p.bar, p.barClear)}>
+          <Logo c={c} />
+          <span className={p.barRight}>
+            <LangSwitch c={c} setLang={setLang} />
+          </span>
+        </nav>
+        <DockNav c={c} page={page} />
+      </>
+    );
+  if (kind === "push") return <PushNav c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -1362,6 +1992,8 @@ function Hero({ c }: { c: Ctx }) {
   if (kind === "archhero") return <ArchHero c={c} />;
   if (kind === "wipehero") return <WipeHero c={c} />;
   if (kind === "storyhero") return <StoryHero c={c} />;
+  if (kind === "checkhero") return <CheckHero c={c} />;
+  if (kind === "stayhero") return <StayHero c={c} />;
   // Split.
   return (
     <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroSplit)}>
@@ -2182,6 +2814,19 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
       )}
       {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
       {kind === "tiles" && <h2 className={p.tileName}>{name}</h2>}
+      {kind === "hours" && <HoursDial c={c} seen={seen} />}
+      {kind === "neon" && (
+        <div className={cx(p.neWall, seen && p.neOn)}>
+          <h2 className={p.neSign} aria-label={name}>
+            {Array.from(name).map((ch, i) => (
+              <span key={i} style={{ ["--i" as string]: i }} aria-hidden="true">
+                {ch === " " ? "\u00a0" : ch}
+              </span>
+            ))}
+          </h2>
+          <span className={p.neOpen}>{es(c, "OPEN", "ABIERTO")}</span>
+        </div>
+      )}
       {kind === "postcard" && (
         <div className={p.pcdStage}>
           <button type="button" className={cx(p.pcd, seen && p.pcdIn, (seen ? !turned : turned) && p.pcdBack)} onClick={() => setTurned((x) => !x)} aria-label="Turn the postcard over">
@@ -2351,6 +2996,47 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
   );
 }
 
+function HoursDial({ c, seen }: { c: Ctx; seen: boolean }) {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const id = window.setTimeout(() => setNow(new Date()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  const st = now ? openNow(now) : null;
+  const h = now ? now.getHours() + now.getMinutes() / 60 : 12;
+  const ticks = Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
+    const r1 = i % 6 ? 92 : 86;
+    return <line key={i} x1={100 + Math.cos(a) * r1} y1={100 + Math.sin(a) * r1} x2={100 + Math.cos(a) * 97} y2={100 + Math.sin(a) * 97} />;
+  });
+  return (
+    <div className={cx(p.hdRow, seen && p.on)}>
+      <div className={p.hdDial}>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="98" className={p.hdFace} />
+          <g className={p.hdTicks}>{ticks}</g>
+          <circle cx="100" cy="100" r="62" className={p.hdTrack} />
+          <circle cx="100" cy="100" r="62" pathLength={100} className={p.hdArc} />
+          <line x1="100" y1="100" x2="100" y2="24" className={p.hdHand} style={{ transform: `rotate(${(h / 24) * 360}deg)` }} />
+          <circle cx="100" cy="100" r="4" className={p.hdPin} />
+        </svg>
+        <span>
+          <b>{st ? (st.open ? es(c, "Open now", "Abierto") : es(c, "Closed", "Cerrado")) : "…"}</b>
+          <small>{st ? st.text : ""}</small>
+        </span>
+      </div>
+      <ul className={p.hdWeek}>
+        {c.trade.hours.map(([d, hh]) => (
+          <li key={d}>
+            <span>{d}</span>
+            <span>{hh}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /* ---------------- Inner pages ---------------- */
 
 const FAQS: Record<string, [string, string][]> = {
@@ -2496,6 +3182,7 @@ function Inner({ c, page }: { c: Ctx; page: PageId }) {
       </section>
     );
   // Contact.
+  if (page === "contact" && c.b.contact && c.b.contact !== "classic") return <ContactPage c={c} />;
   return (
     <section className={cx(p.page, p.contact)}>
       {head(c.trade.line)}
@@ -2567,7 +3254,8 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [scale, setScale] = useState(1);
   const [boxH, setBoxH] = useState(800);
   const [page, setPage] = useState<PageId>("home");
-  const [leaving, setLeaving] = useState<{ page: PageId; key: number } | null>(null);
+  const [leaving, setLeaving] = useState<{ page: PageId; key: number; x?: number; y?: number } | null>(null);
+  const [iris, setIris] = useState<number | null>(null);
   const [cover, setCover] = useState<{ x: number; y: number; label: string; key: number } | null>(null);
   const [blinds, setBlinds] = useState<{ label: string; key: number } | null>(null);
   const [grow, setGrow] = useState<{ t: number; r: number; b: number; l: number; label: string; key: number } | null>(null);
@@ -2676,6 +3364,26 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           window.setTimeout(() => setGrow((g) => (g?.key === key ? null : g)), 1050);
           return;
         }
+      }
+      if (motion === "aperture") {
+        setIris(key);
+        window.setTimeout(swap, 600);
+        window.setTimeout(() => setIris((v) => (v === key ? null : v)), 1300);
+        return;
+      }
+      if (motion === "zoom") {
+        const root = rootRef.current;
+        let x = W / 2;
+        let y = 300;
+        if (root && e) {
+          const r = root.getBoundingClientRect();
+          x = (e.clientX - r.left) / scale;
+          y = (e.clientY - r.top) / scale;
+        }
+        setLeaving({ page, key, x, y });
+        swap();
+        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), 700);
+        return;
       }
       if (motion === "blinds") {
         setBlinds({ label: label(to), key });
@@ -2851,6 +3559,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             <MenuFilter key={f} c={c} />
           ) : f === "classes" ? (
             <Timetable key={f} c={c} />
+          ) : f === "faq" ? (
+            <FaqSearch key={f} c={c} />
+          ) : f === "loyalty" ? (
+            <LoyaltyCard key={f} c={c} />
           ) : f === "findus" ? (
             <FindUs key={f} c={c} />
           ) : null,
@@ -2891,7 +3603,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           }}
         >
           <div className={cx(p.main, b.footer === "reveal" && p.mainLift, b.nav === "wordmark" && p.mainMast)}>
-            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && (b.motion === "swipe" ? p.swIn : b.motion === "pageturn" ? null : p.rising))}>
+            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && (b.motion === "swipe" ? p.swIn : b.motion === "pageturn" ? null : b.motion === "zoom" ? p.zmIn : p.rising))}>
               {body(shownPage)}
             </div>
           </div>
@@ -2899,7 +3611,12 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         </div>
 
         {leaving && (
-          <div key={leaving.key} className={cx(p.sinking, b.motion === "swipe" && p.swOut, b.motion === "pageturn" && p.ptOut)} aria-hidden="true">
+          <div
+            key={leaving.key}
+            className={cx(p.sinking, b.motion === "swipe" && p.swOut, b.motion === "pageturn" && p.ptOut, b.motion === "zoom" && p.zmOut)}
+            style={leaving.x !== undefined ? { transformOrigin: `${leaving.x}px ${leaving.y}px` } : undefined}
+            aria-hidden="true"
+          >
             {body(leaving.page)}
           </div>
         )}
@@ -2936,6 +3653,13 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             aria-hidden="true"
           >
             <b>{grow.label}</b>
+          </div>
+        )}
+        {iris !== null && (
+          <div key={iris} className={p.irisB} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <i key={i} style={{ ["--a" as string]: `${i * 45}deg` }} />
+            ))}
           </div>
         )}
         {blinds && (

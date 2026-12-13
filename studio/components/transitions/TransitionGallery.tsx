@@ -7,6 +7,7 @@ import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 import { ExpandDemo } from "./ExpandDemo";
 import { StackDemo } from "./StackDemo";
 import { BlindsDemo, PageTurnDemo } from "./TurnDemos";
+import { ApertureDemo, ZoomThroughDemo } from "./LensDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -123,6 +124,26 @@ const DEMOS: Demo[] = [
     Component: BlindsDemo,
     tryHint: { kind: "click", mouse: "Click Projects or Studio in the bar", touch: "Tap Projects or Studio in the bar" },
   },
+  {
+    id: "aperture",
+    group: "page",
+    title: "Aperture",
+    tags: ["Click", "1.25 s"],
+    desc: "A camera's iris: eight metal blades swing in, twist shut to a point with a shadow at the edges, then swing open on the next page. Made for photographers and anyone whose work is pictures.",
+    who: "Faro, a made-up photographer",
+    Component: ApertureDemo,
+    tryHint: { kind: "click", mouse: "Click the links in the bar", touch: "Tap the links in the bar" },
+  },
+  {
+    id: "zoom",
+    group: "page",
+    title: "Zoom through",
+    tags: ["Click", "Fly in"],
+    desc: "Click a project and the camera flies into it: the page swells around exactly where you clicked until you pass through, and the project settles in from behind. Back flies you out to the same spot.",
+    who: "Norte, a made-up architecture studio",
+    Component: ZoomThroughDemo,
+    tryHint: { kind: "click", mouse: "Click a project, then All work", touch: "Tap a project, then All work" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -146,7 +167,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Twelve working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Fourteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

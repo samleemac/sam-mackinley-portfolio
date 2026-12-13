@@ -1,0 +1,89 @@
+"use client";
+
+import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, ReasonContactDemo } from "./ContactDemos";
+
+const DEMOS: Demo[] = [
+  {
+    id: "chat",
+    group: "talk",
+    title: "Chat",
+    tags: ["One question at a time"],
+    desc: "The form is a conversation: one question at a time, taps for the easy answers, and a last bubble that says exactly when they'll hear back. People finish these more often than a block of fields.",
+    who: "Sendero, a made-up trips company",
+    Component: ChatContactDemo,
+    tryHint: { kind: "click", mouse: "Answer the questions", touch: "Answer the questions" },
+  },
+  {
+    id: "reasons",
+    group: "talk",
+    title: "Pick a reason",
+    tags: ["Short forms", "Reply times"],
+    desc: "Choose why you're getting in touch first, then get a short form made for it, each with its own honest reply time. Problems jump the queue.",
+    who: "Terra, a made-up groundworks firm",
+    Component: ReasonContactDemo,
+    tryHint: { kind: "click", mouse: "Pick a reason and fill it in", touch: "Tap a reason and fill it in" },
+  },
+  {
+    id: "call",
+    group: "talk",
+    title: "Book a call",
+    tags: ["Calendar", "No form"],
+    desc: "For services that start with a chat: pick a day, a time, add a name and number. The side says what the call is, free and 15 minutes, so it feels safe to book. You keep a ticket.",
+    who: "Lattice, a made-up interiors studio",
+    Component: CallContactDemo,
+    tryHint: { kind: "click", mouse: "Pick a day and a time, then book", touch: "Tap a day and a time, then book" },
+  },
+  {
+    id: "map",
+    group: "visit",
+    title: "Map and hours",
+    tags: ["Visit us", "Open now"],
+    desc: "For places people come to. The route draws along real streets, the card says open or closed in plain words, and call, WhatsApp and email are big buttons, not a form.",
+    who: "Hoja, a made-up café",
+    Component: MapContactDemo,
+    tryHint: { kind: "click", mouse: "Switch between walk, bike and drive", touch: "Tap walk, bike or drive" },
+  },
+  {
+    id: "letter",
+    group: "visit",
+    title: "Write a letter",
+    tags: ["Fill the gaps", "Playful"],
+    desc: "The form is a letter with gaps, on paper: \"My name is ___ and we'd love to stay ___.\" It asks only four things and reads like writing to a person. Send it and it folds into an envelope and goes.",
+    who: "Casa Lume, a made-up farmhouse stay",
+    Component: LetterContactDemo,
+    tryHint: { kind: "click", mouse: "Fill in the gaps and send it", touch: "Fill in the gaps and send it" },
+  },
+];
+
+const GROUPS: DemoGroup[] = [
+  {
+    id: "talk",
+    title: "Start a conversation",
+    text: "Three to five things to ask at most, one at a time when there's more, and an honest reply time on every form.",
+  },
+  {
+    id: "visit",
+    title: "Come and see us",
+    text: "For places people visit or stay: the way there, the hours and the quickest ways to reach you, or a letter that feels personal.",
+  },
+];
+
+export function ContactGallery({ fontClass }: { fontClass?: string }) {
+  return (
+    <DemoGallery
+      demos={DEMOS}
+      groups={GROUPS}
+      pill="contacts"
+      noun="Contact page"
+      heading="Contact pages people actually use"
+      intro="Five ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
+      note="Businesses are made up; photos are from Sam's projects."
+      endTitle="Want one on your site?"
+      endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."
+      endNote="I'd like a contact page like the ones on /contact-pages."
+      idPrefix="ct"
+      fontClass={fontClass}
+    />
+  );
+}

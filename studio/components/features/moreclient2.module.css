@@ -1,0 +1,453 @@
+/* F8 Answers as you type and F9 Loyalty card. */
+
+.on {
+  --on: 1;
+}
+
+/* ---------- FAQ ---------- */
+
+.fq {
+  display: grid;
+  grid-template-columns: 40cqw 1fr;
+  background: #eef4f6;
+  color: #0f1c26;
+}
+
+.fqHead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqh;
+  padding: 7cqh 3.4cqw;
+  background: #0f2a3a;
+  color: #fff;
+}
+
+.fqHead small {
+  font-size: 1.15cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.fqHead h3 {
+  margin: 0 0 1cqh;
+  font-size: 5cqw;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.fqSearch {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0 1.2cqw;
+  border-radius: 99px;
+  background: #fff;
+  color: #0f1c26;
+  box-shadow: 0 0 0 0.4cqw rgb(127 227 255 / 0.25);
+}
+
+.fqSearch svg {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.fqSearch input {
+  flex: 1;
+  min-width: 0;
+  height: 7cqh;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.45cqw;
+  outline: none;
+}
+
+.fqSearch button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 2cqw;
+  opacity: 0.5;
+}
+
+.fqChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6cqw;
+  font-size: 1.15cqw;
+}
+
+.fqChips span {
+  opacity: 0.6;
+}
+
+.fqChips button {
+  padding: 0.7cqh 1.2cqw;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-size: 1.15cqw;
+}
+
+.fqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqh;
+  padding: 6cqh 3.4cqw;
+  overflow: hidden;
+}
+
+.fqItem {
+  border-radius: 1.2cqw;
+  background: #fff;
+  box-shadow: 0 1px 0 #d9e5ea;
+  animation: fqIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--k) * 40ms);
+}
+
+@keyframes fqIn {
+  from {
+    opacity: 0;
+    transform: translateY(1cqh);
+  }
+}
+
+.fqItem button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  width: 100%;
+  padding: 1.6cqh 1.6cqw;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  text-align: left;
+}
+
+.fqItem button i {
+  font-style: normal;
+  font-size: 2cqw;
+  font-weight: 400;
+  transition: transform 0.3s;
+}
+
+.fqItem.on button i {
+  transform: rotate(45deg);
+}
+
+.fqItem p {
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0 1.6cqw;
+  font-size: 1.3cqw;
+  line-height: 1.5;
+  opacity: 0.8;
+  transition: max-height 0.4s, padding 0.4s;
+}
+
+.fqItem.on p {
+  max-height: 14cqh;
+  padding-bottom: 1.6cqh;
+}
+
+.fqItem mark {
+  border-radius: 0.2em;
+  background: #bff0ff;
+  color: inherit;
+}
+
+.fqNone {
+  margin: 0;
+  font-size: 1.3cqw;
+  opacity: 0.7;
+}
+
+.fqAsk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4cqw;
+  margin-top: auto;
+  padding: 1.6cqh 1.6cqw;
+  border-radius: 1.2cqw;
+  background: #0f2a3a;
+  color: #fff;
+  font-size: 1.2cqw;
+}
+
+.fqWa {
+  padding: 1cqh 1.6cqw;
+  border-radius: 99px;
+  background: #25d366;
+  color: #0b2b17;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- Loyalty ---------- */
+
+.ly {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4cqw;
+  padding: 0 6cqw;
+  background: radial-gradient(circle at 80% 30%, #e7eedc, #f4efe6 60%);
+  color: #23301f;
+}
+
+.lyCopy {
+  display: grid;
+  justify-items: start;
+  gap: 1.8cqh;
+}
+
+.lyCopy small {
+  font-size: 1.15cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.lyCopy h3 {
+  margin: 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 5.4cqw;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.lyCopy p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1.4cqw;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.lyAdd {
+  padding: 1.5cqh 2.2cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #23301f;
+  color: #f4efe6;
+  font-size: 1.35cqw;
+  font-weight: 700;
+}
+
+.lyWallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  font-size: 1.15cqw;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.lyWallet svg {
+  width: 1.6cqw;
+  height: 1.6cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.lyCard {
+  position: relative;
+  aspect-ratio: 1.6;
+  transform-style: preserve-3d;
+  transform: rotate(-4deg);
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lyCard.flip {
+  transform: rotate(2deg) rotateY(180deg);
+}
+
+.lyFront,
+.lyBack {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.8cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.5);
+}
+
+.lyFront {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqh;
+  padding: 3cqh 2.4cqw;
+  background:
+    radial-gradient(circle at 100% 0, rgb(255 255 255 / 0.25), transparent 40%),
+    #4f7a3a;
+  color: #f4efe6;
+}
+
+.lyFront header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.lyFront header b {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 3cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.lyFront header small {
+  font-size: 1.1cqw;
+  opacity: 0.8;
+}
+
+.lyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2cqw;
+}
+
+.lySlot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed rgb(244 239 230 / 0.45);
+  border-radius: 50%;
+}
+
+.lySlot em {
+  font-size: 1cqw;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.lySlot svg {
+  position: absolute;
+  inset: 4%;
+  fill: none;
+  stroke: #f2c14e;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform: rotate(-12deg);
+}
+
+.lySlot svg circle {
+  fill: rgb(242 193 78 / 0.15);
+}
+
+.lyOn {
+  border-style: solid;
+  border-color: transparent;
+}
+
+.lyThud svg {
+  animation: thud 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes thud {
+  from {
+    opacity: 0;
+    transform: scale(2) rotate(-30deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-10deg);
+  }
+}
+
+.lyLeft {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: auto 0 0;
+  font-size: 1.2cqw;
+  font-weight: 600;
+}
+
+.lyLeft i {
+  position: relative;
+  width: 12cqw;
+  height: 0.9cqh;
+  min-height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(244 239 230 / 0.25);
+}
+
+.lyLeft i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p);
+  border-radius: inherit;
+  background: #f2c14e;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lyBack {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.2cqh;
+  background: #f2c14e;
+  color: #23301f;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.lyBack small {
+  font-size: 1.1cqw;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lyBack b {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 4cqw;
+  font-weight: 400;
+}
+
+.lyBack span {
+  font-size: 1.25cqw;
+}
+
+.lyCode {
+  margin-top: 1cqh;
+  padding: 0.8cqh 1.6cqw;
+  border: 2px dashed #23301f;
+  border-radius: 0.8cqw;
+  font-family: ui-monospace, monospace;
+  font-size: 1.4cqw;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fqItem,
+  .lyThud svg {
+    animation: none;
+  }
+}

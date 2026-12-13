@@ -483,3 +483,308 @@ export function TripsHeroDemo({ playKey }: DemoProps) {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* H4. Groundworks. Trades win when people can see three things fast:  */
+/* do you cover me, have you done this before, and what next. So the   */
+/* hero asks for a town and answers at once with jobs done nearby and  */
+/* the next free site visit, while the numbers count up beside a real  */
+/* photo of the work.                                                  */
+/* ------------------------------------------------------------------ */
+
+const TOWNS: Record<string, { jobs: number; km: number }> = {
+  betanzos: { jobs: 14, km: 6 },
+  "a coruña": { jobs: 41, km: 0 },
+  coruna: { jobs: 41, km: 0 },
+  lugo: { jobs: 22, km: 9 },
+  ferrol: { jobs: 18, km: 4 },
+  santiago: { jobs: 9, km: 12 },
+};
+
+function useCount(to: number, run: number, ms = 1400) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (reduce()) {
+      const id = window.setTimeout(() => setV(to), 0);
+      return () => window.clearTimeout(id);
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, run, ms]);
+  return v;
+}
+
+export function GroundHeroDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const inRef = useRef<HTMLInputElement>(null);
+  const goRef = useRef<HTMLButtonElement>(null);
+  const [town, setTown] = useState("");
+  const [res, setRes] = useState<null | { name: string; jobs: number; km: number } | "far">(null);
+  const [run, setRun] = useState(0);
+  const jobs = useCount(420, run);
+  const years = useCount(12, run, 1000);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setTown("");
+      setRes(null);
+      setRun((r) => r + 1);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  const check = (v = town) => {
+    const k = v.trim().toLowerCase();
+    if (!k) return;
+    const hit = TOWNS[k] ?? Object.entries(TOWNS).find(([n]) => n.startsWith(k))?.[1];
+    setRes(hit ? { name: v.trim().replace(/^./, (c) => c.toUpperCase()), ...hit } : "far");
+  };
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1800);
+    await g.move(inRef.current, 900);
+    await g.click();
+    const w = "Betanzos";
+    for (let i = 1; i <= w.length; i++) {
+      setTown(w.slice(0, i));
+      await g.wait(90);
+    }
+    await g.move(goRef.current, 600);
+    await g.click();
+    check(w);
+    await g.wait(2400);
+  });
+
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.gw)}>
+      <img className={s.gwPic} src={m("dig-mini")} alt="" />
+      <span className={s.gwSlash} aria-hidden="true" />
+      <header className={s.gwBar}>
+        <b>Terra</b>
+        <span>Drainage</span>
+        <span>Driveways</span>
+        <span>Foundations</span>
+        <em>981 000 214</em>
+      </header>
+      <div className={s.gwCopy}>
+        <small>Groundworks · A Coruña and Lugo</small>
+        <h3>
+          Dug right,
+          <br />
+          <span>first time.</span>
+        </h3>
+        <p>Drains, driveways and foundations with fixed prices before we start and a tidy site when we leave.</p>
+        <form
+          className={s.gwCheck}
+          onSubmit={(e) => {
+            e.preventDefault();
+            check();
+          }}
+        >
+          <label>
+            <small>Do we cover you?</small>
+            <input ref={inRef} value={town} placeholder="Your town" aria-label="Your town" onChange={(e) => {
+              setTown(e.target.value);
+              setRes(null);
+            }} />
+          </label>
+          <button ref={goRef} type="submit">
+            Check
+          </button>
+        </form>
+        <p key={JSON.stringify(res)} className={cx(s.gwRes, res && s.on)} role="status">
+          {res === "far" ? (
+            <>A bit far for us, but call and we&apos;ll recommend someone good.</>
+          ) : res ? (
+            <>
+              <b>✓ Yes, we cover {res.name}.</b> {res.jobs} jobs done {res.km ? `within ${res.km} km` : "in town"}. Free site visit this Thursday.
+            </>
+          ) : (
+            <>Free site visit, usually within the week.</>
+          )}
+        </p>
+      </div>
+      <div className={s.gwStats}>
+        <span>
+          <b>{jobs}</b>jobs done
+        </span>
+        <span>
+          <b>{years}</b>years
+        </span>
+        <span>
+          <b>4.9</b>
+          <i className={s.stars}>★★★★★</i>
+        </span>
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* H5. Stay. For a guesthouse the hero is the booking: dates and       */
+/* guests right on the photo, the price for those nights worked out as  */
+/* you choose, rooms left shown honestly, and a calendar where the      */
+/* booked nights are struck through. Booking direct, not via an app.   */
+/* ------------------------------------------------------------------ */
+
+const BOOKED = [3, 4, 9, 10, 11, 17, 24, 25];
+
+export function StayHeroDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const dateRef = useRef<HTMLButtonElement>(null);
+  const dayRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const plusRef = useRef<HTMLButtonElement>(null);
+  const goRef = useRef<HTMLButtonElement>(null);
+  const [cal, setCal] = useState(false);
+  const [from, setFrom] = useState(12);
+  const [to, setTo] = useState(14);
+  const [pick, setPick] = useState<"from" | "to">("from");
+  const [guests, setGuests] = useState(2);
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setCal(false);
+      setFrom(12);
+      setTo(14);
+      setGuests(2);
+      setHeld(false);
+      setPick("from");
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  const day = (d: number) => {
+    if (BOOKED.includes(d)) return;
+    setHeld(false);
+    if (pick === "from" || d <= from) {
+      setFrom(d);
+      setTo(d + 1);
+      setPick("to");
+    } else {
+      // Stop the stay at the first booked night in the way.
+      const block = BOOKED.find((b) => b > from && b < d);
+      setTo(block ?? d);
+      setPick("from");
+      setCal(false);
+    }
+  };
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1600);
+    await g.move(dateRef.current, 900);
+    await g.click();
+    await g.wait(600);
+    await g.move(dayRefs.current[19], 800);
+    await g.click();
+    await g.wait(500);
+    await g.move(dayRefs.current[22], 600);
+    await g.click();
+    await g.wait(600);
+    await g.move(plusRef.current, 700);
+    await g.click();
+    await g.wait(500);
+    await g.move(goRef.current, 700);
+    await g.click();
+    await g.wait(1800);
+  });
+
+  const nights = Math.max(1, to - from);
+  const rate = 140 + (guests > 2 ? 30 : 0);
+  const left = Math.max(1, 3 - ((from + to) % 3));
+
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.st)}>
+      <img className={s.stPic} src={m("trip-galicia")} alt="" />
+      <span className={s.stShade} aria-hidden="true" />
+      <header className={s.stBar}>
+        <b>Casa Lume</b>
+        <span>Rooms</span>
+        <span>Breakfast</span>
+        <span>Walks</span>
+        <em>
+          <span className={s.stars}>★★★★★</span> 4.9 · 186 stays
+        </em>
+      </header>
+      <div className={s.stCopy}>
+        <small>A farmhouse stay in Galicia</small>
+        <h3>Wake up to the valley.</h3>
+        <p>Four rooms in a 1920s stone farmhouse. Breakfast from the garden, the river two fields away.</p>
+      </div>
+      <div className={s.stBook}>
+        <button ref={dateRef} type="button" className={s.stField} onClick={() => setCal((c) => !c)}>
+          <small>Dates</small>
+          <b>
+            {from} – {to} Jan
+          </b>
+        </button>
+        <span className={s.stField}>
+          <small>Guests</small>
+          <span className={s.stStep}>
+            <button type="button" aria-label="Fewer guests" onClick={() => setGuests((x) => Math.max(1, x - 1))}>
+              −
+            </button>
+            <b>{guests}</b>
+            <button ref={plusRef} type="button" aria-label="More guests" onClick={() => setGuests((x) => Math.min(4, x + 1))}>
+              +
+            </button>
+          </span>
+        </span>
+        <span className={s.stField}>
+          <small>
+            {nights} night{nights > 1 ? "s" : ""}, breakfast in
+          </small>
+          <b key={`${nights}-${rate}`} className={s.stTotal}>
+            €{nights * rate}
+          </b>
+        </span>
+        <button ref={goRef} type="button" className={cx(s.stGo, held && s.done)} onClick={() => setHeld(true)}>
+          {held ? "✓ Held for 15 min" : "Book direct"}
+        </button>
+        <p className={s.stNote}>
+          {left === 1 ? "Last room for these dates" : `${left} rooms left for these dates`} · 10% less than on booking apps
+        </p>
+        {cal && (
+          <div className={s.stCal}>
+            <p>
+              January 2027 <small>{pick === "from" ? "Pick your first night" : "Now your last morning"}</small>
+            </p>
+            <div className={s.stDays}>
+              {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+                <i key={i}>{d}</i>
+              ))}
+              {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                <button
+                  key={d}
+                  ref={(el) => {
+                    dayRefs.current[d] = el;
+                  }}
+                  type="button"
+                  disabled={BOOKED.includes(d)}
+                  className={cx(d >= from && d <= to && s.on, (d === from || d === to) && s.stEnd)}
+                  style={d === 1 ? { gridColumnStart: 5 } : undefined}
+                  onClick={() => day(d)}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}

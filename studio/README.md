@@ -79,3 +79,12 @@ Deployed on Vercel as the `sam-mackinley-studio` project with root directory `st
 - Transitions (`components/transitions/TurnDemos.tsx`): Page turn (a menu book; the leaf turns in 3D with light and a cast shadow; drag a corner) and Blinds (slats tilt shut and open onto the next page). Builder motions `pageturn` and `blinds`.
 - Features (`components/features/MoreClientDemos.tsx`): Menu with filters (diet and leave-out allergens; rows fold with the grid-rows trick) and Class timetable (spots as seats, "only 2 left", waitlist). Builder ids `menu` and `classes`.
 - The ghost pointer (`features/pointer.ts`) has `down()` and `up()` for drags.
+
+## Contact pages and two more of each (Dec 2026)
+
+- `/contact-pages` (`components/contacts/`): five contact pages, Chat (one question at a time), Pick a reason (tiles, then a short form with its own reply time), Book a call (day and time, then a ticket), Map and hours (CityMap route, open now, big call/WhatsApp/email) and Write a letter (fill-the-gaps letter that folds into an envelope). In the builder they are the "Your contact page" choice in the Pages step (`b.contact`, default `classic`), rendered by `ContactPage` in `Preview.tsx`; peeks use ids `contact-<id>`.
+- Navs (`navs/MoreNavDemos3.tsx`): Dock (icons swell by pointer distance) and Push-aside (the page slides aside and tilts; in the builder it transforms the scroller). Builder ids `dock`, `push`.
+- Footers: Opening hours dial (`hours`, today's hours as an arc with a live hand) and Neon sign (`neon`).
+- Transitions (`transitions/LensDemos.tsx`): Aperture (eight blades, `aperture`) and Zoom through (`zoom`, scales from the click point).
+- Features (`features/MoreClientDemos2.tsx`): Answers as you type (`faq`) and Loyalty card (`loyalty`).
+- Heroes: Do we cover you? (`checkhero`, town check and count-ups) and Book direct (`stayhero`, dates, guests and a live price).

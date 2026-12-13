@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features" | "heroes";
+export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features" | "heroes" | "contacts";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "build", href: "/build", label: "Build your site" },
@@ -11,6 +11,7 @@ const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "footers", href: "/footers", label: "Footers" },
   { id: "transitions", href: "/transitions", label: "Transitions" },
   { id: "features", href: "/features", label: "Features" },
+  { id: "contacts", href: "/contact-pages", label: "Contact pages" },
 ];
 
 // Small line drawings: a whole page, a page with its bar on top, a page with
@@ -44,6 +45,11 @@ function Glyph({ id }: { id: TemplatePage }) {
           <rect x="1" y="1" width="26" height="12" rx="4" fill="currentColor" opacity=".55" />
           <rect x="5" y="15.5" width="11" height="2.4" rx="1.2" fill="currentColor" />
           <rect x="18" y="15" width="5.5" height="3.4" rx="1.7" fill="currentColor" />
+        </>
+      ) : id === "contacts" ? (
+        <>
+          <rect x="5" y="5" width="18" height="12" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M5.5 6 L14 12 L22.5 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
         </>
       ) : id === "features" ? (
         <>
