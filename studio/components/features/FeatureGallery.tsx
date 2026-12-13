@@ -5,6 +5,7 @@ import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
 import { LiveRoomDemo } from "./HeroDemos";
 import { BeforeAfterDemo } from "./BeforeAfterDemo";
+import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -69,6 +70,56 @@ const DEMOS: Demo[] = [
     Component: BeforeAfterDemo,
     tryHint: { kind: "pointer", mouse: "Move or drag across the window", touch: "Drag the handle across" },
   },
+  {
+    id: "reviews",
+    group: "sell",
+    title: "Review wall",
+    tags: ["Trust", "Filter"],
+    desc: "Your rating up top with how it splits, filters for what people care about, a date on every review and your replies underneath. It drifts slowly and stops when you point at it.",
+    who: "a made-up walking-trip company",
+    Component: ReviewWallDemo,
+    tryHint: { kind: "click", mouse: "Click a filter, then hover the reviews", touch: "Tap a filter" },
+  },
+  {
+    id: "quote",
+    group: "sell",
+    title: "Instant quote",
+    tags: ["Leads", "Prices"],
+    desc: "Pick the job, the size and any extras, and a price range counts up live, with a button to book a visit. Questions answered before the phone rings.",
+    who: "a made-up groundworks firm",
+    Component: QuoteDemo,
+    tryHint: { kind: "click", mouse: "Pick a job, a size and extras", touch: "Tap a job, a size and extras" },
+  },
+  {
+    id: "voucher",
+    group: "sell",
+    title: "Gift voucher",
+    tags: ["Sales", "Gifts"],
+    desc: "Choose an amount and a design, write a name and a message, and the card updates as you type. Tilt it with the pointer and tap it to see the code on the back.",
+    who: "a made-up matcha café",
+    Component: VoucherDemo,
+    tryHint: { kind: "click", mouse: "Pick an amount and design, type a name, click the card", touch: "Pick, type, then tap the card" },
+  },
+  {
+    id: "find-us",
+    group: "sell",
+    title: "Find us",
+    tags: ["Local", "Live hours"],
+    desc: "Open or closed right now, a photo of the place, a little map with the route drawn in, and walking, cycling or driving times. Switch between branches in one tap.",
+    who: "a made-up café with two branches",
+    Component: FindUsDemo,
+    tryHint: { kind: "click", mouse: "Switch branch and travel mode", touch: "Tap a branch or a travel mode" },
+  },
+  {
+    id: "chat",
+    group: "sell",
+    title: "Chat button",
+    tags: ["WhatsApp", "Messages"],
+    desc: "A friendly bubble with the questions people really ask and an instant answer, then one tap to carry on in WhatsApp with the message ready. After hours it says when you'll reply.",
+    who: "a made-up walking-trip company",
+    Component: ChatDemo,
+    tryHint: { kind: "click", mouse: "Open the bubble and ask a question", touch: "Tap the bubble, then a question" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -87,6 +138,11 @@ const GROUPS: DemoGroup[] = [
     title: "Media showcase",
     text: "Ways to give your photos and videos a proper entrance instead of a plain grid, and to prove your work at a glance.",
   },
+  {
+    id: "sell",
+    title: "Features that sell",
+    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are and a quick way to ask.",
+  },
 ];
 
 export function FeatureGallery({ fontClass }: { fontClass?: string }) {
@@ -97,7 +153,7 @@ export function FeatureGallery({ fontClass }: { fontClass?: string }) {
       pill="features"
       noun="Feature"
       heading="Little features that feel expensive"
-      intro="Cursor touches and photo showcases, shown with my own projects. Watch them play, or try each one yourself full size."
+      intro="Hero sections, cursor touches, photo showcases and features that sell, shown with my own projects. Watch them play, or try each one yourself full size."
       note="Shown with Sam's real client sites."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your photos and colours, and a calmer version for visitors who prefer less movement."

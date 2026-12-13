@@ -3431,3 +3431,716 @@
     transition: none;
   }
 }
+
+/* ---------------- Features that sell ---------------- */
+
+.rvw,
+.qq,
+.gv,
+.fu {
+  display: grid;
+  gap: 40px;
+  padding: 90px 80px;
+}
+
+.phone .rvw,
+.phone .qq,
+.phone .gv,
+.phone .fu {
+  grid-template-columns: 1fr !important;
+  gap: 24px;
+  padding: 60px 22px;
+}
+
+.rvw {
+  grid-template-columns: 280px 1fr;
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+}
+
+.rvwSum {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.rvwSum > b {
+  font-family: var(--fd);
+  font-weight: var(--fw);
+  font-size: 96px;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.rvwSum > small {
+  opacity: 0.7;
+}
+
+.rvwFresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.rvwFresh i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3aa66a;
+}
+
+.rvwChips,
+.qqChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rvwChips button,
+.qqChips button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.rvwChips button.on,
+.qqChips button.on {
+  background: var(--acc);
+  color: var(--on);
+  box-shadow: none;
+}
+
+.rvwGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.phone .rvwGrid {
+  grid-template-columns: 1fr;
+}
+
+.rvwGrid article {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 12px 30px -24px rgb(0 0 0 / 0.4);
+  animation: rvwIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+@keyframes rvwIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rvwGrid header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rvwGrid header > i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 18%, var(--bg));
+  font-style: normal;
+  font-weight: 700;
+}
+
+.rvwGrid header span {
+  display: grid;
+  flex: 1;
+}
+
+.rvwGrid header small {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.rvwGrid p {
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+.rvwReply {
+  padding: 8px 12px;
+  border-left: 2px solid var(--acc);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--acc) 8%, var(--bg));
+  font-size: 14px;
+}
+
+.rvwReply b {
+  display: block;
+  font-size: 12px;
+}
+
+.qq {
+  grid-template-columns: 1.3fr 1fr;
+  align-items: stretch;
+}
+
+.qqLab {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.qqJobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qqJobs button {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.qqJobs button small {
+  opacity: 0.6;
+}
+
+.qqJobs button.on {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+
+.qqResult {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--deep);
+  color: color-mix(in srgb, var(--bg) 92%, var(--ink));
+}
+
+.qqResult b {
+  font-family: var(--fd);
+  font-weight: var(--fw);
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  animation: rvwIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.qqResult span {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.qqResult button {
+  margin-top: 10px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--on);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gv {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  perspective: 1400px;
+}
+
+.gvCard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gvFlip {
+  transform: rotateY(180deg);
+}
+
+.gvFront,
+.gvBack {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.5);
+  text-align: left;
+}
+
+.gvFront > .pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gvShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 30%, transparent), rgb(0 0 0 / 0.55));
+}
+
+.gvName {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  display: grid;
+  color: #fff;
+}
+
+.gvName b {
+  font-family: var(--fd);
+  font-weight: var(--fw);
+  font-size: 28px;
+}
+
+.gvName small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gvAmt {
+  position: absolute;
+  right: 22px;
+  top: 16px;
+  color: #fff;
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  animation: rvwIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.4) both;
+}
+
+.gvTo {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gvBack {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--ink);
+  transform: rotateY(180deg);
+}
+
+.gvBack small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.gvBack b {
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.gvForm {
+  display: grid;
+  gap: 12px;
+}
+
+.gvForm .h2 {
+  margin: 0;
+}
+
+.gvInput {
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.gvNote {
+  opacity: 0.6;
+}
+
+.fu {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: stretch;
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+}
+
+.fuMap {
+  position: relative;
+  min-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.phone .fuMap {
+  min-height: 220px;
+}
+
+.fuMap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fuLand {
+  fill: color-mix(in srgb, var(--ink) 7%, var(--bg));
+}
+
+.fuWater {
+  fill: none;
+  stroke: color-mix(in srgb, #6fa8c0 45%, var(--bg));
+  stroke-width: 5;
+}
+
+.fuPark {
+  fill: color-mix(in srgb, #7fa86a 35%, var(--bg));
+}
+
+.fuStreet {
+  stroke: var(--bg);
+  stroke-width: 1.4;
+}
+
+.fuRoute {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fuDraw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.fuRoute0 {
+  stroke-dasharray: 0.02 0.016;
+  stroke-dashoffset: 0;
+  animation: fuWalk 1.2s linear infinite;
+}
+
+.fuRoute2 {
+  stroke-width: 1.6;
+}
+
+@keyframes fuDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fuWalk {
+  to {
+    stroke-dashoffset: -0.072;
+  }
+}
+
+.fuPin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  translate: -14px -50%;
+}
+
+.fuPin i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: var(--acc);
+  box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.4);
+  animation: fuBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes fuBounce {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.fuPin b {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 13px;
+}
+
+.fuYou {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fuCard {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.fuStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.fuStatus i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.fuHours {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fuHours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fuModes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.fuModes button {
+  display: grid;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.fuModes button.on {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.chat {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.phone .chat {
+  bottom: 86px;
+}
+
+.chatFab {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #0b2b17;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+.chatFab:hover {
+  transform: scale(1.06);
+}
+
+.chatFab svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.chatFab.chatOpen {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.chatPanel {
+  width: 320px;
+  max-width: calc(100vw - 44px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.5), 0 0 0 1px var(--line);
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+
+.chatPanel.chatOpen {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.chatPanel header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--acc);
+  color: var(--on);
+}
+
+.chatPanel header > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--on);
+  color: var(--acc);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.chatPanel header span {
+  display: grid;
+}
+
+.chatPanel header small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.chatBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  min-height: 110px;
+}
+
+.chatThem,
+.chatMe {
+  max-width: 85%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: rvwIn 0.3s both;
+}
+
+.chatThem {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+
+.chatMe {
+  align-self: flex-end;
+  background: color-mix(in srgb, #25d366 22%, var(--bg));
+}
+
+.chatDots {
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+.chatQs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+
+.chatQs button {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.chatWa {
+  display: block;
+  margin: 0 14px 14px;
+  padding: 11px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b2b17;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fuRoute,
+  .fuPin i,
+  .rvwGrid article {
+    animation: none;
+  }
+}

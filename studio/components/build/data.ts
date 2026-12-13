@@ -371,6 +371,11 @@ export const FEATURES: Part[] = [
   { id: "scatter", name: "Scatter", note: "Photos burst out from a title as it comes into view." },
   { id: "sticker", name: "Sticker cursor", note: "A star sticker follows the pointer around your site." },
   { id: "beforeafter", name: "Before and after", note: "Drag a line across your work to show the difference.", tags: ["New"] },
+  { id: "reviewwall", name: "Review wall", note: "Your rating, filters and recent reviews with your replies.", tags: ["New", "Sells"] },
+  { id: "quote", name: "Instant quote", note: "Pick a job and a size, and a price range counts up.", tags: ["New", "Sells"] },
+  { id: "voucher", name: "Gift voucher", note: "Design a voucher with a name and message, ready to buy.", tags: ["New", "Sells"] },
+  { id: "findus", name: "Find us", note: "Open now, a little map with the route, and directions.", tags: ["New", "Sells"] },
+  { id: "chat", name: "Chat button", note: "A bubble with common questions that carries on in WhatsApp.", tags: ["New", "Sells"] },
 ];
 
 export const MOTIONS: Part[] = [

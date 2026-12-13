@@ -47,6 +47,7 @@ import { logoColours } from "./logoColours";
 import s from "./builder.module.css";
 import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
 import { BeforeAfterDemo } from "@/components/features/BeforeAfterDemo";
+import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "@/components/features/ClientDemos";
 import { ExpandDemo } from "@/components/transitions/ExpandDemo";
 
 const STORE = "sm-build-v1";
@@ -76,6 +77,11 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   nextslot: NextSlotDemo,
   announce: AnnouncementDemo,
   beforeafter: BeforeAfterDemo,
+  reviewwall: ReviewWallDemo,
+  quote: QuoteDemo,
+  voucher: VoucherDemo,
+  findus: FindUsDemo,
+  chat: ChatDemo,
 };
 
 // Which part of the site each step is about, so the preview can point at it.

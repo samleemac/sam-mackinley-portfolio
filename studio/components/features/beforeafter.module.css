@@ -44,8 +44,7 @@
 }
 
 .before img {
-  filter: saturate(0.45) brightness(0.86) contrast(0.82) blur(1.6px);
-  transform: scale(1.02);
+  filter: saturate(0.8) brightness(0.94);
 }
 
 .before i {

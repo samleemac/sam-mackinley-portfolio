@@ -39,6 +39,7 @@ The site serves at `http://localhost:3000/studio` (the base path applies in dev 
 - Pages step: visitors pick their inner pages (Services, About, Team, Gallery, Reviews, FAQ, Shop, News; Contact is always on). More than five links fold into a "More" menu.
 - Hero: three more heroes from the galleries (Photo burst, Photo column, Service list), and an optional star rating and reviews badge by the buttons that opens the reviews.
 - Footers: Watch it mounts the real footer from `/footers` (`createStage`/`mountInto`) with the visitor's name.
+- Features that sell (also on /features): Review wall, Instant quote, Gift voucher, Find us and Chat button (`components/features/ClientDemos.tsx`). Photos are copied from Sam's other projects into `public/media/`; the businesses and reviewers in the demos are made up.
 - Every option step ends with **Something else?**, a free-text box for their own font, feature, page or idea (`OTHER` in `Builder.tsx`). Notes show on the receipt and go in the brief note (trimmed to fit 600 characters; Copy my build has them all). Pick and mix has the same box.
 - Partner is one monthly fee with nothing on top: the order shows the CMS and admin login as Included.
 - Undo and redo (buttons, or Ctrl/⌘+Z and Shift+Ctrl/⌘+Z), and Save plus Compare: up to four saved versions side by side, each a working preview.
