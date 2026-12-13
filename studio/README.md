@@ -95,3 +95,8 @@ Deployed on Vercel as the `sam-mackinley-studio` project with root directory `st
 - New contact pages: WhatsApp first (topic chips write the message) and One big question (keyword hints, then the email field).
 - Navs: Sticky book bar and Command menu (`navs/MoreNavDemos4.tsx`). Footers: Big marquee and Corkboard (`footers/demos.ts`). Transitions: Brush stroke and Lift doors (`transitions/PaintDemos.tsx`). Features: Pricing plans and Project gallery (`features/MoreClientDemos3.tsx`). Heroes: Tonight (restaurant) and Film strip (photographer).
 - Every one is in Build your site too: ids `bookbar`, `command`, `marquee`, `corkboard`, `brush`, `doors`, `pricing`, `projects`, `tonighthero`, `striphero`, and contact pages `whatsapp`, `question`.
+
+## Photography heroes (Dec 2026)
+
+- Four heroes in `components/heroes/PhotoHeroDemos.tsx` (group "photo" on /heroes): Deep field (CSS 3D endless photo space, wheel flies only in the full-size view), Sticker book (drag or tap stickers into numbered spaces), Flying postcards (cards fly in along drawn routes, click to flip) and Look through the camera (turntable of SVG cameras, zoom into the lens or screen, shutter winds on).
+- Photos are Sam's own travel shots: `public/media/ph-*.webp` (1400 px) and `ph-*-s.webp` (540 px thumbnails).
