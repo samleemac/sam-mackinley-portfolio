@@ -59,3 +59,8 @@ Visitors choose how to see the site. **Playful** is the original (moving demos, 
 ## Deployment
 
 Deployed on Vercel as the `sam-mackinley-studio` project with root directory `studio`. Pushing to `main` deploys automatically.
+
+## Review wall and Find us (Dec 2026)
+
+- Review wall (`components/features/ClientDemos.tsx`, builder `ReviewWall` in `components/build/Preview.tsx`): one summary bar (score, stars, how the ratings split, who left them, % who'd book again, Book and Write a review), filters including "With photos", and three columns drifting at different speeds that pause on hover. Each card picks out its key sentence with `<mark>`.
+- Find us uses `components/features/CityMap.tsx`: a small seeded city (streets, a main avenue, bike lanes, a park with paths, a river with three bridges). Routes are found along the streets per mode (walking can cut through the park, cars prefer the main roads), the camera eases to fit the route, then the line draws along the streets with a puck at its tip and the time appears. `minutesTo()` gives the same minutes the map draws.

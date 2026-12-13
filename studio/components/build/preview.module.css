@@ -3453,34 +3453,136 @@
 }
 
 .rvw {
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
+  gap: 18px;
   background: color-mix(in srgb, var(--ink) 4%, var(--bg));
 }
 
-.rvwSum {
+.rvwHead {
   display: grid;
-  align-content: start;
-  gap: 6px;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 32px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 0 18px 40px -30px rgb(0 0 0 / 0.4);
 }
 
-.rvwSum > b {
+.phone .rvwHead {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.rvwScore {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rvwScore > b {
   font-family: var(--fd);
   font-weight: var(--fw);
-  font-size: 96px;
-  line-height: 0.9;
+  font-size: 72px;
+  line-height: 0.85;
   letter-spacing: -0.04em;
 }
 
-.rvwSum > small {
+.rvwScore span {
+  display: grid;
+  gap: 4px;
+}
+
+.rvwScore small {
   opacity: 0.7;
+}
+
+.rvwScore em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.rvwBars {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.rvwBars li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.rvwBars span {
+  opacity: 0.7;
+}
+
+.rvwBars i {
+  height: 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 8%, var(--bg));
+  overflow: hidden;
+}
+
+.rvwBars i::before {
+  content: "";
+  display: block;
+  width: var(--v);
+  height: 100%;
+  border-radius: inherit;
+  background: #f4b400;
+  animation: rvwBar 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.2s;
+}
+
+@keyframes rvwBar {
+  from {
+    width: 0;
+  }
+}
+
+.rvwWho {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.rvwFaces {
+  display: flex;
+}
+
+.rvwFaces i,
+.rvwWall header > i {
+  --h: 20;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: hsl(var(--h) 55% 86%);
+  color: hsl(var(--h) 45% 28%);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.rvwFaces i {
+  margin-left: -8px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.rvwFaces i:first-child {
+  margin-left: 0;
 }
 
 .rvwFresh {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
-  font-size: 13px;
   opacity: 0.75;
 }
 
@@ -3488,7 +3590,119 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #3aa66a;
+  background: #2f9e5e;
+}
+
+.rvwWall {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 14px;
+  height: 460px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 8%, #000 86%, transparent);
+}
+
+.rvwCol {
+  min-width: 0;
+}
+
+.rvwTrack {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 14px;
+  animation: rvwUp var(--d) linear infinite;
+}
+
+.rvwDown {
+  animation-name: rvwDown;
+}
+
+.rvwHold .rvwTrack {
+  animation-play-state: paused;
+}
+
+.rvwStill .rvwTrack {
+  animation: none;
+}
+
+@keyframes rvwUp {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes rvwDown {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.rvwWall article {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 12px 30px -24px rgb(0 0 0 / 0.4);
+}
+
+.rvwStill article {
+  animation: rvwIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rvwIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rvwWall header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rvwWall header span {
+  display: grid;
+}
+
+.rvwWall header small {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.rvwWall header em {
+  color: #2f9e5e;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.rvwWall p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rvwWall mark {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 45%, color-mix(in srgb, #ffd24d 70%, var(--bg)) 45%);
+  color: inherit;
+  font-weight: 700;
+}
+
+.rvwReply {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  font-size: 14px;
+}
+
+.rvwReply b {
+  display: block;
+  font-size: 12px;
 }
 
 .rvwChips,
@@ -3518,77 +3732,6 @@
   background: var(--acc);
   color: var(--on);
   box-shadow: none;
-}
-
-.rvwGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.phone .rvwGrid {
-  grid-template-columns: 1fr;
-}
-
-.rvwGrid article {
-  padding: 18px;
-  border-radius: 16px;
-  background: var(--bg);
-  box-shadow: 0 12px 30px -24px rgb(0 0 0 / 0.4);
-  animation: rvwIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 60ms);
-}
-
-@keyframes rvwIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-.rvwGrid header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.rvwGrid header > i {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--acc) 18%, var(--bg));
-  font-style: normal;
-  font-weight: 700;
-}
-
-.rvwGrid header span {
-  display: grid;
-  flex: 1;
-}
-
-.rvwGrid header small {
-  font-size: 12px;
-  opacity: 0.6;
-}
-
-.rvwGrid p {
-  margin: 10px 0 0;
-  line-height: 1.5;
-}
-
-.rvwReply {
-  padding: 8px 12px;
-  border-left: 2px solid var(--acc);
-  border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--acc) 8%, var(--bg));
-  font-size: 14px;
-}
-
-.rvwReply b {
-  display: block;
-  font-size: 12px;
 }
 
 .qq {
@@ -3815,104 +3958,12 @@
   min-height: 220px;
 }
 
-.fuMap svg {
+.fuMap .fuCity {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.fuLand {
-  fill: color-mix(in srgb, var(--ink) 7%, var(--bg));
-}
-
-.fuWater {
-  fill: none;
-  stroke: color-mix(in srgb, #6fa8c0 45%, var(--bg));
-  stroke-width: 5;
-}
-
-.fuPark {
-  fill: color-mix(in srgb, #7fa86a 35%, var(--bg));
-}
-
-.fuStreet {
-  stroke: var(--bg);
-  stroke-width: 1.4;
-}
-
-.fuRoute {
-  fill: none;
-  stroke: var(--acc);
-  stroke-width: 0.9;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: fuDraw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.fuRoute0 {
-  stroke-dasharray: 0.02 0.016;
-  stroke-dashoffset: 0;
-  animation: fuWalk 1.2s linear infinite;
-}
-
-.fuRoute2 {
-  stroke-width: 1.6;
-}
-
-@keyframes fuDraw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fuWalk {
-  to {
-    stroke-dashoffset: -0.072;
-  }
-}
-
-.fuPin {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  translate: -14px -50%;
-}
-
-.fuPin i {
-  width: 26px;
-  height: 26px;
-  border-radius: 50% 50% 50% 0;
-  rotate: -45deg;
-  background: var(--acc);
-  box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.4);
-  animation: fuBounce 1.6s ease-in-out infinite;
-}
-
-@keyframes fuBounce {
-  50% {
-    translate: 0 -6px;
-  }
-}
-
-.fuPin b {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: 13px;
-}
-
-.fuYou {
-  position: absolute;
-  translate: -50% -50%;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 12px;
-  font-weight: 700;
+  --m-route: var(--acc);
+  --m-route-edge: color-mix(in srgb, var(--acc) 70%, #000);
+  --m-pin: var(--acc);
 }
 
 .fuCard {
@@ -4138,9 +4189,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fuRoute,
-  .fuPin i,
-  .rvwGrid article {
+  .rvwTrack,
+  .rvwBars i::before,
+  .rvwStill article {
     animation: none;
   }
 }
