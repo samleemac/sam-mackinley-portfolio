@@ -2,6 +2,7 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
+import { CamerasHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "./HeroDemos";
 
 const DEMOS: Demo[] = [
@@ -76,6 +77,46 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "pointer", mouse: "Drag the photos sideways and let go", touch: "Swipe the photos sideways" },
   },
   {
+    id: "deep-field",
+    group: "photo",
+    title: "Deep field",
+    tags: ["Drag", "3D", "Award-style"],
+    desc: "The idea behind many of this year's award-winning portfolios: an endless space of photos you travel through. Drag to wander, scroll to fly forward (in the full-size view), and nearer photos grow and sharpen while far ones fade into the dark. Click one and it comes forward with its story and a booking button. Built with plain CSS 3D, so it runs on phones too.",
+    who: "Atlas, a made-up travel photographer",
+    Component: DeepFieldHeroDemo,
+    tryHint: { kind: "pointer", mouse: "Drag the space, scroll to fly, click a photo", touch: "Drag the space, tap a photo" },
+  },
+  {
+    id: "sticker-book",
+    group: "photo",
+    title: "Sticker book",
+    tags: ["Drag", "Playful"],
+    desc: "An album with numbered spaces and a sheet of photo stickers to peel. Drag one into its space, or just tap it and it flies there. Wrong space and it springs back. Fill the page and the album tells you so, with the booking button.",
+    who: "Pegatina, a made-up photo club",
+    Component: StickerBookHeroDemo,
+    tryHint: { kind: "pointer", mouse: "Drag a sticker into its space, or click one", touch: "Drag a sticker, or tap one" },
+  },
+  {
+    id: "postcards",
+    group: "photo",
+    title: "Flying postcards",
+    tags: ["Auto-play", "Click to flip"],
+    desc: "Postcards fly in from where each photo was taken, along a dashed route that draws behind them, and land on a loose pile. The front is an old-style card with the city's name cut out of the photo. Click the top one to turn it over and read the note, then sign up for one a month.",
+    who: "Correo, a made-up travel photographer",
+    Component: PostcardsHeroDemo,
+    tryHint: { kind: "click", mouse: "Click the top postcard to turn it over", touch: "Tap the top postcard" },
+  },
+  {
+    id: "cameras",
+    group: "photo",
+    title: "Look through the camera",
+    tags: ["Flick", "Zoom"],
+    desc: "Four cameras on a turntable: a rangefinder, a twin lens, an instant and a digital. Flick through them, then look through one and the view flies into its lens or screen. Press the shutter to wind on: blades close and open on the film cameras, a print slides out and develops on the instant, and the digital blinks to the next frame.",
+    who: "Obturador, a made-up photographer",
+    Component: CamerasHeroDemo,
+    tryHint: { kind: "click", mouse: "Flick the cameras, Look through it, press the shutter", touch: "Swipe the cameras, tap Look through it, tap the shutter" },
+  },
+  {
     id: "live-room",
     group: "play",
     title: "Live room",
@@ -94,6 +135,11 @@ const GROUPS: DemoGroup[] = [
     text: "Each one follows what the research keeps finding: one headline about the benefit, one short line, one main button, the proof right beside it and a picture of the real thing. Then one moment of play that's about the business itself.",
   },
   {
+    id: "photo",
+    title: "Heroes for photographers",
+    text: "Four ways to put the photos first, all made from the same set of real travel photos: Madrid, Lisbon, Sofia, Paris, Copenhagen, New York, Boston and the Galician coast.",
+  },
+  {
     id: "play",
     title: "Just for fun",
     text: "A hero that's mostly a smile. Good for a studio or a brand with a sense of humour.",
@@ -108,7 +154,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer, plus four more just for photographers. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."
