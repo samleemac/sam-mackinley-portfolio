@@ -414,6 +414,128 @@ function NewNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" 
   );
 }
 
+/** Basket nav: add from the menu and the item arcs into the basket, which grows to show the total. */
+function BasketNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const svc = c.trade.services.slice(0, 4);
+  const sym = (svc[0]?.[2].match(/[€£$]/) ?? ["€"])[0];
+  const [qty, setQty] = useState<number[]>(() => svc.map(() => 0));
+  const [open, setOpen] = useState(false);
+  const iconRef = useRef<SVGSVGElement>(null);
+  const [added, setAdded] = useState<number | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const bagRef = useRef<HTMLButtonElement>(null);
+  const count = qty.reduce((a, b) => a + b, 0);
+  const total = svc.reduce((a, s, i) => a + (qty[i] ?? 0) * priceOf(s[2]), 0);
+  const money = (n: number) => `${sym}${n % 1 ? n.toFixed(2) : n}`;
+
+  const bump = (i: number, d: number) => setQty((q) => q.map((x, k) => (k === i ? Math.max(0, x + d) : x)));
+
+  const add = (i: number, from: HTMLElement) => {
+    const nav = navRef.current;
+    const bag = bagRef.current;
+    setAdded(i);
+    window.setTimeout(() => setAdded((x) => (x === i ? null : x)), 1300);
+    const land = () => {
+      bump(i, 1);
+      iconRef.current?.animate(
+        [{ transform: "none" }, { transform: "scale(1.3) rotate(-10deg)", offset: 0.3 }, { transform: "scale(0.95) rotate(6deg)", offset: 0.6 }, { transform: "none" }],
+        { duration: 500, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" },
+      );
+    };
+    if (!nav || !bag || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return land();
+    const r = nav.getBoundingClientRect();
+    const k = nav.offsetWidth / (r.width || 1);
+    const a = from.getBoundingClientRect();
+    const b = bag.getBoundingClientRect();
+    const x0 = (a.left + a.width / 2 - r.left) * k;
+    const y0 = (a.top + a.height / 2 - r.top) * k;
+    const x1 = (b.left + b.width / 2 - r.left) * k;
+    const y1 = (b.top + b.height / 2 - r.top) * k;
+    const outer = document.createElement("span");
+    const inner = document.createElement("i");
+    outer.className = p.bkFlyX;
+    inner.className = p.bkFlyY;
+    inner.textContent = svc[i][0].slice(0, 1);
+    outer.style.left = `${x0}px`;
+    outer.style.top = `${y0}px`;
+    outer.appendChild(inner);
+    nav.appendChild(outer);
+    const ms = 650;
+    outer.animate([{ transform: "translateX(0)" }, { transform: `translateX(${x1 - x0}px)` }], { duration: ms, easing: "cubic-bezier(0.3, 0, 0.6, 1)", fill: "forwards" });
+    inner.animate(
+      [
+        { transform: "translateY(0) scale(1)" },
+        { transform: `translateY(${Math.min(0, y1 - y0) - 60}px) scale(1.15)`, offset: 0.4 },
+        { transform: `translateY(${y1 - y0}px) scale(0.4)`, opacity: 0.8 },
+      ],
+      { duration: ms, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "forwards" },
+    ).onfinish = () => {
+      outer.remove();
+      land();
+    };
+  };
+
+  return (
+    <nav ref={navRef} className={cx(p.bar, p.barSolid, p.bkBar)}>
+      <Logo c={c} />
+      {!c.phone && <Links c={c} page={page} />}
+      <span className={p.barRight}>
+        <LangSwitch c={c} setLang={setLang} />
+        <button
+          ref={bagRef}
+          type="button"
+          className={cx(p.bkBag, count > 0 && p.bkFull)}
+          aria-expanded={open}
+          aria-label={`${es(c, "Basket", "Cesta")}, ${count}`}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <svg ref={iconRef} viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" />
+            <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+          </svg>
+          <span className={p.bkTotal}>{money(total)}</span>
+          {count > 0 && (
+            <em key={count} className={p.bkCount}>
+              {count}
+            </em>
+          )}
+        </button>
+      </span>
+      <div className={cx(p.bkPanel, open && p.bkPanelOn)} aria-hidden={!open}>
+        <p className={p.bkHead}>
+          {es(c, "Order ahead", "Pide con antelación")} <small>{count ? `${count} ${es(c, "in your basket", "en tu cesta")}` : es(c, "Your basket is empty", "Tu cesta está vacía")}</small>
+        </p>
+        {svc.map((s, i) => (
+          <div key={s[0]} className={p.bkLine}>
+            <span>
+              <b>{s[0]}</b>
+              <small>{s[2]}</small>
+            </span>
+            {qty[i] ? (
+              <span className={p.bkStep}>
+                <button type="button" aria-label="-" onClick={() => bump(i, -1)}>
+                  −
+                </button>
+                {qty[i]}
+                <button type="button" aria-label="+" onClick={(e) => add(i, e.currentTarget)}>
+                  +
+                </button>
+              </span>
+            ) : (
+              <button type="button" className={cx(p.bkAdd, added === i && p.on)} onClick={(e) => add(i, e.currentTarget)}>
+                {added === i ? "✓" : es(c, "Add", "Añadir")}
+              </button>
+            )}
+          </div>
+        ))}
+        <button type="button" className={p.cta} disabled={!count} onClick={(e) => c.go("contact", e)}>
+          {count ? `${es(c, "Checkout", "Pagar")} · ${money(total)}` : es(c, "Add something to start", "Añade algo para empezar")}
+        </button>
+      </div>
+    </nav>
+  );
+}
+
 function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrolled: boolean; down: boolean; setLang: (l: "en" | "es") => void }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -425,6 +547,7 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
   const kind = c.b.nav;
 
   if (["picture", "opennow", "youarehere", "nextslot", "announce"].includes(kind)) return <NewNav c={c} page={page} setLang={setLang} />;
+  if (kind === "basket") return <BasketNav c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -1489,6 +1612,12 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
   const links = c.pages.map((id) => c.label(id));
   const name = c.name;
   const [torn, setTorn] = useState(false);
+  const [mail, setMail] = useState("");
+  const [posted, setPosted] = useState<"no" | "flying" | "in">("no");
+  const [bad, setBad] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const slotRef = useRef<HTMLSpanElement>(null);
+  const [fly, setFly] = useState<Record<string, string>>({});
   const tileTimers = useRef<Record<number, number>>({});
   const [backTiles, setBackTiles] = useState<number[]>([]);
 
@@ -1601,6 +1730,75 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
       )}
       {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
       {kind === "tiles" && <h2 className={p.tileName}>{name}</h2>}
+      {kind === "letterbox" && (
+        <div className={cx(p.lbTop, posted !== "no" && p.lbSent, posted === "in" && p.lbIn)} style={fly}>
+          <div className={p.lbCopy}>
+            <small>{es(c, "The newsletter", "La newsletter")}</small>
+            <h2>{es(c, "Hear it here first.", "Entérate antes que nadie.")}</h2>
+            <p>{es(c, `One short email a month from ${name}: news, free spots and the odd offer. Leave any time.`, `Un email corto al mes de ${name}: novedades, huecos libres y alguna oferta. Te das de baja cuando quieras.`)}</p>
+            {posted !== "in" ? (
+              <form
+                ref={formRef}
+                className={cx(p.lbForm, bad && p.lbBad)}
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.trim())) {
+                    setBad(false);
+                    window.setTimeout(() => setBad(true), 0);
+                    return;
+                  }
+                  const box = footRef.current;
+                  const inp = formRef.current?.querySelector("input");
+                  const sl = slotRef.current;
+                  if (box && inp && sl) {
+                    const r = box.getBoundingClientRect();
+                    const k = box.offsetWidth / (r.width || 1);
+                    const a = inp.getBoundingClientRect();
+                    const z = sl.getBoundingClientRect();
+                    setFly({
+                      ["--ex" as string]: `${(a.left - r.left) * k}px`,
+                      ["--ey" as string]: `${(a.top - r.top) * k}px`,
+                      ["--ew" as string]: `${a.width * k}px`,
+                      ["--eh" as string]: `${a.height * k}px`,
+                      ["--sx" as string]: `${(z.left + z.width / 2 - r.left) * k}px`,
+                      ["--sy" as string]: `${(z.top + z.height / 2 - r.top) * k}px`,
+                      ["--sr" as string]: String(z.width / (a.width || 1)),
+                    });
+                  }
+                  setPosted("flying");
+                  window.setTimeout(() => setPosted("in"), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1150);
+                }}
+              >
+                <input type="email" value={mail} placeholder="you@email.com" aria-label="Email" onChange={(e) => {
+                  setMail(e.target.value);
+                  setBad(false);
+                }} />
+                <button type="submit">{es(c, "Join", "Apuntarme")}</button>
+              </form>
+            ) : (
+              <p className={p.lbDone} role="status">
+                <b>✓ {es(c, "You're on the list.", "Ya estás dentro.")}</b> {es(c, "Thanks for joining us.", "Gracias por unirte.")}
+              </p>
+            )}
+            <p className={p.lbProof}>
+              {es(c, "Join", "Únete a")} <b key={posted === "in" ? 1 : 0}>{posted === "in" ? "1,249" : "1,248"}</b> {es(c, "neighbours. No spam.", "vecinos. Sin spam.")}
+            </p>
+          </div>
+          <div className={p.lbPlate} aria-hidden="true">
+            <small>{es(c, "Letters", "Cartas")}</small>
+            <span ref={slotRef} className={p.lbSlot}>
+              <i />
+            </span>
+            <span className={p.lbKnob} />
+          </div>
+          {posted === "flying" && (
+            <span className={p.lbEnv} aria-hidden="true">
+              <i>{mail}</i>
+            </span>
+          )}
+        </div>
+      )}
       {kind === "sign" && (
         <svg className={p.sig} viewBox="0 0 1000 220" role="img" aria-label={name}>
           <text x="500" y="160" textAnchor="middle">
@@ -1865,6 +2063,13 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [lang, setLang] = useState<"en" | "es">("en");
   const lastTop = useRef(0);
   const turn = useRef(0);
+  // Swipe back: the pages visited, and a drag in progress.
+  const trail = useRef<PageId[]>(["home"]);
+  const [swipe, setSwipe] = useState<{ prev: PageId; cur: PageId; top: number } | null>(null);
+  const swTopRef = useRef<HTMLDivElement>(null);
+  const swUnderRef = useRef<HTMLDivElement>(null);
+  const swShadeRef = useRef<HTMLSpanElement>(null);
+  const swDrag = useRef<{ x0: number; y0: number; w: number; on: boolean | null; last: { x: number; t: number }[] } | null>(null);
   const [turnKey, setTurnKey] = useState(0);
 
   const phone = device === "phone";
@@ -1920,6 +2125,9 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
       setTurnKey(key);
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : b.motion;
       const swap = () => {
+        const tr = trail.current;
+        if (tr[tr.length - 2] === to) tr.pop();
+        else trail.current = [...tr, to].slice(-12);
         setPage(to);
         if (scroller.current) scroller.current.scrollTop = 0;
         lastTop.current = 0;
@@ -1956,10 +2164,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           return;
         }
       }
-      if (motion === "rise") {
+      if (motion === "rise" || motion === "swipe") {
         setLeaving({ page, key });
         swap();
-        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), 950);
+        window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), motion === "swipe" ? 600 : 950);
         return;
       }
       swap();
@@ -2038,6 +2246,72 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   }, [tokens, type, W, boxH, scale, framed]);
 
   const c: Ctx = { b, trade, media, name, lang, go, scroller, phone, pages, label };
+
+  /** Swipe back: 0 = the current page in place, 1 = dragged fully off to the right. */
+  const swPlace = (k: number, ms = 0) => {
+    const tr = ms ? `transform ${ms}ms cubic-bezier(0.32, 0.72, 0, 1), opacity ${ms}ms cubic-bezier(0.32, 0.72, 0, 1)` : "none";
+    const top = swTopRef.current;
+    const under = swUnderRef.current;
+    const shade = swShadeRef.current;
+    if (top) Object.assign(top.style, { transition: tr, transform: `translate3d(${k * 100}%,0,0)` });
+    if (under) Object.assign(under.style, { transition: tr, transform: `translate3d(${-(1 - k) * 30}%,0,0)` });
+    if (shade) Object.assign(shade.style, { transition: tr, opacity: String((1 - k) * 0.22) });
+  };
+  const swDown = (e: React.PointerEvent) => {
+    const tr = trail.current;
+    const swOn = b.motion === "swipe" && !leaving && tr.length > 1 && pages.includes(tr[tr.length - 2]);
+    if (!swOn || swipe || (e.target as HTMLElement).closest("input, textarea, select, [data-noswipe]")) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    swDrag.current = { x0: e.clientX, y0: e.clientY, w: r.width, on: null, last: [{ x: e.clientX, t: e.timeStamp }] };
+  };
+  const swMove = (e: React.PointerEvent) => {
+    const d = swDrag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x0;
+    const dy = e.clientY - d.y0;
+    if (d.on === null && Math.hypot(dx, dy) > 8) {
+      d.on = dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.2;
+      if (!d.on) {
+        swDrag.current = null;
+        return;
+      }
+      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+      setSwipe({ prev: trail.current[trail.current.length - 2], cur: shownPage, top: scroller.current?.scrollTop ?? 0 });
+    }
+    if (!d.on) return;
+    d.last.push({ x: e.clientX, t: e.timeStamp });
+    if (d.last.length > 5) d.last.shift();
+    swPlace(Math.min(1, Math.max(0, dx / d.w)));
+  };
+  const swUp = (e: React.PointerEvent) => {
+    const d = swDrag.current;
+    swDrag.current = null;
+    if (!d || !d.on) return;
+    // Stop the click that ends a drag from following a link.
+    const kill = (ev: Event) => {
+      ev.stopPropagation();
+      ev.preventDefault();
+    };
+    window.addEventListener("click", kill, { capture: true, once: true });
+    window.setTimeout(() => window.removeEventListener("click", kill, { capture: true }), 50);
+    const k = Math.min(1, Math.max(0, (e.clientX - d.x0) / d.w));
+    const a = d.last[0];
+    const z = d.last[d.last.length - 1];
+    const v = z.t > a.t ? (z.x - a.x) / (z.t - a.t) / d.w : 0;
+    const back = k > 0.33 || v > 0.0012;
+    const ms = Math.round(back ? Math.max(180, 480 * (1 - k)) : 360);
+    swPlace(back ? 1 : 0, ms);
+    window.setTimeout(() => {
+      if (back) {
+        trail.current = trail.current.slice(0, -1);
+        setPage(trail.current[trail.current.length - 1]);
+        if (scroller.current) scroller.current.scrollTop = 0;
+        lastTop.current = 0;
+        setScrolled(false);
+      }
+      setSwipe(null);
+    }, ms);
+  };
   const sticker = b.features.includes("sticker");
 
   const body = (pg: PageId) =>
@@ -2080,7 +2354,11 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
       >
         <div
           ref={scroller}
-          className={p.scroll}
+          className={cx(p.scroll, b.motion === "swipe" && p.scrollSwipe)}
+          onPointerDown={swDown}
+          onPointerMove={swMove}
+          onPointerUp={swUp}
+          onPointerCancel={swUp}
           onScroll={(e) => {
             const top = e.currentTarget.scrollTop;
             const d = top - lastTop.current;
@@ -2090,7 +2368,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           }}
         >
           <div className={cx(p.main, b.footer === "reveal" && p.mainLift)}>
-            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && p.rising)}>
+            <div key={`${shownPage}-${turnKey}`} className={cx(p.pageWrap, p[`in_${b.motion}`], leaving && (b.motion === "swipe" ? p.swIn : p.rising))}>
               {body(shownPage)}
             </div>
           </div>
@@ -2098,9 +2376,21 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         </div>
 
         {leaving && (
-          <div key={leaving.key} className={p.sinking} aria-hidden="true">
+          <div key={leaving.key} className={cx(p.sinking, b.motion === "swipe" && p.swOut)} aria-hidden="true">
             {body(leaving.page)}
           </div>
+        )}
+
+        {swipe && (
+          <>
+            <div ref={swUnderRef} className={p.swUnder} aria-hidden="true" style={{ transform: "translate3d(-30%,0,0)" }}>
+              {body(swipe.prev)}
+              <span ref={swShadeRef} className={p.swShade} style={{ opacity: 0.22 }} />
+            </div>
+            <div ref={swTopRef} className={p.swTop} aria-hidden="true">
+              <div style={{ transform: `translateY(${-swipe.top}px)` }}>{body(swipe.cur)}</div>
+            </div>
+          </>
         )}
 
         <div className={p.navLayer} data-part="nav">

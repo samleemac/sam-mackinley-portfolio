@@ -249,5 +249,41 @@ export const FOOTERS: FooterDemo[] = [
   if(mode==='live')foot.addEventListener('pointermove',e=>{const r=wall.getBoundingClientRect();if(!r.width)return;const k=Math.floor((e.clientX-r.left)/r.width*10),rr=Math.floor((e.clientY-r.top)/r.height*4);const t=ts[rr*10+k];if(!t)return;t.classList.add('back');window.clearTimeout(timers.get(t));timers.set(t,window.setTimeout(()=>t.classList.remove('back'),700))});
   return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.85)).toFixed(3))},
    auto(t){ts.forEach((x,i)=>x.classList.toggle('back',t>800&&Math.abs(i-Math.floor(t/120)%40)<2))}}}
+},
+{id:'letterbox',title:'Letterbox',brand:'Levain',who:'a neighbourhood bakery',tags:['On scroll','Sign-up'],
+ desc:'The footer is the shop\'s front door, painted, with a brass letterbox. It asks for one thing: an email, with a clear reason to give it. Send it and your address folds into a letter that drops through the slot, the flap claps shut and the count of neighbours goes up by one.',
+ hint:'Scroll to the bottom, type an email and press Join.',
+ pals:[{n:'Green door',v:{'--bg':'#f4ecdf','--ink':'#2b2119','--door':'#23443a','--cream':'#f6efe2','--acc':'#e3a64a'}},{n:'Red door',v:{'--bg':'#f5ece4','--ink':'#2a1a16','--door':'#86281f','--cream':'#fbf1e6','--acc':'#f0c060'}},{n:'Navy door',v:{'--bg':'#eef0f3','--ink':'#151b28','--door':'#1d2b47','--cream':'#f1f2f5','--acc':'#e9b44c'}}],
+ sw:p=>[p['--door'],p['--cream'],p['--acc']],
+ build:(n,s)=>`<div class="lb">
+<section class="lb-pre"><p class="lb-k">${esc(n)}, a neighbourhood bakery</p><h3>Saturday loaves are<br>gone by ten.</h3><p class="lb-p">Sourdough, buns and one cake a day, baked in the shop since five. When it's gone, it's gone.</p><p class="lb-scroll">Keep scrolling</p></section>
+<footer class="lb-foot">
+ <div class="lb-top">
+  <div class="lb-copy">
+   <small>The Friday Crumb</small>
+   <h4>Know what's in the oven before anyone else.</h4>
+   <p>One short email on Friday evenings: tomorrow's bakes and first dibs on the sourdough. Your first coffee is on us.</p>
+   <form class="lb-form" novalidate><input type="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email"><button type="submit">Join</button></form>
+   <p class="lb-proof"><span class="lb-faces"><i>A</i><i>M</i><i>J</i></span><span>Join <b class="lb-n">2,418</b> neighbours. No spam, leave any time.</span></p>
+   <p class="lb-done" role="status"><b>✓ You're on the list.</b> See you Saturday, first coffee's on us.</p>
+  </div>
+  <div class="lb-plate" aria-hidden="true"><small>Letters</small><span class="lb-slot"><i class="lb-flap"></i></span><span class="lb-knob"></span></div>
+ </div>
+ <span class="lb-env" aria-hidden="true"><i></i></span>
+ <div class="lb-cols">${cols([['Bakery',['Today\'s bakes','Order a cake','Wholesale']],['Visit',['Calle del Horno 4','Tue to Sun, 7 to 2','Getting here']],['Say hello',['hola@'+s+'.es','Instagram','Jobs']]])}</div>
+ <div class="lb-legal"><span>© 2026 ${esc(n)} Bakery</span><span><a>Privacy</a><a>Allergens</a></span></div>
+</footer></div>`,
+ wire(root,vp,c,mode){const foot=q(root,'.lb-foot'),form=q(root,'.lb-form'),input=q(root,'.lb-form input') as HTMLInputElement,env=q(root,'.lb-env'),slot=q(root,'.lb-slot'),num=q(root,'.lb-n');
+  const BASE=2418;let state:'idle'|'sent'='idle';
+  const send=()=>{if(state==='sent')return;const r=root.getBoundingClientRect(),k=root.offsetWidth/(r.width||1),a=input.getBoundingClientRect(),b=slot.getBoundingClientRect(),f=foot.getBoundingClientRect();
+   root.style.setProperty('--ex',((a.left-f.left)*k)+'px');root.style.setProperty('--ey',((a.top-f.top)*k)+'px');root.style.setProperty('--ew',(a.width*k)+'px');root.style.setProperty('--eh',(a.height*k)+'px');
+   root.style.setProperty('--sx',((b.left+b.width/2-f.left)*k)+'px');root.style.setProperty('--sy',((b.top+b.height/2-f.top)*k)+'px');root.style.setProperty('--sr',String(b.width/(a.width||1)));
+   state='sent';env.querySelector('i')!.textContent=input.value;root.classList.remove('lb-sent');void root.offsetWidth;root.classList.add('lb-sent');
+   window.setTimeout(()=>{if(state==='sent'){num.textContent=(BASE+1).toLocaleString('en-GB');root.classList.add('lb-in')}},reducedMotion()?0:1150)};
+  const reset=()=>{if(state==='idle'&&!input.value)return;state='idle';input.value='';num.textContent=BASE.toLocaleString('en-GB');root.classList.remove('lb-sent','lb-in','lb-bad')};
+  if(mode==='live'){form.addEventListener('submit',e=>{e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())){root.classList.remove('lb-bad');void root.offsetWidth;root.classList.add('lb-bad');input.focus();return}send()});input.addEventListener('input',()=>root.classList.remove('lb-bad'))}
+  const demo='marta@email.com';
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.8))).toFixed(3))},
+   auto(t){if(t<0){reset();return}if(state==='sent')return;const n=Math.max(0,Math.min(demo.length,Math.floor((t-150)/55)));if(input.value!==demo.slice(0,n))input.value=demo.slice(0,n);if(t>1150)send()}}}
 }
 ];

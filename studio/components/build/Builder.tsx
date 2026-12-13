@@ -49,6 +49,8 @@ import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHer
 import { BeforeAfterDemo } from "@/components/features/BeforeAfterDemo";
 import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "@/components/features/ClientDemos";
 import { ExpandDemo } from "@/components/transitions/ExpandDemo";
+import { StackDemo } from "@/components/transitions/StackDemo";
+import { BasketNavDemo } from "@/components/navs/BasketNavDemo";
 
 const STORE = "sm-build-v1";
 
@@ -71,6 +73,8 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   rise: RevealDemo,
   cover: CoverDemo,
   expand: ExpandDemo,
+  swipe: StackDemo,
+  basket: BasketNavDemo,
   picture: PictureMenuDemo,
   opennow: OpenNowDemo,
   youarehere: YouAreHereDemo,

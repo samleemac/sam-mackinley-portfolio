@@ -3,6 +3,7 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { FullMenuDemo, IslandNavDemo, StorefrontNavDemo } from "./NavDemos";
 import { SearchNavDemo, SmartStickyDemo, ThumbBarDemo } from "./ConvertNavDemos";
+import { BasketNavDemo } from "./BasketNavDemo";
 import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
@@ -128,6 +129,16 @@ const DEMOS: Demo[] = [
     Component: AnnouncementDemo,
     tryHint: { kind: "pointer", mouse: "Hover the green bar, use the arrows, then close it", touch: "Tap the arrows, then close the bar" },
   },
+  {
+    id: "basket",
+    group: "found",
+    title: "Basket nav",
+    tags: ["Shops", "Order ahead"],
+    desc: "Add something and its own photo arcs up into the basket in the nav. The basket nudges, the count and total tick up, the button says Added and a small note offers the basket without taking over the page. Open it to change amounts and see your pick-up time.",
+    who: "a made-up bakery",
+    Component: BasketNavDemo,
+    tryHint: { kind: "click", mouse: "Add a few bakes, then open the basket", touch: "Tap Add on a few bakes, then the basket" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -161,7 +172,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Eleven working nav bars, eight of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Twelve working nav bars, nine of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
