@@ -1,7 +1,7 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, ReasonContactDemo } from "./ContactDemos";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, ReasonContactDemo, WhatsAppContactDemo } from "./ContactDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -33,6 +33,26 @@ const DEMOS: Demo[] = [
     who: "Lattice, a made-up interiors studio",
     Component: CallContactDemo,
     tryHint: { kind: "click", mouse: "Pick a day and a time, then book", touch: "Tap a day and a time, then book" },
+  },
+  {
+    id: "whatsapp",
+    group: "talk",
+    title: "WhatsApp first",
+    tags: ["Messaging", "Written for you"],
+    desc: "Most people here would rather message than email, so this page leads with it. Pick what it's about and the message is already written in a real-looking chat; one tap sends it from your own phone. Phone and email sit underneath.",
+    who: "Hoja, a made-up café",
+    Component: WhatsAppContactDemo,
+    tryHint: { kind: "click", mouse: "Pick a topic, then send", touch: "Tap a topic, then send" },
+  },
+  {
+    id: "question",
+    group: "talk",
+    title: "One big question",
+    tags: ["One field first", "Smart"],
+    desc: "Before names and emails, the page asks the one thing that matters, huge, over a full photo: what are you hoping for? As you type it recognises what you mean and suggests the right trip, and only then asks where to reply.",
+    who: "Sendero, a made-up trips company",
+    Component: QuestionContactDemo,
+    tryHint: { kind: "click", mouse: "Type what you're after, like a day kayaking", touch: "Type what you're after" },
   },
   {
     id: "map",
@@ -77,7 +97,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       pill="contacts"
       noun="Contact page"
       heading="Contact pages people actually use"
-      intro="Five ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
+      intro="Seven ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
       note="Businesses are made up; photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."

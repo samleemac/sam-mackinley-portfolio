@@ -376,5 +376,44 @@ export const FOOTERS: FooterDemo[] = [
   if(mode==='live')sign.addEventListener('pointerenter',()=>{root.classList.remove('ne-flick');void root.offsetWidth;root.classList.add('ne-flick')});
   return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){const p=reducedMotion()?1:c.end(foot.offsetHeight*.7);root.classList.toggle('ne-on',p>.55)},
    auto(t){if(t>1500&&t<1600){root.classList.remove('ne-flick');void root.offsetWidth;root.classList.add('ne-flick')}}}}
+},
+{id:'marquee',title:'Big marquee',brand:'Norte',who:'an architecture studio',tags:['On scroll','Speeds up'],
+ desc:'One line, huge, running across the bottom of the page: an invitation to get in touch. It drifts on its own, speeds up and changes direction with your scroll, and pauses when you point at it, with the email big enough to tap.',
+ hint:'Scroll up and down at the bottom and watch the line react.',
+ pals:[{n:'Ink',v:{'--bg':'#eeeae3','--ink':'#1d1b18','--foot':'#1d1b18','--fink':'#eeeae3','--acc':'#e9c46a'}},{n:'Clay',v:{'--bg':'#f3ebe3','--ink':'#2b1b12','--foot':'#b4532c','--fink':'#fff6ee','--acc':'#2b1b12'}},{n:'Lime',v:{'--bg':'#f1f3ea','--ink':'#141a12','--foot':'#d7f26b','--fink':'#141a12','--acc':'#141a12'}}],
+ sw:p=>[p['--foot'],p['--fink'],p['--acc']],
+ build:(n,s)=>{const line=`Let's make something good <i>✺</i> Tell us about the building <i>✺</i> `;
+ return `<div class="mq">
+<section class="mq-pre"><p class="mq-k">${esc(n)}, architecture and interiors</p><h3>Old buildings,<br>new lives.</h3><p class="mq-p">We work with what's there: stone, timber and the odd surprise in the walls.</p><p class="mq-scroll">Keep scrolling</p></section>
+<footer class="mq-foot">
+ <div class="mq-band" aria-hidden="true"><div class="mq-track"><span>${line}</span><span>${line}</span><span>${line}</span></div></div>
+ <a class="mq-mail">hola@${s}.studio <b>→</b></a>
+ <div class="mq-cols">${cols([['Studio',['Projects','Approach','People']],['Visit',['Rúa do Vilar 3','Galicia, Spain','By appointment']],['Elsewhere',['Instagram','LinkedIn','Journal']]])}</div>
+ <div class="mq-legal"><span>© 2026 ${esc(n)} Arquitectura</span><span><a>Privacy</a></span></div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.mq-foot'),track=q(root,'.mq-track'),band=q(root,'.mq-band');let x=0,v=0,last=vp.scrollTop,hover=false,raf=0,lt=0;
+  if(mode==='live'){band.addEventListener('pointerenter',()=>hover=true);band.addEventListener('pointerleave',()=>hover=false)}
+  const tick=(now:number)=>{if(!root.isConnected)return;const dt=Math.min(50,now-(lt||now));lt=now;const d=vp.scrollTop-last;last=vp.scrollTop;v+=(d*2.2-v)*0.08;const base=reducedMotion()||hover?0:0.06;x-=(base+v*0.02)*dt;const w=track.scrollWidth/3;if(w){x=((x%w)-w)%w}track.style.transform=`translateX(${x.toFixed(1)}px)`;raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.6),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.8))).toFixed(3))}}}
+},
+{id:'corkboard',title:'Corkboard',brand:'Casa Lume',who:'a farmhouse stay',tags:['On scroll','Pin a note'],
+ desc:'The footer is the corkboard by the door, covered in notes guests left: proof that reads like people, not ratings. The notes swing in as you arrive, lift when you point at them, and you can pin your own.',
+ hint:'Scroll to the bottom, then write a note and pin it.',
+ pals:[{n:'Cork',v:{'--bg':'#f3ece0','--ink':'#2c2620','--cork':'#b88a5a','--acc':'#c0533a'}},{n:'Dark cork',v:{'--bg':'#efe8dd','--ink':'#241d16','--cork':'#7d5a3a','--acc':'#e9c46a'}},{n:'Felt',v:{'--bg':'#eef0ea','--ink':'#1f261f','--cork':'#4f6b55','--acc':'#f2c14e'}}],
+ sw:p=>[p['--cork'],p['--bg'],p['--acc']],
+ build:(n,s)=>{const notes=[['Best sleep we\'ve had in years. The bread!','Ana & Tom, London','#fff7b8',-4],['The kids still talk about the hens.','The Vidal family','#ffd6e0',3],['Came for 2 nights, stayed 5.','Pieter, Utrecht','#d8f0ff',-2],['The walk to the river at sunset ♥','Lucía','#e3f7d4',5],['Thank you for the umbrella!','Mark','#fff7b8',-6]];
+ return `<div class="cb">
+<section class="cb-pre"><p class="cb-k">${esc(n)}, a farmhouse stay</p><h3>Four rooms, one old<br>stone house.</h3><p class="cb-p">Linen sheets, breakfast from the garden, and a board by the door full of notes.</p><p class="cb-scroll">Keep scrolling</p></section>
+<footer class="cb-foot">
+ <div class="cb-board">${notes.map(([t,w,col,r],i)=>`<div class="cb-note" style="--r:${r}deg;--c:${col};--i:${i}"><i class="cb-pin"></i><p>${t}</p><small>${w}</small></div>`).join('')}
+  <form class="cb-form"><b>Stayed with us?</b><input maxlength="60" placeholder="Leave a note…" aria-label="Your note"><button type="submit">Pin it</button></form></div>
+ <div class="cb-row"><span>${esc(n)} · Galicia, Spain · hola@${s}.es</span><span><a>Rooms</a><a>Book</a><a>Instagram</a></span></div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.cb-foot'),form=q(root,'.cb-form'),input=q(root,'.cb-form input') as HTMLInputElement,board=q(root,'.cb-board');let added:HTMLElement|null=null;
+  const pin=(text:string)=>{if(!text.trim())return;const d=document.createElement('div');d.className='cb-note cb-new';d.style.setProperty('--r',((Math.random()*8-4)|0)+'deg');d.style.setProperty('--c','#fff7b8');d.innerHTML=`<i class="cb-pin"></i><p></p><small>You, just now</small>`;(d.querySelector('p') as HTMLElement).textContent=text;board.insertBefore(d,form);input.value='';added=d};
+  if(mode==='live')form.addEventListener('submit',e=>{e.preventDefault();pin(input.value)});else form.addEventListener('submit',e=>e.preventDefault());
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.65),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.8)).toFixed(3))},
+   auto(t){if(t<0){if(added){added.remove();added=null}input.value='';return}const msg='Lovely place, see you in May!';if(!added){const k=Math.max(0,Math.min(msg.length,Math.floor((t-200)/45)));input.value=msg.slice(0,k);if(t>1700)pin(msg)}}}}
 }
 ];

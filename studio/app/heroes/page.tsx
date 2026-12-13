@@ -18,7 +18,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display
 export const metadata: Metadata = {
   title: `Hero sections - ${site.name}`,
   description:
-    "Hero sections that pop and convert, to watch or try: a café hero with order-ahead, a window cleaner's hero you wipe clean with an instant price, a cinematic story hero for a trips company, a do-we-cover-you hero for trades and a book-direct hero for a guesthouse.",
+    "Hero sections that pop and convert, to watch or try: a café hero with order-ahead, a window cleaner's hero you wipe clean with an instant price, a cinematic story hero for a trips company, a do-we-cover-you hero for trades a book-direct hero for a guesthouse, a tonight hero for a restaurant and a film-strip hero for a photographer.",
 };
 
 export default function HeroesPage() {

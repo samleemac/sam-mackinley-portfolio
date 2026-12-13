@@ -690,7 +690,7 @@ function FaqSearch({ c }: { c: Ctx }) {
         {hits.map(({ f, i }) => (
           <div key={f[0]} className={cx(p.fqsItem, shown === i && p.on)}>
             <button type="button" onClick={() => setOpen((o) => (o === i ? null : i))}>
-              {hl(f[0])}
+              <span>{hl(f[0])}</span>
               <i aria-hidden="true">+</i>
             </button>
             <p>{hl(f[1])}</p>
@@ -754,6 +754,389 @@ function LoyaltyCard({ c }: { c: Ctx }) {
           <span>{es(c, "On us. Show this at the counter.", "Invitamos. Enséñalo en el mostrador.")}</span>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------------- Book bar and command menu navs ---------------- */
+
+/** Book bar: a normal bar, plus a slim bar that rises from the bottom once the hero's button is out of sight. */
+function BookBarNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const [up, setUp] = useState(false);
+  const [shut, setShut] = useState(false);
+  useEffect(() => {
+    const sc = c.scroller.current;
+    if (!sc) return;
+    const on = () => setUp(sc.scrollTop > 420);
+    on();
+    sc.addEventListener("scroll", on, { passive: true });
+    return () => sc.removeEventListener("scroll", on);
+  }, [c.scroller]);
+  const sv = c.trade.services[0];
+  return (
+    <>
+      <nav className={cx(p.bar, p.barSolid)}>
+        <Logo c={c} />
+        {!c.phone && <Links c={c} page={page} />}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+            {c.trade.cta}
+          </button>
+        </span>
+      </nav>
+      <div className={cx(p.bkBar, up && !shut && p.on)} aria-hidden={!up || shut}>
+        <span>
+          <b>{sv[0]}</b>
+          <small>
+            {sv[2]} · {es(c, "next free: tomorrow 10:00", "próximo hueco: mañana 10:00")}
+          </small>
+        </span>
+        <button type="button" className={p.cta} tabIndex={up && !shut ? 0 : -1} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+        <button type="button" className={p.bkClose} aria-label="Close" tabIndex={up && !shut ? 0 : -1} onClick={() => setShut(true)}>
+          ×
+        </button>
+      </div>
+    </>
+  );
+}
+
+/** Command menu: one search box that jumps to pages, actions and short answers. */
+function CommandNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [hi, setHi] = useState(0);
+  const [note, setNote] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  type Item = { group: string; label: string; run: (e?: React.MouseEvent) => void };
+  const all: Item[] = [
+    { group: es(c, "Do", "Hacer"), label: c.trade.cta, run: (e) => c.go("contact", e) },
+    { group: es(c, "Do", "Hacer"), label: es(c, "Call us", "Llámanos"), run: () => setNote("981 000 123") },
+    { group: es(c, "Do", "Hacer"), label: es(c, "Get directions", "Cómo llegar"), run: () => setNote(es(c, "Opening the map…", "Abriendo el mapa…")) },
+    ...c.pages.map((id) => ({ group: es(c, "Pages", "Páginas"), label: c.label(id), run: (e?: React.MouseEvent) => c.go(id, e) })),
+    ...FAQS.default.slice(0, 4).map((f) => ({ group: es(c, "Answers", "Respuestas"), label: f[0], run: () => setNote(f[1]) })),
+  ];
+  const words = q.toLowerCase().trim();
+  const list = words ? all.filter((x) => x.label.toLowerCase().includes(words) || x.group.toLowerCase().includes(words)) : all;
+  const pick = (x: Item | undefined, e?: React.MouseEvent) => {
+    if (!x) return;
+    setOpen(false);
+    setQ("");
+    setNote("");
+    x.run(e);
+  };
+  return (
+    <>
+      <nav className={cx(p.bar, p.barSolid)}>
+        <Logo c={c} />
+        <button
+          type="button"
+          className={p.cmdOpen}
+          onClick={() => {
+            setOpen(true);
+            setHi(0);
+            window.setTimeout(() => input.current?.focus(), 0);
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          {es(c, "Search or jump to…", "Busca o salta a…")}
+          <kbd>⌘K</kbd>
+        </button>
+        <span className={p.barRight}>
+          {!c.phone && <Links c={c} page={page} />}
+          <LangSwitch c={c} setLang={setLang} />
+        </span>
+      </nav>
+      {open && (
+        <div className={p.cmdShade} onClick={() => setOpen(false)}>
+          <div className={p.cmdBox} role="dialog" aria-label="Search" onClick={(e) => e.stopPropagation()}>
+            <input
+              ref={input}
+              value={q}
+              placeholder={es(c, "Type a page, book, or a question…", "Escribe una página, reservar o una pregunta…")}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setHi(0);
+                setNote("");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setHi((h) => Math.min(list.length - 1, h + 1));
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setHi((h) => Math.max(0, h - 1));
+                } else if (e.key === "Enter") pick(list[hi]);
+                else if (e.key === "Escape") setOpen(false);
+              }}
+            />
+            <div className={p.cmdList}>
+              {list.map((x, i) => (
+                <button key={x.group + x.label} type="button" className={cx(i === hi && p.on)} onMouseEnter={() => setHi(i)} onClick={(e) => pick(x, e)}>
+                  <small>{x.group}</small>
+                  {x.label}
+                  <i aria-hidden="true">↵</i>
+                </button>
+              ))}
+              {!list.length && <p className={p.small}>{es(c, "Nothing found. Try book or price.", "Nada. Prueba reservar o precio.")}</p>}
+            </div>
+            <p className={p.cmdFoot}>↑ ↓ {es(c, "to move", "para moverte")} · ↵ {es(c, "to open", "para abrir")} · esc</p>
+          </div>
+        </div>
+      )}
+      {note && (
+        <p className={p.cmdNote} role="status" onClick={() => setNote("")}>
+          {note}
+        </p>
+      )}
+    </>
+  );
+}
+
+/* ---------------- Tonight and film strip heroes ---------------- */
+
+const TONIGHT = ["19:30", "20:00", "20:30", "21:00", "21:30", "22:15"];
+
+function TonightHero({ c }: { c: Ctx }) {
+  const [size, setSize] = useState(2);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const full = (t: string, n: number) => t === "21:00" || (t === "20:00" && n > 2) || (t === "22:15" && n > 3);
+  return (
+    <section data-sec="hero" data-part="hero" className={cx(p.hero, p.tnHero)}>
+      <span className={p.tnPic}>
+        <Pic photos={c.media.photos} i={0} label={c.trade.services[0][0]} />
+      </span>
+      <span className={p.tnShade} aria-hidden="true" />
+      <div className={p.tnCopy}>
+        <p className={p.kick}>{c.trade.kick}</p>
+        <Headline c={c} />
+        {c.b.rating.on && <Rating c={c} />}
+      </div>
+      <div className={p.tnBook}>
+        <small>{es(c, "How many of you?", "¿Cuántas personas?")}</small>
+        <span className={p.tnSizes}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={cx(size === n && p.on)}
+              onClick={() => {
+                setSize(n);
+                setDone(false);
+                if (slot && full(slot, n)) setSlot(null);
+              }}
+            >
+              {n === 5 ? "5+" : n}
+            </button>
+          ))}
+        </span>
+        <small>{es(c, "Free today", "Libre hoy")}</small>
+        <span className={p.tnSlots}>
+          {TONIGHT.map((t) => (
+            <button
+              key={t}
+              type="button"
+              disabled={full(t, size)}
+              className={cx(slot === t && p.on)}
+              onClick={() => {
+                setSlot(t);
+                setDone(false);
+              }}
+            >
+              {t}
+            </button>
+          ))}
+        </span>
+        <button type="button" className={cx(p.cta, done && p.ahDone)} disabled={!slot} onClick={() => setDone(true)}>
+          {done ? es(c, `✓ ${size} at ${slot}. See you!`, `✓ ${size} a las ${slot}. ¡Hasta luego!`) : slot ? es(c, `Book for ${size} at ${slot}`, `Reservar ${size} a las ${slot}`) : es(c, "Pick a time", "Elige una hora")}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function StripHero({ c }: { c: Ctx }) {
+  const n = Math.max(5, c.media.photos.length || 6);
+  const track = useRef<HTMLDivElement>(null);
+  const pos = useRef(0);
+  const vel = useRef(0);
+  const drag = useRef<{ x: number; p: number; t: number } | null>(null);
+  const raf = useRef(0);
+  const [mid, setMid] = useState(0);
+  const place = useCallback(() => {
+    const tr = track.current;
+    if (!tr) return;
+    const pp = Math.max(-0.4, Math.min(n - 0.6, pos.current));
+    tr.style.setProperty("--pos", pp.toFixed(4));
+    Array.from(tr.children).forEach((el, i) => (el as HTMLElement).style.setProperty("--d", Math.min(1, Math.abs(i - pp)).toFixed(3)));
+    const k = Math.round(Math.max(0, Math.min(n - 1, pp)));
+    setMid((x) => (x === k ? x : k));
+  }, [n]);
+  useEffect(() => {
+    place();
+    return () => cancelAnimationFrame(raf.current);
+  }, [place]);
+  const coast = () => {
+    cancelAnimationFrame(raf.current);
+    const step = () => {
+      if (drag.current) return;
+      const target = Math.round(Math.max(0, Math.min(n - 1, pos.current + vel.current * 8)));
+      vel.current *= 0.85;
+      pos.current += (target - pos.current) * 0.12;
+      place();
+      if (Math.abs(target - pos.current) > 0.002) raf.current = requestAnimationFrame(step);
+      else {
+        pos.current = target;
+        place();
+      }
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  const width = () => (track.current?.parentElement?.getBoundingClientRect().width ?? 1000) * 0.34;
+  const sv = c.trade.services;
+  return (
+    <section
+      data-sec="hero"
+      data-part="hero"
+      className={cx(p.hero, p.fsHero)}
+      onPointerDown={(e) => {
+        if ((e.target as HTMLElement).closest("button")) return;
+        cancelAnimationFrame(raf.current);
+        drag.current = { x: e.clientX, p: pos.current, t: e.timeStamp };
+        vel.current = 0;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d) return;
+        const np = d.p - (e.clientX - d.x) / width();
+        vel.current = ((np - pos.current) / Math.max(1, e.timeStamp - d.t)) * 16;
+        d.t = e.timeStamp;
+        pos.current = np;
+        place();
+      }}
+      onPointerUp={() => {
+        if (!drag.current) return;
+        drag.current = null;
+        coast();
+      }}
+    >
+      <div ref={track} className={p.fsTrack}>
+        {Array.from({ length: n }, (_, i) => (
+          <figure key={i} className={p.fsShot} style={{ ["--i" as string]: i }}>
+            <Pic photos={c.media.photos} i={i} label={sv[i % sv.length][0]} />
+          </figure>
+        ))}
+      </div>
+      <p key={mid} className={p.fsCap}>
+        <small>
+          {String(mid + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+        </small>
+        <b>{sv[mid % sv.length][0]}</b>
+      </p>
+      <div className={p.fsFoot}>
+        <Headline c={c} />
+        <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+        <span className={p.small}>← {es(c, "Drag the photos", "Arrastra las fotos")} →</span>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Pricing plans and project gallery ---------------- */
+
+function Plans({ c }: { c: Ctx }) {
+  const [yearly, setYearly] = useState(false);
+  const [picked, setPicked] = useState<number | null>(null);
+  const sv = c.trade.services.slice(0, 3);
+  const base = sv.map((s, i) => priceOf(s[2]) || [30, 55, 90][i]);
+  return (
+    <section data-sec="features" data-part="pricing" className={p.plz}>
+      <p className={p.secKick}>{es(c, "Prices", "Precios")}</p>
+      <h2 className={p.mfTitle}>{es(c, "Simple prices. No joining fee.", "Precios claros. Sin matrícula.")}</h2>
+      <div className={p.plzSwitch} role="group">
+        <span className={cx(p.plzPill, yearly && p.on)} aria-hidden="true" />
+        <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
+          {es(c, "Monthly", "Mensual")}
+        </button>
+        <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
+          {es(c, "Yearly · 2 months free", "Anual · 2 meses gratis")}
+        </button>
+      </div>
+      <div className={p.plzGrid}>
+        {sv.map((s, i) => (
+          <div key={s[0]} className={cx(p.plzCard, i === 1 && p.plzMid)}>
+            {i === 1 && <em>{es(c, "Most people pick this", "La más elegida")}</em>}
+            <b>{s[0]}</b>
+            <span key={String(yearly)} className={p.plzPrice}>
+              €{yearly ? base[i] * 10 : base[i]}
+              <small>{yearly ? es(c, "/year", "/año") : es(c, "/month", "/mes")}</small>
+            </span>
+            <small>{yearly ? es(c, `You save €${base[i] * 2}`, `Ahorras ${base[i] * 2} €`) : s[1]}</small>
+            <button type="button" className={i === 1 ? p.cta : cx(p.btn, p.btnGhost)} onClick={() => setPicked(i)}>
+              {picked === i ? es(c, "✓ Picked", "✓ Elegido") : es(c, "Choose", "Elegir")}
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Projects({ c }: { c: Ctx }) {
+  const sv = c.trade.services.slice(0, 3);
+  const [f, setF] = useState(-1);
+  const [open, setOpen] = useState<number | null>(null);
+  const items = Array.from({ length: 6 }, (_, i) => i);
+  const shown = items.filter((i) => f < 0 || i % 3 === f);
+  return (
+    <section data-sec="features" data-part="projects" className={p.prj}>
+      <div className={p.prjHead}>
+        <span>
+          <p className={p.secKick}>{es(c, "Our work", "Trabajos")}</p>
+          <h2 className={p.mfTitle}>{es(c, "Work like yours.", "Trabajos como el tuyo.")}</h2>
+        </span>
+        <span className={p.prjChips}>
+          {[es(c, "All", "Todo"), ...sv.map((s) => s[0])].map((t, k) => (
+            <button key={t} type="button" aria-pressed={f === k - 1} onClick={() => setF(k - 1)}>
+              {t}
+            </button>
+          ))}
+        </span>
+      </div>
+      <div className={p.prjGrid}>
+        {shown.map((i) => (
+          <button key={i} type="button" className={p.prjItem} onClick={() => setOpen(i)}>
+            <Pic photos={c.media.photos} i={i} label={sv[i % 3][0]} />
+            <span>{sv[i % 3][0]}</span>
+          </button>
+        ))}
+      </div>
+      {open !== null && (
+        <div className={p.prjBox} onClick={() => setOpen(null)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <Pic photos={c.media.photos} i={open} label={sv[open % 3][0]} />
+            <span>
+              <b>{sv[open % 3][0]}</b>
+              <small>{sv[open % 3][1]}</small>
+              <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+                {es(c, "Get a price for one like this", "Pide precio para uno así")}
+              </button>
+              <button type="button" className={cx(p.btn, p.btnGhost)} onClick={() => setOpen(null)}>
+                {es(c, "Close", "Cerrar")}
+              </button>
+            </span>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -984,6 +1367,114 @@ function ContactPage({ c }: { c: Ctx }) {
             </button>
           </span>
         </div>
+      </section>
+    );
+  }
+
+  if (kind === "whatsapp") {
+    const topics: [string, string][] = [
+      [c.trade.cta, es(c, `Hi! I'd like to ${c.trade.cta.toLowerCase()}. When's free?`, `¡Hola! Quería ${c.trade.cta.toLowerCase()}. ¿Cuándo hay hueco?`)],
+      [es(c, "Prices", "Precios"), es(c, `Hi! How much is ${sv[0][0].toLowerCase()}?`, `¡Hola! ¿Cuánto cuesta ${sv[0][0].toLowerCase()}?`)],
+      [es(c, "Something else", "Otra cosa"), es(c, "Hi! I have a question about…", "¡Hola! Tengo una pregunta sobre…")],
+    ];
+    const t = topics[reason ?? 0];
+    return (
+      <section className={cx(p.page, p.cpWaPage)}>
+        <div className={p.cpWaSide}>
+          <Pic photos={c.media.photos} i={1} label={c.name} />
+          <div>
+            <p className={p.secKick}>{c.label("contact")}</p>
+            <h1 className={p.h1}>{es(c, "Message us. We're quick.", "Escríbenos. Somos rápidos.")}</h1>
+            <p>{es(c, "Usually within 10 minutes while we're open.", "Normalmente en 10 minutos mientras estamos abiertos.")}</p>
+          </div>
+        </div>
+        <div className={p.cpWaMain}>
+          <small>{es(c, "What's it about?", "¿De qué se trata?")}</small>
+          <span className={p.cpWaTopics}>
+            {topics.map(([l], i) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={(reason ?? 0) === i}
+                onClick={() => {
+                  setReason(i);
+                  setSent(false);
+                }}
+              >
+                {l}
+              </button>
+            ))}
+          </span>
+          <div className={p.cpWaPhone}>
+            <header>
+              <i>{c.name.slice(0, 1)}</i>
+              <span>
+                <b>{c.name}</b>
+                <small>{es(c, "usually replies in minutes", "suele responder en minutos")}</small>
+              </span>
+            </header>
+            <div className={p.cpWaChat}>
+              {sent && <p className={p.cpWaMe}>{t[1]}</p>}
+              {sent && <p className={p.cpWaThem}>{es(c, "Hi! Yes, of course. Let me check for you 🙂", "¡Hola! Claro, te lo miro ahora 🙂")}</p>}
+            </div>
+            <div className={p.cpWaCompose}>
+              <span key={reason ?? 0}>{sent ? es(c, "Message", "Mensaje") : t[1]}</span>
+              <button type="button" aria-label="Send" onClick={() => setSent(true)}>
+                ➤
+              </button>
+            </div>
+          </div>
+          {ways}
+        </div>
+      </section>
+    );
+  }
+
+  if (kind === "question") {
+    const words = val.toLowerCase();
+    const hints = sv.filter((s) => s[0].toLowerCase().split(/\s+/).some((w) => w.length > 3 && words.includes(w.slice(0, 4))));
+    const ready = val.trim().length > 8;
+    return (
+      <section className={cx(p.page, p.cpBq)}>
+        <span className={p.cpBqPic}>
+          <Pic photos={c.media.photos} i={2} label={c.name} />
+        </span>
+        <span className={p.cpBqShade} aria-hidden="true" />
+        <form
+          className={p.cpBqForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (ready && /@/.test(gaps[3])) setSent(true);
+          }}
+        >
+          <p className={p.secKick}>{c.label("contact")}</p>
+          {sent ? (
+            <p className={p.cpBqDone}>
+              <b>{es(c, "Lovely. Leave it with us.", "Perfecto. Déjalo en nuestras manos.")}</b>
+              {es(c, `We'll write to ${gaps[3]} by tomorrow morning.`, `Te escribimos a ${gaps[3]} mañana por la mañana.`)}
+            </p>
+          ) : (
+            <>
+              <label>
+                <span>{es(c, "What are you hoping for?", "¿Qué necesitas?")}</span>
+                <textarea rows={2} value={val} placeholder={es(c, `For example: ${sv[0][0].toLowerCase()} next week`, `Por ejemplo: ${sv[0][0].toLowerCase()} la semana que viene`)} onChange={(e) => setVal(e.target.value)} />
+              </label>
+              <span className={p.cpBqHints}>
+                {hints.map((s) => (
+                  <i key={s[0]}>
+                    ✦ {es(c, "Sounds like", "Parece")}: {s[0]} · {s[2]}
+                  </i>
+                ))}
+              </span>
+              <span className={cx(p.cpBqNext, ready && p.on)}>
+                <input value={gaps[3]} type="email" placeholder={es(c, "Your email, for the reply", "Tu email, para responderte")} aria-label="Email" onChange={(e) => setGaps((g) => g.map((x, k) => (k === 3 ? e.target.value : x)))} />
+                <button type="submit" className={p.cta}>
+                  {es(c, "Send", "Enviar")}
+                </button>
+              </span>
+            </>
+          )}
+        </form>
       </section>
     );
   }
@@ -1624,6 +2115,8 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
       </>
     );
   if (kind === "push") return <PushNav c={c} page={page} setLang={setLang} />;
+  if (kind === "bookbar") return <BookBarNav c={c} page={page} setLang={setLang} />;
+  if (kind === "command") return <CommandNav c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -1994,6 +2487,8 @@ function Hero({ c }: { c: Ctx }) {
   if (kind === "storyhero") return <StoryHero c={c} />;
   if (kind === "checkhero") return <CheckHero c={c} />;
   if (kind === "stayhero") return <StayHero c={c} />;
+  if (kind === "tonighthero") return <TonightHero c={c} />;
+  if (kind === "striphero") return <StripHero c={c} />;
   // Split.
   return (
     <section data-sec="hero" data-part="hero" className={cx(p.hero, p.heroSplit)}>
@@ -2681,6 +3176,47 @@ function Extras({ c }: { c: Ctx }) {
 
 /* ---------------- Footers ---------------- */
 
+/** Corkboard footer: notes pinned to a board, and one you can pin yourself. */
+function Corkboard({ c, seen }: { c: Ctx; seen: boolean }) {
+  const [mine, setMine] = useState<string[]>([]);
+  const [v, setV] = useState("");
+  const notes: [string, string][] = [
+    [es(c, "Open", "Abierto"), c.trade.hours[0].join(", ")],
+    [es(c, "Say hello", "Escríbenos"), `hello@${slug(c.name)}.com`],
+    [es(c, "This week", "Esta semana"), c.trade.kick],
+  ];
+  return (
+    <div className={cx(p.ckBoard, seen && p.on)}>
+      {notes.map(([a, b], i) => (
+        <div key={a} className={p.ckNote} style={{ ["--i" as string]: i }}>
+          <i aria-hidden="true" />
+          <small>{a}</small>
+          <b>{b}</b>
+        </div>
+      ))}
+      {mine.map((m, i) => (
+        <div key={i} className={cx(p.ckNote, p.ckMine)} style={{ ["--i" as string]: i + 3 }}>
+          <i aria-hidden="true" />
+          <small>{es(c, "From you", "Tuya")}</small>
+          <b>{m}</b>
+        </div>
+      ))}
+      <form
+        className={p.ckForm}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!v.trim()) return;
+          setMine((x) => [...x, v.trim()].slice(-2));
+          setV("");
+        }}
+      >
+        <input value={v} maxLength={60} placeholder={es(c, "Leave us a note…", "Déjanos una nota…")} onChange={(e) => setV(e.target.value)} aria-label="Note" />
+        <button type="submit">{es(c, "Pin it", "Clavar")}</button>
+      </form>
+    </div>
+  );
+}
+
 function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement | null> }) {
   const kind = c.b.footer;
   const lettersRef = useRef<Array<HTMLSpanElement | null>>([]);
@@ -2815,6 +3351,18 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
       {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
       {kind === "tiles" && <h2 className={p.tileName}>{name}</h2>}
       {kind === "hours" && <HoursDial c={c} seen={seen} />}
+      {kind === "marquee" && (
+        <div className={p.mqWrap} aria-label={name}>
+          <div className={p.mqRow} aria-hidden="true">
+            {Array.from({ length: 4 }, (_, i) => (
+              <span key={i}>
+                {name} <i>✺</i> {c.trade.cta} <i>✺</i>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {kind === "corkboard" && <Corkboard c={c} seen={seen} />}
       {kind === "neon" && (
         <div className={cx(p.neWall, seen && p.neOn)}>
           <h2 className={p.neSign} aria-label={name}>
@@ -3182,7 +3730,7 @@ function Inner({ c, page }: { c: Ctx; page: PageId }) {
       </section>
     );
   // Contact.
-  if (page === "contact" && c.b.contact && c.b.contact !== "classic") return <ContactPage c={c} />;
+  if (page === "contact" && c.b.contact && c.b.contact !== "classic") return <ContactPage key={c.b.contact} c={c} />;
   return (
     <section className={cx(p.page, p.contact)}>
       {head(c.trade.line)}
@@ -3258,6 +3806,8 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [iris, setIris] = useState<number | null>(null);
   const [cover, setCover] = useState<{ x: number; y: number; label: string; key: number } | null>(null);
   const [blinds, setBlinds] = useState<{ label: string; key: number } | null>(null);
+  const [brush, setBrush] = useState<{ label: string; key: number } | null>(null);
+  const [lift, setLift] = useState<{ label: string; key: number; floor: number } | null>(null);
   const [grow, setGrow] = useState<{ t: number; r: number; b: number; l: number; label: string; key: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [down, setDown] = useState(false);
@@ -3385,6 +3935,18 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         window.setTimeout(() => setLeaving((l) => (l?.key === key ? null : l)), 700);
         return;
       }
+      if (motion === "brush") {
+        setBrush({ label: label(to), key });
+        window.setTimeout(swap, 720);
+        window.setTimeout(() => setBrush((v) => (v?.key === key ? null : v)), 1550);
+        return;
+      }
+      if (motion === "doors") {
+        setLift({ label: label(to), key, floor: Math.max(0, pages.indexOf(to)) });
+        window.setTimeout(swap, 820);
+        window.setTimeout(() => setLift((v) => (v?.key === key ? null : v)), 1700);
+        return;
+      }
       if (motion === "blinds") {
         setBlinds({ label: label(to), key });
         window.setTimeout(swap, 600);
@@ -3399,7 +3961,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
       }
       swap();
     },
-    [page, b.motion, W, scale, label],
+    [page, b.motion, W, scale, label, pages],
   );
 
   // When a step opens, or something is picked, bring that part of the site
@@ -3563,6 +4125,10 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             <FaqSearch key={f} c={c} />
           ) : f === "loyalty" ? (
             <LoyaltyCard key={f} c={c} />
+          ) : f === "pricing" ? (
+            <Plans key={f} c={c} />
+          ) : f === "projects" ? (
+            <Projects key={f} c={c} />
           ) : f === "findus" ? (
             <FindUs key={f} c={c} />
           ) : null,
@@ -3668,6 +4234,29 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
               <i key={i} style={{ ["--i" as string]: i }} />
             ))}
             <b>{blinds.label}</b>
+          </div>
+        )}
+        {brush && (
+          <svg key={brush.key} className={p.brSvg} viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <filter id="brRough">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
+              <feDisplacementMap in="SourceGraphic" scale="40" />
+            </filter>
+            <path pathLength={1} d="M-120 80 L1120 160 L-120 330 L1120 420 L-120 590 L1120 680 L-120 850 L1120 950" filter="url(#brRough)" />
+            <text x="500" y="520" textAnchor="middle">
+              {brush.label}
+            </text>
+          </svg>
+        )}
+        {lift && (
+          <div key={lift.key} className={p.lfWrap} aria-hidden="true">
+            <i />
+            <i />
+            <b>
+              <span>▲</span>
+              {lift.floor}
+              <small>{lift.label}</small>
+            </b>
           </div>
         )}
         {cover && (

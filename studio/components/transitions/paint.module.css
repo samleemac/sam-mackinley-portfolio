@@ -1,0 +1,317 @@
+/* P11 Brush stroke and P12 Lift doors. */
+
+.on {
+  --on: 1;
+}
+
+/* ---------- Brush ---------- */
+
+.br {
+  background: #f5efe6;
+  color: #231d17;
+}
+
+.brPage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.brPage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brPage div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.6cqh;
+  padding: 0 4cqw 10cqh;
+}
+
+.brPage small {
+  font-size: 1.3cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.brPage h3 {
+  margin: 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 5.6cqw;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.brPage span {
+  font-size: 1.5cqw;
+  font-weight: 700;
+}
+
+.brBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 11cqh;
+  padding: 0 4cqw;
+}
+
+.brBar b {
+  padding: 0.8cqh 1.4cqw;
+  border-radius: 99px;
+  background: #fff;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2.2cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.brBar nav {
+  display: flex;
+  gap: 0.4cqw;
+  padding: 0.5cqh;
+  border-radius: 99px;
+  background: #fff;
+}
+
+.brBar button {
+  padding: 1cqh 1.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-size: 1.35cqw;
+  font-weight: 600;
+}
+
+.brBar button[aria-current="page"] {
+  background: var(--tone);
+  color: #fff;
+}
+
+.paint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Painted on, then wiped off in the same direction. */
+.stroke {
+  fill: none;
+  stroke-width: 230;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: paint 1.5s cubic-bezier(0.6, 0, 0.35, 1) both;
+}
+
+@keyframes paint {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  46%,
+  52% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ---------- Lift doors ---------- */
+
+.dr {
+  display: grid;
+  grid-template-columns: 1fr 16cqw;
+  background: #c9ccce;
+  color: #1c1e20;
+}
+
+.drCab {
+  position: relative;
+  overflow: hidden;
+  margin: 3cqh 0 3cqh 3cqw;
+  border-radius: 0.8cqw;
+  box-shadow: inset 0 0 0 0.8cqw #9ea3a8, 0 20px 40px -20px rgb(0 0 0 / 0.5);
+}
+
+.drPage {
+  position: absolute;
+  inset: 0;
+}
+
+.drPage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.drPage div {
+  position: absolute;
+  left: 4cqw;
+  bottom: 7cqh;
+  color: #fff;
+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.4);
+}
+
+.drPage small {
+  font-size: 1.3cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.drPage h3 {
+  margin: 1cqh 0 0;
+  max-width: 15ch;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 5.6cqw;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.doorL,
+.doorR {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #8e959b, #cfd4d8 30%, #a8aeb3 60%, #d9dde0);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  opacity: 0;
+}
+
+.doorL {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.doorR {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.drMove .doorL,
+.drMove .doorR {
+  opacity: 1;
+  animation: doorL 1.85s cubic-bezier(0.55, 0, 0.3, 1) both;
+}
+
+.drMove .doorR {
+  animation-name: doorR;
+}
+
+@keyframes doorL {
+  0% {
+    transform: translateX(-100%);
+  }
+  32%,
+  70% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes doorR {
+  0% {
+    transform: translateX(100%);
+  }
+  32%,
+  70% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.drPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4cqh;
+  margin: 3cqh 3cqw;
+  padding: 3cqh 0;
+  border-radius: 1cqw;
+  background: linear-gradient(#b7bcc0, #9ea3a8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 20px -12px rgb(0 0 0 / 0.5);
+}
+
+.drNum {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  min-width: 8cqw;
+  justify-content: center;
+  margin-bottom: 1.4cqh;
+  padding: 1cqh 1cqw;
+  border-radius: 0.6cqw;
+  background: #111;
+  color: #ff7a2e;
+  font-family: ui-monospace, monospace;
+  font-size: 3.6cqw;
+  font-weight: 700;
+  text-shadow: 0 0 1cqw rgb(255 122 46 / 0.7);
+}
+
+.drNum i {
+  font-size: 1.6cqw;
+  font-style: normal;
+}
+
+.drPanel button {
+  display: grid;
+  justify-items: center;
+  gap: 0.4cqh;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.1cqw;
+  font-weight: 700;
+}
+
+.drPanel button b {
+  display: grid;
+  place-items: center;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f1f3f4, #b4b9bd);
+  box-shadow: 0 0.4cqh 0.8cqh rgb(0 0 0 / 0.35), inset 0 -0.3cqh 0 rgb(0 0 0 / 0.15);
+  font-size: 1.8cqw;
+}
+
+.drPanel button.on b {
+  box-shadow: 0 0 0 0.3cqw #fff, 0 0.4cqh 0.8cqh rgb(0 0 0 / 0.35);
+}
+
+.drPanel button.lit b {
+  color: #ff7a2e;
+  box-shadow: 0 0 0 0.3cqw #ff7a2e, 0 0 1.6cqw rgb(255 122 46 / 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke,
+  .drMove .doorL,
+  .drMove .doorR {
+    animation: none;
+  }
+}

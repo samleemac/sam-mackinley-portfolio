@@ -343,6 +343,8 @@ export const NAVS: Part[] = [
   { id: "callback", name: "Call-back nav", note: "A Call me back button that opens a number field right in the bar.", tags: ["New", "Leads"] },
   { id: "dock", name: "Dock nav", note: "A floating dock whose icons swell under the pointer.", tags: ["New", "Playful"] },
   { id: "push", name: "Push-aside menu", note: "The page slides aside and tilts back; big links fill the room.", tags: ["New"] },
+  { id: "bookbar", name: "Sticky book bar", note: "Scroll past the hero and a slim bar rises with your offer and Book button.", tags: ["New", "Converts"] },
+  { id: "command", name: "Command menu", note: "One search box that jumps to pages, Book, Call and answers. Arrow keys work.", tags: ["New", "Search"] },
 ];
 
 export const HEROES: Part[] = [
@@ -358,6 +360,8 @@ export const HEROES: Part[] = [
   { id: "wipehero", name: "Wipe to reveal", note: "Your photo under misted glass that visitors wipe clean, with a price beside it.", tags: ["New", "Trades"] },
   { id: "storyhero", name: "Story slides", note: "Your photos full screen one after another, with big titles and a Book button.", tags: ["New", "Trips and events"] },
   { id: "checkhero", name: "Do we cover you?", note: "Visitors type their town and see at once if you cover them, with your numbers counting up.", tags: ["New", "Trades"] },
+  { id: "tonighthero", name: "Tonight", note: "How many of you, today's free times with full ones struck out, and one Book button.", tags: ["New", "Restaurants"] },
+  { id: "striphero", name: "Film strip", note: "Your photos on a strip people drag; the middle one comes forward with its name.", tags: ["New", "Photographers"] },
   { id: "stayhero", name: "Book direct", note: "Dates and guests right on your photo, with the price as they pick.", tags: ["New", "Stays"] },
 ];
 
@@ -390,6 +394,8 @@ export const FEATURES: Part[] = [
   { id: "classes", name: "Class timetable", note: "Classes by day with spots left, Book and a waitlist when full.", tags: ["New", "Bookings"] },
   { id: "faq", name: "Answers as you type", note: "A search box that finds the answer as people type, then WhatsApp.", tags: ["New", "Fewer calls"] },
   { id: "loyalty", name: "Loyalty card", note: "A stamp card on the phone; the last stamp unlocks a reward.", tags: ["New", "Repeat visits"] },
+  { id: "pricing", name: "Pricing plans", note: "Three plans, the middle one lifted. Switch to yearly and the prices roll over.", tags: ["New", "Sells"] },
+  { id: "projects", name: "Project gallery", note: "Filter your work by kind of job, open one big, and ask for a price like it.", tags: ["New", "Sells"] },
 ];
 
 export const MOTIONS: Part[] = [
@@ -402,6 +408,8 @@ export const MOTIONS: Part[] = [
   { id: "pageturn", name: "Page turn", note: "The page lifts from its edge and turns over like a book.", tags: ["New"] },
   { id: "blinds", name: "Blinds", note: "Slats tilt shut and open again onto the next page.", tags: ["New"] },
   { id: "aperture", name: "Aperture", note: "A camera iris closes and opens onto the next page.", tags: ["New"] },
+  { id: "brush", name: "Brush stroke", note: "Fat painted strokes sweep across, then wipe away onto the next page.", tags: ["New", "Hand-made"] },
+  { id: "doors", name: "Lift doors", note: "Steel doors close, the floor number ticks over, and they open on the next page.", tags: ["New", "Playful"] },
   { id: "zoom", name: "Zoom through", note: "The page flies past from where you clicked; the next settles in.", tags: ["New"] },
   { id: "none", name: "Straight cut", note: "No animation. Instant, and kind to slow phones." },
 ];
@@ -421,6 +429,8 @@ export const FOOTERS: Part[] = [
   { id: "insta", name: "Photo wall", note: "Your latest photos dealt in like prints, with a Follow button.", tags: ["New", "Social"] },
   { id: "hours", name: "Opening hours dial", note: "Today's hours drawn on a clock, with how long you're open.", tags: ["New", "Local"] },
   { id: "neon", name: "Neon sign", note: "Your name as a neon sign that flickers on.", tags: ["New", "Bars"] },
+  { id: "marquee", name: "Big marquee", note: "Your name and your offer gliding past, huge. Hover to stop it.", tags: ["New", "Bold"] },
+  { id: "corkboard", name: "Corkboard", note: "Hours and contact on pinned notes, and visitors can pin one of their own.", tags: ["New", "Playful"] },
 ];
 
 /* ---------- Contact page ---------- */
@@ -432,6 +442,8 @@ export const CONTACTS: Part[] = [
   { id: "call", name: "Book a call", note: "Pick a day and a time instead of a form.", tags: ["New"] },
   { id: "map", name: "Map and hours", note: "The route, open or closed, and big call and WhatsApp buttons.", tags: ["New", "Visit us"] },
   { id: "letter", name: "Write a letter", note: "A letter with gaps to fill, that folds into an envelope.", tags: ["New", "Playful"] },
+  { id: "whatsapp", name: "WhatsApp first", note: "Pick what it's about and the message is written for them; one tap to send.", tags: ["New", "Quick replies"] },
+  { id: "question", name: "One big question", note: "What are you hoping for? Asked huge over a photo, with the email after.", tags: ["New", "More enquiries"] },
 ];
 
 export const EXTRAS: (Part & { cms?: boolean; admin?: boolean })[] = [

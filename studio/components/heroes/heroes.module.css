@@ -1240,3 +1240,348 @@
     animation: none !important;
   }
 }
+
+/* ---------- H6 Tonight ---------- */
+
+.tn {
+  background: #17120e;
+  color: #fff;
+}
+
+.tnPic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenburns 10s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.tnShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(15 10 6 / 0.82), rgb(15 10 6 / 0.35) 55%, rgb(15 10 6 / 0.2));
+}
+
+.tnBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  height: 11cqh;
+  padding: 0 4cqw;
+  font-size: 1.3cqw;
+}
+
+.tnBar b {
+  margin-right: 2cqw;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2.8cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.tnBar em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tnCopy {
+  position: absolute;
+  left: 4cqw;
+  top: 17cqh;
+}
+
+.tnCopy small {
+  font-size: 1.3cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.tnCopy h3 {
+  margin: 1.4cqh 0 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 9cqw;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tnCopy em {
+  color: #f2c14e;
+}
+
+.tnBook {
+  position: absolute;
+  left: 4cqw;
+  bottom: 6cqh;
+  z-index: 2;
+  display: grid;
+  gap: 1cqh;
+  width: 50cqw;
+  padding: 2.4cqh 2cqw;
+  border-radius: 2cqw;
+  background: rgb(255 250 243 / 0.97);
+  color: #17120e;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.6);
+  animation: up 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tnLab {
+  margin: 0;
+  font-size: 1.15cqw;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.tnSizes,
+.tnSlots {
+  display: flex;
+  gap: 0.6cqw;
+}
+
+.tnSizes button {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  border: 0;
+  border-radius: 50%;
+  background: #f1e8dc;
+  color: inherit;
+  font-size: 1.6cqw;
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tnSlots button {
+  flex: 1;
+  padding: 1.3cqh 0;
+  border: 1.5px solid #17120e;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-size: 1.35cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tnSlots button:disabled {
+  border-color: transparent;
+  text-decoration: line-through;
+  opacity: 0.3;
+}
+
+.tnSizes button.on,
+.tnSlots button.on {
+  background: #17120e;
+  color: #fff;
+}
+
+.tnGo {
+  margin-top: 0.6cqh;
+  padding: 1.7cqh 0;
+  border: 0;
+  border-radius: 99px;
+  background: #b5523b;
+  color: #fff;
+  font-size: 1.5cqw;
+  font-weight: 800;
+  transition: background 0.3s, opacity 0.3s;
+}
+
+.tnGo:disabled {
+  opacity: 0.45;
+}
+
+.tnGo.done {
+  background: #2f9e5e;
+}
+
+.tnSpecial {
+  position: absolute;
+  right: 4cqw;
+  bottom: 6cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  width: 30cqw;
+  padding: 1cqw;
+  border-radius: 1.6cqw;
+  background: rgb(23 18 14 / 0.7);
+  backdrop-filter: blur(12px);
+  animation: up 0.9s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tnSpecial img {
+  width: 8cqw;
+  height: 8cqw;
+  border-radius: 1cqw;
+  object-fit: cover;
+}
+
+.tnSpecial span {
+  display: grid;
+  gap: 0.4cqh;
+}
+
+.tnSpecial small {
+  font-size: 1.05cqw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2c14e;
+}
+
+.tnSpecial b {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 1.8cqw;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* ---------- H7 Film strip ---------- */
+
+.fs {
+  background: #0f0f0e;
+  color: #f2efe9;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.fs:active {
+  cursor: grabbing;
+}
+
+.fsBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  height: 11cqh;
+  padding: 0 4cqw;
+  font-size: 1.3cqw;
+}
+
+.fsBar b {
+  margin-right: 2cqw;
+  font-size: 2cqw;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.fsBar em {
+  margin-left: auto;
+  padding: 0.8cqh 1.4cqw;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.1);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Each photo sits one "slot" (34cqw) apart; --pos slides the whole strip. */
+.fsTrack {
+  --pos: 0;
+  position: absolute;
+  left: 50%;
+  top: 14cqh;
+  height: 52cqh;
+}
+
+.fsShot {
+  --d: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32cqw;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1cqw;
+  transform: translateX(calc((var(--i) - var(--pos)) * 34cqw - 50%)) scale(calc(1.18 - var(--d) * 0.3));
+  opacity: calc(1 - var(--d) * 0.55);
+  filter: grayscale(calc(var(--d) * 0.7));
+  will-change: transform;
+}
+
+.fsShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.fsCap {
+  position: absolute;
+  left: 50%;
+  top: 73cqh;
+  display: grid;
+  justify-items: center;
+  gap: 0.6cqh;
+  transform: translateX(-50%);
+  text-align: center;
+  animation: up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.fsCap small {
+  font-size: 1.15cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.fsCap b {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2.6cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.fsFoot {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  bottom: 4cqh;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.fsFoot h3 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 2.2cqw;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.fsGo {
+  margin-left: auto;
+  padding: 1.6cqh 2.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #f2efe9;
+  color: #0f0f0e;
+  font-size: 1.45cqw;
+  font-weight: 800;
+}
+
+.fsHint {
+  font-size: 1.15cqw;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn *,
+  .fs * {
+    animation: none !important;
+  }
+}

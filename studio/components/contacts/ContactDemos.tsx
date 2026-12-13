@@ -117,13 +117,19 @@ export function ChatContactDemo({ playKey }: DemoProps) {
         <div>
           <small>Sendero · contact</small>
           <h3>Let&apos;s plan your day out.</h3>
-          <p>
-            <i aria-hidden="true" /> Ana usually replies within an hour, 9:00 to 19:00.
-          </p>
-          <p className={s.chAlt}>Or call 981 000 123 · hola@sendero.es</p>
+          <p className={s.chAlt}>Rather talk? 981 000 123 · hola@sendero.es</p>
         </div>
       </aside>
       <div className={s.chMain}>
+        <header className={s.chHead}>
+          <i aria-hidden="true">A</i>
+          <span>
+            <b>Ana from Sendero</b>
+            <small>
+              <em aria-hidden="true" /> Usually replies within an hour
+            </small>
+          </span>
+        </header>
         <div ref={logRef} className={s.chLog}>
           {STEPS.slice(0, Math.min(step + 1, STEPS.length)).map((x) => (
             <div key={x.key} className={s.chPair}>
@@ -629,6 +635,212 @@ export function LetterContactDemo({ playKey }: DemoProps) {
           <b>✓ Posted.</b> We&apos;ll write back to {v[3]} this evening.
         </p>
       )}
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* C6. WhatsApp first. In Spain most people would rather message than  */
+/* email, so this page leads with it: pick what it's about and the     */
+/* message is written for you in a real-looking chat, one tap to send  */
+/* it from your own phone. Phone and email sit underneath for the rest.*/
+/* ------------------------------------------------------------------ */
+
+const TOPICS = [
+  { label: "Book a table", text: "Hola! Could I book a table for 4 on Friday at 21:00?", reply: "Hola! Yes, Friday 21:00 for 4 is yours. See you then 🙂" },
+  { label: "Allergies", text: "Hola! I'm coeliac. Which dishes can I eat?", reply: "Hola! Most of the menu, and we have gluten-free bread. I'll send you the list." },
+  { label: "Order a cake", text: "Hola! Could I order a cake for Saturday? For about 10 people.", reply: "Of course! Chocolate or almond? Ready from 10:00 on Saturday." },
+  { label: "Something else", text: "Hola! I have a question about…", reply: "Hola! Ask away, we're here till 20:00." },
+];
+
+export function WhatsAppContactDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const topicRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const sendRef = useRef<HTMLButtonElement>(null);
+  const [topic, setTopic] = useState(0);
+  const [sent, setSent] = useState(false);
+  const [reply, setReply] = useState(false);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setTopic(0);
+      setSent(false);
+      setReply(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+  useEffect(() => {
+    if (!sent) return;
+    const id = window.setTimeout(() => setReply(true), 1300);
+    return () => window.clearTimeout(id);
+  }, [sent]);
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1000);
+    await g.move(topicRefs.current[1], 900);
+    await g.click();
+    await g.wait(1000);
+    await g.move(topicRefs.current[0], 700);
+    await g.click();
+    await g.wait(800);
+    await g.move(sendRef.current, 800);
+    await g.click();
+    await g.wait(2600);
+  });
+
+  const tp = TOPICS[topic];
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.wa)}>
+      <div className={s.waSide}>
+        <img src={m("cafe-house-a")} alt="" />
+        <div>
+          <small>Hoja · get in touch</small>
+          <h3>Message us. We&apos;re quick.</h3>
+          <p>Usually within 10 minutes, 8:00 to 20:00.</p>
+        </div>
+      </div>
+      <div className={s.waMain}>
+        <p className={s.waLab}>What&apos;s it about?</p>
+        <div className={s.waTopics}>
+          {TOPICS.map((x, i) => (
+            <button
+              key={x.label}
+              ref={(el) => {
+                topicRefs.current[i] = el;
+              }}
+              type="button"
+              className={cx(topic === i && s.on)}
+              onClick={() => {
+                setTopic(i);
+                setSent(false);
+                setReply(false);
+              }}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+        <div className={s.waPhone}>
+          <header>
+            <i aria-hidden="true">H</i>
+            <span>
+              <b>Hoja</b>
+              <small>{reply ? "online" : "usually replies in minutes"}</small>
+            </span>
+          </header>
+          <div className={s.waChat}>
+            <p className={s.waDay}>Today</p>
+            {sent && <p className={s.waMe}>{tp.text}</p>}
+            {sent && !reply && <p className={cx(s.waThem, s.waDots)}>• • •</p>}
+            {reply && <p className={s.waThem}>{tp.reply}</p>}
+          </div>
+          <div className={s.waCompose}>
+            <span key={topic}>{sent ? "Message" : tp.text}</span>
+            <button ref={sendRef} type="button" aria-label="Send" onClick={() => setSent(true)}>
+              ➤
+            </button>
+          </div>
+        </div>
+        <p className={s.waOther}>Rather not? Call 910 000 321 · hola@hoja.cafe</p>
+      </div>
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* C7. One big question. Before names and emails, the page asks the one */
+/* thing that matters, huge, over a full photo: what are you hoping     */
+/* for? As you type it recognises what you mean and suggests the right  */
+/* trip; only then does it ask where to reply.                          */
+/* ------------------------------------------------------------------ */
+
+const HINTS: [RegExp, string][] = [
+  [/kayak|paddle|sea|boat/i, "Ría by kayak · 3 h · €55"],
+  [/forest|walk|hike|tree/i, "Fragas do Eume · 4 h · €45"],
+  [/cliff|edge|ridge|view/i, "Serra da Capelada · 6 h · €60"],
+  [/kid|child|family|easy/i, "Green valleys · 2 h · €30, great with children"],
+];
+
+export function QuestionContactDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const areaRef = useRef<HTMLTextAreaElement>(null);
+  const mailRef = useRef<HTMLInputElement>(null);
+  const goRef = useRef<HTMLButtonElement>(null);
+  const [text, setText] = useState("");
+  const [mail, setMail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      setText("");
+      setMail("");
+      setSent(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(900);
+    await g.move(areaRef.current, 800);
+    await g.click();
+    await typeInto(g, setText, "A family day out by the sea, maybe kayaking?", 45);
+    await g.wait(600);
+    await g.move(mailRef.current, 700);
+    await g.click();
+    await typeInto(g, setMail, "ines@email.com", 50);
+    await g.move(goRef.current, 600);
+    await g.click();
+    await g.wait(2000);
+  });
+
+  const hint = HINTS.filter(([re]) => re.test(text)).map(([, h]) => h);
+  const ready = text.trim().length > 8;
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.bq)}>
+      <img className={s.bqPic} src={m("trip-peaks")} alt="" />
+      <span className={s.bqShade} aria-hidden="true" />
+      <form
+        className={s.bqForm}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ready && /@/.test(mail)) setSent(true);
+        }}
+      >
+        <small>Sendero · contact</small>
+        {!sent ? (
+          <>
+            <label className={s.bqQ}>
+              <span>What are you hoping for?</span>
+              <textarea ref={areaRef} value={text} rows={2} placeholder="A quiet walk, a day on the water, something for the kids…" onChange={(e) => setText(e.target.value)} />
+            </label>
+            <div className={s.bqHints} aria-live="polite">
+              {hint.map((h) => (
+                <span key={h}>✦ Sounds like: {h}</span>
+              ))}
+            </div>
+            <div className={cx(s.bqNext, ready && s.on)}>
+              <input ref={mailRef} value={mail} type="email" placeholder="Your email, for the reply" aria-label="Your email" tabIndex={ready ? 0 : -1} onChange={(e) => setMail(e.target.value)} />
+              <button ref={goRef} type="submit" tabIndex={ready ? 0 : -1}>
+                Send
+              </button>
+            </div>
+            <p className={s.bqNote}>Ana replies with dates and prices by tomorrow morning.</p>
+          </>
+        ) : (
+          <div className={s.bqDone} role="status">
+            <b>Lovely. Leave it with us.</b>
+            <p>
+              Ana will write to {mail} by 10:00 tomorrow{hint[0] ? `, probably about ${hint[0].split(" · ")[0]}` : ""}.
+            </p>
+          </div>
+        )}
+      </form>
       <Ghost ghostRef={ghostRef} />
     </div>
   );
