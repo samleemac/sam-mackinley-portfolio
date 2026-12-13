@@ -8,6 +8,7 @@ import t from "../transitions/demos.module.css";
 import { Ghost } from "./CursorDemos";
 import { useGhostScript } from "./pointer";
 import s from "./client.module.css";
+import { CityMap, minutesTo, type Mode } from "./CityMap";
 
 /* Five features small businesses ask for most, each built around what  */
 /* research says turns visitors into customers. Photos come from Sam's  */
@@ -16,27 +17,76 @@ import s from "./client.module.css";
 const m = (name: string) => `/studio/media/${name}.webp`;
 
 /* ------------------------------------------------------------------ */
-/* F1. Review wall. Almost everyone reads reviews before choosing a     */
-/* local business, they want recent ones, and they trust businesses     */
-/* that reply. So: the rating up top with how it splits, filters by     */
-/* what people care about, dates on every card and the owner's replies. */
+/* F1. Review wall, built like the "wall of love" pages that work:      */
+/* the score, how it splits and who left it, all in one glance; every   */
+/* card the same shape with its key sentence picked out so skimmers get */
+/* it in seconds; three columns drifting at different speeds; filters   */
+/* by topic and "with photos"; fresh dates, owner replies, and a button */
+/* to book right where the trust is highest.                            */
 /* ------------------------------------------------------------------ */
 
-const REVIEWS = [
-  { n: "Lucía M.", tag: "Hiking", when: "2 days ago", stars: 5, text: "Best day of our holiday. Carlos knew every bird and every bar on the way down.", pic: "trip-galicia", reply: "Thank you Lucía! Come back for the autumn route." },
-  { n: "Tom R.", tag: "Kayak", when: "5 days ago", stars: 5, text: "Calm water, clear instructions, and the beach stop was a dream. Kids loved it.", pic: "trip-kayak" },
-  { n: "Ines P.", tag: "Guides", when: "1 week ago", stars: 5, text: "Small group, never rushed. You can tell they actually love these hills.", reply: "That means a lot, Ines." },
-  { n: "Mark D.", tag: "Hiking", when: "2 weeks ago", stars: 4, text: "Tough in places but they warned us. Lunch at the top made up for every step.", pic: "trip-peaks" },
-  { n: "Ana G.", tag: "Kayak", when: "3 weeks ago", stars: 5, text: "Booked last minute and they still fitted us in. Wetsuits provided, no fuss." },
-  { n: "Pieter V.", tag: "Guides", when: "1 month ago", stars: 5, text: "Our guide switched the route when rain came in. Smart call, great day.", reply: "Weather wins sometimes! Glad you enjoyed it." },
+type Review = { n: string; tag: string; when: string; stars: number; text: string; hi: string; pic?: string; reply?: string; hue: number };
+
+export const REVIEWS: Review[] = [
+  { n: "Lucía M.", tag: "Hiking", when: "2 days ago", stars: 5, hue: 18, text: "Best day of our holiday. Carlos knew every bird and every bar on the way down.", hi: "Best day of our holiday.", pic: "trip-galicia", reply: "Thank you Lucía! Come back for the autumn route." },
+  { n: "Tom R.", tag: "Kayak", when: "5 days ago", stars: 5, hue: 200, text: "Calm water, clear instructions, and the beach stop was a dream. The kids still talk about it.", hi: "the beach stop was a dream", pic: "trip-kayak" },
+  { n: "Ines P.", tag: "Guides", when: "1 week ago", stars: 5, hue: 330, text: "Small group, never rushed. You can tell they actually love these hills.", hi: "never rushed", reply: "That means a lot, Ines." },
+  { n: "Mark D.", tag: "Hiking", when: "1 week ago", stars: 4, hue: 140, text: "Tough in places but they warned us. Lunch at the top made up for every step.", hi: "Lunch at the top made up for every step.", pic: "trip-peaks" },
+  { n: "Ana G.", tag: "Kayak", when: "2 weeks ago", stars: 5, hue: 45, text: "Booked the night before and they still fitted us in. Wetsuits provided, no fuss at all.", hi: "they still fitted us in" },
+  { n: "Pieter V.", tag: "Guides", when: "2 weeks ago", stars: 5, hue: 260, text: "Our guide switched the route when rain came in. Smart call, and we stayed dry.", hi: "Smart call", reply: "Weather wins sometimes! Glad you enjoyed it." },
+  { n: "Sofía L.", tag: "Hiking", when: "3 weeks ago", stars: 5, hue: 0, text: "I'm not fit and was nervous. They set the pace for me and I made it to the top.", hi: "I made it to the top." },
+  { n: "James K.", tag: "Kayak", when: "3 weeks ago", stars: 5, hue: 180, text: "Saw dolphins off the point. Our guide had the camera ready before we did.", hi: "Saw dolphins off the point.", pic: "trip-hero" },
+  { n: "Marta B.", tag: "Guides", when: "1 month ago", stars: 5, hue: 300, text: "Third trip with them. Same warmth every time, and they remembered our names.", hi: "they remembered our names", reply: "See you on trip four, Marta!" },
 ];
-const TAGS = ["All", "Hiking", "Kayak", "Guides"];
+const TAGS = ["All", "Hiking", "Kayak", "Guides", "Photos"];
+const BARS = [196, 12, 3, 1, 0]; // 5 to 1 stars, of 212
 
 function Stars({ n, className }: { n: number; className?: string }) {
   return (
-    <span className={cx(s.stars, className)} style={{ ["--n" as string]: n }} aria-label={`${n} out of 5 stars`}>
+    <span className={cx(s.stars, className)} style={{ ["--n" as string]: n }} role="img" aria-label={`${n} out of 5 stars`}>
       ★★★★★
     </span>
+  );
+}
+
+/** The review text with its key sentence picked out. */
+export function Highlight({ text, hi, className }: { text: string; hi: string; className?: string }) {
+  const at = text.indexOf(hi);
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className={className}>{hi}</mark>
+      {text.slice(at + hi.length)}
+    </>
+  );
+}
+
+function ReviewCard({ r, brand }: { r: Review; brand: string }) {
+  return (
+    <article className={s.rwCard}>
+      <header>
+        <i aria-hidden="true" style={{ ["--h" as string]: r.hue }}>
+          {r.n[0]}
+        </i>
+        <span>
+          <b>{r.n}</b>
+          <small>
+            <em>✓</em> {r.tag} trip · {r.when}
+          </small>
+        </span>
+      </header>
+      <Stars n={r.stars} className={s.small} />
+      <p>
+        <Highlight text={r.text} hi={r.hi} />
+      </p>
+      {r.pic && <img src={m(r.pic)} alt="" />}
+      {r.reply && (
+        <p className={s.rwReply}>
+          <b>{brand} replied</b> {r.reply}
+        </p>
+      )}
+    </article>
   );
 }
 
@@ -44,6 +94,7 @@ export function ReviewWallDemo({ playKey }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLSpanElement>(null);
   const chipRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const wallRef = useRef<HTMLDivElement>(null);
   const bookRef = useRef<HTMLSpanElement>(null);
   const [tag, setTag] = useState("All");
   const [hover, setHover] = useState(false);
@@ -55,86 +106,98 @@ export function ReviewWallDemo({ playKey }: DemoProps) {
   }, [playKey]);
 
   useGhostScript(frameRef, ghostRef, playKey, async (g) => {
-    await g.wait(1800);
-    await g.move(chipRefs.current[2], 900);
+    await g.wait(2600);
+    await g.move(chipRefs.current[4], 900);
     await g.click();
-    await g.wait(1800);
-    await g.move(chipRefs.current[1], 700);
+    await g.wait(2200);
+    await g.move(chipRefs.current[2], 700);
     await g.click();
-    await g.wait(1600);
+    await g.wait(2000);
+    await g.move(chipRefs.current[0], 700);
+    await g.click();
+    await g.wait(1200);
     await g.move(bookRef.current, 900);
     await g.wait(900);
   });
 
-  const list = REVIEWS.filter((r) => tag === "All" || r.tag === tag);
-  const bars = [92, 6, 1, 1, 0];
+  const list = REVIEWS.filter((r) => tag === "All" || (tag === "Photos" ? !!r.pic : r.tag === tag));
+  const moving = list.length >= 6;
+  const cols = [0, 1, 2].map((k) => list.filter((_, i) => i % 3 === k));
+  const total = BARS.reduce((a, b) => a + b, 0);
 
   return (
     <div ref={frameRef} className={cx(t.frame, s.rw)}>
-      <aside className={s.rwSum}>
-        <small>Sendero Trips</small>
-        <b className={s.rwScore}>4.9</b>
-        <Stars n={5} />
-        <p>212 Google reviews</p>
-        <ul className={s.rwBars}>
-          {bars.map((v, i) => (
+      <header className={s.rwHead}>
+        <div className={s.rwScore}>
+          <b>4.9</b>
+          <span>
+            <Stars n={4.9} />
+            <small>
+              {total} reviews on <em>Google</em>
+            </small>
+          </span>
+        </div>
+        <ul className={s.rwBars} aria-label="How the ratings split">
+          {BARS.map((v, i) => (
             <li key={i}>
-              <span>{5 - i}</span>
-              <i style={{ ["--v" as string]: `${v}%` }} />
+              <span>{5 - i}★</span>
+              <i style={{ ["--v" as string]: `${(v / total) * 100}%` }} />
+              <small>{v}</small>
             </li>
           ))}
         </ul>
-        <p className={s.rwFresh}>
-          <i aria-hidden="true" /> Newest review 2 days ago
-        </p>
-        <span ref={bookRef} className={s.rwBook}>
-          Book a trip
-        </span>
-      </aside>
-      <div className={s.rwMain}>
-        <div className={s.rwChips} role="tablist" aria-label="Filter reviews">
-          {TAGS.map((x, i) => (
-            <button
-              key={x}
-              ref={(el) => {
-                chipRefs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              aria-selected={tag === x}
-              className={cx(tag === x && s.on)}
-              onClick={() => setTag(x)}
-            >
-              {x}
-              <small>{x === "All" ? REVIEWS.length : REVIEWS.filter((r) => r.tag === x).length}</small>
-            </button>
-          ))}
-        </div>
-        <div className={s.rwWin} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
-          <div key={tag} className={cx(s.rwTrack, hover && s.paused, list.length < 4 && s.still)}>
-            {[...list, ...(list.length < 4 ? [] : list)].map((r, i) => (
-              <article key={`${r.n}-${i}`} className={s.rwCard} style={{ ["--i" as string]: i % list.length }}>
-                <header>
-                  <i aria-hidden="true">{r.n[0]}</i>
-                  <span>
-                    <b>{r.n}</b>
-                    <small>
-                      {r.when} · {r.tag}
-                    </small>
-                  </span>
-                  <Stars n={r.stars} className={s.small} />
-                </header>
-                <p>{r.text}</p>
-                {r.pic && <img src={m(r.pic)} alt="" />}
-                {r.reply && (
-                  <p className={s.rwReply}>
-                    <b>Reply from Sendero</b> {r.reply}
-                  </p>
-                )}
-              </article>
+        <div className={s.rwWho}>
+          <span className={s.rwFaces} aria-hidden="true">
+            {REVIEWS.slice(0, 5).map((r) => (
+              <i key={r.n} style={{ ["--h" as string]: r.hue }}>
+                {r.n[0]}
+              </i>
             ))}
-          </div>
+          </span>
+          <p>
+            <b>98%</b> would book again
+          </p>
+          <p className={s.rwFresh}>
+            <i aria-hidden="true" /> New review 2 days ago
+          </p>
         </div>
+        <div className={s.rwActs}>
+          <span ref={bookRef} className={s.rwBook}>
+            Book a trip
+          </span>
+          <span className={s.rwWrite}>Write a review</span>
+        </div>
+      </header>
+
+      <div className={s.rwChips} role="tablist" aria-label="Filter reviews">
+        {TAGS.map((x, i) => (
+          <button
+            key={x}
+            ref={(el) => {
+              chipRefs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            aria-selected={tag === x}
+            className={cx(tag === x && s.on)}
+            onClick={() => setTag(x)}
+          >
+            {x === "Photos" ? "With photos" : x}
+            <small>{x === "All" ? REVIEWS.length : REVIEWS.filter((r) => (x === "Photos" ? !!r.pic : r.tag === x)).length}</small>
+          </button>
+        ))}
+      </div>
+
+      <div ref={wallRef} key={tag} className={cx(s.rwWall, hover && s.paused, !moving && s.still)} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+        {cols.map((col, k) => (
+          <div key={k} className={s.rwCol} style={{ ["--d" as string]: `${[38, 46, 34][k]}s`, ["--k" as string]: k }}>
+            <div className={cx(s.rwTrack, k === 1 && s.down)}>
+              {[...col, ...(moving ? col : [])].map((r, i) => (
+                <ReviewCard key={`${r.n}-${i}`} r={r} brand="Sendero" />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       <Ghost ghostRef={ghostRef} />
     </div>
@@ -489,14 +552,15 @@ export function VoucherDemo({ playKey }: DemoProps) {
 /* ------------------------------------------------------------------ */
 
 const BRANCHES = [
-  { id: "a", name: "Chamberí", addr: "Calle de Fuencarral 120", pic: "cafe-house-a", pin: { x: 64, y: 38 }, walk: 8, bike: 3, car: 6, close: 20 },
-  { id: "b", name: "Salesas", addr: "Calle del Almirante 14", pic: "cafe-house-b", pin: { x: 30, y: 66 }, walk: 14, bike: 5, car: 9, close: 19 },
+  { id: "a", name: "Chamberí", addr: "Calle de Fuencarral 120", pic: "cafe-house-a", node: "3,1", close: 20 },
+  { id: "b", name: "Salesas", addr: "Calle del Almirante 14", pic: "cafe-house-b", node: "1,3", close: 19 },
 ];
 const MODES = [
   { id: "walk", name: "Walk" },
   { id: "bike", name: "Bike" },
   { id: "car", name: "Drive" },
 ] as const;
+const YOU = "7,6";
 
 export function FindUsDemo({ playKey }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -505,7 +569,7 @@ export function FindUsDemo({ playKey }: DemoProps) {
   const modeRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const goRef = useRef<HTMLSpanElement>(null);
   const [b, setB] = useState(0);
-  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("walk");
+  const [mode, setMode] = useState<Mode>("walk");
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -523,13 +587,13 @@ export function FindUsDemo({ playKey }: DemoProps) {
   }, [playKey]);
 
   useGhostScript(frameRef, ghostRef, playKey, async (g) => {
-    await g.wait(1400);
-    await g.move(modeRefs.current[1], 800);
+    await g.wait(3400);
+    await g.move(modeRefs.current[2], 800);
     await g.click();
-    await g.wait(1200);
+    await g.wait(3200);
     await g.move(tabRefs.current[1], 800);
     await g.click();
-    await g.wait(1600);
+    await g.wait(3400);
     await g.move(goRef.current, 800);
     await g.wait(900);
   });
@@ -538,34 +602,21 @@ export function FindUsDemo({ playKey }: DemoProps) {
   const h = now ? now.getHours() + now.getMinutes() / 60 : 12;
   const open = now ? h >= 8 && h < br.close : true;
   const status = !now ? "Opening hours" : open ? (br.close - h <= 1 ? `Open, closes soon (${br.close}:00)` : `Open now, until ${br.close}:00`) : h < 8 ? "Closed, opens 08:00" : "Closed, opens tomorrow 08:00";
-  const mins = br[mode];
-  // A route from "you" (bottom right) to the branch, bending round the park.
-  const path = `M 88 90 C 80 ${br.pin.y + 30}, ${br.pin.x + 18} ${br.pin.y + 14}, ${br.pin.x} ${br.pin.y}`;
+  const mins = (m: Mode) => minutesTo(YOU, br.node, m);
 
   return (
     <div ref={frameRef} className={cx(t.frame, s.fu)}>
       <div className={s.fuMap}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <rect width="100" height="100" fill="#ece6da" />
-          <path d="M -5 72 C 20 64, 40 80, 60 70 S 90 60, 105 66" stroke="#b8d3d8" strokeWidth="6" fill="none" />
-          <ellipse cx="46" cy="46" rx="14" ry="10" fill="#cfdcbf" />
-          {[16, 34, 52, 78].map((x) => (
-            <line key={x} x1={x} y1="0" x2={x - 6} y2="100" stroke="#fffaf1" strokeWidth="1.6" />
-          ))}
-          {[20, 44, 86].map((y) => (
-            <line key={y} x1="0" y1={y} x2="100" y2={y + 4} stroke="#fffaf1" strokeWidth="1.6" />
-          ))}
-          <path key={`${b}-${mode}`} d={path} className={cx(s.fuRoute, s[`fu_${mode}`])} pathLength={1} />
-        </svg>
-        <span className={s.fuYou} style={{ left: "88%", top: "90%" }}>
-          You
+        <CityMap
+          pins={BRANCHES.map((x) => ({ id: x.id, node: x.node, label: x.name }))}
+          active={br.id}
+          you={YOU}
+          mode={mode}
+          playKey={playKey}
+        />
+        <span className={s.fuScale} aria-hidden="true">
+          <i /> 200 m
         </span>
-        {BRANCHES.map((x, i) => (
-          <span key={x.id} className={cx(s.fuPin, i === b && s.on)} style={{ left: `${x.pin.x}%`, top: `${x.pin.y}%` }}>
-            <i aria-hidden="true" />
-            <b>{x.name}</b>
-          </span>
-        ))}
       </div>
       <div className={s.fuCard}>
         <div className={s.fuTabs} role="tablist">
@@ -595,6 +646,17 @@ export function FindUsDemo({ playKey }: DemoProps) {
           {status}
         </p>
         <p className={s.fuAddr}>{br.addr}, Madrid</p>
+        <ul className={s.fuHours}>
+          <li>
+            <span>Mon–Fri</span> 08:00–{br.close}:00
+          </li>
+          <li>
+            <span>Sat</span> 09:00–{br.close}:00
+          </li>
+          <li>
+            <span>Sun</span> 09:00–15:00
+          </li>
+        </ul>
         <div className={s.fuModes}>
           {MODES.map((x, i) => (
             <button
@@ -607,13 +669,13 @@ export function FindUsDemo({ playKey }: DemoProps) {
               className={cx(mode === x.id && s.on)}
               onClick={() => setMode(x.id)}
             >
-              {x.name} <b>{br[x.id]} min</b>
+              {x.name} <b>{mins(x.id)} min</b>
             </button>
           ))}
         </div>
         <div className={s.fuActs}>
           <span ref={goRef} className={s.fuGo}>
-            Directions · {mins} min
+            Directions · {mins(mode)} min
           </span>
           <span className={s.fuCall}>Call</span>
         </div>

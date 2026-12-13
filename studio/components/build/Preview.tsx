@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- the visitor's own photos, from their device */
+import { CityMap, minutesTo, type Mode } from "@/components/features/CityMap";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { PAGE_OPTIONS, onColour, mix, type Build, type Tokens, type Trade, type TypeSet } from "./data";
@@ -840,71 +841,113 @@ const es = (c: Ctx, en: string, sp: string) => (c.lang === "es" ? sp : en);
 
 function ReviewWall({ c }: { c: Ctx }) {
   const score = c.b.rating.on ? c.b.rating.score : "4.9";
-  const count = c.b.rating.on ? c.b.rating.count : "120";
+  const count = Number.parseInt(c.b.rating.on ? c.b.rating.count : "120", 10) || 120;
   const source = c.b.rating.on ? c.b.rating.source : "Google";
-  const tags = ["All", ...c.trade.services.slice(0, 2).map((s) => s[0])];
+  const svc = c.trade.services;
+  const tags = ["All", ...svc.slice(0, 2).map((s) => s[0])];
   const [tag, setTag] = useState("All");
-  const people = ["Lucía M.", "Tom R.", "Ines P.", "Mark D.", "Ana G.", "Pieter V."];
-  const lines = [
-    "Friendly, on time and properly good at what they do. Already booked again.",
-    "Exactly what I asked for. Clear about the price from the start.",
-    "Lovely people. You can tell they care about the little things.",
-    "Recommended by a friend and now I see why.",
-  ];
-  const cards = people.slice(0, 4).map((n, i) => ({
-    n,
-    svc: c.trade.services[i % 2][0],
-    when: ["2 days ago", "5 days ago", "1 week ago", "3 weeks ago"][i],
-    text: lines[i],
-    reply: i === 0 || i === 2,
-  }));
+  const [hold, setHold] = useState(false);
+  const cards = [
+    { n: "Lucía M.", h: 18, when: es(c, "2 days ago", "hace 2 días"), t: es(c, "Friendly, on time and properly good at what they do. Already booked again.", "Amables, puntuales y muy buenos en lo suyo. Ya he vuelto a reservar."), hi: es(c, "Already booked again.", "Ya he vuelto a reservar."), reply: true },
+    { n: "Tom R.", h: 200, when: es(c, "5 days ago", "hace 5 días"), t: es(c, "Exactly what I asked for, and clear about the price from the start.", "Justo lo que pedí, y claros con el precio desde el principio."), hi: es(c, "clear about the price", "claros con el precio") },
+    { n: "Ines P.", h: 330, when: es(c, "1 week ago", "hace 1 semana"), t: es(c, "Lovely people. You can tell they care about the little things.", "Gente encantadora. Se nota que cuidan los detalles."), hi: es(c, "they care about the little things", "cuidan los detalles") },
+    { n: "Mark D.", h: 140, when: es(c, "2 weeks ago", "hace 2 semanas"), t: es(c, "Recommended by a friend and now I see why. Worth every penny.", "Me lo recomendó un amigo y ahora entiendo por qué. Vale cada euro."), hi: es(c, "Worth every penny.", "Vale cada euro."), reply: true },
+    { n: "Ana G.", h: 45, when: es(c, "3 weeks ago", "hace 3 semanas"), t: es(c, "They fitted me in the same week when nobody else could.", "Me dieron hueco esa misma semana cuando nadie más podía."), hi: es(c, "the same week", "esa misma semana") },
+    { n: "Pieter V.", h: 260, when: es(c, "1 month ago", "hace 1 mes"), t: es(c, "Honest advice, no upselling. I'll be back and I've told my friends.", "Consejo honesto, sin vender de más. Volveré y se lo he dicho a mis amigos."), hi: es(c, "Honest advice, no upselling.", "Consejo honesto, sin vender de más.") },
+  ].map((x, i) => ({ ...x, svc: svc[i % 2][0] }));
   const shown = cards.filter((x) => tag === "All" || x.svc === tag);
+  const moving = shown.length >= 4;
+  const ncol = c.phone ? 1 : 3;
+  const cols = Array.from({ length: ncol }, (_, k) => shown.filter((_, i) => i % ncol === k));
+  const split = [0.92, 0.06, 0.015, 0.005, 0];
   return (
     <section data-sec="features" data-part="reviewwall" className={p.rvw}>
-      <div className={p.rvwSum}>
-        <p className={p.secKick}>{es(c, "What people say", "Lo que dicen")}</p>
-        <b>{score}</b>
-        <Stars score={score} />
-        <small>
-          {count} {source} {es(c, "reviews", "opiniones")}
-        </small>
-        <span className={p.rvwFresh}>
-          <i aria-hidden="true" /> {es(c, "Newest review 2 days ago", "La más reciente hace 2 días")}
-        </span>
+      <div className={p.rvwHead}>
+        <div className={p.rvwScore}>
+          <b>{score}</b>
+          <span>
+            <Stars score={score} />
+            <small>
+              {count} {es(c, "reviews on", "opiniones en")} <em>{source}</em>
+            </small>
+          </span>
+        </div>
+        <ul className={p.rvwBars} aria-label={es(c, "How the ratings split", "Reparto de valoraciones")}>
+          {split.map((v, i) => (
+            <li key={i}>
+              <span>{5 - i}★</span>
+              <i style={{ ["--v" as string]: `${v * 100}%` }} />
+            </li>
+          ))}
+        </ul>
+        <div className={p.rvwWho}>
+          <span className={p.rvwFaces} aria-hidden="true">
+            {cards.slice(0, 5).map((r) => (
+              <i key={r.n} style={{ ["--h" as string]: r.h }}>
+                {r.n[0]}
+              </i>
+            ))}
+          </span>
+          <small>
+            <b>98%</b> {es(c, "would recommend", "lo recomiendan")}
+          </small>
+          <span className={p.rvwFresh}>
+            <i aria-hidden="true" /> {es(c, "New review 2 days ago", "Nueva opinión hace 2 días")}
+          </span>
+        </div>
+        <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
       </div>
-      <div>
-        <div className={p.rvwChips}>
-          {tags.map((x) => (
-            <button key={x} type="button" className={tag === x ? p.on : undefined} onClick={() => setTag(x)}>
-              {x === "All" ? es(c, "All", "Todas") : x}
-            </button>
-          ))}
-        </div>
-        <div className={p.rvwGrid}>
-          {shown.map((r, i) => (
-            <article key={r.n} style={{ ["--i" as string]: i }}>
-              <header>
-                <i aria-hidden="true">{r.n[0]}</i>
-                <span>
-                  <b>{r.n}</b>
-                  <small>
-                    {r.when} · {r.svc}
-                  </small>
-                </span>
-                <Stars score="5" />
-              </header>
-              <p>{r.text}</p>
-              {r.reply && (
-                <p className={p.rvwReply}>
-                  <b>
-                    {es(c, "Reply from", "Respuesta de")} {c.name}
-                  </b>
-                  {es(c, "Thank you, see you soon!", "¡Gracias, hasta pronto!")}
-                </p>
-              )}
-            </article>
-          ))}
-        </div>
+      <div className={p.rvwChips}>
+        {tags.map((x) => (
+          <button key={x} type="button" className={tag === x ? p.on : undefined} onClick={() => setTag(x)}>
+            {x === "All" ? es(c, "All", "Todas") : x}
+          </button>
+        ))}
+      </div>
+      <div
+        key={tag}
+        className={cx(p.rvwWall, hold && p.rvwHold, !moving && p.rvwStill)}
+        style={{ ["--cols" as string]: ncol }}
+        onPointerEnter={() => setHold(true)}
+        onPointerLeave={() => setHold(false)}
+      >
+        {cols.map((col, k) => (
+          <div key={k} className={p.rvwCol}>
+            <div className={cx(p.rvwTrack, k === 1 && p.rvwDown)} style={{ ["--d" as string]: `${[34, 42, 30][k]}s` }}>
+              {[...col, ...(moving ? col : [])].map((r, i) => (
+                <article key={`${r.n}-${i}`}>
+                  <header>
+                    <i aria-hidden="true" style={{ ["--h" as string]: r.h }}>
+                      {r.n[0]}
+                    </i>
+                    <span>
+                      <b>{r.n}</b>
+                      <small>
+                        <em>✓</em> {r.svc} · {r.when}
+                      </small>
+                    </span>
+                  </header>
+                  <Stars score="5" />
+                  <p>
+                    {r.t.split(r.hi)[0]}
+                    <mark>{r.hi}</mark>
+                    {r.t.split(r.hi).slice(1).join(r.hi)}
+                  </p>
+                  {r.reply && (
+                    <p className={p.rvwReply}>
+                      <b>
+                        {c.name} {es(c, "replied", "respondió")}
+                      </b>
+                      {es(c, "Thank you, see you soon!", "¡Gracias, hasta pronto!")}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -1007,6 +1050,8 @@ function Voucher({ c }: { c: Ctx }) {
   );
 }
 
+const FU_MODES: Mode[] = ["walk", "bike", "car"];
+
 function FindUs({ c }: { c: Ctx }) {
   const [mode, setMode] = useState(0);
   const [now, setNow] = useState<Date | null>(null);
@@ -1015,33 +1060,12 @@ function FindUs({ c }: { c: Ctx }) {
     return () => window.clearTimeout(id);
   }, []);
   const st = now ? openNow(now) : null;
-  const modes = [
-    [es(c, "Walk", "A pie"), 9],
-    [es(c, "Bike", "Bici"), 4],
-    [es(c, "Drive", "Coche"), 6],
-  ] as const;
+  const names = [es(c, "Walk", "A pie"), es(c, "Bike", "Bici"), es(c, "Drive", "Coche")];
+  const mins = (i: number) => minutesTo("7,6", "3,1", FU_MODES[i]);
   return (
     <section data-sec="features" data-part="findus" className={p.fu}>
       <div className={p.fuMap} aria-hidden="true">
-        <svg viewBox="0 0 100 70" preserveAspectRatio="none">
-          <rect width="100" height="70" className={p.fuLand} />
-          <path d="M -5 52 C 20 44, 40 60, 60 50 S 90 40, 105 46" className={p.fuWater} />
-          <ellipse cx="44" cy="30" rx="13" ry="8" className={p.fuPark} />
-          {[16, 34, 56, 80].map((x) => (
-            <line key={x} x1={x} y1="0" x2={x - 5} y2="70" className={p.fuStreet} />
-          ))}
-          {[14, 36, 62].map((y) => (
-            <line key={y} x1="0" y1={y} x2="100" y2={y + 3} className={p.fuStreet} />
-          ))}
-          <path key={mode} d="M 88 62 C 80 50, 76 30, 62 24" className={cx(p.fuRoute, p[`fuRoute${mode}`])} pathLength={1} />
-        </svg>
-        <span className={p.fuPin} style={{ left: "62%", top: "34%" }}>
-          <i />
-          <b>{c.name}</b>
-        </span>
-        <span className={p.fuYou} style={{ left: "88%", top: "88%" }}>
-          {es(c, "You", "Tú")}
-        </span>
+        <CityMap className={p.fuCity} pins={[{ id: "home", node: "3,1", label: c.name }]} active="home" mode={FU_MODES[mode]} />
       </div>
       <div className={p.fuCard}>
         <p className={p.secKick}>{es(c, "Find us", "Dónde estamos")}</p>
@@ -1058,14 +1082,14 @@ function FindUs({ c }: { c: Ctx }) {
           ))}
         </ul>
         <div className={p.fuModes}>
-          {modes.map(([n, mins], i) => (
+          {names.map((n, i) => (
             <button key={n} type="button" className={mode === i ? p.on : undefined} onClick={() => setMode(i)}>
-              {n} <b>{mins} min</b>
+              {n} <b>{mins(i)} min</b>
             </button>
           ))}
         </div>
         <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
-          {es(c, "Directions", "Cómo llegar")} · {modes[mode][1]} min
+          {es(c, "Directions", "Cómo llegar")} · {mins(mode)} min
         </button>
       </div>
     </section>
