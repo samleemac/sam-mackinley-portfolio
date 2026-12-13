@@ -333,6 +333,11 @@ export const NAVS: Part[] = [
   { id: "sticky", name: "Smart sticky", note: "Hides while you read. Your main button never does.", tags: ["Converts"] },
   { id: "thumb", name: "Thumb bar", note: "Tabs at the bottom on phones, where thumbs reach.", tags: ["Converts", "Phones"] },
   { id: "search", name: "Search-first", note: "A search box in the bar that answers as you type.", tags: ["Converts"] },
+  { id: "picture", name: "Picture menu", note: "Hover your services and a picture of each one shows.", tags: ["New"] },
+  { id: "opennow", name: "Open-now bar", note: "Says if you're open right now, with Call and Find us.", tags: ["New", "Local"] },
+  { id: "youarehere", name: "You-are-here", note: "A pill slides to the page people are on.", tags: ["New"] },
+  { id: "nextslot", name: "Next-slot", note: "The Book button shows your next free time.", tags: ["New", "Bookings"] },
+  { id: "announce", name: "Announcement bar", note: "Short news above the nav, taking turns. Closable.", tags: ["New"] },
 ];
 
 export const HEROES: Part[] = [
@@ -365,6 +370,7 @@ export const FEATURES: Part[] = [
   { id: "photocolumn", name: "Photo column", note: "Your photos glide past as people scroll." },
   { id: "scatter", name: "Scatter", note: "Photos burst out from a title as it comes into view." },
   { id: "sticker", name: "Sticker cursor", note: "A star sticker follows the pointer around your site." },
+  { id: "beforeafter", name: "Before and after", note: "Drag a line across your work to show the difference.", tags: ["New"] },
 ];
 
 export const MOTIONS: Part[] = [
@@ -372,6 +378,7 @@ export const MOTIONS: Part[] = [
   { id: "cover", name: "Quick cover", note: "Your colour bursts from where you clicked." },
   { id: "fade", name: "Soft fade", note: "A calm cross-fade with the text lifting in." },
   { id: "slide", name: "Slide", note: "Pages slide sideways, like turning a card." },
+  { id: "expand", name: "Card expand", note: "What you click grows into the next page.", tags: ["New"] },
   { id: "none", name: "Straight cut", note: "No animation. Instant, and kind to slow phones." },
 ];
 
@@ -382,6 +389,9 @@ export const FOOTERS: Part[] = [
   { id: "blur", name: "Blurred logo", note: "A huge soft name that sharpens as you arrive." },
   { id: "stairs", name: "Staircase", note: "Links that step in one after another." },
   { id: "hover", name: "Hover image", note: "Hover a link and its picture follows the pointer." },
+  { id: "sign", name: "Signature", note: "Your name writes itself as people arrive.", tags: ["New"] },
+  { id: "ticket", name: "Ticket stub", note: "A ticket prints out, with a stub to tear.", tags: ["New"] },
+  { id: "tiles", name: "Tile wave", note: "Painted tiles flip away to show the footer.", tags: ["New"] },
 ];
 
 export const EXTRAS: (Part & { cms?: boolean; admin?: boolean })[] = [

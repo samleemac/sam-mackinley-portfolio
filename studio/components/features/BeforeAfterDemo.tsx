@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- the same photo twice, sized by its box */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { DemoProps } from "@/components/DemoGallery";
 import t from "../transitions/demos.module.css";
@@ -27,6 +27,8 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLSpanElement>(null);
   const dragging = useRef(false);
+  // Once a real person has touched it, the replay never moves it again.
+  const owned = useRef(false);
   const [x, setX] = useState(0.5);
   const [moved, setMoved] = useState(false);
 
@@ -34,13 +36,61 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
     const f = frameRef.current;
     if (!f) return;
     const p = localPoint(f, clientX, clientY);
+    owned.current = true;
     setX(Math.min(0.98, Math.max(0.02, p.x / f.offsetWidth)));
     setMoved(true);
   };
 
+  // Phones: some browsers (Safari on iPhone above all) hand a sideways
+  // swipe to the page instead of the slider. Plain touch listeners that
+  // claim sideways moves make dragging work everywhere; up-and-down
+  // swipes still scroll the page.
+  useEffect(() => {
+    const f = frameRef.current;
+    if (!f) return;
+    let start: { x: number; y: number } | null = null;
+    let sideways: boolean | null = null;
+    const onStart = (e: TouchEvent) => {
+      const t0 = e.touches[0];
+      start = { x: t0.clientX, y: t0.clientY };
+      sideways = null;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start) return;
+      const t0 = e.touches[0];
+      if (sideways === null) {
+        const dx = Math.abs(t0.clientX - start.x);
+        const dy = Math.abs(t0.clientY - start.y);
+        if (dx < 4 && dy < 4) return;
+        sideways = dx >= dy;
+      }
+      if (!sideways) return;
+      e.preventDefault();
+      setFrom(t0.clientX, t0.clientY);
+    };
+    const onEnd = (e: TouchEvent) => {
+      // A tap moves the line to where you tapped.
+      if (start && sideways === null && e.changedTouches[0]) setFrom(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      start = null;
+    };
+    f.addEventListener("touchstart", onStart, { passive: true });
+    f.addEventListener("touchmove", onMove, { passive: false });
+    f.addEventListener("touchend", onEnd, { passive: true });
+    return () => {
+      f.removeEventListener("touchstart", onStart);
+      f.removeEventListener("touchmove", onMove);
+      f.removeEventListener("touchend", onEnd);
+    };
+  });
+
+  // Replay resets ownership, so the demo can play again on request.
+  useEffect(() => {
+    owned.current = false;
+  }, [playKey]);
+
   useScriptedPointer(frameRef, ghostRef, PATH, 520, playKey, (px) => {
     const f = frameRef.current;
-    if (f) setX(px / f.offsetWidth);
+    if (f && !owned.current) setX(px / f.offsetWidth);
   });
 
   const img = "/studio/404/valley.webp";
@@ -52,11 +102,13 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
       className={cx(t.frame, s.ba)}
       style={{ ["--x" as string]: pct }}
       onPointerDown={(e) => {
+        if (e.pointerType === "touch") return; // touch is handled above
         dragging.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         setFrom(e.clientX, e.clientY);
       }}
       onPointerMove={(e) => {
+        if (e.pointerType === "touch") return;
         if (dragging.current || e.pointerType === "mouse") setFrom(e.clientX, e.clientY);
       }}
       onPointerUp={() => {
@@ -90,6 +142,7 @@ export function BeforeAfterDemo({ playKey }: DemoProps) {
             else if (e.key === "ArrowRight") setX((v) => Math.min(0.98, v + step));
             else return;
             e.preventDefault();
+            owned.current = true;
             setMoved(true);
           }}
         >

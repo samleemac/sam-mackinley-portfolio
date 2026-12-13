@@ -140,6 +140,279 @@ function LangSwitch({ c, setLang }: { c: Ctx; setLang: (l: "en" | "es") => void 
   );
 }
 
+/** The soonest free times, for the next-slot nav. Made up, like the rest of the preview. */
+function previewSlots(now: Date) {
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const out: { day: string; times: string[] }[] = [];
+  const d = new Date(now);
+  for (let k = 0; out.length < 3 && k < 9; k++) {
+    if (k) d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) continue;
+    let times = [["09:30", "12:15", "16:00"], ["10:45", "14:00", "17:30"], ["08:45", "13:30", "15:15"]][out.length];
+    if (k === 0) times = times.filter((t) => Number(t.slice(0, 2)) > now.getHours() + 1);
+    if (!times.length) continue;
+    out.push({ day: k === 0 ? "Today" : k === 1 ? "Tomorrow" : `${names[d.getDay()]} ${d.getDate()}`, times });
+  }
+  return out;
+}
+
+/** Open or closed now, from simple Monday to Saturday, 9 to 6 hours. */
+function openNow(now: Date) {
+  const day = now.getDay();
+  const h = now.getHours();
+  if (day !== 0 && h >= 9 && h < 18) return { open: true, text: "Open now, until 18:00" };
+  if (day === 6 || day === 0 || (day === 5 && h >= 18)) return { open: false, text: "Closed, opens Monday 09:00" };
+  return { open: false, text: h < 9 ? "Closed, opens 09:00" : "Closed, opens tomorrow 09:00" };
+}
+
+function NewNav({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const kind = c.b.nav;
+  const [open, setOpen] = useState(false);
+  const [hot, setHot] = useState(0);
+  const [now, setNow] = useState<Date | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
+  const [booked, setBooked] = useState(false);
+  const [news, setNews] = useState(0);
+  const [newsGone, setNewsGone] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setNow(new Date()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (kind !== "announce" || paused || newsGone) return;
+    const id = window.setInterval(() => setNews((x) => (x + 1) % 3), 3200);
+    return () => window.clearInterval(id);
+  }, [kind, paused, newsGone]);
+
+  useEffect(() => {
+    if (kind !== "youarehere") return;
+    const id = window.setTimeout(() => {
+      const el = tabRefs.current[page];
+      if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [kind, page, c.pages.length, c.lang, c.phone]);
+
+  const cta = (
+    <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+      {c.trade.cta}
+    </button>
+  );
+
+  if (kind === "picture") {
+    const svc = c.trade.services;
+    return (
+      <nav className={cx(p.bar, p.barSolid, p.pmBar)} onPointerLeave={() => setOpen(false)}>
+        <Logo c={c} />
+        {!c.phone && (
+          <span className={p.links}>
+            {c.pages.map((id) =>
+              id === "services" ? (
+                <button
+                  key={id}
+                  type="button"
+                  className={p.pmTrigger}
+                  aria-expanded={open}
+                  aria-current={page === id ? "page" : undefined}
+                  onPointerEnter={() => setOpen(true)}
+                  onClick={() => setOpen((o) => !o)}
+                >
+                  {c.label(id)} <span aria-hidden="true">▾</span>
+                </button>
+              ) : (
+                <button key={id} type="button" aria-current={page === id ? "page" : undefined} onClick={(e) => c.go(id, e)}>
+                  {c.label(id)}
+                </button>
+              ),
+            )}
+          </span>
+        )}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          {c.phone ? (
+            <button type="button" className={p.pmTrigger} onClick={() => setOpen((o) => !o)}>
+              {c.label("services")} ▾
+            </button>
+          ) : (
+            cta
+          )}
+        </span>
+        <div className={cx(p.pmPanel, open && p.pmPanelOn)}>
+          <div className={p.pmList}>
+            {svc.map((s, i) => (
+              <button
+                key={s[0]}
+                type="button"
+                className={hot === i ? p.on : undefined}
+                onPointerEnter={() => setHot(i)}
+                onFocus={() => setHot(i)}
+                onClick={(e) => {
+                  setOpen(false);
+                  c.go("services", e);
+                }}
+              >
+                <b>{s[0]}</b>
+                <small>{s[2]}</small>
+              </button>
+            ))}
+          </div>
+          <span key={hot} className={p.pmPic}>
+            <Pic photos={c.media.photos} i={hot} label={svc[hot]?.[0]} />
+          </span>
+        </div>
+      </nav>
+    );
+  }
+
+  if (kind === "youarehere") {
+    const i = Math.max(0, c.pages.indexOf(page));
+    return (
+      <nav className={cx(p.bar, p.barSolid, p.yhBar)}>
+        <Logo c={c} />
+        {c.phone ? (
+          <button type="button" className={p.yhCompact} onClick={(e) => c.go(c.pages[(i + 1) % c.pages.length], e)}>
+            <em>
+              {i + 1} of {c.pages.length}
+            </em>{" "}
+            {c.label(page)} →
+          </button>
+        ) : (
+          <span className={p.yhTabs}>
+            <i className={p.yhPill} style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" />
+            {c.pages.map((id) => (
+              <button
+                key={id}
+                ref={(el) => {
+                  tabRefs.current[id] = el;
+                }}
+                type="button"
+                className={page === id ? p.on : undefined}
+                aria-current={page === id ? "page" : undefined}
+                onClick={(e) => c.go(id, e)}
+              >
+                {c.label(id)}
+              </button>
+            ))}
+          </span>
+        )}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+        </span>
+      </nav>
+    );
+  }
+
+  if (kind === "nextslot") {
+    const days = now ? previewSlots(now) : [];
+    const soon = days[0] ? `${days[0].day} ${days[0].times[0]}` : "…";
+    return (
+      <nav className={cx(p.bar, p.barSolid, p.nsBar)}>
+        <Logo c={c} />
+        {!c.phone && <Links c={c} page={page} />}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          <button type="button" className={cx(p.cta, p.nsBtn, booked && p.nsDone)} aria-expanded={open} onClick={() => !booked && setOpen((o) => !o)}>
+            {booked && pick ? `✓ ${pick} requested` : (
+              <>
+                {c.trade.cta} <em>next: {soon}</em>
+              </>
+            )}
+          </button>
+        </span>
+        <div className={cx(p.nsDrop, open && p.nsDropOn)}>
+          <div className={p.nsDays}>
+            {days.map((d, di) => (
+              <div key={d.day}>
+                <small>{d.day}</small>
+                {d.times.map((t, ti) => {
+                  const id = `${d.day} ${t}`;
+                  return (
+                    <button key={t} type="button" className={cx(pick === id && p.on, di === 0 && ti === 0 && p.nsSoon)} onClick={() => setPick(id)}>
+                      {t}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <div className={p.nsFoot}>
+            <span>{pick ? `${pick}. Add your details after.` : "Pick a time."}</span>
+            <button
+              type="button"
+              disabled={!pick}
+              onClick={() => {
+                setBooked(true);
+                setOpen(false);
+              }}
+            >
+              Request it
+            </button>
+          </div>
+        </div>
+      </nav>
+    );
+  }
+
+  // Open-now and announcement both sit a slim strip above an ordinary bar.
+  const msgs = [c.trade.kick, c.lang === "es" ? "Nuevo: reserva online en un minuto" : "New: book online in about a minute", c.lang === "es" ? "Cerrado 25 y 26 de diciembre" : "Closed 25–26 December. Merry Christmas!"];
+  const st = now ? openNow(now) : null;
+  return (
+    <div className={p.stripWrap}>
+      {kind === "opennow" && (
+        <div className={p.strip}>
+          <span className={cx(p.status, st?.open ? p.statusOpen : p.statusShut)}>
+            <i aria-hidden="true" />
+            {st ? st.text : "Opening hours"}
+          </span>
+          <span className={p.stripActs}>
+            <button type="button" onClick={(e) => c.go("contact", e)}>
+              Call
+            </button>
+            <button type="button" onClick={(e) => c.go("contact", e)}>
+              Find us
+            </button>
+          </span>
+        </div>
+      )}
+      {kind === "announce" && (
+        <div className={cx(p.newsWrap, newsGone && p.newsGone)}>
+          <div className={p.news} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+            <button type="button" aria-label="Previous" onClick={() => setNews((x) => (x + 2) % 3)}>
+              ‹
+            </button>
+            <span className={p.newsTrack} aria-live="polite">
+              {msgs.map((m, k) => (
+                <span key={k} className={cx(p.newsMsg, k === news && p.on)} aria-hidden={k !== news}>
+                  {m}
+                </span>
+              ))}
+            </span>
+            <button type="button" aria-label="Next" onClick={() => setNews((x) => (x + 1) % 3)}>
+              ›
+            </button>
+            <button type="button" aria-label="Close" onClick={() => setNewsGone(true)}>
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+      <nav className={cx(p.bar, p.barSolid, p.barInFlow)}>
+        <Logo c={c} />
+        {!c.phone && <Links c={c} page={page} />}
+        <span className={p.barRight}>
+          <LangSwitch c={c} setLang={setLang} />
+          {cta}
+        </span>
+      </nav>
+    </div>
+  );
+}
+
 function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrolled: boolean; down: boolean; setLang: (l: "en" | "es") => void }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -149,6 +422,8 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
     </button>
   );
   const kind = c.b.nav;
+
+  if (["picture", "opennow", "youarehere", "nextslot", "announce"].includes(kind)) return <NewNav c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -558,6 +833,103 @@ function ListHero({ c }: { c: Ctx }) {
 
 /* ---------------- Features ---------------- */
 
+/** Before and after: drag a line across your work. */
+function BeforeAfter({ c }: { c: Ctx }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const drag = useRef(false);
+  const [x, setX] = useState(0.5);
+  const at = (clientX: number) => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (r && r.width) setX(Math.min(0.98, Math.max(0.02, (clientX - r.left) / r.width)));
+  };
+  // Phones: claim sideways swipes so the line follows the finger.
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    let start: { x: number; y: number } | null = null;
+    let side: boolean | null = null;
+    const s0 = (e: TouchEvent) => {
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      side = null;
+    };
+    const mv = (e: TouchEvent) => {
+      if (!start) return;
+      const t = e.touches[0];
+      if (side === null) {
+        const dx = Math.abs(t.clientX - start.x);
+        const dy = Math.abs(t.clientY - start.y);
+        if (dx < 4 && dy < 4) return;
+        side = dx >= dy;
+      }
+      if (!side) return;
+      e.preventDefault();
+      at(t.clientX);
+    };
+    const en = (e: TouchEvent) => {
+      if (start && side === null && e.changedTouches[0]) at(e.changedTouches[0].clientX);
+      start = null;
+    };
+    el.addEventListener("touchstart", s0, { passive: true });
+    el.addEventListener("touchmove", mv, { passive: false });
+    el.addEventListener("touchend", en, { passive: true });
+    return () => {
+      el.removeEventListener("touchstart", s0);
+      el.removeEventListener("touchmove", mv);
+      el.removeEventListener("touchend", en);
+    };
+  }, []);
+  return (
+    <section data-sec="features" data-part="beforeafter" className={p.ba}>
+      <p className={p.secKick}>{c.lang === "es" ? "Antes y después" : "Before and after"}</p>
+      <h2 className={p.h2}>{c.lang === "es" ? "Arrastra para ver la diferencia." : "Drag to see the difference."}</h2>
+      <div
+        ref={boxRef}
+        className={p.baBox}
+        style={{ ["--x" as string]: `${(x * 100).toFixed(2)}%` }}
+        onPointerDown={(e) => {
+          if (e.pointerType === "touch") return;
+          drag.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          at(e.clientX);
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === "touch") return;
+          if (drag.current || e.pointerType === "mouse") at(e.clientX);
+        }}
+        onPointerUp={() => {
+          drag.current = false;
+        }}
+      >
+        <span className={p.baAfter}>
+          <Pic photos={c.media.photos} i={1} label={c.lang === "es" ? "Después" : "After"} />
+        </span>
+        <span className={p.baBefore} aria-hidden="true">
+          <Pic photos={c.media.photos} i={1} label={c.lang === "es" ? "Antes" : "Before"} />
+        </span>
+        <span className={cx(p.baTag, p.baL)}>{c.lang === "es" ? "Antes" : "Before"}</span>
+        <span className={cx(p.baTag, p.baR)}>{c.lang === "es" ? "Después" : "After"}</span>
+        <span
+          className={p.baHandle}
+          role="slider"
+          tabIndex={0}
+          aria-label="Before and after"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(x * 100)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") setX((v) => Math.max(0.02, v - 0.04));
+            else if (e.key === "ArrowRight") setX((v) => Math.min(0.98, v + 0.04));
+            else return;
+            e.preventDefault();
+          }}
+        >
+          <i aria-hidden="true">‹ ›</i>
+        </span>
+      </div>
+    </section>
+  );
+}
+
 function HoverList({ c }: { c: Ctx }) {
   const [on, setOn] = useState(0);
   return (
@@ -795,6 +1167,9 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
   });
   const links = c.pages.map((id) => c.label(id));
   const name = c.name;
+  const [torn, setTorn] = useState(false);
+  const tileTimers = useRef<Record<number, number>>({});
+  const [backTiles, setBackTiles] = useState<number[]>([]);
 
   const stretch = (e: React.PointerEvent) => {
     lettersRef.current.forEach((el) => {
@@ -832,6 +1207,16 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
       className={cx(p.foot, p[`foot_${kind}`], seen && p.footSeen)}
       onPointerMove={(e) => {
         if (kind === "stretch") stretch(e);
+        if (kind === "tiles") {
+          // Point at the footer and the tile above that spot flips back for a moment.
+          const r = e.currentTarget.getBoundingClientRect();
+          const k = Math.floor(((e.clientX - r.left) / r.width) * 8) + Math.floor(((e.clientY - r.top) / r.height) * 4) * 8;
+          if (k >= 0 && k < 32) {
+            setBackTiles((t) => (t.includes(k) ? t : [...t, k]));
+            window.clearTimeout(tileTimers.current[k]);
+            tileTimers.current[k] = window.setTimeout(() => setBackTiles((t) => t.filter((x) => x !== k)), 700);
+          }
+        }
         if (kind === "hover" && followRef.current) {
           const box = e.currentTarget.getBoundingClientRect();
           const k = e.currentTarget.offsetWidth / (box.width || 1);
@@ -894,7 +1279,40 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
         </div>
       )}
       {kind === "reveal" && <h2 className={p.revealLine}>{c.trade.line}</h2>}
+      {kind === "tiles" && <h2 className={p.tileName}>{name}</h2>}
+      {kind === "sign" && (
+        <svg className={p.sig} viewBox="0 0 1000 220" role="img" aria-label={name}>
+          <text x="500" y="160" textAnchor="middle">
+            {name}
+          </text>
+        </svg>
+      )}
+      {kind === "ticket" && (
+        <div className={p.tkClip}>
+          <span className={p.tkSlot} aria-hidden="true" />
+          <div className={cx(p.tk, torn && p.tkTorn)}>
+            <div className={p.tkMain}>
+              <small>{c.lang === "es" ? "Entrada" : "Admit one"}</small>
+              <b>{name}</b>
+              <span>
+                {c.trade.hours[0].join(" · ")}
+              </span>
+            </div>
+            <button type="button" className={p.tkStub} onClick={() => setTorn((t) => !t)} aria-label="Tear off the stub">
+              <i aria-hidden="true" />
+              <span>{torn ? "Torn!" : c.lang === "es" ? "Arranca" : "Tap to tear"}</span>
+            </button>
+          </div>
+        </div>
+      )}
       {info}
+      {kind === "tiles" && (
+        <div className={p.tiles} aria-hidden="true">
+          {Array.from({ length: 32 }, (_, i) => (
+            <i key={i} className={backTiles.includes(i) ? p.on : undefined} style={{ ["--d" as string]: `${((i % 8) * 70 + (3 - Math.floor(i / 8)) * 90)}ms` }} />
+          ))}
+        </div>
+      )}
       <p className={p.made}>
         © 2026 {name} · Site by Sam MacKinley Studio
       </p>
@@ -1120,6 +1538,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [page, setPage] = useState<PageId>("home");
   const [leaving, setLeaving] = useState<{ page: PageId; key: number } | null>(null);
   const [cover, setCover] = useState<{ x: number; y: number; label: string; key: number } | null>(null);
+  const [grow, setGrow] = useState<{ t: number; r: number; b: number; l: number; label: string; key: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [down, setDown] = useState(false);
   const [lang, setLang] = useState<"en" | "es">("en");
@@ -1199,6 +1618,22 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         window.setTimeout(swap, 420);
         window.setTimeout(() => setCover((cv) => (cv?.key === key ? null : cv)), 1000);
         return;
+      }
+      if (motion === "expand") {
+        const root = rootRef.current;
+        const el = e?.currentTarget as HTMLElement | undefined;
+        if (root && el) {
+          const r = root.getBoundingClientRect();
+          const a = el.getBoundingClientRect();
+          const RW = r.width / scale;
+          const RH = r.height / scale;
+          const l = (a.left - r.left) / scale;
+          const t = (a.top - r.top) / scale;
+          setGrow({ t, l, r: RW - l - a.width / scale, b: RH - t - a.height / scale, label: label(to), key });
+          window.setTimeout(swap, 520);
+          window.setTimeout(() => setGrow((g) => (g?.key === key ? null : g)), 1050);
+          return;
+        }
       }
       if (motion === "rise") {
         setLeaving({ page, key });
@@ -1290,7 +1725,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         <Hero c={c} />
         {!b.features.includes("hoverlist") && <ServicesGrid c={c} />}
         {b.features.map((f) =>
-          f === "hoverlist" ? <HoverList key={f} c={c} /> : f === "photocolumn" ? <PhotoColumn key={f} c={c} /> : f === "scatter" ? <Scatter key={f} c={c} /> : null,
+          f === "hoverlist" ? <HoverList key={f} c={c} /> : f === "photocolumn" ? <PhotoColumn key={f} c={c} /> : f === "scatter" ? <Scatter key={f} c={c} /> : f === "beforeafter" ? <BeforeAfter key={f} c={c} /> : null,
         )}
         <Extras c={c} />
       </>
@@ -1328,7 +1763,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
               {body(shownPage)}
             </div>
           </div>
-          <Footer c={c} footRef={footRef} />
+          <Footer key={b.footer} c={c} footRef={footRef} />
         </div>
 
         {leaving && (
@@ -1349,6 +1784,16 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
           </button>
         )}
 
+        {grow && (
+          <div
+            key={grow.key}
+            className={p.grow}
+            style={{ ["--t" as string]: `${grow.t}px`, ["--r" as string]: `${grow.r}px`, ["--b" as string]: `${grow.b}px`, ["--l" as string]: `${grow.l}px` }}
+            aria-hidden="true"
+          >
+            <b>{grow.label}</b>
+          </div>
+        )}
         {cover && (
           <div key={cover.key} className={p.cover} style={{ ["--x" as string]: `${cover.x}px`, ["--y" as string]: `${cover.y}px` }} aria-hidden="true">
             <b>{cover.label}</b>

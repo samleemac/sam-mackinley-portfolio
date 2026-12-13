@@ -45,6 +45,9 @@ import {
 import { Preview, type Media } from "./Preview";
 import { logoColours } from "./logoColours";
 import s from "./builder.module.css";
+import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
+import { BeforeAfterDemo } from "@/components/features/BeforeAfterDemo";
+import { ExpandDemo } from "@/components/transitions/ExpandDemo";
 
 const STORE = "sm-build-v1";
 
@@ -66,6 +69,13 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   listhero: HoverListDemo,
   rise: RevealDemo,
   cover: CoverDemo,
+  expand: ExpandDemo,
+  picture: PictureMenuDemo,
+  opennow: OpenNowDemo,
+  youarehere: YouAreHereDemo,
+  nextslot: NextSlotDemo,
+  announce: AnnouncementDemo,
+  beforeafter: BeforeAfterDemo,
 };
 
 // Which part of the site each step is about, so the preview can point at it.
