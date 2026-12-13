@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- demo photos, sized by their boxes */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { DemoProps } from "@/components/DemoGallery";
 import t from "../transitions/demos.module.css";
@@ -104,10 +104,11 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
   const depthRef = useRef<HTMLSpanElement>(null);
   const capRef = useRef<HTMLSpanElement>(null);
   const cam = useRef({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, px: 0, py: 0, travelled: 0 });
-  const drag = useRef<{ x: number; y: number; moved: number; id?: string } | null>(null);
+  const drag = useRef<{ x: number; y: number; sx: number; sy: number; t: number; moved: number; id?: number } | null>(null);
+  const hoverRef = useRef(false);
   const [focus, setFocus] = useState<Photo | null>(null);
   const focusRef = useRef(false);
-  const [hover, setHover] = useState<Photo | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
     focusRef.current = !!focus;
@@ -144,13 +145,18 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
     const k = dt / 16.7;
     const calm = reduce();
     if (!drag.current && !focusRef.current) {
+      // Over a photo, the field all but stops, so it stays put to be clicked.
+      if (hoverRef.current) {
+        c.vx *= 0.8;
+        c.vy *= 0.8;
+      }
       c.x += c.vx * k;
       c.y += c.vy * k;
       c.vx *= 0.94;
       c.vy *= 0.94;
     }
-    const drift = calm || focusRef.current ? 0 : 1.1;
-    c.vz += (drift - c.vz) * 0.035 * k;
+    const drift = calm || focusRef.current || hoverRef.current ? 0 : 1.1;
+    c.vz += (drift - c.vz) * (hoverRef.current ? 0.12 : 0.035) * k;
     c.z += c.vz * k * 2;
     c.travelled += Math.abs(c.vz * k * 2);
     // Pointer parallax eases in, so the field leans toward where you look.
@@ -175,7 +181,6 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
       el.style.width = `${(size * d.k).toFixed(1)}px`;
       el.style.opacity = o.toFixed(3);
       el.style.zIndex = String(Math.round(rz + DF_DEPTH));
-      el.style.pointerEvents = o > 0.4 ? "auto" : "none";
       if (o > 0.6 && rz > best && Math.abs(rx) < W * 0.5 && Math.abs(ry) < H * 0.5) {
         best = rz;
         bestP = d.p;
@@ -186,9 +191,27 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
     if (capRef.current && nearest) capRef.current.textContent = `${nearest.city} · ${nearest.title}`;
   });
 
+  // Which photo is under a point. Browsers hit-test 3D layers unreliably
+  // (it fails outright in some containers), so this measures the photos'
+  // projected boxes itself and takes the nearest one.
+  const pickAt = (x: number, y: number) => {
+    let best: number | undefined;
+    let z = -Infinity;
+    itemRefs.current.forEach((el, i) => {
+      if (!el || Number(el.style.opacity) < 0.4) return;
+      const r = el.getBoundingClientRect();
+      const zi = Number(el.style.zIndex);
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && zi > z) {
+        z = zi;
+        best = i;
+      }
+    });
+    return best;
+  };
+
   const onDown = (e: React.PointerEvent) => {
     if (focus || (e.target as HTMLElement).closest("[data-ui]")) return;
-    drag.current = { x: e.clientX, y: e.clientY, moved: 0, id: (e.target as HTMLElement).closest<HTMLElement>("[data-photo]")?.dataset.photo };
+    drag.current = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp, moved: 0, id: pickAt(e.clientX, e.clientY) };
     cam.current.vx = 0;
     cam.current.vy = 0;
     if (e.isTrusted) (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -199,6 +222,14 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
     const r = f.getBoundingClientRect();
     cam.current.px = (e.clientX - r.left) / r.width - 0.5;
     cam.current.py = (e.clientY - r.top) / r.height - 0.5;
+    // A real pointer with no button down can't be dragging. (The replay can
+    // leave a drag half-done if you move in mid-way; this clears it.)
+    if (e.isTrusted && e.buttons === 0) drag.current = null;
+    if (!focus && !(e.target as HTMLElement).closest("[data-ui]")) {
+      const i = drag.current ? undefined : pickAt(e.clientX, e.clientY);
+      hoverRef.current = i !== undefined;
+      setHover(i ?? null);
+    }
     const d = drag.current;
     if (!d) return;
     const kk = f.offsetWidth / (r.width || 1);
@@ -212,11 +243,20 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
     cam.current.vx = -dx * 1.4;
     cam.current.vy = -dy * 1.4;
   };
-  const onUp = () => {
+  const onUp = (e: React.PointerEvent) => {
     const d = drag.current;
     drag.current = null;
-    if (!d || d.moved > 6 || !d.id) return;
-    setFocus(photo(d.id));
+    if (!d) return;
+    // A click is a short press that barely moved on screen. Trackpads and
+    // touch wobble a few pixels, so the allowance is generous.
+    const dist = Math.hypot(e.clientX - d.sx, e.clientY - d.sy);
+    if (dist > 14 && e.timeStamp - d.t > 220) return;
+    if (dist > 28) return;
+    const id = d.id ?? pickAt(e.clientX, e.clientY);
+    if (id !== undefined) {
+      hoverRef.current = false;
+      setFocus(DF[id].p);
+    }
   };
 
   useGhostScript(frameRef, ghostRef, playKey, async (g) => {
@@ -253,7 +293,7 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
   return (
     <div
       ref={frameRef}
-      className={cx(t.frame, s.df)}
+      className={cx(t.frame, s.df, hover !== null && !focus && s.dfPoint)}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -261,6 +301,8 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
       onPointerLeave={() => {
         cam.current.px = 0;
         cam.current.py = 0;
+        hoverRef.current = false;
+        setHover(null);
       }}
     >
       <div ref={worldRef} className={s.dfWorld}>
@@ -272,11 +314,10 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
             }}
             type="button"
             className={s.dfItem}
+            data-on={hover === i ? "" : undefined}
             data-photo={d.p.id}
             aria-label={`${d.p.title}, ${d.p.city}`}
             tabIndex={-1}
-            onPointerEnter={() => setHover(d.p)}
-            onPointerLeave={() => setHover(null)}
             onKeyDown={(e) => e.key === "Enter" && setFocus(d.p)}
           >
             <img src={small(d.p.id)} alt="" draggable={false} />
@@ -314,9 +355,9 @@ export function DeepFieldHeroDemo({ playKey, full }: DemoProps) {
         </span>
       </footer>
 
-      {hover && !focus && (
-        <span key={hover.id} className={s.dfHover} aria-hidden="true">
-          {hover.city}
+      {hover !== null && !focus && (
+        <span key={hover} className={s.dfHover} aria-hidden="true">
+          {DF[hover].p.city}
         </span>
       )}
 
@@ -440,6 +481,13 @@ export function StickerBookHeroDemo({ playKey }: DemoProps) {
     const d = drag.current;
     const f = frameRef.current;
     if (!d || !f) return;
+    if (e.isTrusted && e.buttons === 0) {
+      // A replayed drag cut short by a real pointer: put the sticker back.
+      drag.current = null;
+      setHeld(null);
+      setOff({ x: 0, y: 0 });
+      return;
+    }
     const p = localPoint(f, e.clientX, e.clientY);
     d.moved = Math.max(d.moved, Math.hypot(p.x - d.x, p.y - d.y));
     setOff({ x: p.x - d.x, y: p.y - d.y });
@@ -1155,6 +1203,225 @@ export function CamerasHeroDemo({ playKey }: DemoProps) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+      <Ghost ghostRef={ghostRef} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* PH5. Darkroom. Under a red safelight a sheet of paper lies in the    */
+/* developer tray. Rock the tray (move over it, or press and hold) and  */
+/* the picture comes up out of the white, the liquid wobbling as you    */
+/* go. When it's done it's pegged on the line to dry, in full colour,   */
+/* and a fresh sheet goes in. Hold-to-reveal, made about the craft.     */
+/* ------------------------------------------------------------------ */
+
+const DR = ["canal", "lisbon-tower", "boston", "sofia-sun", "field", "newyork"];
+
+export function DarkroomHeroDemo({ playKey }: DemoProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  const trayRef = useRef<HTMLDivElement>(null);
+  const printRef = useRef<HTMLDivElement>(null);
+  const dispRef = useRef<SVGFEDisplacementMapElement>(null);
+  const turbRef = useRef<SVGFETurbulenceElement>(null);
+  const timeRef = useRef<HTMLSpanElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
+  const fid = `dr${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const st = useRef({ p: 0, energy: 0, hold: false, last: null as null | { x: number; y: number }, t: 0, fixing: false });
+  const [sheet, setSheet] = useState(0);
+  const [line, setLine] = useState<number[]>([]);
+  const [open, setOpen] = useState<number | null>(null);
+  const [fixed, setFixed] = useState(false);
+
+  useEffect(() => {
+    if (!playKey) return;
+    const id = window.setTimeout(() => {
+      Object.assign(st.current, { p: 0, energy: 0, hold: false, t: 0, fixing: false });
+      setSheet(0);
+      setLine([]);
+      setOpen(null);
+      setFixed(false);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [playKey]);
+
+  const finish = useCallback(() => {
+    const s0 = st.current;
+    s0.fixing = true;
+    setFixed(true);
+    window.setTimeout(() => {
+      setLine((l) => [...l.slice(-3), sheet]);
+      setSheet((n) => n + 1);
+      setFixed(false);
+      Object.assign(st.current, { p: 0, energy: 0, t: 0, fixing: false });
+    }, 1300);
+  }, [sheet]);
+
+  useVisibleLoop(frameRef, (dt) => {
+    const s0 = st.current;
+    const k = dt / 16.7;
+    if (s0.hold) s0.energy = Math.min(1, s0.energy + 0.05 * k);
+    s0.energy *= Math.pow(0.95, k);
+    if (!s0.fixing && s0.p < 1) {
+      s0.p = Math.min(1, s0.p + s0.energy * 0.006 * k);
+      if (s0.energy > 0.05) s0.t += dt;
+      if (s0.p >= 1) finish();
+    }
+    const pr = printRef.current;
+    if (pr) pr.style.setProperty("--p", s0.p.toFixed(3));
+    if (dispRef.current) dispRef.current.setAttribute("scale", (2 + s0.energy * 26).toFixed(1));
+    if (turbRef.current) {
+      const ph = performance.now() / 1000;
+      turbRef.current.setAttribute("baseFrequency", `${(0.012 + Math.sin(ph * 1.3) * 0.002).toFixed(4)} ${(0.03 + Math.cos(ph) * 0.004).toFixed(4)}`);
+    }
+    if (trayRef.current) trayRef.current.style.setProperty("--tilt", `${(Math.sin(performance.now() / 260) * s0.energy * 3).toFixed(2)}deg`);
+    if (timeRef.current) {
+      const sec = Math.floor(s0.t / 1000);
+      timeRef.current.textContent = `0:${String(sec).padStart(2, "0")}`;
+    }
+    if (ringRef.current) ringRef.current.style.strokeDashoffset = (1 - s0.p).toFixed(3);
+  });
+
+  const rock = (e: React.PointerEvent) => {
+    const f = frameRef.current;
+    if (!f) return;
+    const pnt = localPoint(f, e.clientX, e.clientY);
+    const s0 = st.current;
+    if (s0.last) {
+      const d = Math.hypot(pnt.x - s0.last.x, pnt.y - s0.last.y) / f.offsetWidth;
+      s0.energy = Math.min(1, s0.energy + d * 2.2);
+    }
+    s0.last = pnt;
+  };
+
+  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
+    await g.wait(1200);
+    // Rock the tray in loops until the first print comes up.
+    for (let i = 0; i < 9 && g.alive(); i++) {
+      await g.move([0.6, 0.45], 300);
+      await g.move([0.82, 0.6], 300);
+      await g.move([0.62, 0.72], 300);
+      await g.move([0.8, 0.42], 300);
+      if (st.current.fixing || line.length) break;
+    }
+    await g.wait(1800);
+    const peg = frameRef.current?.querySelector("[data-peg]");
+    if (peg) {
+      await g.move(peg, 900);
+      await g.click();
+      await g.wait(2400);
+      await g.move(frameRef.current?.querySelector("[data-close]") ?? null, 700);
+      await g.click();
+    }
+  });
+
+  const cur = DR[sheet % DR.length];
+  const cp = photo(cur);
+  return (
+    <div ref={frameRef} className={cx(t.frame, s.dr)}>
+      <svg className={s.drDefs} aria-hidden="true">
+        <filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence ref={turbRef} type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" />
+          <feDisplacementMap ref={dispRef} in="SourceGraphic" scale="2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <span className={s.drLamp} aria-hidden="true" />
+      <header className={s.drBar}>
+        <b>Plata</b>
+        <span>hand-printed photography</span>
+        <button type="button" className={s.drBook}>
+          Book a shoot
+        </button>
+      </header>
+
+      <div className={s.drLine} aria-label="Prints drying on the line">
+        <span className={s.drString} aria-hidden="true" />
+        {line.length === 0 && <small className={s.drEmpty}>Prints dry here</small>}
+        {line.map((n, i) => {
+          const ph = photo(DR[n % DR.length]);
+          return (
+            <button key={n} type="button" data-peg className={s.drPeg} style={{ ["--i" as string]: i }} onClick={() => setOpen(n)} aria-label={`Open the print: ${ph.title}, ${ph.city}`}>
+              <i aria-hidden="true" />
+              <img src={small(ph.id)} alt="" />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className={s.drCopy}>
+        <small>Film, printed by hand in Galicia</small>
+        <h3>
+          Watch it <em>come up.</em>
+        </h3>
+        <p>Rock the tray: move over it, or press and hold. Every print I sell is made like this, one at a time.</p>
+        <div className={s.drCtas}>
+          <button type="button" className={s.drBook}>
+            Book a shoot
+          </button>
+          <span>Prints from €60</span>
+        </div>
+      </div>
+
+      <div
+        ref={trayRef}
+        className={s.drTray}
+        onPointerMove={rock}
+        onPointerLeave={() => {
+          st.current.last = null;
+          st.current.hold = false;
+        }}
+        onPointerDown={(e) => {
+          st.current.hold = true;
+          if (e.isTrusted) (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+        }}
+        onPointerUp={() => (st.current.hold = false)}
+        onPointerCancel={() => (st.current.hold = false)}
+        role="img"
+        aria-label={`A print developing in the tray: ${cp.title}, ${cp.city}`}
+      >
+        <div className={s.drLiquid} style={{ filter: `url(#${fid})` }}>
+          <div key={sheet} ref={printRef} className={cx(s.drPrint, fixed && s.drLift)}>
+            <img src={big(cur)} alt="" draggable={false} />
+          </div>
+        </div>
+        <span className={s.drSheen} aria-hidden="true" />
+      </div>
+
+      <div className={s.drTimer} aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="17" pathLength={1} />
+          <circle ref={ringRef} cx="20" cy="20" r="17" pathLength={1} />
+        </svg>
+        <span>
+          <small>Developer</small>
+          <b ref={timeRef}>0:00</b>
+        </span>
+      </div>
+      {fixed && (
+        <p className={s.drFix} role="status">
+          Fixed. Hanging it up to dry.
+        </p>
+      )}
+
+      {open !== null && (
+        <div className={s.drOpen} onClick={() => setOpen(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={big(DR[open % DR.length])} alt={`${photo(DR[open % DR.length]).title}, ${photo(DR[open % DR.length]).city}`} />
+            <figcaption>
+              <small>{photo(DR[open % DR.length]).city}</small>
+              <b>{photo(DR[open % DR.length]).title}</b>
+              <span>Silver gelatin print, 30 × 40 cm, signed. €60.</span>
+              <button type="button" className={s.drBook}>
+                Buy this print
+              </button>
+            </figcaption>
+            <button type="button" data-close className={s.drClose} aria-label="Close" onClick={() => setOpen(null)}>
+              ×
+            </button>
+          </figure>
         </div>
       )}
       <Ghost ghostRef={ghostRef} />

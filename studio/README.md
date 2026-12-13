@@ -99,4 +99,5 @@ Deployed on Vercel as the `sam-mackinley-studio` project with root directory `st
 ## Photography heroes (Dec 2026)
 
 - Four heroes in `components/heroes/PhotoHeroDemos.tsx` (group "photo" on /heroes): Deep field (CSS 3D endless photo space, wheel flies only in the full-size view), Sticker book (drag or tap stickers into numbered spaces), Flying postcards (cards fly in along drawn routes, click to flip) and Look through the camera (turntable of SVG cameras, zoom into the lens or screen, shutter winds on).
+- Darkroom (added later): a print develops in a red-lit tray as you move over it or press and hold (SVG turbulence wobble), then hangs on a line; click a print to open it. Deep field clicks now count a short press that barely moved, and the field stops drifting while you hover a photo.
 - Photos are Sam's own travel shots: `public/media/ph-*.webp` (1400 px) and `ph-*-s.webp` (540 px thumbnails).
