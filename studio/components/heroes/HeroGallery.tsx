@@ -5,6 +5,7 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { LiveRoomDemo } from "../features/HeroDemos";
 import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
+import { PrintHeroDemo } from "../toolparts/PrintHero";
 
 const DEMOS: Demo[] = [
   {
@@ -137,6 +138,16 @@ const DEMOS: Demo[] = [
     Component: LiveRoomDemo,
     tryHint: { kind: "pointer", mouse: "Move near the cursors, click the coloured words or the lights", touch: "Drag near the cursors, tap the coloured words" },
   },
+  {
+    id: "print",
+    group: "sell",
+    title: "Your invitation, live",
+    tags: ["Type", "Live preview"],
+    desc: "When the product is made to order, show it being made. Type your names and the invitation beside you is set as you go, pressed into thick paper. Four typefaces, each laid out the way a printer would set it, four papers, and a price that follows the number of cards. The button asks for a printed proof, not a payment.",
+    who: "Casa Tinta, a made-up letterpress studio",
+    Component: PrintHeroDemo,
+    tryHint: { kind: "click", mouse: "Type your names, then try the typefaces and papers", touch: "Type your names, then tap the typefaces" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -165,7 +176,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant and a photographer, plus five more just for photographers. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."

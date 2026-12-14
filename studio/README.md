@@ -112,3 +112,28 @@ One part per category rebuilt in `components/tenx/` (footer in `footers/demos.ts
 - Wipe-clean hero (`WindowX`): squeegee on a dirty four-pane window, drips, sparkles per pane, price card.
 - Pick a reason (`ReasonX`): tailored forms per reason, self-answering questions, what-happens-next timeline.
 Builder peeks point at the new versions; the builder's own preview versions are unchanged.
+
+## Parts built with design tools (Dec 2026)
+
+One more of each part, in `components/toolparts/`, each built on a tool from
+Sam's list. Interface Lineage (interfacelineage.com) supplied the interaction
+patterns; Open Foundry (open-foundry.com) supplied the typefaces, which load
+from `@fontsource` packages (all OFL).
+
+- **Nav: Mega menu that waits** (`AimNav.tsx`, `aim.ts`). Safe Triangle
+  pattern; Archivo. Builder: nav `aim`.
+- **Footer: Find-anything footer** (`finder` in `footers/demos.ts`). Filter in
+  Place plus See-Also; Young Serif. Builder: footer `finder`.
+- **Transition: Zoom out to the overview** (`ZoomOverview.tsx`). Semantic
+  Zoom; EB Garamond. Builder: motion `overview`.
+- **Feature: Live order status** (`LiveTicker.tsx`). Live-Status Ticker plus
+  Honest Progress; Young Serif. Builder: feature `ticker`.
+- **Hero: Your invitation, live** (`PrintHero.tsx`). Live Preview; four Open
+  Foundry faces. Not in the builder: it suits made-to-order products only.
+- **Contact: Just tell us** (`SentenceContact.tsx`, `sentence.ts`).
+  Interpretation Preview, Inline Validation and Grace-Window Undo. Builder:
+  contact `sentence`.
+
+Not used: LS Graphics (device mockups, nothing here needed one), design.how
+(design systems for apps), Libraries.dev (border-beam was tried and removed:
+decoration, not help) and Fonteditors.com (font editing, not needed).

@@ -18,7 +18,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display
 export const metadata: Metadata = {
   title: `Features - ${site.name}`,
   description:
-    "Working website features to try: cursor touches, photo showcases, before and after, and features that sell, like a review wall, an instant quote, gift vouchers, a find-us card, a chat button, a menu with allergen filters, a class timetable, answers as you type, a loyalty card, pricing plans and a project gallery.",
+    "Working website features to try: cursor touches, photo showcases, before and after, and features that sell, like a review wall, an instant quote, gift vouchers, a find-us card, a chat button, a menu with allergen filters, a class timetable, answers as you type, a loyalty card, pricing plans, a project gallery and a live order status card.",
 };
 
 export default function FeaturesPage() {

@@ -9,6 +9,7 @@ import { DockNavDemo, PushNavDemo } from "./MoreNavDemos3";
 import { CommandNavDemo, StickyBookDemo } from "./MoreNavDemos4";
 import { AnnounceXDemo } from "../tenx/AnnounceX";
 import { NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
+import { AimNavDemo } from "../toolparts/AimNav";
 
 const DEMOS: Demo[] = [
   {
@@ -203,6 +204,16 @@ const DEMOS: Demo[] = [
     Component: CommandNavDemo,
     tryHint: { kind: "click", mouse: "Open the search, type veg or parking, press Enter", touch: "Tap the search and type veg or parking" },
   },
+  {
+    id: "aim",
+    group: "found",
+    title: "Mega menu that waits",
+    tags: ["Hover", "Big shops"],
+    desc: "Six departments, each opening a panel beside the list. Head diagonally for something low in the panel and you cross the other departments on the way: a plain menu flips to each of them, which is why big menus feel broken. This one draws a safe triangle to the panel and waits, so the panel you aimed for is still there. Flip the switch to feel the difference.",
+    who: "Bouza, a made-up hardware and garden shop",
+    Component: AimNavDemo,
+    tryHint: { kind: "pointer", mouse: "Open Shop departments, point at Garden, then head straight for Hedge trimmers", touch: "Tap Shop departments, then a department" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -236,7 +247,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Eighteen working nav bars, eleven of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Nineteen working nav bars, twelve of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

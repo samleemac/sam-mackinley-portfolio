@@ -18,7 +18,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display
 export const metadata: Metadata = {
   title: `Contact pages - ${site.name}`,
   description:
-    "Seven contact pages to try: a chat that asks one question at a time, pick a reason with short forms and reply times, book a call, a map with hours, a letter with gaps to fill, WhatsApp first and one big question.",
+    "Eight contact pages to try: a chat that asks one question at a time, pick a reason with short forms and reply times, book a call, a map with hours, a letter with gaps to fill, WhatsApp first, one big question and a just-tell-us box that shows how it read you.",
 };
 
 export default function ContactPagesPage() {

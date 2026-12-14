@@ -1,0 +1,273 @@
+/* Zoom out to the overview. EB Garamond (picked from Open Foundry) for an
+   archive that should feel like a printed catalogue. */
+
+.zo {
+  background: #1b1a17;
+  color: #f3eee4;
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.25, 1);
+  will-change: transform;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f4efe4;
+  color: #1b1a17;
+  transition: box-shadow 0.4s;
+}
+
+.over .page {
+  box-shadow: 0 3cqw 8cqw -2cqw rgb(0 0 0 / 0.6);
+}
+
+.over .page.here {
+  box-shadow:
+    0 0 0 1.2cqw #e8c37a,
+    0 3cqw 8cqw -2cqw rgb(0 0 0 / 0.6);
+}
+
+/* Full size: the real page. */
+.detail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 9cqh 1fr auto;
+  gap: 0 3.4cqw;
+  padding: 0 3.4cqw 4cqh;
+  transition: opacity 0.45s;
+}
+
+.over .detail {
+  opacity: 0.2;
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding-right: 15cqw;
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  font-size: 1.25cqw;
+}
+
+.top b {
+  margin-right: auto;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 2.6cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.hero {
+  grid-row: 2 / 4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.4cqw;
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: 1.6cqh;
+  padding-top: 4cqh;
+}
+
+.copy small {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  font-size: 1.15cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.copy h3 {
+  margin: 0;
+  font-size: 7.4cqw;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.copy p {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 1.9cqw;
+  line-height: 1.3;
+}
+
+.copy .meta {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1cqw;
+  align-self: end;
+  margin-bottom: 8cqh;
+}
+
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.3cqw;
+}
+
+.next {
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 3.6cqh;
+  padding: 1.2cqh 1.6cqw;
+  border: 1px solid #1b1a17;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-family: var(--tx-sans), system-ui, sans-serif !important;
+  font-size: 1.3cqw !important;
+}
+
+.next:hover {
+  background: #1b1a17;
+  color: #f4efe4;
+}
+
+/* Zoomed out: the page trades its small print for a label you can read
+   at a quarter of the size. Sized in the page's own units, so it lands
+   at a readable size once the whole table is scaled down. */
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 1.4cqh;
+  padding: 0 6cqw 8cqh;
+  border: 0;
+  overflow: hidden;
+  background: #1b1a17;
+  color: #f4efe4;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}
+
+/* The same photo, now the cover of the card, with the words you need at
+   this size laid over it. */
+.label img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(20 18 15 / 0) 30%, rgb(20 18 15 / 0.85));
+}
+
+.label {
+  isolation: isolate;
+}
+
+.over .label {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+
+.label b {
+  font-size: 17cqw;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.label span {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  font-size: 4.4cqw;
+  opacity: 0.85;
+}
+
+.label:hover img {
+  transform: scale(1.05);
+}
+
+.label:hover b {
+  font-style: italic;
+}
+
+.chrome {
+  position: absolute;
+  left: 2.4cqw;
+  right: 2.4cqw;
+  top: 1.9cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  pointer-events: none;
+}
+
+.all {
+  order: 2;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 1cqh 1.4cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #1b1a17;
+  color: #f3eee4;
+  font-family: var(--tx-sans), system-ui, sans-serif !important;
+  font-size: 1.2cqw !important;
+  pointer-events: auto;
+  transition: background 0.4s;
+}
+
+.over .all {
+  background: #e8c37a;
+  color: #1b1a17;
+}
+
+.all i {
+  font-style: normal;
+}
+
+.where {
+  margin: 0;
+  font-size: 2.2cqw;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.over .where {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    transition-duration: 0.01s;
+  }
+}

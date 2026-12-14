@@ -1,0 +1,391 @@
+/* Live order status. Young Serif (from Open Foundry) gives the bakery a
+   warm, hand-lettered feel without a script face. */
+
+.lt {
+  background: #f6efe3;
+  color: #2a1d14;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f6efe3;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  height: 10cqh;
+  padding: 0 3.4cqw;
+  font-size: 1.3cqw;
+}
+
+.top b {
+  margin-right: auto;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 2.5cqw;
+  font-weight: 400;
+}
+
+.top i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  padding: 0.6cqh 1cqw;
+  border-radius: 99px;
+  background: #2a1d14;
+  color: #f6efe3;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+  height: 74cqh;
+  padding: 0 3.4cqw;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.4cqw;
+}
+
+.hero > div {
+  display: grid;
+  align-content: center;
+  gap: 2cqh;
+}
+
+.hero small {
+  font-size: 1.2cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b4572a;
+}
+
+.hero h3 {
+  margin: 0;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 4.6cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.basket {
+  display: grid;
+  gap: 1cqh;
+  padding: 2cqh 1.6cqw;
+  border-radius: 1cqw;
+  background: #fff;
+  box-shadow: 0 1cqw 3cqw -1.5cqw rgb(60 30 10 / 0.35);
+}
+
+.basket p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: 1cqh;
+  border-bottom: 1px dashed rgb(42 29 20 / 0.2);
+  font-size: 1.25cqw;
+}
+
+.basket span {
+  display: grid;
+  opacity: 0.8;
+}
+
+.basket b {
+  font-size: 1.45cqw;
+  opacity: 1;
+}
+
+.basket em,
+.more em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.order {
+  margin-top: 0.6cqh;
+  height: 6.4cqh;
+  border: 0;
+  border-radius: 99px;
+  background: #b4572a;
+  color: #fff;
+  font-size: 1.4cqw !important;
+  font-weight: 600 !important;
+}
+
+.order.sent {
+  background: #2f7a4b;
+}
+
+.more {
+  display: grid;
+  gap: 2.4cqh;
+  padding: 7cqh 3.4cqw 34cqh;
+}
+
+.more h4 {
+  margin: 0;
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 2.6cqw;
+  font-weight: 400;
+}
+
+.more > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqw;
+}
+
+.more > div p {
+  display: grid;
+  gap: 0.6cqh;
+  margin: 0;
+  padding: 2cqh 1.4cqw;
+  border-radius: 1cqw;
+  background: #efe3cf;
+  font-size: 1.25cqw;
+}
+
+.more > div b {
+  font-size: 1.5cqw;
+}
+
+.small {
+  margin: 0;
+  font-size: 1.2cqw;
+  opacity: 0.65;
+}
+
+/* The live card. */
+.card {
+  position: absolute;
+  left: 50%;
+  bottom: 3cqh;
+  z-index: 5;
+  width: min(58cqw, 94%);
+  padding: 2.2cqh 1.8cqw;
+  border-radius: 1.6cqw;
+  background: #2a1d14;
+  color: #f6efe3;
+  box-shadow: 0 2cqw 5cqw -1.5cqw rgb(30 15 5 / 0.55);
+  opacity: 0;
+  transform: translate(-50%, 6cqh);
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    background 0.5s,
+    width 0.4s,
+    padding 0.4s;
+}
+
+.card.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.card.ready {
+  background: #2f7a4b;
+}
+
+.card.quiet {
+  width: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 1.2cqh 1.4cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #2a1d14;
+  color: #f6efe3;
+  font-size: 1.2cqw !important;
+}
+
+.ready .dot {
+  background: #2f7a4b;
+}
+
+.dot i {
+  width: 0.8cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: #f2b84b;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+
+.head span {
+  display: grid;
+  gap: 0.4cqh;
+}
+
+.head small {
+  font-size: 1.1cqw;
+  opacity: 0.7;
+}
+
+.head b {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 2.2cqw;
+  font-weight: 400;
+}
+
+.hush {
+  padding: 0.6cqh 1cqw;
+  border: 1px solid rgb(246 239 227 / 0.3);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-size: 1.05cqw !important;
+  opacity: 0.8;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.8cqh 0 1.4cqh;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1cqw;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  gap: 0.8cqh;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.steps li::before {
+  content: "";
+  position: absolute;
+  left: 1cqw;
+  right: 0;
+  top: 0.5cqw;
+  height: 0.15cqw;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.steps li:last-child::before {
+  display: none;
+}
+
+.steps i {
+  position: relative;
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border: 0.15cqw solid currentColor;
+  border-radius: 50%;
+  background: #2a1d14;
+}
+
+.ready .steps i {
+  background: #2f7a4b;
+}
+
+.steps .past,
+.steps .now {
+  opacity: 1;
+}
+
+.steps .past i {
+  background: currentColor;
+}
+
+.steps .now i {
+  background: #f2b84b;
+  border-color: #f2b84b;
+  animation: tkPulse 1.6s ease-out infinite;
+}
+
+@keyframes tkPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(242 184 75 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 1cqw rgb(242 184 75 / 0);
+  }
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  min-height: 4.4cqh;
+}
+
+.line p {
+  margin: 0;
+  font-size: 1.3cqw;
+}
+
+.bar {
+  flex: 0 0 14cqw;
+  height: 0.7cqw;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(246 239 227 / 0.18);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: #f2b84b;
+  transform-origin: 0 50%;
+  transition: transform 0.25s linear;
+}
+
+.queue {
+  display: flex;
+  gap: 0.5cqw;
+}
+
+.queue i {
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 0.4cqw;
+  background: rgb(246 239 227 / 0.35);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.queue .gone {
+  opacity: 0;
+  transform: translateX(-1cqw) scale(0.6);
+}
+
+.queue .you {
+  background: #f2b84b;
+}
+
+.got {
+  margin-left: auto;
+  padding: 1cqh 1.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #f6efe3;
+  color: #1f4d31;
+  font-size: 1.2cqw !important;
+  font-weight: 700 !important;
+}
+

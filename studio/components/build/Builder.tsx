@@ -71,6 +71,11 @@ import { AnnounceXDemo } from "@/components/tenx/AnnounceX";
 import { QuoteXDemo } from "@/components/tenx/QuoteX";
 import { WindowXDemo } from "@/components/tenx/WindowX";
 import { ReasonXDemo } from "@/components/tenx/ReasonX";
+import { AimNavDemo } from "@/components/toolparts/AimNav";
+import { LiveTickerDemo } from "@/components/toolparts/LiveTicker";
+import { ZoomOverviewDemo } from "@/components/toolparts/ZoomOverview";
+import { SentenceContactDemo } from "@/components/toolparts/SentenceContact";
+import "@fontsource/young-serif/latin-400.css";
 
 const PEEKS: Record<string, ComponentType<DemoProps>> = {
   storefront: StorefrontNavDemo,
@@ -118,6 +123,10 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   "contact-question": QuestionContactDemo,
   bookbar: StickyBookDemo,
   command: CommandNavDemo,
+  aim: AimNavDemo,
+  ticker: LiveTickerDemo,
+  overview: ZoomOverviewDemo,
+  "contact-sentence": SentenceContactDemo,
   brush: BrushDemo,
   doors: DoorsDemo,
   pricing: PricingDemo,

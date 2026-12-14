@@ -1,0 +1,363 @@
+/* N19 Mega menu that waits. Archivo (picked from Open Foundry) runs the
+   whole shop: wide and heavy for the sign, normal width for the menu. */
+
+.on {
+  --on: 1;
+}
+
+.an {
+  background: #f1efe9;
+  color: #1c1d1a;
+  font-family: "Archivo Variable", "Archivo", system-ui, sans-serif;
+}
+
+.bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  height: 11cqh;
+  padding: 0 3cqw;
+  background: #1c1d1a;
+  color: #f1efe9;
+}
+
+.mark {
+  display: grid;
+  font-size: 2.7cqw;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffd23f;
+}
+
+.mark small {
+  margin-top: 0.4cqh;
+  font-size: 0.85cqw;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.04em;
+  color: #f1efe9;
+  opacity: 0.7;
+}
+
+.shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  height: 6.4cqh;
+  padding: 0 1.4cqw;
+  border: 0;
+  border-radius: 0.6cqw;
+  background: #ffd23f;
+  color: #1c1d1a;
+  font-size: 1.35cqw !important;
+  font-weight: 700 !important;
+}
+
+.shop i {
+  font-style: normal;
+  transition: transform 0.25s;
+}
+
+.shop.on i {
+  transform: rotate(180deg);
+}
+
+.links {
+  display: flex;
+  gap: 1.8cqw;
+}
+
+.links button,
+.bag {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.3cqw !important;
+  opacity: 0.85;
+}
+
+.bag {
+  margin-left: auto;
+  padding: 0.8cqh 1.2cqw;
+  border: 1px solid rgb(241 239 233 / 0.3);
+  border-radius: 99px;
+}
+
+/* The menu itself: departments on the left, the open one's panel on the right. */
+.mega {
+  position: absolute;
+  left: 3cqw;
+  top: 100%;
+  display: grid;
+  grid-template-columns: 21cqw 1fr;
+  width: 70cqw;
+  height: 62cqh;
+  margin-top: 1cqh;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: #fff;
+  color: #1c1d1a;
+  box-shadow: 0 2cqw 5cqw -1.5cqw rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transform: translateY(-1.5cqh);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+}
+
+.mega.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.rows {
+  margin: 0;
+  padding: 1.2cqh 0;
+  list-style: none;
+  background: #f6f4ee;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  width: 100%;
+  height: 9.6cqh;
+  padding: 0 1.4cqw;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.45cqw !important;
+  font-weight: 600 !important;
+  text-align: left;
+}
+
+.row svg {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.row i {
+  margin-left: auto;
+  font-style: normal;
+  opacity: 0.4;
+}
+
+.row.on {
+  background: #fff;
+  box-shadow: inset 0.35cqw 0 0 #e0a800;
+}
+
+.row.on i {
+  opacity: 1;
+}
+
+.panel {
+  padding: 3cqh 2.4cqw;
+}
+
+.panel h4 {
+  margin: 0 0 2cqh;
+  font-size: 2.6cqw;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  animation: anIn 0.25s ease-out both;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4cqh 2cqw;
+  animation: anIn 0.25s 0.03s ease-out both;
+}
+
+@keyframes anIn {
+  from {
+    opacity: 0;
+    transform: translateX(0.8cqw);
+  }
+}
+
+.groups div {
+  display: grid;
+  align-content: start;
+  gap: 0.6cqh;
+}
+
+.groups small {
+  margin-bottom: 0.6cqh;
+  font-size: 1cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a7a3c;
+}
+
+.groups button {
+  width: fit-content;
+  padding: 0.7cqh 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.35cqw !important;
+  text-align: left;
+}
+
+.groups button:hover {
+  text-decoration: underline;
+  text-decoration-color: #e0a800;
+  text-decoration-thickness: 0.2cqw;
+  text-underline-offset: 0.4cqw;
+}
+
+.offer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+  margin: 1cqh 0 0;
+  padding: 1.6cqh 1.4cqw;
+  border-radius: 0.6cqw;
+  background: #fff4c7;
+  font-size: 1.2cqw;
+}
+
+.offer b {
+  font-size: 1.35cqw;
+}
+
+/* The safe triangle, drawn when it's holding a panel open. */
+.zone {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.zone polygon {
+  fill: rgb(224 168 0 / 0.22);
+  stroke: #e0a800;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.page {
+  position: absolute;
+  inset: 11cqh 0 0;
+  display: grid;
+  align-content: end;
+  gap: 1.6cqh;
+  padding: 0 4cqw 16cqh;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7.9cqw, rgb(0 0 0 / 0.04) 7.9cqw 8cqw),
+    #f1efe9;
+}
+
+.page small {
+  font-size: 1.2cqw;
+  opacity: 0.6;
+}
+
+.page h3 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: 5.2cqw;
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.page p {
+  max-width: 48ch;
+  margin: 0;
+  font-size: 1.5cqw;
+  opacity: 0.75;
+}
+
+.said {
+  width: fit-content;
+  padding: 1cqh 1.4cqw;
+  border-radius: 99px;
+  background: #1c1d1a;
+  color: #ffd23f;
+  opacity: 1 !important;
+}
+
+.ctl {
+  position: absolute;
+  right: 2.4cqw;
+  bottom: 2.4cqh;
+  z-index: 5;
+  display: flex;
+  gap: 0.8cqw;
+}
+
+.how {
+  align-self: center;
+  margin: 0 0.6cqw 0 0;
+  font-size: 1.15cqw;
+  opacity: 0.75;
+}
+
+.ctl button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7cqw;
+  padding: 1cqh 1.2cqw;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 99px;
+  background: #fff;
+  color: #1c1d1a;
+  font-size: 1.15cqw !important;
+}
+
+.ctl i {
+  position: relative;
+  width: 2.4cqw;
+  height: 1.3cqw;
+  border-radius: 99px;
+  background: #ccc;
+  transition: background 0.2s;
+}
+
+.ctl i::after {
+  content: "";
+  position: absolute;
+  top: 0.15cqw;
+  left: 0.15cqw;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.ctl .on i {
+  background: #2f9e5b;
+}
+
+.ctl .on i::after {
+  transform: translateX(1.1cqw);
+}
+
+@media (max-width: 640px) {
+  .links {
+    display: none;
+  }
+}
