@@ -535,5 +535,44 @@ a{color:inherit;text-decoration:none}
 .vp{font:16px/1.5 var(--font-body),Inter,system-ui,sans-serif;letter-spacing:-.011em;color:#111;-webkit-font-smoothing:antialiased;text-align:left}
 .vp.is-preview{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;pointer-events:none}
 .vp.is-live{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+/* 18 · find-anything footer (Young Serif, from Open Foundry) */
+.fd{--p:0;background:var(--bg);color:var(--ink);font-family:var(--font-body),Inter,sans-serif}
+.fd-pre{min-height:calc(var(--h) * .9);padding:clamp(22px,4cqw,64px) clamp(16px,3cqw,48px);display:flex;flex-direction:column;gap:18px}
+.fd-k,.fd-scroll{font-size:13px;opacity:.65}
+.fd-scroll{margin-top:auto!important}
+.fd-pre h3{font:400 clamp(36px,5.6cqw,84px)/1 'Young Serif',Georgia,serif;letter-spacing:-.02em}
+.fd-p{max-width:44ch;font-size:15px;line-height:1.55;opacity:.8}
+.fd-foot{padding:clamp(26px,4cqw,56px) clamp(16px,3cqw,48px) 16px;background:var(--foot);color:var(--fink);opacity:calc(.3 + var(--p) * .7);transform:translateY(calc((1 - var(--p)) * 30px))}
+.fd-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px clamp(14px,2.4cqw,32px);padding-bottom:clamp(18px,2.6cqw,32px);border-bottom:1px solid color-mix(in srgb,var(--fink) 18%,transparent)}
+.fd-top h4{font:400 clamp(24px,2.8cqw,38px)/1.05 'Young Serif',Georgia,serif;margin:0}
+.fd-box{display:flex;align-items:center;gap:10px;max-width:520px;height:52px;padding:0 8px 0 16px;border-radius:99px;background:color-mix(in srgb,var(--fink) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fink) 22%,transparent)}
+.fd-box:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.fd-box svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.7;flex:none}
+.fd-box input{flex:1;min-width:0;height:100%;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:none}
+.fd-box input::placeholder{color:inherit;opacity:.55}
+.fd-box input::-webkit-search-cancel-button{display:none}
+.fd-clear{width:32px;height:32px;border:0;border-radius:50%;background:none;color:inherit;font-size:20px;cursor:pointer;opacity:0;pointer-events:none}
+.fd-on .fd-clear{opacity:.7;pointer-events:auto}
+.fd-say{grid-column:2;min-height:1.5em;margin:0;font-size:14px;line-height:1.45}
+.fd-say b{font-weight:600}
+.fd-say span{opacity:.7}
+.fd-say em{font-style:normal;padding:1px 7px;border-radius:99px;background:var(--acc);color:#1b1b1b;font-weight:600}
+.fd-say a{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fd-pop{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:13px;opacity:.75}
+.fd-on .fd-pop{display:none}
+.fd-pop button{padding:4px 11px;border:1px solid color-mix(in srgb,var(--fink) 30%,transparent);border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}
+.fd-pop button:hover{background:var(--acc);border-color:var(--acc);color:#1b1b1b}
+.fd-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.4cqw,32px);padding:clamp(20px,3cqw,36px) 0}
+.fd-col h5{margin:0 0 12px;font:400 18px/1.1 'Young Serif',Georgia,serif;transition:opacity .25s}
+.fd-col ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.fd-col a{display:inline-block;font-size:14.5px;opacity:.82;transition:opacity .25s,transform .25s,background .25s,color .25s;border-radius:6px;cursor:pointer}
+.fd-col a:hover{text-decoration:underline;text-underline-offset:3px}
+.fd-on .fd-col a{opacity:.25}
+.fd-on .fd-col:not(.fd-has) h5{opacity:.35}
+.fd-on .fd-col a.fd-hit{opacity:1;padding:2px 8px;margin:-2px -8px;background:var(--acc);color:#1b1b1b;font-weight:600;transform:translateX(8px)}
+.fd-col a.fd-also::after{content:' ←';opacity:.7}
+.fd-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--fink) 18%,transparent);font-size:13px;opacity:.75}
+.fd-legal span{display:flex;gap:16px}
+@container (max-width:700px){.fd-top{grid-template-columns:1fr}.fd-say,.fd-pop{grid-column:1}.fd-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 `;

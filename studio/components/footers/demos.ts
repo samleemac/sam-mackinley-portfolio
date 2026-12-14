@@ -427,5 +427,31 @@ export const FOOTERS: FooterDemo[] = [
   if(mode==='live')form.addEventListener('submit',e=>{e.preventDefault();pin(input.value)});else form.addEventListener('submit',e=>e.preventDefault());
   return{start:()=>Math.max(0,c.top(foot)-c.H()*.65),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight*.8)).toFixed(3))},
    auto(t){if(t<0){if(added){added.remove();added=null}input.value='';return}const msg='Lovely place, see you in May!';if(!added){const k=Math.max(0,Math.min(msg.length,Math.floor((t-200)/45)));input.value=msg.slice(0,k);if(t>1700)pin(msg)}}}}
+},
+{id:'finder',title:'Find-anything footer',brand:'Area Longa',who:'a seaside campsite',tags:['Type to find','Sitemap'],
+ desc:'Every page of a busy site in one footer, with a box on top: type what you came for and the links that match light up while the rest fade back. Ask for parking or the dog and it points to where that lives, even when the page is called something else.',
+ hint:'Scroll to the bottom and type parking, dog or bread.',
+ pals:[{n:'Pine',v:{'--bg':'#f3efe4','--ink':'#1f2a22','--foot':'#20382b','--fink':'#f3efe4','--acc':'#f2b84b'}},{n:'Sea',v:{'--bg':'#eef3f4','--ink':'#14262d','--foot':'#16394a','--fink':'#eef6f7','--acc':'#ff8a5c'}},{n:'Sand',v:{'--bg':'#f6f0e4','--ink':'#2a2118','--foot':'#efe2c8','--fink':'#2a2118','--acc':'#c2502c'}}],
+ sw:p=>[p['--foot'],p['--acc'],p['--bg']],
+ build:(n,s)=>{const C:[string,string[]][]=[['Stay',['Pitches','Bungalows','Glamping tents','Prices and dates','Groups']],['On site',['Pool','Shop and bakery','Restaurant','Laundry','Kids club']],['Getting here',['Directions','By bus','From the airport','Arriving late']],['Help',['Check-in times','Pets welcome','Accessibility','Cancellations','Lost property']],['Us',['Our story','Reviews','Jobs','Contact']]];
+ return `<div class="fd">
+<section class="fd-pre"><p class="fd-k">${esc(n)}, a campsite by the sea</p><h3>Pine trees, a long beach<br>and bread at eight.</h3><p class="fd-p">Pitches, bungalows and tents a short walk from the sand. Open April to October.</p><p class="fd-scroll">Keep scrolling</p></section>
+<footer class="fd-foot">
+ <div class="fd-top"><h4>Looking for something?</h4><label class="fd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Try parking, dog or wifi" aria-label="Find in this site" autocomplete="off"><button type="button" class="fd-clear" aria-label="Clear">×</button></label><p class="fd-say" role="status" aria-live="polite"></p><p class="fd-pop">People often ask about ${['parking','dogs','bread','wifi'].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join('')}</p></div>
+ <nav class="fd-cols" aria-label="Every page">${C.map(([h,l])=>`<div class="fd-col"><h5>${h}</h5><ul>${l.map(x=>`<li><a data-t="${x}">${x}</a></li>`).join('')}</ul></div>`).join('')}</nav>
+ <div class="fd-legal"><span>© 2026 ${esc(n)} · Galicia, Spain</span><span><a>hola@${s}.es</a><a>Privacy</a></span></div>
+</footer></div>`},
+ wire(root,vp,c,mode){const foot=q(root,'.fd-foot'),input=q(root,'.fd-box input') as HTMLInputElement,say=q(root,'.fd-say'),clear=q(root,'.fd-clear');
+  // What people type isn't always what the page is called. Each of these
+  // points at the page it's filed under, with a short answer.
+  const SEE:[string[],string,string][]=[[['park','car'],'Directions','Free parking by reception, one car per pitch.'],[['dog','pet','cat'],'Pets welcome','Dogs welcome on pitches and in two bungalows.'],[['wifi','wi-fi','internet'],'Shop and bakery','Free wifi around the shop, the laundry and the bar.'],[['bread','croissant','breakfast'],'Shop and bakery','Fresh bread from eight, order the night before.'],[['swim','pool'],'Pool','Heated pool, June to September, 10:00 to 20:00.'],[['price','cost','how much','€'],'Prices and dates','From €24 a night for a pitch.'],[['refund','cancel'],'Cancellations','Free to cancel up to 14 days before.'],[['wheelchair','access','step'],'Accessibility','Two bungalows with step-free showers.'],[['late','night','arriv'],'Arriving late','Arriving after 22:00? Your key is in the box by the gate.'],[['train','bus','taxi'],'By bus','The bus from Santiago stops at the gate.'],[['wash','dryer'],'Laundry','Washers and dryers by block B, tokens at the shop.'],[['work','job'],'Jobs','Summer jobs are posted in March.']];
+  const links=[...root.querySelectorAll<HTMLElement>('.fd-cols a')];
+  const run=()=>{const w=input.value.toLowerCase().trim();root.classList.toggle('fd-on',!!w);let hits=0;const see=w.length>1?SEE.find(([k])=>k.some(x=>w.includes(x)||(w.length>2&&x.startsWith(w)))):undefined;
+   links.forEach(a=>{const t=(a.dataset.t||'').toLowerCase(),m=!!w&&(t.includes(w)||(see&&a.dataset.t===see[1]));a.classList.toggle('fd-hit',!!m);a.classList.toggle('fd-also',!!(m&&see&&a.dataset.t===see[1]&&!t.includes(w)));if(m)hits++});
+   root.querySelectorAll<HTMLElement>('.fd-col').forEach(col=>col.classList.toggle('fd-has',!!col.querySelector('.fd-hit')));
+   if(!w)say.textContent='';else if(see)say.innerHTML=`<b>${see[2]}</b> <span>Filed under <em>${see[1]}</em>.</span>`;else if(hits)say.textContent=hits===1?'One page matches.':hits+' pages match.';else say.innerHTML='Nothing called that. <a>Ask us on WhatsApp</a> and we\'ll answer today.'};
+  if(mode==='live'){input.addEventListener('input',run);clear.addEventListener('click',()=>{input.value='';run();input.focus()});root.querySelectorAll<HTMLElement>('.fd-pop button').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.q||'';run()}))}
+  return{start:()=>Math.max(0,c.top(foot)-c.H()*.55),update(){root.style.setProperty('--p',(reducedMotion()?1:ease(c.end(foot.offsetHeight*.8))).toFixed(3))},
+   auto(t){if(t<0){input.value='';run();return}const msg='parking';const k=Math.max(0,Math.min(msg.length,Math.floor((t-300)/90)));if(input.value!==msg.slice(0,k)){input.value=msg.slice(0,k);run()}}}}
 }
 ];

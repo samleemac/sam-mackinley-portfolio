@@ -6,6 +6,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { cx } from "@/lib/cx";
 import { PAGE_OPTIONS, onColour, mix, type Build, type Tokens, type Trade, type TypeSet } from "./data";
 import p from "./preview.module.css";
+import tp from "./toolparts.module.css";
+import { AIM_REST_MS, inTriangle, safeZone, type Pt as AimPt } from "@/components/toolparts/aim";
+import { readSentence } from "@/components/toolparts/sentence";
 
 export type Media = { logo: string | null; video: string | null; photos: string[] };
 type PageId = string;
@@ -1430,6 +1433,8 @@ function ContactPage({ c }: { c: Ctx }) {
     );
   }
 
+  if (kind === "sentence") return <SentenceB c={c} />;
+
   if (kind === "question") {
     const words = val.toLowerCase();
     const hints = sv.filter((s) => s[0].toLowerCase().split(/\s+/).some((w) => w.length > 3 && words.includes(w.slice(0, 4))));
@@ -2117,6 +2122,7 @@ function Nav({ c, page, scrolled, down, setLang }: { c: Ctx; page: PageId; scrol
   if (kind === "push") return <PushNav c={c} page={page} setLang={setLang} />;
   if (kind === "bookbar") return <BookBarNav c={c} page={page} setLang={setLang} />;
   if (kind === "command") return <CommandNav c={c} page={page} setLang={setLang} />;
+  if (kind === "aim") return <AimNavB c={c} page={page} setLang={setLang} />;
 
   if (kind === "island") {
     return (
@@ -3363,6 +3369,7 @@ function Footer({ c, footRef }: { c: Ctx; footRef: React.RefObject<HTMLElement |
         </div>
       )}
       {kind === "corkboard" && <Corkboard c={c} seen={seen} />}
+      {kind === "finder" && <FinderB c={c} />}
       {kind === "neon" && (
         <div className={cx(p.neWall, seen && p.neOn)}>
           <h2 className={p.neSign} aria-label={name}>
@@ -3808,6 +3815,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
   const [blinds, setBlinds] = useState<{ label: string; key: number } | null>(null);
   const [brush, setBrush] = useState<{ label: string; key: number } | null>(null);
   const [lift, setLift] = useState<{ label: string; key: number; floor: number } | null>(null);
+  const [ov, setOv] = useState<{ from: PageId; to: PageId; key: number } | null>(null);
   const [grow, setGrow] = useState<{ t: number; r: number; b: number; l: number; label: string; key: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [down, setDown] = useState(false);
@@ -3939,6 +3947,12 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
         setBrush({ label: label(to), key });
         window.setTimeout(swap, 720);
         window.setTimeout(() => setBrush((v) => (v?.key === key ? null : v)), 1550);
+        return;
+      }
+      if (motion === "overview") {
+        setOv({ from: page, to, key });
+        window.setTimeout(swap, 1150);
+        window.setTimeout(() => setOv((v) => (v?.key === key ? null : v)), 1450);
         return;
       }
       if (motion === "doors") {
@@ -4131,6 +4145,8 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             <Projects key={f} c={c} />
           ) : f === "findus" ? (
             <FindUs key={f} c={c} />
+          ) : f === "ticker" ? (
+            <LiveStatusB key={f} c={c} />
           ) : null,
         )}
         <Extras c={c} />
@@ -4248,6 +4264,7 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             </text>
           </svg>
         )}
+        {ov && <OverviewB key={ov.key} c={c} from={ov.from} to={ov.to} />}
         {lift && (
           <div key={lift.key} className={p.lfWrap} aria-hidden="true">
             <i />
@@ -4273,6 +4290,363 @@ export function Preview({ b, tokens, trade, type, media, device, focus }: Props)
             </svg>
           </span>
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Parts built with Interface Lineage patterns ---------------- */
+
+// Nav: mega menu that waits (Safe Triangle). Pages on the left, the open
+// page's panel on the right; diagonal trips to the panel don't flip it.
+function AimNavB({ c, page, setLang }: { c: Ctx; page: PageId; setLang: (l: "en" | "es") => void }) {
+  const [open, setOpen] = useState(false);
+  const all = c.pages.slice(1);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const megaRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const anchor = useRef<AimPt | null>(null);
+  const rest = useRef(0);
+  const closer = useRef(0);
+  useEffect(
+    () => () => {
+      window.clearTimeout(rest.current);
+      window.clearTimeout(closer.current);
+    },
+    [],
+  );
+  const pick = (i: number) => {
+    activeRef.current = i;
+    setActive(i);
+  };
+  const local = (x: number, y: number) => {
+    const m = megaRef.current!;
+    const r = m.getBoundingClientRect();
+    const k = m.offsetWidth / (r.width || 1);
+    return { x: (x - r.left) * k, y: (y - r.top) * k };
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!megaRef.current || !panelRef.current) return;
+    const pt = local(e.clientX, e.clientY);
+    const row = (e.target as HTMLElement).closest<HTMLElement>("[data-row]");
+    if ((e.target as HTMLElement).closest("[data-panel]")) {
+      window.clearTimeout(rest.current);
+      anchor.current = null;
+      return;
+    }
+    if (!row) return;
+    const i = Number(row.dataset.row);
+    if (i === activeRef.current) {
+      window.clearTimeout(rest.current);
+      anchor.current = pt;
+      return;
+    }
+    const pr = panelRef.current.getBoundingClientRect();
+    const a = local(pr.left, pr.top);
+    const b = local(pr.left, pr.bottom);
+    if (anchor.current && inTriangle(pt, ...safeZone(anchor.current, { left: a.x, top: a.y, bottom: b.y }))) {
+      window.clearTimeout(rest.current);
+      rest.current = window.setTimeout(() => {
+        anchor.current = null;
+        pick(i);
+      }, AIM_REST_MS);
+      return;
+    }
+    anchor.current = pt;
+    pick(i);
+  };
+  const id = all[active] ?? all[0];
+  const opt = PAGE_OPTIONS.find((x) => x.id === id);
+  const later = () => {
+    window.clearTimeout(closer.current);
+    closer.current = window.setTimeout(() => setOpen(false), 350);
+  };
+  return (
+    <nav className={cx(p.bar, p.barSolid, tp.aimBar)} onPointerLeave={later} onPointerEnter={() => window.clearTimeout(closer.current)}>
+      <Logo c={c} />
+      <button type="button" className={cx(tp.aimOpen, open && tp.on)} aria-expanded={open} onPointerEnter={() => !c.phone && setOpen(true)} onClick={() => setOpen((o) => !o)}>
+        {es(c, "Explore", "Explorar")} <i aria-hidden="true">▾</i>
+      </button>
+      <span className={p.barRight}>
+        <LangSwitch c={c} setLang={setLang} />
+        <button type="button" className={p.cta} onClick={(e) => c.go("contact", e)}>
+          {c.trade.cta}
+        </button>
+      </span>
+      {open && id && (
+        <div ref={megaRef} className={tp.aimMega} onPointerMove={onMove}>
+          <ul>
+            {all.map((x, i) => (
+              <li key={x}>
+                <button type="button" data-row={i} className={cx(i === active && tp.on)} aria-current={page === x ? "page" : undefined} onClick={() => pick(i)} onFocus={() => pick(i)}>
+                  {c.label(x)}
+                  <i aria-hidden="true">›</i>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div ref={panelRef} className={tp.aimPanel} data-panel key={id}>
+            <h4>{c.label(id)}</h4>
+            <p>{id === "contact" ? c.trade.hours.map((h) => h.join(" ")).join(" · ") : opt?.note}</p>
+            {(id === "services" || id === "shop") && (
+              <span className={tp.aimList}>
+                {c.trade.services.map((s) => (
+                  <button key={s[0]} type="button" onClick={(e) => { setOpen(false); c.go(id, e); }}>
+                    <b>{s[0]}</b>
+                    <small>{s[2]}</small>
+                  </button>
+                ))}
+              </span>
+            )}
+            <button type="button" className={tp.aimGo} onClick={(e) => { setOpen(false); c.go(id, e); }}>
+              {es(c, "Go to", "Ir a")} {c.label(id)} →
+            </button>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// Feature: live status (Live-Status Ticker, honest progress). One card that
+// updates in place; steps only move when something real happens.
+const TRACKS: Record<string, { steps: [string, string][]; es: [string, string][]; title: [string, string] }> = {
+  cafe: {
+    title: ["Order ahead, watch it happen", "Pide antes y míralo en directo"],
+    steps: [["Received", "2 orders ahead of you"], ["Being made", "Your order is on the counter"], ["Ready", "Ready at the counter"]],
+    es: [["Recibido", "2 pedidos por delante"], ["Preparando", "Tu pedido está en la barra"], ["Listo", "Listo en la barra"]],
+  },
+  trades: {
+    title: ["Know when we're coming", "Sabe cuándo llegamos"],
+    steps: [["Booked", "Thursday, 8 to 10"], ["On the way", "Leaving the last job now"], ["Here", "Outside your door"], ["Done", "Invoice and photos sent"]],
+    es: [["Reservado", "Jueves, de 8 a 10"], ["En camino", "Saliendo del trabajo anterior"], ["Aquí", "En tu puerta"], ["Hecho", "Factura y fotos enviadas"]],
+  },
+  default: {
+    title: ["Where's my booking?", "¿Cómo va mi reserva?"],
+    steps: [["Received", "We've got your request"], ["Confirmed", "Saturday at 10:30, see you then"], ["Reminder", "We'll text you the day before"]],
+    es: [["Recibida", "Tenemos tu solicitud"], ["Confirmada", "Sábado a las 10:30"], ["Recordatorio", "Te escribimos el día antes"]],
+  },
+};
+function LiveStatusB({ c }: { c: Ctx }) {
+  const tr = TRACKS[c.trade.id] ?? TRACKS.default;
+  const steps = c.lang === "es" ? tr.es : tr.steps;
+  const [at, setAt] = useState(-1);
+  const [quiet, setQuiet] = useState(false);
+  useEffect(() => {
+    if (at < 0 || at >= steps.length - 1) return;
+    const id = window.setTimeout(() => setAt((a) => a + 1), 2600);
+    return () => window.clearTimeout(id);
+  }, [at, steps.length]);
+  return (
+    <section data-sec="features" data-part="ticker" className={cx(p.block, tp.lsWrap)}>
+      <div>
+        <h2>{es(c, tr.title[0], tr.title[1])}</h2>
+        <p>{es(c, "One live card that updates in place. No pile of messages, no ringing to check, and it goes away when it's done.", "Una tarjeta en directo que se actualiza sola. Sin montones de mensajes ni llamadas, y desaparece al terminar.")}</p>
+        {at < 0 && (
+          <button type="button" className={p.cta} onClick={() => setAt(0)}>
+            {c.trade.cta}
+          </button>
+        )}
+      </div>
+      <aside className={cx(tp.lsCard, at >= 0 && tp.on, at === steps.length - 1 && tp.lsDone)} aria-live="polite">
+        {quiet ? (
+          <button type="button" className={tp.lsDot} onClick={() => setQuiet(false)}>
+            ● {steps[Math.max(0, at)][0]}
+          </button>
+        ) : (
+          <>
+            <span className={tp.lsHead}>
+              <b>{steps[Math.max(0, at)][1]}</b>
+              <button type="button" onClick={() => setQuiet(true)}>
+                {es(c, "Stop following", "Dejar de seguir")}
+              </button>
+            </span>
+            <ol>
+              {steps.map((s, i) => (
+                <li key={s[0]} className={cx(i < at && tp.past, i === at && tp.now)}>
+                  <i aria-hidden="true" />
+                  {s[0]}
+                </li>
+              ))}
+            </ol>
+            {at === steps.length - 1 && (
+              <button type="button" className={tp.lsGot} onClick={() => setAt(-1)}>
+                {es(c, "Got it, thanks", "Perfecto, gracias")}
+              </button>
+            )}
+          </>
+        )}
+      </aside>
+    </section>
+  );
+}
+
+// Footer: find anything (Filter in Place + See-Also). Every page and
+// answer under one box; words people use map to where it's filed.
+function FinderB({ c }: { c: Ctx }) {
+  const [q, setQ] = useState("");
+  const w = q.toLowerCase().trim();
+  const SEE: [string[], PageId, string][] = [
+    [["price", "cost", "how much", "€", "precio", "cuánto"], "services", es(c, "Prices are on the services page.", "Los precios están en servicios.")],
+    [["open", "hour", "when", "horario", "abierto"], "contact", c.trade.hours.map((h) => h.join(" ")).join(" · ")],
+    [["where", "park", "address", "map", "dónde", "aparcar"], "contact", es(c, "Address and map are on the contact page.", "Dirección y mapa en contacto.")],
+    [["book", "appointment", "reserv", "cita"], "contact", c.trade.cta],
+    [["cancel", "change", "cambiar"], "faq", FAQS.default[2][1]],
+  ];
+  const see = w.length > 2 ? SEE.find(([k, to]) => c.pages.includes(to) && k.some((x) => w.includes(x) || x.startsWith(w))) : undefined;
+  const cols: [string, { label: string; to: PageId }[]][] = [
+    [es(c, "Pages", "Páginas"), c.pages.map((x) => ({ label: c.label(x), to: x }))],
+    [es(c, "Services", "Servicios"), c.trade.services.map((s) => ({ label: s[0], to: c.pages.includes("services") ? "services" : "home" }))],
+    [es(c, "Answers", "Respuestas"), FAQS.default.map((f) => ({ label: f[0], to: c.pages.includes("faq") ? "faq" : "contact" }))],
+  ];
+  const hit = (l: { label: string; to: PageId }) => !!w && (l.label.toLowerCase().includes(w) || (!!see && l.to === see[1] && l.label === c.label(see[1])));
+  const hits = cols.flatMap(([, l]) => l).filter(hit).length;
+  return (
+    <div className={cx(tp.fdWrap, w && tp.on)}>
+      <label className={tp.fdBox}>
+        <span>{es(c, "Looking for something?", "¿Buscas algo?")}</span>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={es(c, "Try price, parking or open", "Prueba precio, aparcar u horario")} aria-label={es(c, "Find in this site", "Buscar en la web")} />
+      </label>
+      <p className={tp.fdSay} aria-live="polite">
+        {!w ? " " : see ? (
+          <>
+            <b>{see[2]}</b> {es(c, "Filed under", "Está en")} <em>{c.label(see[1])}</em>.
+          </>
+        ) : hits ? (
+          `${hits} ${es(c, hits === 1 ? "match" : "matches", hits === 1 ? "resultado" : "resultados")}`
+        ) : (
+          es(c, "Nothing called that. Ask us and we'll answer today.", "Nada con ese nombre. Pregúntanos y te respondemos hoy.")
+        )}
+      </p>
+      <nav className={tp.fdCols}>
+        {cols.map(([h, l]) => (
+          <div key={h}>
+            <h5>{h}</h5>
+            {l.map((x) => (
+              <button key={h + x.label} type="button" className={cx(hit(x) && tp.hit)} onClick={(e) => c.go(x.to, e)}>
+                {x.label}
+              </button>
+            ))}
+          </div>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+// Contact: just tell us (Interpretation Preview + Grace-Window Undo).
+function SentenceB({ c }: { c: Ctx }) {
+  const [text, setText] = useState("");
+  const [today, setToday] = useState<Date | null>(null);
+  const [phase, setPhase] = useState<"edit" | "grace" | "sent">("edit");
+  const [left, setLeft] = useState(6);
+  useEffect(() => {
+    const id = window.setTimeout(() => setToday(new Date()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+  useEffect(() => {
+    if (phase !== "grace") return;
+    const id = window.setInterval(() => setLeft((l) => (l <= 1 ? (setPhase("sent"), 0) : l - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [phase]);
+  const fields = readSentence(text, today);
+  const svc = c.trade.services.find((s) => text.toLowerCase().includes(s[0].toLowerCase().split(" ")[0]));
+  const day = fields.find((f) => f.kind === "day");
+  const time = fields.find((f) => f.kind === "time");
+  const who = fields.find((f) => f.kind === "contact");
+  const rows: [string, string | null, string | undefined][] = [
+    [es(c, "What", "Qué"), svc ? svc[0] : null, undefined],
+    [es(c, "Day", "Día"), day?.value ?? null, day?.guessed],
+    [es(c, "Time", "Hora"), time?.value ?? null, time?.guessed],
+    [es(c, "Reply to", "Responder a"), who?.value ?? null, undefined],
+  ];
+  const ready = !!who && text.trim().length > 10;
+  return (
+    <section className={cx(p.page, tp.stWrap)}>
+      <h1>{es(c, "Just tell us", "Cuéntanoslo")}</h1>
+      <p>{es(c, "Write it the way you'd say it. You'll see how we read it before anything is sent.", "Escríbelo como lo dirías. Verás cómo lo entendemos antes de enviar nada.")}</p>
+      <textarea
+        value={text}
+        disabled={phase !== "edit"}
+        rows={3}
+        maxLength={300}
+        placeholder={es(c, `${c.trade.services[0][0]} on Friday at 4, I'm on 612 400 118`, `${c.trade.services[0][0]} el viernes a las 4, mi número es 612 400 118`)}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <div className={tp.stRows}>
+        {rows.map(([k, v, g]) => (
+          <span key={k} className={cx(!v && tp.stEmpty)}>
+            <small>{k}</small>
+            <b>{v ?? es(c, "Not said yet", "Aún no")}</b>
+            {v && <em>{g ? es(c, `a guess: ${g}`, "suposición") : es(c, "as you said", "como lo dijiste")}</em>}
+          </span>
+        ))}
+      </div>
+      {phase === "edit" && (
+        <button type="button" className={p.cta} disabled={!ready} onClick={() => { setLeft(6); setPhase("grace"); }}>
+          {ready ? es(c, "Send this", "Enviar") : es(c, "Add a phone or email to send", "Añade teléfono o email")}
+        </button>
+      )}
+      {phase === "grace" && (
+        <p className={tp.stGrace}>
+          {es(c, `Sending in ${left}…`, `Enviando en ${left}…`)}
+          <button type="button" onClick={() => setPhase("edit")}>
+            {es(c, "Undo", "Deshacer")}
+          </button>
+        </p>
+      )}
+      {phase === "sent" && <p className={tp.stGrace}>✓ {es(c, `Sent. We'll reply to ${who?.value} today.`, `Enviado. Te respondemos hoy en ${who?.value}.`)}</p>}
+    </section>
+  );
+}
+
+// Transition: zoom out to the overview (Semantic Zoom). The pages become
+// big readable labels on one table, then the chosen one grows back.
+function OverviewB({ c, from, to }: { c: Ctx; from: PageId; to: PageId }) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const n = c.pages.length;
+  const cols = n <= 4 ? 2 : 3;
+  const rows = Math.ceil(n / cols);
+  const w = Math.min(0.27, 0.86 / rows - 0.035, 0.9 / cols - 0.03);
+  const gx = (1 - cols * w) / (cols + 1);
+  const gy = (1 - rows * w) / (rows + 1);
+  const pos = (i: number) => ({ x: gx + (i % cols) * (w + gx), y: gy + Math.floor(i / cols) * (w + gy) });
+  const zoomOn = (i: number) => {
+    const s = 1 / w;
+    const { x, y } = pos(i);
+    return `translate(${(-x * s * 100).toFixed(2)}%, ${(-y * s * 100).toFixed(2)}%) scale(${s.toFixed(3)})`;
+  };
+  const fi = Math.max(0, c.pages.indexOf(from));
+  const ti = Math.max(0, c.pages.indexOf(to));
+  useEffect(() => {
+    const g = gridRef.current;
+    if (!g) return;
+    const a = g.animate(
+      [
+        { transform: zoomOn(fi), offset: 0 },
+        { transform: "none", offset: 0.38 },
+        { transform: "none", offset: 0.6 },
+        { transform: zoomOn(ti), offset: 1 },
+      ],
+      { duration: 1400, easing: "cubic-bezier(.65,0,.3,1)", fill: "forwards" },
+    );
+    return () => a.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <div className={tp.ovWrap} aria-hidden="true">
+      <div ref={gridRef} className={tp.ovGrid}>
+        {c.pages.map((x, i) => {
+          const { x: px, y: py } = pos(i);
+          const opt = PAGE_OPTIONS.find((o) => o.id === x);
+          return (
+            <span key={x} className={cx(tp.ovCard, i === ti && tp.on)} style={{ left: `${px * 100}%`, top: `${py * 100}%`, width: `${w * 100}%`, height: `${w * 100}%` }}>
+              <b>{c.label(x)}</b>
+              <small>{x === "home" ? c.trade.kick : opt?.note}</small>
+            </span>
+          );
+        })}
       </div>
     </div>
   );

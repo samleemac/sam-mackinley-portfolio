@@ -10,6 +10,7 @@ import { StackDemo } from "./StackDemo";
 import { BlindsDemo, PageTurnDemo } from "./TurnDemos";
 import { ApertureDemo, ZoomThroughDemo } from "./LensDemos";
 import { BrushDemo, DoorsDemo } from "./PaintDemos";
+import { ZoomOverviewDemo } from "../toolparts/ZoomOverview";
 
 const DEMOS: Demo[] = [
   {
@@ -166,6 +167,16 @@ const DEMOS: Demo[] = [
     Component: DoorsDemo,
     tryHint: { kind: "click", mouse: "Press a floor button", touch: "Tap a floor button" },
   },
+  {
+    id: "overview",
+    group: "page",
+    title: "Zoom out to the overview",
+    tags: ["Click", "Pinch", "Big sites"],
+    desc: "Every page sits on one table. Zoom out and the pages don't just shrink into text too small to read: each one swaps to a big label with what's in it. Pick one and it grows back into the full page; Next flies out, across and in, so you always know where you are.",
+    who: "Arquivo, a made-up photo archive",
+    Component: ZoomOverviewDemo,
+    tryHint: { kind: "click", mouse: "Press All collections, pick one, then press Next", touch: "Tap All collections, pick one, then Next" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -189,7 +200,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Sixteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Seventeen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

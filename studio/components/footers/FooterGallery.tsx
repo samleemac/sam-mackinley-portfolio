@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Play, Square, X } from "lucide-react";
 import { TemplatePills } from "@/components/TemplatePills";
 import { cx } from "@/lib/cx";
+import "@fontsource/young-serif/latin-400.css";
 import { FOOTERS } from "./demos";
 import {
   createStage,
@@ -335,7 +336,7 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
         <header className="section-header">
           <h1 className={`display-lg ${styles.heading}`}>Footers worth scrolling to</h1>
           <p className="body-lg centered">
-            Sixteen working footers. Open one full size, scroll it, put your business
+            Seventeen working footers. Open one full size, scroll it, put your business
             name on it, try the colours and keep the ones you want.
           </p>
           <TemplatePills current="footers" />

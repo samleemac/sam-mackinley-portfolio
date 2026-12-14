@@ -9,6 +9,7 @@ import { ChatDemo, FindUsDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos
 import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
 import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
 import { PricingDemo, ProjectsDemo } from "./MoreClientDemos3";
+import { LiveTickerDemo } from "../toolparts/LiveTicker";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -173,6 +174,16 @@ const DEMOS: Demo[] = [
     Component: ProjectsDemo,
     tryHint: { kind: "click", mouse: "Pick a kind of job, then open a photo", touch: "Tap a kind of job, then a photo" },
   },
+  {
+    id: "ticker",
+    group: "sell",
+    title: "Live order status",
+    tags: ["Live", "Fewer calls"],
+    desc: "Order for collection and one card pins itself to the bottom and updates in place: orders ahead of you, then a bar that only moves when something really happens, and a ready-by time. No pile of notifications and no phoning to check. It leaves when you collect, and you can stop following it any time.",
+    who: "Forno Lúa, a made-up bakery",
+    Component: LiveTickerDemo,
+    tryHint: { kind: "click", mouse: "Order for collection, then keep browsing", touch: "Tap Order, then keep browsing" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -189,7 +200,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "sell",
     title: "Features that sell",
-    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu, a class to book, answers, a reason to come back, clear prices and work like theirs.",
+    text: "The things customers look for before they buy or visit: reviews, a price, a gift to give, where you are, a quick way to ask, the menu, a class to book, answers, a reason to come back, clear prices, work like theirs and where their order is.",
   },
 ];
 

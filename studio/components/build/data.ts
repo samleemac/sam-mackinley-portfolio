@@ -344,6 +344,7 @@ export const NAVS: Part[] = [
   { id: "dock", name: "Dock nav", note: "A floating dock whose icons swell under the pointer.", tags: ["New", "Playful"] },
   { id: "push", name: "Push-aside menu", note: "The page slides aside and tilts back; big links fill the room.", tags: ["New"] },
   { id: "bookbar", name: "Sticky book bar", note: "Scroll past the hero and a slim bar rises with your offer and Book button.", tags: ["New", "Converts"] },
+  { id: "aim", name: "Mega menu that waits", note: "Your pages in a big menu that stays open while you head for it, instead of flipping on the way.", tags: ["New", "Big sites"] },
   { id: "command", name: "Command menu", note: "One search box that jumps to pages, Book, Call and answers. Arrow keys work.", tags: ["New", "Search"] },
 ];
 
@@ -395,6 +396,7 @@ export const FEATURES: Part[] = [
   { id: "faq", name: "Answers as you type", note: "A search box that finds the answer as people type, then WhatsApp.", tags: ["New", "Fewer calls"] },
   { id: "loyalty", name: "Loyalty card", note: "A stamp card on the phone; the last stamp unlocks a reward.", tags: ["New", "Repeat visits"] },
   { id: "pricing", name: "Pricing plans", note: "Three plans, the middle one lifted. Switch to yearly and the prices roll over.", tags: ["New", "Sells"] },
+  { id: "ticker", name: "Live status", note: "One card that updates in place: received, on the way, ready. It goes when it's done.", tags: ["New", "Fewer calls"] },
   { id: "projects", name: "Project gallery", note: "Filter your work by kind of job, open one big, and ask for a price like it.", tags: ["New", "Sells"] },
 ];
 
@@ -411,6 +413,7 @@ export const MOTIONS: Part[] = [
   { id: "brush", name: "Brush stroke", note: "Fat painted strokes sweep across, then wipe away onto the next page.", tags: ["New", "Hand-made"] },
   { id: "doors", name: "Lift doors", note: "Steel doors close, the floor number ticks over, and they open on the next page.", tags: ["New", "Playful"] },
   { id: "zoom", name: "Zoom through", note: "The page flies past from where you clicked; the next settles in.", tags: ["New"] },
+  { id: "overview", name: "Zoom out to the overview", note: "Every page on one table with a big label, then the next one grows in.", tags: ["New", "Big sites"] },
   { id: "none", name: "Straight cut", note: "No animation. Instant, and kind to slow phones." },
 ];
 
@@ -430,6 +433,7 @@ export const FOOTERS: Part[] = [
   { id: "hours", name: "Opening hours dial", note: "Today's hours drawn on a clock, with how long you're open.", tags: ["New", "Local"] },
   { id: "neon", name: "Neon sign", note: "Your name as a neon sign that flickers on.", tags: ["New", "Bars"] },
   { id: "marquee", name: "Big marquee", note: "Your name and your offer gliding past, huge. Hover to stop it.", tags: ["New", "Bold"] },
+  { id: "finder", name: "Find-anything footer", note: "Every page and answer under one search box; parking or price point to where they live.", tags: ["New", "Big sites"] },
   { id: "corkboard", name: "Corkboard", note: "Hours and contact on pinned notes, and visitors can pin one of their own.", tags: ["New", "Playful"] },
 ];
 
@@ -443,6 +447,7 @@ export const CONTACTS: Part[] = [
   { id: "map", name: "Map and hours", note: "The route, open or closed, and big call and WhatsApp buttons.", tags: ["New", "Visit us"] },
   { id: "letter", name: "Write a letter", note: "A letter with gaps to fill, that folds into an envelope.", tags: ["New", "Playful"] },
   { id: "whatsapp", name: "WhatsApp first", note: "Pick what it's about and the message is written for them; one tap to send.", tags: ["New", "Quick replies"] },
+  { id: "sentence", name: "Just tell us", note: "Write it in a sentence; we show how we read it before it's sent, with Undo after.", tags: ["New", "Bookings"] },
   { id: "question", name: "One big question", note: "What are you hoping for? Asked huge over a photo, with the email after.", tags: ["New", "More enquiries"] },
 ];
 

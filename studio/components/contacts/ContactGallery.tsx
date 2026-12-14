@@ -3,6 +3,7 @@
 import { ReasonXDemo } from "../tenx/ReasonX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
+import { SentenceContactDemo } from "../toolparts/SentenceContact";
 
 const DEMOS: Demo[] = [
   {
@@ -75,6 +76,16 @@ const DEMOS: Demo[] = [
     Component: LetterContactDemo,
     tryHint: { kind: "click", mouse: "Fill in the gaps and send it", touch: "Fill in the gaps and send it" },
   },
+  {
+    id: "sentence",
+    group: "talk",
+    title: "Just tell us",
+    tags: ["One box", "Undo"],
+    desc: "One box: write the booking the way you'd say it. As you type, the restaurant shows how it read you, your words marked up and the booking as it'll be sent, with guesses labelled as guesses. Problems show beside the part they're about, with a fix, and for a few seconds after sending, Undo takes it back.",
+    who: "Casa Brétema, a made-up restaurant",
+    Component: SentenceContactDemo,
+    tryHint: { kind: "click", mouse: "Write your booking in the box, then send it", touch: "Write your booking, then send it" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -98,7 +109,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       pill="contacts"
       noun="Contact page"
       heading="Contact pages people actually use"
-      intro="Seven ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
+      intro="Eight ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
       note="Businesses are made up; photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."

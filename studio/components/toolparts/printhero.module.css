@@ -1,0 +1,364 @@
+/* Your invitation, live. The four card faces are open-licence typefaces
+   picked from Open Foundry: EB Garamond, Young Serif, League Gothic and
+   Archivo. */
+
+.on {
+  --on: 1;
+}
+
+.ph {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  grid-template-rows: 10cqh 1fr;
+  background: #efe9df;
+  color: #211d19;
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 0 3.4cqw;
+  font-size: 1.3cqw;
+}
+
+.top b {
+  margin-right: auto;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 2.6cqw;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.pill {
+  padding: 0.7cqh 1.2cqw;
+  border: 1px solid #211d19;
+  border-radius: 99px;
+}
+
+.left {
+  display: grid;
+  align-content: center;
+  gap: 1.8cqh;
+  padding: 0 2cqw 4cqh 3.4cqw;
+}
+
+.left > small {
+  font-size: 1.15cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9a4b32;
+}
+
+.left h3 {
+  margin: 0 0 0.6cqh;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 4.4cqw;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.field {
+  display: grid;
+  gap: 0.5cqh;
+  font-size: 1.05cqw;
+}
+
+.field span {
+  opacity: 0.65;
+}
+
+.field input {
+  height: 5.8cqh;
+  padding: 0 1cqw;
+  border: 1px solid rgb(33 29 25 / 0.2);
+  border-radius: 0.6cqw;
+  background: #fbf8f3;
+  color: inherit;
+  font: inherit;
+  font-size: 1.35cqw;
+}
+
+.field input:focus {
+  outline: 2px solid #9a4b32;
+  outline-offset: 1px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1cqw;
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7cqw;
+}
+
+.face {
+  display: grid;
+  justify-items: center;
+  gap: 0.3cqh;
+  padding: 1cqh 0.4cqw;
+  border: 1px solid rgb(33 29 25 / 0.2);
+  border-radius: 0.6cqw;
+  background: #fbf8f3;
+  color: inherit;
+}
+
+.face b {
+  font-size: 2.6cqw;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.face span {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  font-size: 0.95cqw;
+  opacity: 0.7;
+}
+
+.face.on {
+  border-color: #211d19;
+  background: #211d19;
+  color: #fbf8f3;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.papers {
+  display: flex;
+  gap: 0.7cqw;
+}
+
+.papers button {
+  width: 3cqw;
+  height: 3cqw;
+  border: 1px solid rgb(33 29 25 / 0.25);
+  border-radius: 50%;
+}
+
+.papers .on {
+  box-shadow:
+    0 0 0 0.3cqw #efe9df,
+    0 0 0 0.5cqw #211d19;
+}
+
+.qty {
+  flex: 1;
+  display: grid;
+  gap: 0.3cqh;
+  font-size: 1.1cqw;
+}
+
+.qty input {
+  accent-color: #9a4b32;
+}
+
+.cta {
+  height: 6.6cqh;
+  border: 0;
+  border-radius: 99px;
+  background: #9a4b32;
+  color: #fff;
+  font-size: 1.4cqw !important;
+  font-weight: 600 !important;
+}
+
+.cta.done {
+  background: #2f6b48;
+}
+
+/* The desk and the card. */
+.desk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2.4cqh;
+  margin: 0 2.4cqw 3cqh 0;
+  border-radius: 1.4cqw;
+  background:
+    radial-gradient(ellipse at 40% 30%, rgb(255 255 255 / 0.25), transparent 60%),
+    repeating-linear-gradient(98deg, rgb(0 0 0 / 0.03) 0 0.4cqw, transparent 0.4cqw 1.6cqw),
+    #b9a385;
+  perspective: 120cqw;
+}
+
+.card {
+  --rx: 0deg;
+  --ry: 0deg;
+  width: 31cqw;
+  aspect-ratio: 5 / 7;
+  padding: 3.4cqw 2.6cqw;
+  border-radius: 0.3cqw;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(255 255 255 / 0.1), transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 0.2cqw 0.3cqw rgb(0 0 0 / 0.15),
+    0 2.4cqw 4cqw -1.4cqw rgb(40 25 10 / 0.55);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-1.5deg);
+  transition:
+    transform 0.4s ease-out,
+    background 0.5s,
+    color 0.5s;
+}
+
+.set {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6cqh;
+  text-align: center;
+  animation: phSet 0.5s ease-out both;
+}
+
+/* The press: letters sit slightly into the paper. */
+.set p,
+.set small {
+  margin: 0;
+  text-shadow:
+    0 0.06cqw 0 rgb(255 255 255 / 0.35),
+    0 -0.04cqw 0 rgb(0 0 0 / 0.2);
+}
+
+@keyframes phSet {
+  from {
+    opacity: 0;
+    filter: blur(0.3cqw);
+    transform: scale(0.98);
+  }
+}
+
+.kick,
+.ask {
+  font-size: 1cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.names {
+  display: grid;
+  justify-items: center;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.names i {
+  font-style: normal;
+}
+
+.when {
+  margin-top: 1.4cqh !important;
+  font-size: 1.45cqw;
+}
+
+.where {
+  font-size: 1.15cqw;
+  opacity: 0.8;
+}
+
+.caption {
+  margin: 0;
+  font-size: 1.1cqw;
+  color: #2a2016;
+}
+
+/* Each face sets the card its own way. */
+.fGaramond {
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+.card.fGaramond .names {
+  font-size: 3.6cqw;
+  font-style: italic;
+}
+
+.card.fGaramond .names i {
+  font-size: 2.4cqw;
+}
+
+.fYoung {
+  font-family: "Young Serif", Georgia, serif;
+}
+
+.card.fYoung .names {
+  font-size: 3.2cqw;
+  letter-spacing: -0.02em;
+}
+
+.card.fYoung .kick,
+.card.fYoung .ask {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.1cqw;
+}
+
+.fGothic {
+  font-family: "League Gothic", Impact, sans-serif;
+}
+
+.card.fGothic .names {
+  font-size: 6cqw;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.card.fGothic .names i {
+  font-size: 2.4cqw;
+  margin: 0.6cqh 0;
+}
+
+.card.fGothic .when {
+  font-size: 2.2cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card.fGothic .kick,
+.card.fGothic .ask,
+.card.fGothic .where {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+}
+
+.fArchivo {
+  font-family: "Archivo Variable", "Archivo", system-ui, sans-serif;
+}
+
+.card.fArchivo .set {
+  justify-items: start;
+  align-content: end;
+  text-align: left;
+}
+
+.card.fArchivo .names {
+  justify-items: start;
+  font-size: 3cqw;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.card.fArchivo .names i {
+  font-weight: 300;
+}
+
+.face.fGothic b {
+  font-size: 3cqw;
+}
+
+.face.fArchivo b {
+  font-weight: 800;
+  font-stretch: 125%;
+}
