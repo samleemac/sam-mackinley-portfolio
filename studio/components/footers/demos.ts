@@ -143,24 +143,36 @@ export const FOOTERS: FooterDemo[] = [
   const top=q(root,'.n-top'),hh=q(root,'.n-hero');
   return{rest:()=>Math.min(c.max(),Math.max(0,c.top(hh)-20)),start:()=>Math.max(0,Math.min(c.top(top)-12,c.max()-foot.offsetHeight-c.H()*.5)),update(){root.style.setProperty('--p',ease(c.end(foot.offsetHeight+mark.offsetHeight*.55)).toFixed(3))}}}
 },
-{id:'stairs',title:'Staircase',brand:'Socalco',who:'a hillside winery',tags:['On scroll','Big links'],
- desc:'Steps build in from both edges and meet in the middle, carrying your logo up with them. Calm, solid and very hard to forget.',
- hint:'Scroll to the bottom. The steps build from both sides.',
- pals:[{n:'Wine',v:{'--bg':'#e8e3d7','--dk':'#4a1428','--on':'#f3e9dc'}},{n:'Moss',v:{'--bg':'#dde5d3','--dk':'#1e3b26','--on':'#e9f1e1'}},{n:'Slate',v:{'--bg':'#e3e7ea','--dk':'#1c2734','--on':'#e9eef3'}}],
- sw:p=>[p['--bg'],p['--dk']],
- build:(n)=>`<div class="s">
+{id:'stairs',title:'Terraces',brand:'Socalco',who:'a hillside winery',tags:['On scroll','Hover a terrace'],
+ desc:'The footer is the hillside itself: dry-stone terraces of vines, built from the back as you arrive, with the river in the valley and the sun going down the further you scroll. Each terrace carries one group of links on its wall; point at one and it lifts and its vines sway. The harvest letter sign-up sits on the riverbank.',
+ hint:'Scroll to the bottom, then point at the terraces.',
+ pals:[{n:'Harvest',v:{'--bg':'#efe7da','--dk':'#3b1424','--on':'#f6ecdc','--vine':'#5f7d3a','--stone':'#a8957a','--sky1':'#9cc3d8','--sky2':'#f2b77a','--acc':'#d9a441'}},{n:'Autumn',v:{'--bg':'#f1e6d6','--dk':'#3a1a10','--on':'#f8ead8','--vine':'#b5652a','--stone':'#9c8670','--sky1':'#b7c9d6','--sky2':'#e98a5a','--acc':'#e0b040'}},{n:'Dusk',v:{'--bg':'#e7e4ec','--dk':'#1c1830','--on':'#ece8f4','--vine':'#4d6b4a','--stone':'#857c8e','--sky1':'#7f8fbf','--sky2':'#e58c9a','--acc':'#f0c27a'}}],
+ sw:p=>[p['--dk'],p['--vine'],p['--sky2']],
+ build:(n,s)=>{const T:Array<[string,string[]]>=[['Visit',['Tastings','The vineyard','Stay with us']],['Wines',['Mencía','Godello','Gift boxes','Wine club']],['About',['Our story','Three generations','Contact']],['Follow',['Instagram','YouTube','Galego · Español · English']]];
+ return `<div class="s">
 <section class="s-pre"><p class="s-k">(Our wines)</p><h3>Steep slopes.<br>Small harvests.</h3>
- <ul class="s-wines"><li><b>Ladeira</b><span>Mencía</span><span>2023</span></li><li><b>Pedra Alta</b><span>Godello</span><span>2024</span></li><li><b>Vello</b><span>Old-vine blend</span><span>2021</span></li></ul><p class="s-scroll">Keep scrolling</p></section>
+ <ul class="s-wines"><li><b>Ladeira</b><span>Mencía</span><span>2023</span></li><li><b>Pedra Alta</b><span>Godello</span><span>2024</span></li><li><b>Vello</b><span>Old-vine blend</span><span>2021</span></li></ul><p class="s-scroll">Keep scrolling down the hill</p></section>
 <footer class="s-foot">
- <div class="s-links">${([['Visit',['Home','Our story','The vineyard','Tastings','Stay with us','Contact']],['Wines',['All wines','Red','White','Gift boxes','Wine club']],['Language',['Galego','Español','English']],['Follow',['Instagram','Facebook','YouTube']]] as Array<[string,string[]]>).map(([h,l])=>`<div><small>(${h})</small><ul>${l.map(x=>`<li><a>${x}</a></li>`).join('')}</ul></div>`).join('')}</div>
- <div class="s-stairs" aria-hidden="true"><div class="s-shape"></div><div class="s-mark"><span class="s-brand">${IC.grape}<b>${esc(n)}</b></span></div></div>
- <div class="s-base"><address>Lugar da Ladeira, 4<br>Ribeira Sacra<br>Galicia, Spain</address>
- <div class="s-legal"><span>© 2026 ${esc(n)} S.L. All rights reserved</span><span><a>Cookies</a><a>Privacy</a><a>Drink responsibly</a></span></div></div>
-</footer></div>`,
- wire(root,vp,c){const st=q(root,'.s-stairs'),shape=q(root,'.s-shape'),S=[[5,22],[5,42],[5,62],[5,82],[60,100],[5,82],[5,62],[5,42],[5,22]],k=S.length;
-  return{start:()=>Math.max(0,c.top(st)-c.H()*1.05),update(){const a=c.top(st)-c.H(),m=c.max(),p=reducedMotion()?1:clamp((vp.scrollTop-a)/Math.max(1,m-a)),pts=['0% 100%'];let x=0;
-   S.forEach(([w,h],i)=>{const d=Math.min(i,k-1-i),e=ease(clamp((p-d*.13)/.48)),y=(100-h*e).toFixed(2);pts.push(x+'% '+y+'%',(x+w)+'% '+y+'%');x+=w;if(i===4)root.style.setProperty('--ec',e.toFixed(3))});
-   pts.push('100% 100%');shape.style.clipPath='polygon('+pts.join(',')+')'}}}
+ <div class="s-scene">
+  <div class="s-sky"></div><div class="s-sun"></div>
+  <svg class="s-far" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260 160 190 300 230 470 150 640 220 820 140 1000 210 1180 160 1360 220 1600 170V400H0z"/></svg>
+  <div class="s-mark"><span class="s-brand">${IC.grape}<b>${esc(n)}</b><small>Ribeira Sacra · since 1931</small></span></div>
+  ${T.map(([h,l],i)=>`<div class="s-ter" style="--i:${i}"><div class="s-top"></div><div class="s-wall"><small>${h}</small><ul>${l.map(x=>`<li><a>${x}</a></li>`).join('')}</ul></div></div>`).join('')}
+  <svg class="s-river" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path class="s-water" d="M0 40C260 10 420 80 700 60S1200 10 1600 44V120H0z"/><path class="s-glint" d="M80 52C300 30 460 84 720 70S1180 30 1520 54"/><path class="s-glint s-g2" d="M140 74C360 58 540 98 800 88S1240 56 1560 76"/><g class="s-boat"><path d="M-30 0h60l-10 9h-40z"/><path d="M-14 0v-12h26V0" opacity=".85"/></g></svg>
+ </div>
+ <div class="s-base">
+  <form class="s-letter"><b>The harvest letter</b><span>Four emails a year, when there's something in the bottle.</span><input type="email" placeholder="Your email" aria-label="Your email"><button type="submit">Join</button></form>
+  <address>Lugar da Ladeira, 4 · Ribeira Sacra · Galicia, Spain<br>Tastings Thu to Sun, 11:00 and 17:00 · hola@${s}.gal</address>
+  <div class="s-legal"><span>© 2026 ${esc(n)} S.L.</span><span><a>Cookies</a><a>Privacy</a><a>Drink responsibly</a></span></div>
+ </div>
+</footer></div>`},
+ wire(root,vp,c,mode){const scene=q(root,'.s-scene'),foot=q(root,'.s-foot'),ters=Array.from(root.querySelectorAll('.s-ter')) as HTMLElement[],form=q(root,'.s-letter'),input=q(root,'.s-letter input') as HTMLInputElement;
+  form.addEventListener('submit',e=>{e.preventDefault();if(mode==='live'&&/@/.test(input.value)){form.classList.add('s-joined');(q(root,'.s-letter b') as HTMLElement).textContent='You\'re on the list.'}});
+  if(mode==='live')ters.forEach(t=>{t.addEventListener('pointerenter',()=>t.classList.add('s-on'));t.addEventListener('pointerleave',()=>t.classList.remove('s-on'))});
+  return{start:()=>Math.max(0,c.top(scene)-c.H()*1.05),
+   update(){const a=c.top(scene)-c.H(),m=c.max(),p=reducedMotion()?1:clamp((vp.scrollTop-a)/Math.max(1,m-a));root.style.setProperty('--p',p.toFixed(3));
+    ters.forEach((t,i)=>{const e=ease(clamp((p-i*.11)/.5));t.style.setProperty('--e',e.toFixed(3))});void foot},
+   auto(t){if(t<0){ters.forEach(x=>x.classList.remove('s-on'));return}const k=Math.floor(t/650)%(ters.length+1);ters.forEach((x,i)=>x.classList.toggle('s-on',i===k&&t>900))}}}
 },
 {id:'hover',title:'Hover image',brand:'Mercat',who:'a food market hall',tags:['Hover','Touch drag'],
  desc:'Your name in giant letters. Hover, or drag a finger across, and each letter flips into a picture of what you sell.',

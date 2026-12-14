@@ -46,20 +46,20 @@ import {
 import { Preview, type Media } from "./Preview";
 import { logoColours } from "./logoColours";
 import s from "./builder.module.css";
-import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
+import { NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
 import { BeforeAfterDemo } from "@/components/features/BeforeAfterDemo";
-import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "@/components/features/ClientDemos";
+import { ChatDemo, FindUsDemo, ReviewWallDemo, VoucherDemo } from "@/components/features/ClientDemos";
 import { ExpandDemo } from "@/components/transitions/ExpandDemo";
 import { StackDemo } from "@/components/transitions/StackDemo";
 import { BasketNavDemo } from "@/components/navs/BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "@/components/navs/MoreNavDemos2";
 import { BlindsDemo, PageTurnDemo } from "@/components/transitions/TurnDemos";
 import { ClassesDemo, MenuDemo } from "@/components/features/MoreClientDemos";
-import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "@/components/heroes/HeroDemos";
+import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "@/components/heroes/HeroDemos";
 import { DockNavDemo, PushNavDemo } from "@/components/navs/MoreNavDemos3";
 import { ApertureDemo, ZoomThroughDemo } from "@/components/transitions/LensDemos";
 import { FaqDemo, LoyaltyDemo } from "@/components/features/MoreClientDemos2";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, ReasonContactDemo, WhatsAppContactDemo } from "@/components/contacts/ContactDemos";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "@/components/contacts/ContactDemos";
 import { CommandNavDemo, StickyBookDemo } from "@/components/navs/MoreNavDemos4";
 import { BrushDemo, DoorsDemo } from "@/components/transitions/PaintDemos";
 import { PricingDemo, ProjectsDemo } from "@/components/features/MoreClientDemos3";
@@ -67,6 +67,11 @@ import { PricingDemo, ProjectsDemo } from "@/components/features/MoreClientDemos
 const STORE = "sm-build-v1";
 
 // The real demos from the gallery pages, to watch before picking.
+import { AnnounceXDemo } from "@/components/tenx/AnnounceX";
+import { QuoteXDemo } from "@/components/tenx/QuoteX";
+import { WindowXDemo } from "@/components/tenx/WindowX";
+import { ReasonXDemo } from "@/components/tenx/ReasonX";
+
 const PEEKS: Record<string, ComponentType<DemoProps>> = {
   storefront: StorefrontNavDemo,
   island: IslandNavDemo,
@@ -94,7 +99,7 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   menu: MenuDemo,
   classes: ClassesDemo,
   archhero: CafeHeroDemo,
-  wipehero: WindowHeroDemo,
+  wipehero: WindowXDemo,
   storyhero: TripsHeroDemo,
   checkhero: GroundHeroDemo,
   stayhero: StayHeroDemo,
@@ -105,7 +110,7 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   faq: FaqDemo,
   loyalty: LoyaltyDemo,
   "contact-chat": ChatContactDemo,
-  "contact-reasons": ReasonContactDemo,
+  "contact-reasons": ReasonXDemo,
   "contact-call": CallContactDemo,
   "contact-map": MapContactDemo,
   "contact-letter": LetterContactDemo,
@@ -123,10 +128,10 @@ const PEEKS: Record<string, ComponentType<DemoProps>> = {
   opennow: OpenNowDemo,
   youarehere: YouAreHereDemo,
   nextslot: NextSlotDemo,
-  announce: AnnouncementDemo,
+  announce: AnnounceXDemo,
   beforeafter: BeforeAfterDemo,
   reviewwall: ReviewWallDemo,
-  quote: QuoteDemo,
+  quote: QuoteXDemo,
   voucher: VoucherDemo,
   findus: FindUsDemo,
   chat: ChatDemo,

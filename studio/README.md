@@ -101,3 +101,14 @@ Deployed on Vercel as the `sam-mackinley-studio` project with root directory `st
 - Four heroes in `components/heroes/PhotoHeroDemos.tsx` (group "photo" on /heroes): Deep field (CSS 3D endless photo space, wheel flies only in the full-size view), Sticker book (drag or tap stickers into numbered spaces), Flying postcards (cards fly in along drawn routes, click to flip) and Look through the camera (turntable of SVG cameras, zoom into the lens or screen, shutter winds on).
 - Darkroom (added later): a print develops in a red-lit tray as you move over it or press and hold (SVG turbulence wobble), then hangs on a line; click a print to open it. Deep field clicks now count a short press that barely moved, and the field stops drifting while you hover a photo.
 - Photos are Sam's own travel shots: `public/media/ph-*.webp` (1400 px) and `ph-*-s.webp` (540 px thumbnails).
+
+## Ten-times rebuilds (Dec 2026)
+
+One part per category rebuilt in `components/tenx/` (footer in `footers/demos.ts`, id `stairs`), each reviewed against the old one before shipping:
+- Announcement bar (`AnnounceX`): live messages (bake countdown, stock, delivery threshold, seats), actions done inside the bar, rolling letters, pause on hover, fold-away with a bell.
+- Terraces footer (was Staircase): dry-stone vine terraces built on scroll, links on the walls, sunset with scroll, river, harvest-letter sign-up.
+- Pixel dissolve (`PixelX`): photo-coloured tiles lift and land as the next photo, scrubbed by scroll and reversible.
+- Instant quote (`QuoteX`): draw the job on a garden plan; size, soil, skips, days and price follow; books the site visit.
+- Wipe-clean hero (`WindowX`): squeegee on a dirty four-pane window, drips, sparkles per pane, price card.
+- Pick a reason (`ReasonX`): tailored forms per reason, self-answering questions, what-happens-next timeline.
+Builder peeks point at the new versions; the builder's own preview versions are unchanged.

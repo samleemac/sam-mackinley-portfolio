@@ -1,0 +1,228 @@
+/* Pixel dissolve, rebuilt. */
+
+.px {
+  background: #0d1110;
+  color: #f2f0ea;
+}
+
+.track {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.canvas,
+.first {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.first {
+  object-fit: cover;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 12 10 / 0.72), rgb(8 12 10 / 0.15) 60%, transparent);
+  pointer-events: none;
+}
+
+.shadeLight {
+  background: linear-gradient(90deg, rgb(250 248 242 / 0.82), rgb(250 248 242 / 0.3) 45%, transparent 65%);
+}
+
+.copy {
+  position: absolute;
+  left: 6cqw;
+  top: 26cqh;
+  max-width: 44cqw;
+  color: #f7f3ea;
+  will-change: transform, opacity;
+}
+
+.copyLight {
+  color: #17201b;
+}
+
+.copy small {
+  font-size: 1.2cqw;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.copy h3 {
+  margin: 1.6cqh 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: 7.4cqw;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.copy em {
+  color: #9be0c0;
+}
+
+.copyLight em {
+  color: #1f7a55;
+}
+
+.copy p {
+  max-width: 34cqw;
+  margin: 0;
+  font-size: 1.55cqw;
+  line-height: 1.5;
+}
+
+.book {
+  margin-top: 3cqh;
+  padding: 1.6cqh 2.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: #9be0c0;
+  color: #0d1110;
+  font-size: 1.45cqw;
+  font-weight: 800;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 11cqh;
+  padding: 0 4cqw;
+  transition: color 0.5s;
+}
+
+.light .bar {
+  color: #17201b;
+}
+
+.bar b {
+  font-size: 1.7cqw;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.bar nav {
+  display: flex;
+  gap: 0.4cqw;
+  padding: 0.4cqw;
+  border-radius: 99px;
+  background: rgb(13 17 16 / 0.55);
+  backdrop-filter: blur(12px);
+  color: #f2f0ea;
+}
+
+.light .bar nav {
+  background: rgb(13 17 16 / 0.55);
+}
+
+.bar button {
+  padding: 1cqh 1.6cqw;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-size: 1.3cqw;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+.bar button.on {
+  background: #9be0c0;
+  color: #0d1110;
+}
+
+.meter {
+  position: absolute;
+  right: 2.4cqw;
+  top: 30cqh;
+  z-index: 3;
+  width: 2px;
+  height: 40cqh;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.meter i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #9be0c0;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 4cqh;
+  z-index: 3;
+  margin: 0;
+  padding: 0.8cqh 1.4cqw;
+  border-radius: 99px;
+  background: rgb(13 17 16 / 0.55);
+  backdrop-filter: blur(10px);
+  color: #f2f0ea;
+  font-size: 1.1cqw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translate(-50%, 0.8cqh);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .copy {
+    top: auto;
+    bottom: 10cqh;
+    max-width: 88cqw;
+  }
+
+  .copy h3 {
+    font-size: 13cqw;
+  }
+
+  .copy p,
+  .copy small,
+  .bar button,
+  .book,
+  .hint {
+    font-size: 3.2cqw;
+  }
+
+  .copy p {
+    max-width: none;
+  }
+
+  .bar b {
+    font-size: 3.6cqw;
+  }
+
+  .shade {
+    background: linear-gradient(0deg, rgb(8 12 10 / 0.78), transparent 65%);
+  }
+
+  .shadeLight {
+    background: linear-gradient(0deg, rgb(250 248 242 / 0.92), transparent 70%);
+  }
+}
