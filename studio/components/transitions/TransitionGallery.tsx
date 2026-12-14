@@ -1,7 +1,8 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
-import { ArchDemo, GlowDemo, PixelDemo, TiltStackDemo } from "./SectionDemos";
+import { PixelXDemo } from "../tenx/PixelX";
+import { ArchDemo, GlowDemo, TiltStackDemo } from "./SectionDemos";
 import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
 import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 import { ExpandDemo } from "./ExpandDemo";
@@ -33,10 +34,10 @@ const DEMOS: Demo[] = [
     id: "pixel",
     group: "section",
     title: "Pixel dissolve",
-    tags: ["Scroll", "Canvas"],
-    desc: "A band of square tiles in black, white, green and blue eats the line between a dark section and a white one, then thins out tile by tile.",
+    tags: ["Scroll", "Canvas", "Reversible"],
+    desc: "Each section is a full photo. As you scroll past the line between two, the first photo breaks into square tiles that lift off in a sweep from the bottom, change colour in the air and land as the next photo. The tiles take their colours from the real pictures, and it's tied to the scroll, so it stops when you stop and runs backwards when you scroll back.",
     who: "Northline Physio, a clinic",
-    Component: PixelDemo,
+    Component: PixelXDemo,
   },
   {
     id: "glow",

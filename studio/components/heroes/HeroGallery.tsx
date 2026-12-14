@@ -1,9 +1,10 @@
 "use client";
 
+import { WindowXDemo } from "../tenx/WindowX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
 import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
-import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo, WindowHeroDemo } from "./HeroDemos";
+import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -20,11 +21,11 @@ const DEMOS: Demo[] = [
     id: "window",
     group: "sell",
     title: "Wipe-clean hero",
-    tags: ["Pointer", "Instant price"],
-    desc: "The whole hero is a grimy window. Move over it and a squeegee wipes it clean to show the view behind, with a meter of how clean it is. Beside the glass: a price in two taps, insured, with the stars by the button.",
+    tags: ["Squeegee", "Instant price"],
+    desc: "A real window: four panes in a painted frame, a view over the dunes outside, and glass that's properly dirty, with rain trails, water spots, dust at the bottom and \"wipe me\" written in it with a finger. Your pointer is a squeegee: the blade turns with your stroke and clears a clean band, water runs off its ends in drips, and each pane sparkles when it's done. Clean all four and the headline says this is what every visit looks like, next to a price you set in two taps.",
     who: "Brightside, a made-up window cleaner",
-    Component: WindowHeroDemo,
-    tryHint: { kind: "pointer", mouse: "Wipe the glass with your pointer, then set your windows", touch: "Drag across the glass, then set your windows" },
+    Component: WindowXDemo,
+    tryHint: { kind: "pointer", mouse: "Move over the glass to wipe it, pane by pane", touch: "Drag across the glass to wipe it" },
   },
   {
     id: "trips",

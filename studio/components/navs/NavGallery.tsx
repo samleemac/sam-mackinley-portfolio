@@ -7,7 +7,8 @@ import { BasketNavDemo } from "./BasketNavDemo";
 import { CallbackNavDemo, WordmarkNavDemo } from "./MoreNavDemos2";
 import { DockNavDemo, PushNavDemo } from "./MoreNavDemos3";
 import { CommandNavDemo, StickyBookDemo } from "./MoreNavDemos4";
-import { AnnouncementDemo, NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
+import { AnnounceXDemo } from "../tenx/AnnounceX";
+import { NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -126,11 +127,11 @@ const DEMOS: Demo[] = [
     id: "announcement",
     group: "found",
     title: "Announcement bar",
-    tags: ["News", "Closable"],
-    desc: "A slim bar above the nav that takes turns between short messages, each with one action. It pauses while you read, has arrows to flick through, and folds away for good when closed.",
-    who: "a made-up deli",
-    Component: AnnouncementDemo,
-    tryHint: { kind: "pointer", mouse: "Hover the green bar, use the arrows, then close it", touch: "Tap the arrows, then close the bar" },
+    tags: ["Live news", "Act in the bar"],
+    desc: "A slim bar above the nav where every message is live: a countdown to the next bake, stock that drops as people buy, how far you are from free delivery, seats left at the tasting. Each has one action that happens right there in the bar, like saving a slice under your name. Letters roll in, a thin line shows when the next message is due, hovering pauses it, and closing it folds the bar away and leaves a bell to bring it back.",
+    who: "Colmado Luz, a made-up deli",
+    Component: AnnounceXDemo,
+    tryHint: { kind: "pointer", mouse: "Hover the bar, flick through, try an action, then close it", touch: "Flick through, try an action, then close the bar" },
   },
   {
     id: "basket",

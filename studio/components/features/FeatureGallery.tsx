@@ -4,7 +4,8 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
 import { BeforeAfterDemo } from "./BeforeAfterDemo";
-import { ChatDemo, FindUsDemo, QuoteDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
+import { QuoteXDemo } from "../tenx/QuoteX";
+import { ChatDemo, FindUsDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
 import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
 import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
 import { PricingDemo, ProjectsDemo } from "./MoreClientDemos3";
@@ -76,11 +77,11 @@ const DEMOS: Demo[] = [
     id: "quote",
     group: "sell",
     title: "Instant quote",
-    tags: ["Leads", "Prices"],
-    desc: "Pick the job, the size and any extras, and a price range counts up live, with a button to book a visit. Questions answered before the phone rings.",
-    who: "a made-up groundworks firm",
-    Component: QuoteDemo,
-    tryHint: { kind: "click", mouse: "Pick a job, a size and extras", touch: "Tap a job, a size and extras" },
+    tags: ["Drag", "Live price"],
+    desc: "Instead of guessing a size from a list, you draw the job on a plan of a garden: drag the area, pull its corner, and the size, the soil to shift, the skips, the days on site and the price all move with your hand. The price shows what it's made of and the first start date, then books the free site visit in the same card.",
+    who: "Terra, a made-up groundworks firm",
+    Component: QuoteXDemo,
+    tryHint: { kind: "pointer", mouse: "Drag the area and its corner, switch jobs, then book a visit", touch: "Drag the area and its corner, then book a visit" },
   },
   {
     id: "voucher",

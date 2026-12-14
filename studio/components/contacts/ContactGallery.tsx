@@ -1,7 +1,8 @@
 "use client";
 
+import { ReasonXDemo } from "../tenx/ReasonX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, ReasonContactDemo, WhatsAppContactDemo } from "./ContactDemos";
+import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
 
 const DEMOS: Demo[] = [
   {
@@ -18,11 +19,11 @@ const DEMOS: Demo[] = [
     id: "reasons",
     group: "talk",
     title: "Pick a reason",
-    tags: ["Short forms", "Reply times"],
-    desc: "Choose why you're getting in touch first, then get a short form made for it, each with its own honest reply time. Problems jump the queue.",
+    tags: ["Forms that fit", "Honest reply times"],
+    desc: "Choose why you're in touch and the tile opens into a form made for exactly that: a price asks what and how big, with photos; a visit offers the real free days; a question tries to answer itself as you type; a problem goes straight to a call-back. The photo beside it changes with your reason and says who will reply and how fast today. Sending shows what happens next, with real times.",
     who: "Terra, a made-up groundworks firm",
-    Component: ReasonContactDemo,
-    tryHint: { kind: "click", mouse: "Pick a reason and fill it in", touch: "Tap a reason and fill it in" },
+    Component: ReasonXDemo,
+    tryHint: { kind: "click", mouse: "Pick a reason, fill it in, send it", touch: "Tap a reason, fill it in, send it" },
   },
   {
     id: "call",
