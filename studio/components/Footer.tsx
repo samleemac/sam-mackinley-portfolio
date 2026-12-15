@@ -14,17 +14,19 @@ const WALL = [
   { name: "Gijs Running", img: "gijs" },
   { name: "Wrangle & Bloom", img: "wrangle" },
   { name: "Yoyogi", img: "yoyogi" },
+  { name: "Ostara East", img: "ostara" },
 ];
 const ROWS = [
-  [0, 1, 2, 3, 4, 5, 6],
-  [4, 6, 1, 5, 0, 3, 2],
-  [2, 5, 3, 0, 6, 1, 4],
+  [0, 1, 2, 7, 3, 4, 5, 6],
+  [4, 6, 7, 1, 5, 0, 3, 2],
+  [2, 5, 3, 0, 6, 1, 7, 4],
 ];
 const ROW_SECONDS = [90, 110, 80];
 
 const RECENT = [
   { name: "Elle Vie", href: "https://www.elleviebelper.co.uk" },
   { name: "James Agro", href: "https://james-agro-website.vercel.app" },
+  { name: "Ostara East", href: "https://www.ostaraeast.co.uk" },
   { name: "Routes2Change", href: "https://www.routes2change.co.uk" },
   { name: "Wrangle & Bloom", href: "https://wrangle-and-bloom-website.vercel.app/index.html" },
   { name: "Yoyogi", href: "https://yoyogimadrid.vercel.app" },

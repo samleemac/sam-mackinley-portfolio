@@ -308,6 +308,12 @@ export const quote = {
 // (index.html → TESTIMONIALS). `site` is a title in `work`.
 export const reviews: { text: string; name: string; role: string; site: string }[] = [
   {
+    text: "Before Sam created our new website we were managing with a website which was clunky, difficult to navigate, and expensive to run. The mobile phone version would frequently malfunction and events were difficult to post. We were in great need of professional advice and support. Sam saw the difficulty and gave us a website which was clean and fresh, and easy for us to upload blog posts and add events to. We really appreciate how he took this challenge on at such a low cost, and how he gave us a functional, modern ‘shop front’. Thank you Sam!",
+    name: "Annette",
+    role: "Ostara East CIC",
+    site: "Ostara East",
+  },
+  {
     text: "Sam took our old website and made it much more professional and sleek. It looks great and our clients find it easy to use.",
     name: "Lyndi",
     role: "Owner · Elle Vie",
@@ -507,6 +513,13 @@ export const audiences: {
     ],
     examples: [
       {
+        title: "Ostara East",
+        meta: "Women’s community CIC, Lincolnshire",
+        kind: "Client site",
+        image: "/work/ostara.jpg",
+        href: "https://www.ostaraeast.co.uk",
+      },
+      {
         title: "Routes2Change",
         meta: "Community wellbeing CIC",
         kind: "Client site",
@@ -577,6 +590,16 @@ export const work: {
     live: true,
     note: "A warm, clear multi-page site for a community interest company, built from two reference sites and a few ideas.",
     gallery: { phone: "/work/routes2change-phone.jpg", inner: "/work/routes2change-inner.jpg", tint: "mist" },
+  },
+  {
+    title: "Ostara East",
+    meta: "Women’s community CIC",
+    image: "/work/ostara.jpg",
+    href: "https://www.ostaraeast.co.uk",
+    live: true,
+    for: "community",
+    note: "A clean, fresh home for a women’s community, off Wix, with circles the team posts themselves and bookings built in.",
+    gallery: { phone: "/work/ostara-phone.jpg", inner: "/work/ostara-inner.jpg", tint: "lime" },
   },
   {
     title: "Recipy",
