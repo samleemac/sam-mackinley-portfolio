@@ -7,20 +7,20 @@ import { MessagesDemo, StickyListDemo, TiltCardsDemo } from "./HowDemos2";
 const DEMOS: Demo[] = [
   {
     id: "dial",
-    group: "turn",
+    group: "scroll",
     title: "The dial",
-    tags: ["Click", "Drag"],
-    desc: "The whole process round a clock face. The hand sweeps on to each stop, the photo in the middle changes and the words beside it follow, with the time of day for each step. Tap a number, press Next or drag the hand round.",
+    tags: ["Scroll", "Pinned"],
+    desc: "The section starts as a dark panel in the page, opens out to fill the screen and pins. The whole trip sits inside one big dial: as you scroll, a line fills round it and each step comes up in the middle as the last one leaves.",
     who: "Ría Trips, a made-up sea kayak company",
     Component: DialDemo,
-    tryHint: { kind: "click", mouse: "Press Next stop, tap a number, or drag the hand", touch: "Tap Next stop, or drag the hand round" },
+    tryHint: { kind: "scroll", mouse: "Scroll down to turn the dial", touch: "Swipe up to turn the dial" },
   },
   {
     id: "pile",
     group: "scroll",
-    title: "Photo stack",
+    title: "Stacking cards",
     tags: ["Scroll", "Screenshots"],
-    desc: "A card for each stage, each in its own colour with a screenshot of real work from that stage. Scroll and they drop onto the pile one by one, so by the end you're holding the whole project, with the earlier stages still showing at the edges.",
+    desc: "Each step is a wide card in its own colour with a real screenshot from that stage. Scroll and each one pins, then the next slides up over it, so they pile up with the earlier steps still showing along the top.",
     who: "Sam's own process, with real client work",
     Component: PileDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down over the cards", touch: "Swipe up over the cards" },
@@ -29,8 +29,8 @@ const DEMOS: Demo[] = [
     id: "spotlight",
     group: "scroll",
     title: "Spotlight",
-    tags: ["Scroll", "Focus"],
-    desc: "A dark stage with one light. Only the step you're on is lit; the ones you've passed fade right out and the next waits in the dark, so there's never more than one thing to read. The photo beside it comes up in the same light.",
+    tags: ["Scroll", "Switch"],
+    desc: "Every step is a wide card with a picture of that step. Only the one you're reading is in colour; the rest go grey and fade back, so your eye stays on one step at a time. A switch at the top shows the same job from a builder's side.",
     who: "Terra, a made-up groundworks firm",
     Component: SpotlightDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down through the steps", touch: "Swipe up through the steps" },
@@ -40,7 +40,7 @@ const DEMOS: Demo[] = [
     group: "scroll",
     title: "Sticky list",
     tags: ["Scroll", "Photos"],
-    desc: "A few short paragraphs to read at your own pace. The numbers down the side show which one you're on, with a line that fills as you go, and the photo on the right changes to match. Tap a number to jump.",
+    desc: "A much quieter one. All the steps sit in a list that stays put, with the one you're on in black and a small red dot beside it, and the photo on the right changes to match. Click any step to jump to it.",
     who: "Lume, a made-up photographer",
     Component: StickyListDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down, or click a number", touch: "Swipe up, or tap a number" },
@@ -69,11 +69,6 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
-    id: "turn",
-    title: "Turn through it",
-    text: "For a process that's short and the same every time. The visitor moves it on, at their own speed.",
-  },
-  {
     id: "scroll",
     title: "Scroll through it",
     text: "The steps follow the page as it scrolls, so reading on is all it takes. Each keeps one step in focus at a time.",
@@ -88,7 +83,7 @@ export function HowGallery({ fontClass }: { fontClass?: string }) {
       pill="how"
       noun="Section"
       heading="How it works, made clear"
-      intro="Six ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, a photo stack of Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
+      intro="Six ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, stacking cards for Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
       note="Businesses are made up, apart from Sam's own process; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your steps, your photos and your words, laid out so people know exactly what they're signing up for, and a calmer version for visitors who prefer less movement."
