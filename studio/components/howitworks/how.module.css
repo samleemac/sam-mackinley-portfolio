@@ -47,7 +47,7 @@
   text-underline-offset: 0.3em;
 }
 
-@container (aspect-ratio < 1) {
+@container (aspect-ratio < 1) and (width < 600px) {
   .bar a:not(:last-child) {
     display: none;
   }
@@ -99,7 +99,10 @@
 
 .tcCard {
   position: absolute;
-  top: 27cqh;
+  /* Centred in the space between the heading and the dots. The separate
+     translate property leaves the inline transform free for the tilt. */
+  top: calc(50% + 4cqh);
+  translate: 0 -50%;
   left: calc(50% - var(--cw) / 2 + var(--d, 0) * var(--gap));
   display: grid;
   align-content: start;
@@ -190,18 +193,77 @@
   background: #f4ede0;
 }
 
+/* Phones: one big card at a time, a square photo to fill the height,
+   and the neighbours just peeking in at the edges. */
 @container (aspect-ratio < 1) {
   .tcStage {
-    --cw: 66cqw;
-    --gap: 70cqw;
+    --cw: 74cqw;
+    --gap: 80cqw;
   }
 
   .tcHead {
+    right: max(18px, 4cqw);
     font-size: max(26px, 7.4cqw);
+    line-height: 1.1;
   }
 
   .tcCard {
-    top: 24cqh;
+    top: calc(50% + 6cqh);
+    padding: 10px 10px 18px;
+  }
+
+  .tcCard img {
+    aspect-ratio: 1;
+  }
+}
+
+/* Tablet portrait: a narrower card than on a phone so both neighbours
+   show, with type sized to the screen. */
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .tcStage {
+    --cw: 54cqw;
+    --gap: 60cqw;
+  }
+
+  .tcHead {
+    font-size: max(30px, 6cqw);
+  }
+
+  .tcCard {
+    top: calc(50% + 4cqh);
+    gap: 1.6cqh;
+    padding: 1.6cqw 1.6cqw 3cqw;
+    border-radius: 18px;
+  }
+
+  .tcCard img {
+    aspect-ratio: 4 / 3.4;
+    border-radius: 10px;
+  }
+
+  .tcCard h4 {
+    font-size: max(19px, 3.6cqw);
+  }
+
+  .tcCard p {
+    font-size: max(14px, 2.1cqw);
+  }
+
+  .tcNum {
+    left: 3cqw;
+    top: 3cqw;
+    min-width: 4.6cqw;
+    height: 4.6cqw;
+    font-size: max(15px, 2.3cqw);
+  }
+
+  .tcDots i {
+    width: 10px;
+    height: 10px;
+  }
+
+  .tcDots i.on {
+    width: 34px;
   }
 }
 
@@ -477,6 +539,7 @@
 }
 
 .msBill {
+  max-width: 92%;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -487,6 +550,7 @@
 }
 
 .msBill small {
+  white-space: nowrap;
   font-size: 12px;
   color: #5d7179;
 }
@@ -496,6 +560,8 @@
 }
 
 .msBill button {
+  flex: none;
+  white-space: nowrap;
   min-height: 36px;
   padding: 0 14px;
   border: 0;
@@ -576,6 +642,90 @@
     align-self: stretch;
     height: auto;
     min-height: 0;
+  }
+}
+
+/* Tablet portrait: back to words beside a phone, so the phone keeps a
+   phone's shape instead of stretching to the width of a tablet. */
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .msStage {
+    grid-template-columns: 1fr 50cqw;
+    grid-template-rows: 1fr;
+    gap: 5cqw;
+    padding: max(52px, 9cqh) 6cqw 0;
+  }
+
+  .msSide {
+    gap: 2.4cqh;
+  }
+
+  .msSide h3 {
+    font-size: max(30px, 5.6cqw);
+  }
+
+  .msSide ol {
+    display: grid;
+    gap: 1.4cqh;
+  }
+
+  .msSide li:not(.on),
+  .msSide > p {
+    display: flex;
+  }
+
+  .msSide > p {
+    display: block;
+    font-size: max(15px, 2cqw);
+  }
+
+  .msSide li {
+    font-size: max(15px, 2.3cqw);
+  }
+
+  .msSide li i {
+    width: max(26px, 3.6cqw);
+    font-size: max(12px, 1.6cqw);
+  }
+
+  .msPhone {
+    align-self: center;
+    height: 78cqh;
+    border-width: 1.1cqw;
+    border-radius: 5.4cqw;
+  }
+
+  .msPhone header i {
+    width: max(30px, 4.6cqw);
+    font-size: max(14px, 2cqw);
+  }
+
+  .msPhone header span {
+    font-size: max(14px, 2cqw);
+  }
+
+  .msPhone header small,
+  .msBill small,
+  .msMap b {
+    font-size: max(12px, 1.5cqw);
+  }
+
+  .msThem,
+  .msMe {
+    font-size: max(13px, 1.9cqw);
+  }
+
+  .msMap {
+    width: 100%;
+    height: max(56px, 6cqh);
+  }
+
+  .msBill b {
+    font-size: max(18px, 2.8cqw);
+  }
+
+  .msBill button {
+    min-height: 40px;
+    font-size: max(13px, 1.7cqw) !important;
   }
 }
 

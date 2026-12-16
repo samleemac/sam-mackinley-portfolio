@@ -441,6 +441,35 @@
   }
 }
 
+/* Small phones: slightly smaller round buttons, and a long title wraps to
+   two lines instead of being cut to "Stacking c…". */
+@media (max-width: 480px) {
+  .bar {
+    gap: 0.6rem;
+  }
+
+  .tdNav {
+    gap: 0.4rem;
+  }
+
+  .ib,
+  .replay {
+    width: 4rem;
+    height: 4rem;
+    min-height: 4rem;
+  }
+
+  .tdTitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hint,
   .hintIcon svg {
