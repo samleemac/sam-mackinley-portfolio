@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- demo photos, sized by their boxes */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 import type { DemoProps } from "@/components/DemoGallery";
 import t from "../transitions/demos.module.css";
@@ -11,6 +11,7 @@ import { Ghost } from "../features/CursorDemos";
 import { useGhostScript } from "../features/pointer";
 import { clamp, easeOut, m, stepTop, useScrollP } from "./shared";
 import s from "./how.module.css";
+import s2 from "./how2.module.css";
 
 function useReset(playKey: number, scRef: React.RefObject<HTMLDivElement | null>, stop: React.RefObject<() => void>) {
   useEffect(() => {
@@ -28,134 +29,80 @@ function useReset(playKey: number, scRef: React.RefObject<HTMLDivElement | null>
   useEffect(() => () => stop.current(), [stop]);
 }
 
-// Where a paragraph counts as being read: lower down on a phone, where the
-// photo sits on top.
-const readAt = (sc: HTMLElement) => (sc.clientWidth < sc.clientHeight ? 0.74 : 0.45);
-
 /* ------------------------------------------------------------------ */
-/* H4. Sticky list. A photographer explains a shoot in five short      */
-/* paragraphs. Scroll through them and the photo on the right changes  */
-/* to match, while the numbers down the side show which one you're     */
-/* reading, with a line that fills as you go.                          */
+/* H4. Sticky list. A photographer's process, pinned in place: four    */
+/* short steps on the left, with the one you're on in black and a red  */
+/* dot beside it, and the photo on the right changing to match. Every  */
+/* step stays in view, so you always know how much is left.            */
 /* ------------------------------------------------------------------ */
 
 const STICKY = [
-  { title: "A call first", text: "Twenty minutes on the phone. Who's in the photos, what they're for, and which times of day you can do. No forms.", img: m("ph-lisbon-tower"), cap: "Lisbon, 7:40 in the morning" },
-  { title: "Where we'll shoot", text: "I'll send three places that suit the light at your time, with a photo of each, so you can picture yourself there.", img: m("ph-boardwalk"), cap: "A boardwalk on the coast" },
-  { title: "The day itself", text: "An hour, walking more than posing. I'll tell you what to do with your hands, because nobody knows.", img: m("ph-madrid"), cap: "Madrid rooftops" },
-  { title: "The edit", text: "I pick the best forty and colour them by hand. You'll see a few the next evening, so you're not waiting blind.", img: m("ph-sofia-sun"), cap: "Sofia, late afternoon" },
-  { title: "Your gallery", text: "A private link within two weeks. Download the full size, order prints, and share it with whoever you like.", img: m("ph-copenhagen-palace"), cap: "Copenhagen" },
+  { title: "A call first", text: "Twenty minutes on the phone: who's in the photos, what they're for and which times of day suit you.", img: m("ph-lisbon-tower") },
+  { title: "Where we'll shoot", text: "Three places that suit the light at your time, each with a photo, so you can picture yourself there.", img: m("ph-boardwalk") },
+  { title: "The day itself", text: "An hour, walking more than posing. I'll tell you what to do with your hands, because nobody knows.", img: m("ph-madrid") },
+  { title: "Your gallery", text: "Forty photos, coloured by hand, on a private link within two weeks. Download, print and share them.", img: m("ph-copenhagen-palace") },
 ];
 
 export function StickyListDemo({ playKey, full }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLSpanElement>(null);
   const scRef = useRef<HTMLDivElement>(null);
-  const paraRefs = useRef<(HTMLElement | null)[]>([]);
   const stop = useRef<() => void>(() => {});
   const p = useScrollP(scRef);
-  const [active, setActive] = useState(0);
   useReset(playKey, scRef, stop);
+  const N = STICKY.length;
+  const active = Math.min(N - 1, Math.floor(p * N));
 
-  // The paragraph whose middle is nearest the reading line wins.
-  useEffect(() => {
+  const goTo = (i: number, ms = 700) => {
     const sc = scRef.current;
     if (!sc) return;
-    const on = () => {
-      const line = sc.scrollTop + sc.clientHeight * readAt(sc);
-      let best = 0;
-      let dist = Infinity;
-      paraRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const d = Math.abs(el.offsetTop + el.offsetHeight / 2 - line);
-        if (d < dist) {
-          dist = d;
-          best = i;
-        }
-      });
-      setActive(best);
-    };
-    sc.addEventListener("scroll", on, { passive: true });
-    return () => sc.removeEventListener("scroll", on);
-  }, []);
+    stop.current();
+    stop.current = scrollToEased(sc, ((sc.scrollHeight - sc.clientHeight) * (i + 0.5)) / N, ms);
+  };
 
   useGhostScript(frameRef, ghostRef, playKey, async (g) => {
-    const sc = scRef.current;
-    if (!sc) return;
     await g.wait(1000);
-    await g.move([0.3, 0.55], 800);
-    for (let i = 1; i < STICKY.length; i++) {
-      const el = paraRefs.current[i];
-      if (!el) continue;
-      stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * readAt(sc), 1200);
-      await g.wait(1900);
+    await g.move([0.3, 0.55], 700);
+    for (let i = 1; i < N; i++) {
+      goTo(i, 1100);
+      await g.wait(1800);
     }
   });
 
   return (
-    <div ref={frameRef} className={cx(t.frame, s.sl)}>
+    <div ref={frameRef} className={cx(t.frame, s2.sl)}>
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
-        <header className={cx(s.bar, s.slBar)}>
-          <b>Lume</b>
-          <nav>
-            <a>Portfolio</a>
-            <a>Prices</a>
-            <a>Book</a>
-          </nav>
-        </header>
-        <div className={s.slGrid}>
-          <nav className={s.slRail} aria-label="Steps">
-            <span className={s.slLine} aria-hidden="true">
-              <i style={{ transform: `scaleY(${p.toFixed(3)})` }} />
-            </span>
-            {STICKY.map((st, i) => (
-              <button
-                key={st.title}
-                type="button"
-                className={cx(i === active && s.on, i < active && s.past)}
-                aria-current={i === active ? "step" : undefined}
-                onClick={() => {
-                  const el = paraRefs.current[i];
-                  const sc = scRef.current;
-                  if (el && sc) {
-                    stop.current();
-                    stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * readAt(sc), 700);
-                  }
-                }}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </nav>
-          <div className={s.slText}>
-            <header>
-              <h3>How a shoot works</h3>
+        <div style={{ height: `${100 + N * 40}cqh` }}>
+          <div className={s2.slStage}>
+            <header className={s2.bar}>
+              <b>Lume</b>
+              <nav>
+                <a>Portfolio</a>
+                <a>Prices</a>
+                <a>Book</a>
+              </nav>
             </header>
-            {STICKY.map((st, i) => (
-              <section
-                key={st.title}
-                ref={(el) => {
-                  paraRefs.current[i] = el;
-                }}
-                className={cx(s.slPara, i === active && s.on)}
-              >
-                <h4>{st.title}</h4>
-                <p>{st.text}</p>
-              </section>
-            ))}
-            <a className={s.slCta}>Check my dates →</a>
-          </div>
-          <figure className={s.slPhoto}>
-            {STICKY.map((st, i) => (
-              <img key={st.title} src={st.img} alt="" className={cx(i === active && s.on)} />
-            ))}
-            <span className={s.slTicks} aria-hidden="true">
+            <div className={s2.slHead}>
+              <h3>How it works</h3>
+              <span>Process</span>
+            </div>
+            <ol className={s2.slList}>
               {STICKY.map((st, i) => (
-                <i key={st.title} className={cx(i <= active && s.on)} />
+                <li key={st.title} className={cx(i === active && s2.on, i < active && s2.past)} aria-current={i === active ? "step" : undefined}>
+                  <button type="button" onClick={() => goTo(i)}>
+                    <small>{String(i + 1).padStart(2, "0")}</small>
+                    <b>{st.title}</b>
+                  </button>
+                  <p>{st.text}</p>
+                </li>
               ))}
-            </span>
-            <figcaption key={active}>{STICKY[active].cap}</figcaption>
-          </figure>
+            </ol>
+            <figure className={s2.slPhoto}>
+              {STICKY.map((st, i) => (
+                <img key={st.title} src={st.img} alt="" className={cx(i === active && s2.on)} />
+              ))}
+            </figure>
+          </div>
         </div>
       </div>
       <Ghost ghostRef={ghostRef} />

@@ -1,0 +1,810 @@
+/* How it works, second pass: the dial, stacking cards, spotlight and
+   sticky list, rebuilt to follow the patterns Sam sent. Container units
+   with pixel floors on all text, and a portrait layout for phones. */
+
+.on {
+  --on: 1;
+}
+
+.bar {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  height: max(52px, 9cqh);
+  padding: 0 max(18px, 4cqw);
+}
+
+.bar b {
+  font-size: max(17px, 1.8cqw);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bar nav {
+  display: flex;
+  gap: max(16px, 2.2cqw);
+}
+
+.bar a {
+  font-size: max(13px, 1.25cqw);
+  color: inherit;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.bar a:last-child {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@container (aspect-ratio < 1) {
+  .bar a:not(:last-child) {
+    display: none;
+  }
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(18px);
+  }
+}
+
+/* ---------- The dial · Ría Trips ---------- */
+
+.dl {
+  background: #e9e6df;
+}
+
+.dlStage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.dlPanel {
+  position: absolute;
+  overflow: hidden;
+  background: #0d1d1e;
+  color: #efe9dc;
+}
+
+.dlPanel .bar b,
+.dlCenter h3 {
+  font-family: var(--hw-dial), var(--tx-sans), sans-serif;
+}
+
+/* A big dial, centred low so its top arc frames the step. */
+.dlDial {
+  position: absolute;
+  left: 50%;
+  top: calc(68cqh - 50cqh);
+  width: 100cqh;
+  height: 100cqh;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.dlTick {
+  stroke: rgb(239 233 220 / 0.18);
+  stroke-width: 0.25;
+}
+
+.dlTickBig {
+  stroke: rgb(239 233 220 / 0.55);
+  stroke-width: 0.35;
+}
+
+.dlTrack {
+  fill: none;
+  stroke: rgb(239 233 220 / 0.1);
+  stroke-width: 0.5;
+}
+
+.dlFill {
+  fill: none;
+  stroke: #f2a65a;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.dlDot {
+  fill: #0d1d1e;
+  stroke: rgb(239 233 220 / 0.4);
+  stroke-width: 0.35;
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+
+.dlDot.on {
+  fill: #f2a65a;
+  stroke: #f2a65a;
+}
+
+.dlCenter {
+  position: absolute;
+  left: 50%;
+  top: 40cqh;
+  display: grid;
+  justify-items: center;
+  gap: max(12px, 2cqh);
+  width: min(46cqw, 56cqh);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.dlPill {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #efe9dc;
+  color: #0d1d1e;
+  font-size: max(12px, 1.1cqw);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dlCenter h3 {
+  margin: 0;
+  font-size: max(28px, 4cqw);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  animation: stepIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dlCenter p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: max(15px, 1.55cqw);
+  line-height: 1.5;
+  color: rgb(239 233 220 / 0.72);
+  text-wrap: pretty;
+  animation: stepIn 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dlAside {
+  position: absolute;
+  right: max(18px, 4cqw);
+  bottom: 6cqh;
+  width: 20cqw;
+  margin: 0;
+  font-size: max(13px, 1.15cqw);
+  line-height: 1.5;
+  color: rgb(239 233 220 / 0.6);
+}
+
+@container (aspect-ratio < 1) {
+  .dlDial {
+    top: calc(64cqh - 72cqw);
+    width: 144cqw;
+    height: 144cqw;
+  }
+
+  .dlCenter {
+    top: 40cqh;
+    width: 84cqw;
+  }
+
+  .dlCenter h3 {
+    font-size: max(26px, 7.6cqw);
+  }
+
+  .dlAside {
+    display: none;
+  }
+}
+
+/* ---------- Stacking cards · Sam's process ---------- */
+
+.st {
+  background: var(--color-page, #ece6df);
+  color: var(--color-primary, #262323);
+  font-family: var(--font-body), Inter, sans-serif;
+}
+
+.st .bar b,
+.stIntro h3,
+.stCard h4 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+.stBar {
+  position: relative;
+}
+
+.stIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 4cqw;
+  padding: 6cqh 6cqw 5cqh;
+}
+
+.stIntro h3 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: max(30px, 4.6cqw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.stCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 10px;
+  background: var(--color-primary, #262323);
+  color: #fff;
+  font-size: max(15px, 1.4cqw);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stCta i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: #d9dca3;
+  color: var(--color-primary, #262323);
+  font-style: normal;
+}
+
+.stCards {
+  display: grid;
+  gap: 5cqh;
+  padding: 0 6cqw 34cqh;
+}
+
+/* Each card pins a little lower than the last, so the pile shows its
+   edges as the next one slides over. */
+.stCard {
+  position: sticky;
+  top: calc(4cqh + var(--i) * 4.2cqh);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3cqw;
+  height: 68cqh;
+  padding: max(18px, 2.6cqw);
+  border-radius: 18px;
+  box-shadow: 0 -10px 24px -18px rgb(38 35 35 / 0.45);
+}
+
+.stText {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stStep {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: max(24px, 2.8cqw);
+  line-height: 1;
+}
+
+.stCard h4 {
+  margin: 0 0 max(8px, 1.2cqh);
+  font-size: max(20px, 2.2cqw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stCard p {
+  max-width: 36ch;
+  margin: 0;
+  font-size: max(14px, 1.35cqw);
+  line-height: 1.5;
+}
+
+.stGet {
+  margin-top: max(8px, 1.2cqh) !important;
+  color: rgb(38 35 35 / 0.8);
+}
+
+.stGet b {
+  margin-right: 4px;
+  color: var(--color-primary, #262323);
+}
+
+.stShot {
+  min-height: 0;
+  padding: max(8px, 1cqw);
+  border-radius: 12px;
+  background: #221f1f;
+}
+
+.stShot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 7px;
+}
+
+@container (aspect-ratio < 1) {
+  .stIntro {
+    padding: 4cqh 6cqw 3cqh;
+  }
+
+  .stIntro h3 {
+    font-size: max(30px, 8.4cqw);
+  }
+
+  .stCard {
+    top: calc(3cqh + var(--i) * 3.2cqh);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 76cqh;
+    padding: 18px;
+  }
+
+  .stText {
+    justify-content: flex-start;
+  }
+
+  .stStep {
+    font-size: 24px;
+  }
+}
+
+/* ---------- Spotlight · Terra Groundworks ---------- */
+
+.sp {
+  background: #f5f3ef;
+  color: #1b1a17;
+}
+
+.sp .bar b,
+.spIntro h3,
+.spCard h4 {
+  font-family: var(--hw-terra), var(--tx-sans), sans-serif;
+  font-stretch: 108%;
+}
+
+.spBar {
+  position: relative;
+}
+
+.spIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5cqh 6cqw 4cqh;
+}
+
+.spIntro h3 {
+  margin: 0;
+  font-size: max(28px, 3.6cqw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.spSwitch {
+  display: flex;
+  padding: 4px;
+  border-radius: 99px;
+  background: #e6e3dc;
+}
+
+.spSwitch button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #4b4842;
+  font-size: max(14px, 1.25cqw) !important;
+  font-weight: 600 !important;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.spSwitch button.on {
+  background: #1b1a17;
+  color: #fff;
+}
+
+.spList {
+  display: grid;
+  gap: 3cqh;
+  margin: 0;
+  padding: 0 6cqw;
+  list-style: none;
+}
+
+.spCard {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 3cqw;
+  min-height: 50cqh;
+  padding: max(18px, 2.8cqw);
+  border-radius: 20px;
+  background: #eae7e1;
+  opacity: 0.45;
+  filter: grayscale(1);
+  transition:
+    opacity 0.5s,
+    filter 0.5s,
+    background 0.5s;
+}
+
+.spCard.on {
+  background: var(--tint);
+  opacity: 1;
+  filter: none;
+}
+
+.spText {
+  display: grid;
+  gap: max(10px, 1.6cqh);
+}
+
+.spCard h4 {
+  margin: 0;
+  font-size: max(22px, 2.6cqw);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  animation: stepIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.spCard p {
+  max-width: 36ch;
+  margin: 0;
+  font-size: max(15px, 1.5cqw);
+  line-height: 1.5;
+  color: #3e3b35;
+}
+
+.spVisual {
+  position: relative;
+  align-self: stretch;
+  min-height: 36cqh;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.spVisual > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spChip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: #fff;
+  font-size: max(13px, 1.15cqw);
+  font-weight: 600;
+}
+
+.spQuote {
+  position: absolute;
+  inset: max(14px, 2cqw);
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: max(16px, 2cqw);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 18px -10px rgb(27 26 23 / 0.35);
+}
+
+.spQuote small {
+  font-size: max(12px, 1.05cqw);
+  font-weight: 600;
+  color: #6b675f;
+}
+
+.spQuote p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ece9e3;
+  font-size: max(13px, 1.2cqw);
+}
+
+.spQuote b {
+  font-variant-numeric: tabular-nums;
+}
+
+.spQuote .spTotal {
+  border: 0;
+  font-size: max(15px, 1.45cqw);
+  font-weight: 700;
+  color: #1b1a17;
+}
+
+.spCall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.spAvatar {
+  display: grid;
+  place-items: center;
+  width: max(56px, 6cqw);
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #1b1a17;
+  color: #fff;
+  font-size: max(22px, 2.4cqw);
+  font-weight: 700;
+}
+
+.spCall b {
+  font-size: max(16px, 1.6cqw);
+}
+
+.spCall small {
+  font-size: max(13px, 1.15cqw);
+  color: #5d5952;
+}
+
+.spCallBtns {
+  display: flex;
+  gap: 28px;
+  margin-top: 12px;
+}
+
+.spCallBtns i {
+  width: max(40px, 4cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c8412f;
+}
+
+.spCallBtns i:last-child {
+  background: #2f8a4f;
+}
+
+.spEnd {
+  margin: 0;
+  padding: 6cqh 6cqw 30cqh;
+}
+
+.spCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: #1b1a17;
+  color: #fff;
+  font-size: max(15px, 1.4cqw);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@container (aspect-ratio < 1) {
+  .spIntro h3 {
+    font-size: max(26px, 7.4cqw);
+  }
+
+  .spCard {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .spVisual {
+    order: -1;
+    min-height: 26cqh;
+  }
+}
+
+/* ---------- Sticky list · Lume ---------- */
+
+.sl {
+  background: #e7e6e3;
+  color: #141413;
+}
+
+.sl .bar b {
+  font-family: var(--hw-lume), Georgia, serif;
+  font-weight: 600;
+}
+
+.slStage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 5cqw;
+  height: 100cqh;
+  padding: calc(max(52px, 9cqh) + 4cqh) 8cqw 6cqh;
+  overflow: hidden;
+}
+
+.slHead {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 5cqh;
+}
+
+.slHead h3 {
+  margin: 0;
+  font-size: max(32px, 4.8cqw);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.slHead span {
+  font-size: max(12px, 1.05cqw);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d83a1a;
+}
+
+.slList {
+  display: grid;
+  align-content: start;
+  gap: max(14px, 2.8cqh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slList li {
+  position: relative;
+  padding-left: max(24px, 2.4cqw);
+}
+
+/* The red dot sits beside the step you're on. */
+.slList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8401c;
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slList li.on::before {
+  transform: scale(1);
+}
+
+.slList button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a19e98;
+  text-align: left;
+  transition: color 0.35s;
+}
+
+.slList small {
+  font-size: max(11px, 0.95cqw);
+  font-variant-numeric: tabular-nums;
+}
+
+.slList b {
+  font-size: max(20px, 2.2cqw);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.slList p {
+  max-width: 40ch;
+  margin: 6px 0 0;
+  font-size: max(13px, 1.2cqw);
+  line-height: 1.5;
+  color: #b3b0aa;
+  transition: color 0.35s;
+}
+
+.slList li.past button {
+  color: #6f6c66;
+}
+
+.slList li.on button {
+  color: #141413;
+}
+
+.slList li.on p {
+  color: #4f4d48;
+}
+
+.slPhoto {
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d4d2cd;
+}
+
+.slPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.55s,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slPhoto img.on {
+  opacity: 1;
+  transform: none;
+}
+
+@container (aspect-ratio < 1) {
+  .slStage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 30cqh 1fr;
+    row-gap: 3cqh;
+    padding: calc(max(52px, 9cqh) + 2cqh) 6cqw 4cqh;
+  }
+
+  .slHead {
+    margin: 0;
+  }
+
+  .slHead h3 {
+    font-size: max(30px, 8.4cqw);
+  }
+
+  .slPhoto {
+    grid-row: 2;
+  }
+
+  .slList {
+    grid-row: 3;
+    gap: 12px;
+  }
+
+  .slList li:not(.on) p {
+    display: none;
+  }
+}
