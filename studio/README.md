@@ -137,3 +137,11 @@ from `@fontsource` packages (all OFL).
 Not used: LS Graphics (device mockups, nothing here needed one), design.how
 (design systems for apps), Libraries.dev (border-beam was tried and removed:
 decoration, not help) and Fonteditors.com (font editing, not needed).
+
+## How it works (`/how-it-works`)
+
+Six process sections in `components/howitworks/`, one gallery
+(`HowGallery.tsx`) with its own pill: the dial (`DialDemo`), photo stack
+(`PileDemo`, Sam's real stages from `process` in `content.ts`), spotlight,
+sticky list, tilted cards and every message you'll get. All but the dial are
+driven by the scroll of their own frame (`useScrollP` in `shared.ts`).
