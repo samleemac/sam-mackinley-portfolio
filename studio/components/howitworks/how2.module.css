@@ -44,7 +44,7 @@
   text-underline-offset: 0.3em;
 }
 
-@container (aspect-ratio < 1) {
+@container (aspect-ratio < 1) and (width < 600px) {
   .bar a:not(:last-child) {
     display: none;
   }
@@ -175,33 +175,96 @@
 
 .dlAside {
   position: absolute;
-  right: max(18px, 4cqw);
+  right: max(18px, 3.5cqw);
   bottom: 6cqh;
-  width: 20cqw;
+  width: 18cqw;
   margin: 0;
   font-size: max(13px, 1.15cqw);
   line-height: 1.5;
   color: rgb(239 233 220 / 0.6);
 }
 
-@container (aspect-ratio < 1) {
+/* Tablet landscape and other near-square frames: a smaller dial so its
+   right-hand arc clears the paragraph in the corner. */
+@container (aspect-ratio >= 1) and (aspect-ratio < 1.58) {
   .dlDial {
-    top: calc(64cqh - 72cqw);
-    width: 144cqw;
-    height: 144cqw;
-  }
-
-  .dlCenter {
-    top: 40cqh;
-    width: 84cqw;
-  }
-
-  .dlCenter h3 {
-    font-size: max(26px, 7.6cqw);
+    top: calc(68cqh - 44cqh);
+    width: 88cqh;
+    height: 88cqh;
   }
 
   .dlAside {
-    display: none;
+    width: 16cqw;
+  }
+}
+
+/* Portrait (phones and tablets): the whole dial fits across the screen,
+   the step sits in the middle of it and the paragraph goes underneath. */
+@container (aspect-ratio < 1) {
+  .dlDial {
+    top: calc(46cqh - 46cqw);
+    width: 92cqw;
+    height: 92cqw;
+  }
+
+  .dlCenter {
+    top: 46cqh;
+    gap: 10px;
+    width: 62cqw;
+    transform: translate(-50%, -50%);
+  }
+
+  .dlCenter h3 {
+    font-size: max(24px, 7cqw);
+  }
+
+  .dlCenter p {
+    font-size: max(14px, 3.9cqw);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .dlAside {
+    left: 6cqw;
+    right: 6cqw;
+    bottom: max(20px, 4cqh);
+    width: auto;
+    font-size: 14px;
+  }
+}
+
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .dlDial {
+    top: calc(45cqh - 42cqw);
+    width: 84cqw;
+    height: 84cqw;
+  }
+
+  .dlCenter {
+    top: 45cqh;
+    gap: max(14px, 2cqw);
+    width: 52cqw;
+  }
+
+  .dlPill {
+    padding: 6px 16px;
+    font-size: max(14px, 1.8cqw);
+  }
+
+  .dlCenter h3 {
+    font-size: max(36px, 6cqw);
+  }
+
+  .dlCenter p {
+    font-size: max(17px, 2.3cqw);
+  }
+
+  .dlAside {
+    left: auto;
+    right: 6cqw;
+    bottom: 5cqh;
+    width: 44cqw;
+    font-size: max(15px, 1.9cqw);
   }
 }
 
@@ -269,7 +332,9 @@
 .stCards {
   display: grid;
   gap: 5cqh;
-  padding: 0 6cqw 34cqh;
+  /* Short tail, so the scroll ends on the finished pile rather than on
+     half a card sliding away. */
+  padding: 0 6cqw 6cqh;
 }
 
 /* Each card pins a little lower than the last, so the pile shows its
@@ -362,6 +427,49 @@
 
   .stStep {
     font-size: 24px;
+  }
+}
+
+/* Tablet portrait: the step number sits beside the words, type scales up
+   with the screen, and the screenshot gets the rest of the card. */
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .stIntro {
+    padding: 5cqh 6cqw 4cqh;
+  }
+
+  .stIntro h3 {
+    font-size: max(30px, 7cqw);
+  }
+
+  .stCta {
+    font-size: max(15px, 2cqw);
+  }
+
+  .stCard {
+    top: calc(3cqh + var(--i) * 3.4cqh);
+    height: 72cqh;
+    gap: 3cqw;
+    padding: max(18px, 3.4cqw);
+    border-radius: 22px;
+  }
+
+  .stText {
+    flex-direction: row;
+    gap: 5cqw;
+  }
+
+  .stStep {
+    flex: none;
+    width: 16cqw;
+    font-size: max(24px, 4.2cqw);
+  }
+
+  .stCard h4 {
+    font-size: max(20px, 3.6cqw);
+  }
+
+  .stCard p {
+    font-size: max(14px, 2.1cqw);
   }
 }
 
@@ -627,6 +735,89 @@
     order: -1;
     min-height: 26cqh;
   }
+
+  /* The quote sits in the flow on phones, so a narrow screen that wraps
+     its lines makes the box taller instead of cutting off the total. */
+  .spQuote {
+    position: relative;
+    inset: auto;
+    margin: 12px;
+    gap: 8px;
+  }
+}
+
+/* Tablet portrait: wide enough for words and picture side by side again,
+   with type sized to the screen rather than to the pixel floors. */
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .spIntro {
+    padding: 5cqh 6cqw 3.5cqh;
+  }
+
+  .spIntro h3 {
+    font-size: max(28px, 5.6cqw);
+  }
+
+  .spSwitch button {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: max(15px, 2cqw) !important;
+  }
+
+  .spList {
+    gap: 2.4cqh;
+  }
+
+  .spCard {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 4cqw;
+    min-height: 32cqh;
+    padding: 3.4cqw;
+    border-radius: 24px;
+  }
+
+  .spVisual {
+    order: 0;
+    min-height: 28cqh;
+  }
+
+  .spQuote {
+    position: absolute;
+    inset: 2cqw;
+    margin: 0;
+  }
+
+  .spCard h4 {
+    font-size: max(22px, 3.8cqw);
+  }
+
+  .spCard p {
+    font-size: max(15px, 2.2cqw);
+  }
+
+  .spChip,
+  .spCall small,
+  .spQuote small {
+    font-size: max(13px, 1.7cqw);
+  }
+
+  .spQuote p {
+    font-size: max(13px, 1.75cqw);
+  }
+
+  .spQuote .spTotal,
+  .spCall b {
+    font-size: max(15px, 2.1cqw);
+  }
+
+  .spEnd {
+    padding-bottom: 24cqh;
+  }
+
+  .spCta {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: max(15px, 2.1cqw);
+  }
 }
 
 /* ---------- Sticky list · Lume ---------- */
@@ -721,7 +912,7 @@
 }
 
 .slList small {
-  font-size: max(11px, 0.95cqw);
+  font-size: max(12px, 0.95cqw);
   font-variant-numeric: tabular-nums;
 }
 
@@ -734,7 +925,7 @@
 .slList p {
   max-width: 40ch;
   margin: 6px 0 0;
-  font-size: max(13px, 1.2cqw);
+  font-size: max(14px, 1.2cqw);
   line-height: 1.5;
   color: #b3b0aa;
   transition: color 0.35s;
@@ -779,12 +970,14 @@
   transform: none;
 }
 
+/* Portrait: heading, then the photo taking whatever height is left, then
+   the list along the bottom, so nothing leaves a gap or runs off. */
 @container (aspect-ratio < 1) {
   .slStage {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 30cqh 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     row-gap: 3cqh;
-    padding: calc(max(52px, 9cqh) + 2cqh) 6cqw 4cqh;
+    padding: calc(max(52px, 9cqh) + 2cqh) 6cqw 5cqh;
   }
 
   .slHead {
@@ -806,5 +999,52 @@
 
   .slList li:not(.on) p {
     display: none;
+  }
+}
+
+/* Tablet portrait: room for every step's line, at a size you can read at
+   arm's length. */
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .slStage {
+    row-gap: 4cqh;
+    padding: calc(max(52px, 9cqh) + 3cqh) 8cqw 6cqh;
+  }
+
+  .slHead h3 {
+    font-size: max(30px, 8cqw);
+  }
+
+  .slHead span {
+    font-size: max(13px, 1.7cqw);
+  }
+
+  .slList {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.4cqh 5cqw;
+  }
+
+  .slList li {
+    padding-left: 3.4cqw;
+  }
+
+  .slList li::before {
+    width: 10px;
+    height: 10px;
+  }
+
+  .slList li:not(.on) p {
+    display: block;
+  }
+
+  .slList small {
+    font-size: max(12px, 1.6cqw);
+  }
+
+  .slList b {
+    font-size: max(20px, 3.2cqw);
+  }
+
+  .slList p {
+    font-size: max(14px, 1.95cqw);
   }
 }
