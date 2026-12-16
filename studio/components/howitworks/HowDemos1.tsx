@@ -22,12 +22,42 @@ import s from "./how.module.css";
 /* ------------------------------------------------------------------ */
 
 const DIAL = [
-  { title: "Pick a morning", text: "Trips leave when the tide is right. Choose a date and you'll see which mornings work.", when: "Any time", img: m("trip-galicia") },
-  { title: "Get the kit list", text: "One short email: what to wear, what we bring, and where to park the car.", when: "The day you book", img: m("ph-dunes") },
-  { title: "Meet at the slipway", text: "Ten minutes of safety talk on the sand, then you're in the boats.", when: "9:30", img: m("ph-boardwalk") },
-  { title: "Paddle the ría", text: "Two hours along the cliffs, with a stop in a cove you can't reach on foot.", when: "9:45", img: m("trip-kayak") },
-  { title: "Lunch on the beach", text: "Empanada and fruit from the bakery in the village. It's on us.", when: "12:00", img: m("cafe-bakery") },
-  { title: "Photos by Sunday", text: "Your guide shoots the whole morning. Everyone gets the photos the same week.", when: "That week", img: m("trip-hero") },
+  {
+    title: "Pick a morning",
+    text: "Trips leave when the tide is right. Choose a date and you'll see which mornings work.",
+    when: "Any time",
+    img: m("trip-galicia"),
+  },
+  {
+    title: "Get the kit list",
+    text: "One short email: what to wear, what we bring, and where to park the car.",
+    when: "The day you book",
+    img: m("ph-dunes"),
+  },
+  {
+    title: "Meet at the slipway",
+    text: "Ten minutes of safety talk on the sand, then you're in the boats.",
+    when: "9:30",
+    img: m("ph-boardwalk"),
+  },
+  {
+    title: "Paddle the ría",
+    text: "Two hours along the cliffs, with a stop in a cove you can't reach on foot.",
+    when: "9:45",
+    img: m("trip-kayak"),
+  },
+  {
+    title: "Lunch on the beach",
+    text: "Empanada and fruit from the bakery in the village. It's on us.",
+    when: "12:00",
+    img: m("cafe-bakery"),
+  },
+  {
+    title: "Photos by Sunday",
+    text: "Your guide shoots the whole morning. Everyone gets the photos the same week.",
+    when: "That week",
+    img: m("trip-hero"),
+  },
 ];
 
 export function DialDemo({ playKey, full }: DemoProps) {
@@ -81,7 +111,8 @@ export function DialDemo({ playKey, full }: DemoProps) {
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") go(atRef.current + 1);
+      if (e.key === "ArrowRight" || e.key === "ArrowDown")
+        go(atRef.current + 1);
     };
     f.addEventListener("wheel", onWheel, { passive: false });
     f.addEventListener("keydown", onKey);
@@ -131,86 +162,125 @@ export function DialDemo({ playKey, full }: DemoProps) {
 
   const cur = DIAL[at];
   return (
-    <div ref={frameRef} className={cx(t.frame, s.dl)} tabIndex={-1}>
-      <div
-        ref={dialRef}
-        className={s.dlDial}
-        onPointerDown={(e) => {
-          if ((e.target as HTMLElement).closest("button")) return;
-          drag.current = true;
-          onMove(e);
-        }}
-        onPointerMove={onMove}
-        onPointerUp={() => (drag.current = false)}
-        onPointerLeave={() => (drag.current = false)}
-      >
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" className={s.dlFace} />
-          {Array.from({ length: 60 }, (_, i) => (
-            <line key={i} x1="100" y1={i % 10 === 0 ? 8 : 10} x2="100" y2={i % 10 === 0 ? 17 : 13} transform={`rotate(${i * 6} 100 100)`} className={i % 10 === 0 ? s.dlTickBig : s.dlTick} />
-          ))}
-          <circle cx="100" cy="100" r="80" className={s.dlTrack} />
-          <circle
-            cx="100"
-            cy="100"
-            r="80"
-            className={s.dlDone}
-            pathLength={N}
-            strokeDasharray={`${at === 0 ? 0.001 : at} ${N}`}
-            transform="rotate(-90 100 100)"
-          />
-        </svg>
-        <div className={s.dlPhoto}>
-          {DIAL.map((d, i) => (
-            <img key={d.title} src={d.img} alt="" className={cx(i === at && s.on)} />
-          ))}
+    <div ref={frameRef} className={cx(t.frame, s.dlFrame)} tabIndex={-1}>
+      <div className={s.dl}>
+        <header className={s.bar}>
+          <b>Ría Trips</b>
+          <nav>
+            <a>Trips</a>
+            <a>Prices</a>
+            <a>Book</a>
+          </nav>
+        </header>
+        <div
+          ref={dialRef}
+          className={s.dlDial}
+          onPointerDown={(e) => {
+            if ((e.target as HTMLElement).closest("button")) return;
+            drag.current = true;
+            onMove(e);
+          }}
+          onPointerMove={onMove}
+          onPointerUp={() => (drag.current = false)}
+          onPointerLeave={() => (drag.current = false)}
+        >
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" className={s.dlFace} />
+            {Array.from({ length: 60 }, (_, i) => (
+              <line
+                key={i}
+                x1="100"
+                y1={i % 10 === 0 ? 8 : 10}
+                x2="100"
+                y2={i % 10 === 0 ? 17 : 13}
+                transform={`rotate(${i * 6} 100 100)`}
+                className={i % 10 === 0 ? s.dlTickBig : s.dlTick}
+              />
+            ))}
+            <circle cx="100" cy="100" r="80" className={s.dlTrack} />
+            <circle
+              cx="100"
+              cy="100"
+              r="80"
+              className={s.dlDone}
+              pathLength={N}
+              strokeDasharray={`${at === 0 ? 0.001 : at} ${N}`}
+              transform="rotate(-90 100 100)"
+            />
+          </svg>
+          <div className={s.dlPhoto}>
+            {DIAL.map((d, i) => (
+              <img
+                key={d.title}
+                src={d.img}
+                alt=""
+                className={cx(i === at && s.on)}
+              />
+            ))}
+          </div>
+          <span
+            className={s.dlHand}
+            style={{ transform: `rotate(${turn}deg)` }}
+            aria-hidden="true"
+          >
+            <i />
+          </span>
+          {DIAL.map((d, i) => {
+            const a = ((i * STEP - 90) * Math.PI) / 180;
+            return (
+              <button
+                key={d.title}
+                ref={(el) => {
+                  stopRefs.current[i] = el;
+                }}
+                type="button"
+                className={cx(s.dlStop, i === at && s.on, i < at && s.past)}
+                style={{
+                  left: `${50 + Math.cos(a) * 40}%`,
+                  top: `${50 + Math.sin(a) * 40}%`,
+                }}
+                aria-label={`Stop ${i + 1}: ${d.title}`}
+                aria-current={i === at ? "step" : undefined}
+                onClick={() => go(i)}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
         </div>
-        <span className={s.dlHand} style={{ transform: `rotate(${turn}deg)` }} aria-hidden="true">
-          <i />
-        </span>
-        {DIAL.map((d, i) => {
-          const a = ((i * STEP - 90) * Math.PI) / 180;
-          return (
-            <button
-              key={d.title}
-              ref={(el) => {
-                stopRefs.current[i] = el;
-              }}
-              type="button"
-              className={cx(s.dlStop, i === at && s.on, i < at && s.past)}
-              style={{ left: `${50 + Math.cos(a) * 40}%`, top: `${50 + Math.sin(a) * 40}%` }}
-              aria-label={`Stop ${i + 1}: ${d.title}`}
-              aria-current={i === at ? "step" : undefined}
-              onClick={() => go(i)}
-            >
-              {i + 1}
-            </button>
-          );
-        })}
-      </div>
 
-      <section className={s.dlText} aria-live="polite">
-        <small>Ría Trips · how a morning works</small>
-        <p className={s.dlCount}>
-          Stop {at + 1} of {N} <span>{cur.when}</span>
-        </p>
-        <h3 key={`h${at}`}>{cur.title}</h3>
-        <p key={`p${at}`} className={s.dlBody}>
-          {cur.text}
-        </p>
-        <div className={s.dlBtns}>
-          {at < N - 1 ? (
-            <button ref={nextRef} type="button" className={s.dlNext} onClick={() => go(at + 1)}>
-              Next stop →
-            </button>
-          ) : (
-            <button ref={nextRef} type="button" className={s.dlNext} onClick={() => go(0)}>
-              Book a morning · €45
-            </button>
-          )}
-          <span>Drag the hand, or tap a number</span>
-        </div>
-      </section>
+        <section className={s.dlText} aria-live="polite">
+          <h3 key={`h${at}`}>{cur.title}</h3>
+          <p key={`p${at}`} className={s.dlBody}>
+            {cur.text}
+          </p>
+          <p className={s.dlWhen}>
+            <span>{cur.when}</span> Step {at + 1} of {N}
+          </p>
+          <div className={s.dlBtns}>
+            {at < N - 1 ? (
+              <button
+                ref={nextRef}
+                type="button"
+                className={s.dlNext}
+                onClick={() => go(at + 1)}
+              >
+                Next stop →
+              </button>
+            ) : (
+              <button
+                ref={nextRef}
+                type="button"
+                className={s.dlNext}
+                onClick={() => go(0)}
+              >
+                Book a morning · €45
+              </button>
+            )}
+            <span>Drag the hand, or tap a number</span>
+          </div>
+        </section>
+      </div>
       <Ghost ghostRef={ghostRef} />
     </div>
   );
@@ -229,10 +299,22 @@ const PILE = [
     line: st.sam,
     get: st.get,
     when: ["Week 1", "Weeks 1 to 2", "Weeks 2 to 3", "Week 4"][i],
-    color: ["#f4c46a", "#9cc9e8", "#c3b2f2", "#a9d9a2"][i],
-    img: [w("routes2change-inner.jpg"), w("wrangle.jpg"), w("ostara-inner.jpg"), w("ellevie.jpg")][i],
+    color: ["#e4d3c2", "#cfdadc", "#e3d0d3", "#d6d6bc"][i],
+    img: [
+      w("routes2change-inner.jpg"),
+      w("wrangle.jpg"),
+      w("ostara-inner.jpg"),
+      w("ellevie.jpg"),
+    ][i],
   })),
-  { title: "Grow", line: "On Partner, 10 to 25 hours a month keep it growing.", get: "New pages, fixes and search work, without a new quote each time.", when: "Every month", color: "#f3a99b", img: w("yoyogi.jpg") },
+  {
+    title: "Grow",
+    line: "On Partner, 10 to 25 hours a month keep it growing.",
+    get: "New pages, fixes and search work, without a new quote each time.",
+    when: "Every month",
+    color: "#f2ece4",
+    img: w("yoyogi.jpg"),
+  },
 ];
 const TILT = [-3.5, 2.5, -1.5, 3, -2];
 
@@ -277,12 +359,23 @@ export function PileDemo({ playKey, full }: DemoProps) {
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
         <div className={s.plTrack} style={{ height: `${100 + N * 55}cqh` }}>
           <div className={s.plStage}>
+            <header className={s.bar}>
+              <b>Sam MacKinley</b>
+              <nav>
+                <a>Work</a>
+                <a>Process</a>
+                <a>Prices</a>
+              </nav>
+            </header>
             <div className={s.plSide}>
-              <small>Sam MacKinley · Studio</small>
               <h3>How your site gets made</h3>
               <ol>
                 {PILE.map((c, i) => (
-                  <li key={c.title} className={cx(i === active && s.on, i < active && s.past)} style={{ ["--c" as string]: c.color }}>
+                  <li
+                    key={c.title}
+                    className={cx(i === active && s.on, i < active && s.past)}
+                    style={{ ["--c" as string]: c.color }}
+                  >
                     <i aria-hidden="true" />
                     <b>{c.title}</b>
                     <span>{c.when}</span>
@@ -308,9 +401,7 @@ export function PileDemo({ playKey, full }: DemoProps) {
                     }}
                   >
                     <header>
-                      <b>
-                        {String(i + 1).padStart(2, "0")} · {c.title}
-                      </b>
+                      <b>{c.title}</b>
                       <span>{c.when}</span>
                     </header>
                     <img src={c.img} alt="" />
@@ -338,11 +429,31 @@ export function PileDemo({ playKey, full }: DemoProps) {
 /* ------------------------------------------------------------------ */
 
 const SPOT = [
-  { title: "We come and look", text: "A free visit. We measure, take photos and ask about drains, access and the neighbours.", img: m("dig-mini") },
-  { title: "You get one price", text: "In writing, within two days. If it changes, it's because you asked for something different.", img: null },
-  { title: "Dig day", text: "The digger arrives at eight. We'll have told the neighbours the week before.", img: m("dig-trench") },
-  { title: "We leave it tidy", text: "Spoil gone, paths swept and lawn edges cut back. You'd hardly know we'd been.", img: m("ph-field") },
-  { title: "A call a month on", text: "To check everything has settled. If it hasn't, we come back.", img: null },
+  {
+    title: "We come and look",
+    text: "A free visit. We measure, take photos and ask about drains, access and the neighbours.",
+    img: m("dig-mini"),
+  },
+  {
+    title: "You get one price",
+    text: "In writing, within two days. If it changes, it's because you asked for something different.",
+    img: null,
+  },
+  {
+    title: "Dig day",
+    text: "The digger arrives at eight. We'll have told the neighbours the week before.",
+    img: m("dig-trench"),
+  },
+  {
+    title: "We leave it tidy",
+    text: "Spoil gone, paths swept and lawn edges cut back. You'd hardly know we'd been.",
+    img: m("ph-field"),
+  },
+  {
+    title: "A call a month on",
+    text: "To check everything has settled. If it hasn't, we come back.",
+    img: null,
+  },
 ];
 
 export function SpotlightDemo({ playKey, full }: DemoProps) {
@@ -374,7 +485,11 @@ export function SpotlightDemo({ playKey, full }: DemoProps) {
     await g.wait(1200);
     await g.move([0.3, 0.5], 800);
     for (let i = 1; i < N; i++) {
-      stop.current = scrollToEased(sc, ((sc.scrollHeight - sc.clientHeight) * i) / (N - 1), 1300);
+      stop.current = scrollToEased(
+        sc,
+        ((sc.scrollHeight - sc.clientHeight) * i) / (N - 1),
+        1300,
+      );
       await g.wait(2000);
     }
   });
@@ -385,16 +500,32 @@ export function SpotlightDemo({ playKey, full }: DemoProps) {
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
         <div style={{ height: `${100 + (N - 1) * 45}cqh` }}>
           <div className={s.spStage}>
-            <span className={s.spBeam} aria-hidden="true" />
-            <small className={s.spKick}>Terra Groundworks · what happens when</small>
-            <ol className={s.spList} style={{ transform: `translateY(${-af * 22}cqh)` }}>
+            <header className={s.bar}>
+              <b>Terra Groundworks</b>
+              <nav>
+                <a>Services</a>
+                <a>Book a site visit</a>
+              </nav>
+            </header>
+            <ol
+              className={s.spList}
+              style={{ ["--af" as string]: af.toFixed(3) }}
+            >
               {SPOT.map((st, i) => {
                 const d = i - af;
                 const lit = clamp(1 - Math.abs(d) * 1.4);
                 const op = d < 0 ? clamp(1 + d * 2.4) : 0.16 + lit * 0.84;
                 return (
-                  <li key={st.title} style={{ opacity: op, transform: `scale(${0.86 + lit * 0.14})`, filter: `blur(${(1 - lit) * 1.2}px)` }} aria-current={i === active ? "step" : undefined}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
+                  <li
+                    key={st.title}
+                    style={{
+                      opacity: op,
+                      transform: `scale(${0.86 + lit * 0.14})`,
+                      filter: `blur(${(1 - lit) * 1.2}px)`,
+                    }}
+                    aria-current={i === active ? "step" : undefined}
+                  >
+                    <span>{i + 1}</span>
                     <b>{st.title}</b>
                     <p style={{ opacity: lit }}>{st.text}</p>
                   </li>
@@ -404,14 +535,24 @@ export function SpotlightDemo({ playKey, full }: DemoProps) {
             <figure className={s.spPhoto}>
               {SPOT.map((st, i) =>
                 st.img ? (
-                  <img key={st.title} src={st.img} alt="" className={cx(i === active && s.on)} />
+                  <img
+                    key={st.title}
+                    src={st.img}
+                    alt=""
+                    className={cx(i === active && s.on)}
+                  />
                 ) : (
-                  <div key={st.title} className={cx(s.spCard, i === active && s.on)}>
+                  <div
+                    key={st.title}
+                    className={cx(s.spCard, i === active && s.on)}
+                  >
                     {i === 1 ? (
                       <>
                         <small>Quote · garden drainage</small>
                         <b>€2,480</b>
-                        <span>Fixed. Includes skip, gravel and making good.</span>
+                        <span>
+                          Fixed. Includes skip, gravel and making good.
+                        </span>
                       </>
                     ) : (
                       <>
