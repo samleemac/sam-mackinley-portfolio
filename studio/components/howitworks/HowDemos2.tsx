@@ -28,6 +28,10 @@ function useReset(playKey: number, scRef: React.RefObject<HTMLDivElement | null>
   useEffect(() => () => stop.current(), [stop]);
 }
 
+// Where a paragraph counts as being read: lower down on a phone, where the
+// photo sits on top.
+const readAt = (sc: HTMLElement) => (sc.clientWidth < sc.clientHeight ? 0.74 : 0.45);
+
 /* ------------------------------------------------------------------ */
 /* H4. Sticky list. A photographer explains a shoot in five short      */
 /* paragraphs. Scroll through them and the photo on the right changes  */
@@ -58,7 +62,7 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
     const sc = scRef.current;
     if (!sc) return;
     const on = () => {
-      const line = sc.scrollTop + sc.clientHeight * 0.45;
+      const line = sc.scrollTop + sc.clientHeight * readAt(sc);
       let best = 0;
       let dist = Infinity;
       paraRefs.current.forEach((el, i) => {
@@ -83,7 +87,7 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
     for (let i = 1; i < STICKY.length; i++) {
       const el = paraRefs.current[i];
       if (!el) continue;
-      stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * 0.45, 1200);
+      stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * readAt(sc), 1200);
       await g.wait(1900);
     }
   });
@@ -91,6 +95,14 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
   return (
     <div ref={frameRef} className={cx(t.frame, s.sl)}>
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
+        <header className={cx(s.bar, s.slBar)}>
+          <b>Lume</b>
+          <nav>
+            <a>Portfolio</a>
+            <a>Prices</a>
+            <a>Book</a>
+          </nav>
+        </header>
         <div className={s.slGrid}>
           <nav className={s.slRail} aria-label="Steps">
             <span className={s.slLine} aria-hidden="true">
@@ -107,17 +119,16 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
                   const sc = scRef.current;
                   if (el && sc) {
                     stop.current();
-                    stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * 0.45, 700);
+                    stop.current = scrollToEased(sc, el.offsetTop + el.offsetHeight / 2 - sc.clientHeight * readAt(sc), 700);
                   }
                 }}
               >
-                {String(i + 1).padStart(2, "0")}
+                {i + 1}
               </button>
             ))}
           </nav>
           <div className={s.slText}>
             <header>
-              <small>Lume Photography</small>
               <h3>How a shoot works</h3>
             </header>
             {STICKY.map((st, i) => (
@@ -138,9 +149,12 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
             {STICKY.map((st, i) => (
               <img key={st.title} src={st.img} alt="" className={cx(i === active && s.on)} />
             ))}
-            <figcaption key={active}>
-              <b>{String(active + 1).padStart(2, "0")}</b> {STICKY[active].cap}
-            </figcaption>
+            <span className={s.slTicks} aria-hidden="true">
+              {STICKY.map((st, i) => (
+                <i key={st.title} className={cx(i <= active && s.on)} />
+              ))}
+            </span>
+            <figcaption key={active}>{STICKY[active].cap}</figcaption>
           </figure>
         </div>
       </div>
@@ -156,12 +170,12 @@ export function StickyListDemo({ playKey, full }: DemoProps) {
 /* ------------------------------------------------------------------ */
 
 const TILTS = [
-  { title: "Book direct", text: "Best price here, and you can change dates for free up to a week before.", img: m("cafe-house-a"), tag: "#e8613a" },
-  { title: "Your door code", text: "It arrives by text the morning you travel. No keys, no waiting for anyone.", img: m("cafe-house-b"), tag: "#2f6fb5" },
-  { title: "Arrive after four", text: "Your room's ready, the kettle's full and the heating's on if it's cold.", img: m("ph-field"), tag: "#3d8a55" },
-  { title: "Breakfast till eleven", text: "Bread from the village bakery, eggs from next door, coffee as strong as you like.", img: m("cafe-bakery"), tag: "#c0892b" },
-  { title: "Out to the coast", text: "Twenty minutes to the beach. We'll lend you towels and tell you where to park.", img: m("ph-boardwalk"), tag: "#1f8a8a" },
-  { title: "Leave a note", text: "Check out by eleven and write in the book on the way out. Everyone does.", img: m("trip-galicia"), tag: "#9a4fb0" },
+  { title: "Book direct", text: "Best price here, and you can change dates for free up to a week before.", img: m("cafe-house-a") },
+  { title: "Your door code", text: "It arrives by text the morning you travel. No keys, no waiting for anyone.", img: m("cafe-house-b") },
+  { title: "Arrive after four", text: "Your room's ready, the kettle's full and the heating's on if it's cold.", img: m("ph-field") },
+  { title: "Breakfast till eleven", text: "Bread from the village bakery, eggs from next door, coffee as strong as you like.", img: m("cafe-bakery") },
+  { title: "Out to the coast", text: "Twenty minutes to the beach. We'll lend you towels and tell you where to park.", img: m("ph-boardwalk") },
+  { title: "Leave a note", text: "Check out by eleven and write in the book on the way out. Everyone does.", img: m("trip-galicia") },
 ];
 
 export function TiltCardsDemo({ playKey, full }: DemoProps) {
@@ -172,9 +186,8 @@ export function TiltCardsDemo({ playKey, full }: DemoProps) {
   const p = useScrollP(scRef);
   useReset(playKey, scRef, stop);
   const N = TILTS.length;
-  // Card centres sit 34cqw apart; the row slides so card f is centred.
+  // The row slides so card f is centred; spacing lives in the CSS.
   const f = p * (N - 1);
-  const GAP = 34;
 
   useGhostScript(frameRef, ghostRef, playKey, async (g) => {
     const sc = scRef.current;
@@ -192,10 +205,14 @@ export function TiltCardsDemo({ playKey, full }: DemoProps) {
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
         <div style={{ height: `${100 + (N - 1) * 40}cqh` }}>
           <div className={s.tcStage}>
-            <header className={s.tcHead}>
-              <small>Casa da Fonte · a stay, start to finish</small>
-              <h3>How it works here</h3>
+            <header className={s.bar}>
+              <b>Casa da Fonte</b>
+              <nav>
+                <a>Rooms</a>
+                <a>Book direct</a>
+              </nav>
             </header>
+            <h3 className={s.tcHead}>Your stay, start to finish</h3>
             <div className={s.tcRow}>
               {TILTS.map((c, i) => {
                 const d = i - f; // cards from the middle
@@ -207,10 +224,9 @@ export function TiltCardsDemo({ playKey, full }: DemoProps) {
                     key={c.title}
                     className={cx(s.tcCard, ad < 0.5 && s.on)}
                     style={{
-                      left: `calc(50% - 14cqw + ${d * GAP}cqw)`,
+                      ["--d" as string]: d.toFixed(3),
                       transform: `translateY(${ad * ad * 4 + (1 - settle) * 3}cqh) rotate(${rot}deg) scale(${0.86 + settle * 0.14})`,
                       zIndex: 10 - Math.round(ad),
-                      ["--tag" as string]: c.tag,
                     }}
                   >
                     <span className={s.tcNum}>{i + 1}</span>
@@ -279,18 +295,32 @@ export function MessagesDemo({ playKey, full }: DemoProps) {
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
         <div style={{ height: `${100 + N * 50}cqh` }}>
           <div className={s.msStage}>
+            <header className={s.bar}>
+              <b>Brightside</b>
+              <nav>
+                <a>Prices</a>
+                <a>Get a quote</a>
+              </nav>
+            </header>
             <section className={s.msSide}>
-              <small>Brightside Windows</small>
               <h3>Here&apos;s every message you&apos;ll get.</h3>
               <ol>
                 {MSG_STEPS.map((x, i) => (
                   <li key={x} className={cx(i === step && s.on, i < step && s.past)}>
-                    <i aria-hidden="true">{i < step ? "✓" : i + 1}</i>
+                    <i aria-hidden="true">
+                      {i < step ? (
+                        <svg viewBox="0 0 16 16">
+                          <path d="M3.5 8.5l3 3 6-7" />
+                        </svg>
+                      ) : (
+                        i + 1
+                      )}
+                    </i>
                     {x}
                   </li>
                 ))}
               </ol>
-              <p>No chasing, no wondering if we&apos;re coming. Front and back from €35.</p>
+              <p>Front and back from €35. Nothing to chase: we tell you before we come and when we&apos;ve gone.</p>
             </section>
 
             <div className={s.msPhone} aria-label="Messages from Brightside Windows">

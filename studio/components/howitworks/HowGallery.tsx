@@ -10,7 +10,7 @@ const DEMOS: Demo[] = [
     group: "turn",
     title: "The dial",
     tags: ["Click", "Drag"],
-    desc: "The whole process round a clock face. The hand ticks on to each stop with a little overshoot, the photo in the middle changes and the words beside it follow, with the time of day for each step. Tap a number, press Next or drag the hand round.",
+    desc: "The whole process round a clock face. The hand sweeps on to each stop, the photo in the middle changes and the words beside it follow, with the time of day for each step. Tap a number, press Next or drag the hand round.",
     who: "Ría Trips, a made-up sea kayak company",
     Component: DialDemo,
     tryHint: { kind: "click", mouse: "Press Next stop, tap a number, or drag the hand", touch: "Tap Next stop, or drag the hand round" },
