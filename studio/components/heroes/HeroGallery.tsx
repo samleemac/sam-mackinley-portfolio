@@ -6,8 +6,19 @@ import { LiveRoomDemo } from "../features/HeroDemos";
 import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
 import { PrintHeroDemo } from "../toolparts/PrintHero";
+import { DepthHeroDemo } from "./DepthHero";
 
 const DEMOS: Demo[] = [
+  {
+    id: "depth",
+    group: "depth",
+    title: "Step into the studio",
+    tags: ["Scroll", "AI-made room", "Layers"],
+    desc: "A room made with Higgsfield image generation, then cut into layers by hand: the plaster wall, the headline, the desk and monitor, and a plant and a still life right by the lens. Scroll and a camera moves into the room. Every layer comes closer at its own speed, so the plant and papers rush past you, the headline slides behind the monitor, and you end up inside the screen, where real sites play. On a phone the screen turns into the phone version of each site. Move the mouse and the room shifts with you.",
+    who: "Sam's own studio",
+    Component: DepthHeroDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll to walk into the room, and move the mouse", touch: "Swipe up to walk into the room" },
+  },
   {
     id: "cafe",
     group: "sell",
@@ -152,6 +163,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "depth",
+    title: "Made with AI, built by hand",
+    text: "The room is generated; the depth is not. One image becomes five layers that move at their own speeds, so scrolling feels like walking in.",
+  },
+  {
     id: "sell",
     title: "Heroes that sell",
     text: "Each one follows what the research keeps finding: one headline about the benefit, one short line, one main button, the proof right beside it and a picture of the real thing. Then one moment of play that's about the business itself.",
@@ -176,7 +192,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking, one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."

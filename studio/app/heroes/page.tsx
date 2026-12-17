@@ -18,7 +18,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display
 export const metadata: Metadata = {
   title: `Hero sections - ${site.name}`,
   description:
-    "Hero sections that pop and convert, to watch or try: a café hero with order-ahead, a window cleaner's hero you wipe clean with an instant price, a cinematic story hero for a trips company, a do-we-cover-you hero for trades, a book-direct hero for a guesthouse, a tonight hero for a restaurant, a film-strip hero for a photographer, a live invitation preview for a letterpress studio, plus five photography heroes: a deep field of photos, a sticker book, flying postcards, cameras you look through and a darkroom where the print comes up as you rock the tray.",
+    "Hero sections that pop and convert, to watch or try: a layered studio room made with AI image generation that you walk into as you scroll, a café hero with order-ahead, a window cleaner's hero you wipe clean with an instant price, a cinematic story hero for a trips company, a do-we-cover-you hero for trades, a book-direct hero for a guesthouse, a tonight hero for a restaurant, a film-strip hero for a photographer, a live invitation preview for a letterpress studio, plus five photography heroes: a deep field of photos, a sticker book, flying postcards, cameras you look through and a darkroom where the print comes up as you rock the tray.",
 };
 
 export default function HeroesPage() {
