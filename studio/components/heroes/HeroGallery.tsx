@@ -7,6 +7,7 @@ import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
 import { PrintHeroDemo } from "../toolparts/PrintHero";
 import { DepthHeroDemo } from "./DepthHero";
+import { SeasonHeroDemo } from "./SeasonHero";
 
 const DEMOS: Demo[] = [
   {
@@ -18,6 +19,16 @@ const DEMOS: Demo[] = [
     who: "Sam's own studio",
     Component: DepthHeroDemo,
     tryHint: { kind: "scroll", mouse: "Scroll to walk into the room, and move the mouse", touch: "Swipe up to walk into the room" },
+  },
+  {
+    id: "seasons",
+    group: "depth",
+    title: "A year at the winery",
+    tags: ["Scroll", "AI-painted", "Seasons"],
+    desc: "Four paintings of the same terraced vineyard, made with ElevenLabs: spring was painted from a prompt, then summer, autumn and winter were edited from it so only the season changes. Scroll and each new season is brushed over the last with a dry-brush stroke, while the weather changes on top: blossom, warm evening dust, falling leaves, then snow, all blowing faster while you scroll. Beside it, what you can come and do in that season, with its own price and button. Tap a season along the bottom to jump to it.",
+    who: "Adega Socalco, a made-up winery in the Ribeira Sacra",
+    Component: SeasonHeroDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll through the year, or click a season", touch: "Swipe up through the year, or tap a season" },
   },
   {
     id: "cafe",
@@ -165,7 +176,7 @@ const GROUPS: DemoGroup[] = [
   {
     id: "depth",
     title: "Made with AI, built by hand",
-    text: "The room is generated; the depth is not. One image becomes five layers that move at their own speeds, so scrolling feels like walking in.",
+    text: "The pictures are generated; the movement is built by hand. A room becomes five layers you walk into, and one painted vineyard becomes a whole year you scroll through.",
   },
   {
     id: "sell",
@@ -192,7 +203,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
+      intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, a painted vineyard that turns through the seasons, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
       note="Businesses and reviews are made up; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."

@@ -1,0 +1,336 @@
+/* A year at the winery: four paintings, a brush wipe between them, weather on top. */
+
+.sn {
+  --ink: #2b2118;
+  --paper: #f6efe2;
+  --accent: #7a2e22;
+  background: #cfd8c4;
+  color: var(--ink);
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.dark {
+  --ink: #f6efe2;
+  --paper: #1d2236;
+  --accent: #f0b26b;
+}
+
+.track {
+  height: 440cqh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.paint {
+  position: absolute;
+  inset: 0;
+  transform-origin: 62% 62%;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sky {
+  display: none;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+}
+
+/* The next season is painted on with a dry-brush stroke. */
+.next {
+  -webkit-mask-image: url("/studio/media/season-wipe.webp");
+  mask-image: url("/studio/media/season-wipe.webp");
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.weather {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Keeps the words readable over the sky, in the season's own colour. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(246 239 226 / 0.86) 0%, rgb(246 239 226 / 0.55) 30%, rgb(246 239 226 / 0) 52%);
+  transition: background 0.6s;
+}
+
+.dark .scrim {
+  background: linear-gradient(90deg, rgb(18 22 38 / 0.82) 0%, rgb(18 22 38 / 0.5) 30%, rgb(18 22 38 / 0) 52%);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: max(10px, 1.2cqw);
+  padding: max(14px, 2.6cqh) max(18px, 3.4cqw);
+  font-size: max(14px, 1.3cqw);
+  transition: color 0.6s;
+}
+
+.bar b {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(19px, 1.9cqw);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bar span {
+  opacity: 0.75;
+}
+
+.barCta {
+  margin-left: auto;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  left: max(18px, 3.4cqw);
+  top: max(72px, 13cqh);
+  width: min(40cqw, 520px);
+  transition: color 0.6s;
+}
+
+.headline {
+  margin: 0 0 max(18px, 3.2cqh);
+  font-family: var(--tx-serif, Georgia), serif;
+  font-weight: 500;
+  font-size: max(30px, min(5.2cqw, 8.4cqh));
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.season {
+  animation: seasonIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes seasonIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 0 0 0.3em;
+}
+
+.name em {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(24px, min(3cqw, 5cqh));
+  color: var(--accent);
+}
+
+.name span {
+  font-size: max(13px, 1.1cqw);
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.season h4 {
+  margin: 0 0 0.35em;
+  font-size: max(19px, min(2cqw, 3.4cqh));
+  font-weight: 600;
+}
+
+.text {
+  margin: 0 0 0.8em;
+  max-width: 38ch;
+  font-size: max(15px, min(1.35cqw, 2.3cqh));
+  line-height: 1.45;
+}
+
+.meta {
+  display: flex;
+  gap: 1em;
+  align-items: baseline;
+  margin: 0 0 1.1em;
+  font-size: max(14px, 1.2cqw);
+}
+
+.meta b {
+  font-size: 1.25em;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.3em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: max(15px, 1.3cqw);
+  transition: background 0.6s, color 0.6s;
+}
+
+/* ---------- the year along the bottom ---------- */
+.year {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: max(16px, 4cqh);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: max(10px, 2cqw);
+  padding: 10px 18px 8px;
+  border-radius: 999px;
+  background: rgb(246 239 226 / 0.82);
+  backdrop-filter: blur(8px);
+  color: #2b2118;
+}
+
+.yearLine {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 6px;
+  height: 2px;
+  background: rgb(43 33 24 / 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.yearLine i {
+  position: absolute;
+  inset: 0;
+  background: #7a2e22;
+  transform-origin: 0 50%;
+}
+
+.year button {
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: max(14px, 1.15cqw);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.year button.on {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* ---------- tall screens ---------- */
+@container (aspect-ratio < 1) {
+  .img {
+    top: auto;
+    bottom: 0;
+    height: 62cqh;
+    object-position: 62% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+  }
+
+  .sky {
+    display: block;
+    position: absolute;
+    inset: -6cqh -10cqw 30cqh;
+    width: calc(100% + 20cqw);
+    height: 76cqh;
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: blur(14px) saturate(1.1);
+  }
+
+  .paint {
+    transform-origin: 60% 80%;
+  }
+
+  .scrim {
+    background: linear-gradient(180deg, rgb(246 239 226 / 0.9) 0%, rgb(246 239 226 / 0.6) 40%, rgb(246 239 226 / 0) 62%);
+  }
+
+  .dark .scrim {
+    background: linear-gradient(180deg, rgb(18 22 38 / 0.88) 0%, rgb(18 22 38 / 0.55) 40%, rgb(18 22 38 / 0) 62%);
+  }
+
+  .bar span {
+    display: none;
+  }
+
+  .copy {
+    top: max(64px, 9cqh);
+    right: max(18px, 5cqw);
+    width: auto;
+  }
+
+  .headline {
+    font-size: max(30px, 9cqw);
+    margin-bottom: 2cqh;
+  }
+
+  .text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .year {
+    left: max(12px, 3cqw);
+    right: max(12px, 3cqw);
+    transform: none;
+    justify-content: space-between;
+    gap: 4px;
+  }
+}
+
+@container (min-width: 700px) and (aspect-ratio < 1) {
+  .copy {
+    width: 70cqw;
+    right: auto;
+  }
+
+  .headline {
+    font-size: 7.4cqw;
+  }
+
+  .text {
+    font-size: 19px;
+    display: block;
+  }
+}
