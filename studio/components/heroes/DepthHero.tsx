@@ -32,11 +32,13 @@ const ASPECT = 16 / 9;
 // towards the monitor (depth 1), so nearer layers grow faster.
 const D = { wall: 1.35, words: 1.14, desk: 1, still: 0.62, plant: 0.5 };
 
+// Each site is its home page with an inner page below it, the way it
+// scrolls in a browser. The numbers are each screenshot's width over height.
 const SITES = [
-  { id: "ostara", name: "Ostara East", what: "a women's community in Lincolnshire" },
-  { id: "ellevie", name: "Elle Vie", what: "a hair and beauty salon in Belper" },
-  { id: "wrangle", name: "Wrangle & Bloom", what: "equine coaching and photography" },
-  { id: "routes2change", name: "Routes 2 Change", what: "a wellbeing organisation" },
+  { id: "ostara", name: "Ostara East", what: "a women's community in Lincolnshire", pages: [["ostara", 1280 / 628], ["ostara-inner", 1200 / 625]] as const, bg: "#f3f1ea" },
+  { id: "ellevie", name: "Elle Vie", what: "a hair and beauty salon in Belper", pages: [["ellevie", 1280 / 668], ["ellevie-inner", 1200 / 675]] as const, bg: "#f4efe9" },
+  { id: "wrangle", name: "Wrangle & Bloom", what: "equine coaching and photography", pages: [["wrangle", 1280 / 640]] as const, bg: "#f4f0e8" },
+  { id: "routes2change", name: "Routes 2 Change", what: "a wellbeing organisation", pages: [["routes2change", 1280 / 628], ["routes2change-inner", 1200 / 625]] as const, bg: "#ffffff" },
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -200,15 +202,27 @@ export function DepthHeroDemo({ playKey, full }: DemoProps) {
             {/* 3. The desk and monitor, with the real sites in the screen behind it. */}
             <div className={s.layer} style={layer(D.desk)}>
               <div className={s.screen} style={{ left: scr.x, top: scr.y, width: scr.w, height: scr.h }}>
-                {SITES.map((site, i) => (
-                  <img
-                    key={site.id}
-                    className={s.site}
-                    src={w(site.id)}
-                    alt={i === at ? `${site.name}, a site Sam built` : ""}
-                    style={{ opacity: i === at ? 1 : 0, objectPosition: `50% ${clamp(siteF - i) * 100}%` }}
-                  />
-                ))}
+                {SITES.map((site, i) => {
+                  // The page fills the screen's width (nothing cut off at the sides)
+                  // and scrolls down while this site is on.
+                  // Once the camera is inside, the page narrows to the part of the
+                  // screen still in view, so its sides stay on screen too.
+                  const colW = portrait ? scr.w : scr.w + (viewW - scr.w) * inside;
+                  const pageH = site.pages.reduce((h, [, a]) => h + colW / a, 0);
+                  const room = Math.max(0, pageH - Math.min(scr.h, H / ds));
+                  const local = smooth(clamp((siteF - i) * 1.25 - 0.1));
+                  return (
+                    <div
+                      key={site.id}
+                      className={s.site}
+                      style={{ opacity: i === at ? 1 : 0, background: site.bg, width: colW, left: (scr.w - colW) / 2, transform: `translateY(${-room * local}px)` }}
+                    >
+                      {site.pages.map(([n], k) => (
+                        <img key={n} src={w(n)} alt={i === at && k === 0 ? `${site.name}, a site Sam built` : ""} />
+                      ))}
+                    </div>
+                  );
+                })}
                 {portrait && (
                   <div className={s.phoneView} style={{ width: viewW, top: 64 / ds, opacity: inside }}>
                     {SITES.map((site, i) => (
