@@ -1,0 +1,363 @@
+/* Testimonial 8: overheard at the counter. */
+
+.co {
+  --bg: #f6a25e;
+  --ink: #3b1f0e;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--tx-fun, var(--tx-sans, system-ui)), sans-serif;
+  transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s;
+}
+
+.coTrack {
+  height: 460cqh;
+}
+
+.coStage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.coBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(14px, 2.6cqh) max(18px, 3cqw);
+  font-size: max(13px, 1cqw);
+}
+
+.coBar b {
+  font-size: max(24px, 2.4cqw);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.coBar span {
+  opacity: 0.75;
+}
+
+.coOrder {
+  margin-left: auto;
+  padding: 0.6em 1.2em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 currentColor;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.coOrder:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 currentColor;
+}
+
+.coTitle {
+  position: absolute;
+  top: max(58px, 11cqh);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: max(34px, min(6.6cqw, 11cqh));
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.coRing {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 0;
+  height: 0;
+}
+
+.coCup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+  transition: filter 0.3s;
+}
+
+.coCup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 14px 20px -10px rgb(0 0 0 / 0.35);
+}
+
+.coCup.front {
+  cursor: pointer;
+}
+
+.coCup.front img {
+  box-shadow: 0 24px 34px -14px rgb(0 0 0 / 0.45);
+}
+
+.wig img {
+  animation: wiggle 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wiggle {
+  20% {
+    transform: rotate(-9deg) scale(1.06);
+  }
+  45% {
+    transform: rotate(7deg) scale(1.06);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* steam curling up off the front cup */
+.steam {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  width: 40%;
+  height: 70%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.steam i {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 60%;
+  border-radius: 50%;
+  border-left: 3px solid rgb(255 255 255 / 0.7);
+  filter: blur(1.5px);
+  animation: steam 2.6s ease-in-out infinite;
+  opacity: 0;
+}
+
+.steam i:nth-child(1) {
+  left: 20%;
+}
+
+.steam i:nth-child(2) {
+  left: 48%;
+  animation-delay: 0.8s;
+}
+
+.steam i:nth-child(3) {
+  left: 74%;
+  animation-delay: 1.6s;
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(20%) scaleY(0.6);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(6px) scaleY(1.1);
+  }
+}
+
+/* beans bursting out when the cup is tapped */
+.beans {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.beans i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 20px;
+  margin: -10px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #5a3218 0 18%, #7a4422 19%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+  animation: bean 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bean {
+  from {
+    transform: rotate(var(--a)) translateY(0) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateY(calc(var(--d) * -1.6)) rotate(200deg) scale(1);
+    opacity: 0;
+  }
+}
+
+/* the front cup's review, in a speech bubble */
+.coBubble {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  top: 41%;
+  width: min(46cqw, 560px);
+  margin: 0;
+  padding: max(16px, 1.8cqw) max(18px, 2cqw);
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background: #fffaf2;
+  box-shadow: 6px 6px 0 var(--ink);
+  animation: bubble 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.6s, box-shadow 0.6s;
+}
+
+.coBubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  width: 26px;
+  height: 26px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #fffaf2;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+@keyframes bubble {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%) rotate(-6deg) scale(0.85);
+  }
+}
+
+.coStars {
+  font-size: max(14px, 1.1cqw);
+  letter-spacing: 0.1em;
+  color: #e2603a;
+}
+
+.coBubble blockquote {
+  margin: 0.3em 0 0.6em;
+  font-size: max(17px, min(1.9cqw, 3.2cqh));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.coBubble figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: max(13px, 1cqw);
+}
+
+.coBubble figcaption span {
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: var(--bg);
+  font-weight: 600;
+  transition: background 0.6s;
+}
+
+.coDots {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: max(50px, 7cqh);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.coDots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.coDots button[aria-current="true"] {
+  background: var(--ink);
+}
+
+/* a ticker along the bottom of the counter */
+.coTicker {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 0.7em 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: max(13px, 1cqw);
+  white-space: nowrap;
+  transition: background 0.6s, color 0.6s;
+}
+
+.coTicker div {
+  display: inline-block;
+  animation: ticker 28s linear infinite;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .coBar span {
+    display: none;
+  }
+
+  .coTitle {
+    font-size: max(34px, 11cqw);
+    top: max(64px, 10cqh);
+  }
+
+  .coBubble {
+    width: 84cqw;
+    top: 42%;
+  }
+
+  .coRing {
+    top: 74%;
+  }
+
+  .coDots {
+    bottom: max(54px, 9cqh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam i,
+  .coTicker div,
+  .coBubble,
+  .wig img,
+  .beans i {
+    animation: none;
+  }
+
+  .beans {
+    display: none;
+  }
+}

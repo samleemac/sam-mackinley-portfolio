@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, DM_Sans, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, DM_Sans, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TestimonialGallery } from "@/components/testimonials/TestimonialGallery";
 import { site } from "@/content";
@@ -14,12 +14,13 @@ const newsreader = Newsreader({
 });
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], variable: "--tx-hand", display: "swap" });
-const fonts = [newsreader, dmSans, hand].map((f) => f.variable).join(" ");
+const fun = Bricolage_Grotesque({ subsets: ["latin"], variable: "--tx-fun", display: "swap" });
+const fonts = [newsreader, dmSans, hand, fun].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,
   description:
-    "Five testimonial sections to watch or try: reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, and a before and after that lights up the customer's words as the work appears.",
+    "Eight testimonial sections to watch or try: reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, reviews beside the numbers behind them, services paired with real clients, and a ring of coffee cups with something to say.",
 };
 
 export default function TestimonialsPage() {
