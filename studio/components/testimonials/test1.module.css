@@ -197,65 +197,136 @@
 }
 
 .mpCard {
+  --accent: #c4603d;
   position: relative;
   z-index: 1;
   margin: 0;
   width: min(34cqw, 60cqh);
-  min-height: min(26cqw, 46cqh);
   display: flex;
   flex-direction: column;
-  padding: max(14px, 1.6cqw);
-  background: #fffaf3;
-  border-radius: 12px;
-  box-shadow: 0 24px 60px -30px rgb(44 36 29 / 0.55);
+  padding: max(18px, 1.9cqw) max(18px, 1.9cqw) max(16px, 1.6cqw);
+  background: #fff;
+  border-radius: 14px;
+  /* a hard offset in the panel's colour, under two soft shadows */
+  box-shadow:
+    max(7px, 0.7cqw) max(8px, 0.8cqw) 0 0 var(--accent),
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 30px 60px -18px rgb(0 0 0 / 0.5);
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.mpCard:hover {
+  box-shadow:
+    max(10px, 1cqw) max(12px, 1.2cqw) 0 0 var(--accent),
+    0 4px 10px rgb(0 0 0 / 0.14),
+    0 40px 70px -18px rgb(0 0 0 / 0.55);
+}
+
+/* a strip of tape holding it on */
+.mpTape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 34%;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--accent) 55%, white);
+  opacity: 0.85;
+  mask-image: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px));
+}
+
+.mpSticker {
+  position: absolute;
+  top: max(-22px, -2cqw);
+  right: max(-22px, -2cqw);
+  display: grid;
+  place-items: center;
+  width: max(66px, 6.4cqw);
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: max(11px, 0.85cqw);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transform: rotate(12deg);
+  box-shadow: 0 8px 16px -6px rgb(0 0 0 / 0.4);
+}
+
+.mpTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .mpAvatar {
   display: grid;
   place-items: center;
-  width: max(30px, 2.6cqw);
-  height: max(30px, 2.6cqw);
+  width: max(34px, 2.8cqw);
+  height: max(34px, 2.8cqw);
   border-radius: 50%;
-  background: #c4603d;
-  color: #fffaf3;
-  font-size: max(11px, 0.85cqw);
-  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  font-size: max(12px, 0.9cqw);
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
+.mpStars {
+  color: var(--accent);
+  font-size: max(14px, 1.1cqw);
+  letter-spacing: 0.08em;
+}
+
 .mpCard blockquote {
-  margin: max(12px, 2cqh) 0 0;
-  padding-top: max(14px, 2cqh);
-  border-top: 1px solid rgb(44 36 29 / 0.1);
-  font-size: max(14px, min(1.35cqw, 2.3cqh));
+  position: relative;
+  margin: max(14px, 2.2cqh) 0 0;
+  font-size: max(15px, min(1.45cqw, 2.5cqh));
   line-height: 1.4;
+  font-weight: 500;
+}
+
+.mpMark {
+  display: block;
+  height: 0.55em;
+  margin-bottom: 0.2em;
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: 3.4em;
+  line-height: 0.9;
+  color: var(--accent);
 }
 
 .mpCard figcaption {
   display: flex;
-  flex-direction: column;
-  margin-top: auto;
-  padding-top: max(16px, 3cqh);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: max(16px, 2.6cqh);
   font-size: max(13px, 1cqw);
 }
 
-.mpCard figcaption span {
-  opacity: 0.6;
-  font-size: 0.9em;
-}
-
-.mpArrow {
-  position: absolute;
-  right: max(14px, 1.6cqw);
-  bottom: max(14px, 1.6cqw);
-  font-style: normal;
-  opacity: 0.55;
+.mpChip {
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, white);
+  color: color-mix(in srgb, var(--accent) 70%, black);
+  font-size: 0.88em;
+  font-weight: 600;
 }
 
 @container (aspect-ratio < 1) {
   .mpCard {
-    width: 80cqw;
-    min-height: 0;
+    width: 78cqw;
+  }
+
+  .mpSticker {
+    right: -10px;
+    top: -18px;
   }
 
   .mpCard blockquote {
