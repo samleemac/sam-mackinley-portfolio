@@ -426,7 +426,7 @@ export function LiveRoomDemo({ playKey, full }: DemoProps) {
           </g>
         </svg>
         <div className={s.cardText}>
-          <b>Latest: Yoyogi, coffee and matcha in Madrid</b>
+          <b>Latest: Yoyogi, a coffee and matcha concept site</b>
           <span>Two shops, one menu, and a matcha grade picker that loads fast on the walk over.</span>
         </div>
       </div>

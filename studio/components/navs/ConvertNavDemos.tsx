@@ -418,7 +418,7 @@ const INDEX: Hit[] = [
   { kind: "Page", title: "Make it yours", hint: "See a homepage in your trade", words: "builder template homepage demo" },
   { kind: "Page", title: "Contact", hint: "Email or book a 15 min call", words: "email call book talk hello" },
   { kind: "Project", title: "Elle Vie", hint: "Hair and beauty salon, Belper", words: "salon hair beauty booking", image: "/work/ellevie.jpg" },
-  { kind: "Project", title: "Yoyogi", hint: "Coffee and matcha, Madrid", words: "cafe café coffee matcha menu restaurant", image: "/work/yoyogi.jpg" },
+  { kind: "Project", title: "Yoyogi", hint: "Concept site, coffee and matcha, Madrid", words: "cafe café coffee matcha menu restaurant", image: "/work/yoyogi.jpg" },
   { kind: "Project", title: "James Agro", hint: "Services site in two languages", words: "trades services quote bilingual", image: "/work/james.jpg" },
   { kind: "Project", title: "TORC", hint: "Outdoor trips landing page", words: "outdoor trips adventure booking", image: "/work/torc.jpg" },
   { kind: "Project", title: "Routes2Change", hint: "Wellbeing organisation", words: "charity wellbeing community nonprofit", image: "/work/routes2change.jpg" },

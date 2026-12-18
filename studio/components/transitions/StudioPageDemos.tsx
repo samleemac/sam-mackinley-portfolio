@@ -86,7 +86,7 @@ function revealText(layer: HTMLElement, delay = 0) {
 const PROJECTS = [
   {
     name: "Yoyogi",
-    type: "Coffee and matcha, Madrid",
+    type: "Concept site · coffee and matcha, Madrid",
     image: "/work/yoyogi.jpg",
     lines: ["Coffee and matcha,", "menu first."],
     text: "Both shops, the menu and a matcha grade picker, quick to load on the walk over.",

@@ -6,12 +6,14 @@ export const site = {
     "Websites for owner-operators and independent businesses that have outgrown a template. Designed and built by one person, from first sketch to launch.",
   portfolioUrl: "https://sammackinley.com",
   contactEmail: "samleemac@outlook.com",
+  // Shown in both footers wherever concept work appears on the site.
+  conceptNote: "Yoyogi is a concept site made as a design study. It isn’t affiliated with or endorsed by Yoyogi in Madrid.",
 };
 
 export const hero = {
   titleLine1: "Sites that look sharp.",
   titleLine2: "Built to work hard.",
-  lede: "For owner-operators and independent businesses who have outgrown DIY. One designer, not a junior team.",
+  lede: "For owner-run businesses who have outgrown DIY. I build your site, then look after it every month: hosting, SEO and the changes you need. One designer, not a junior team.",
   // One tap answers the brief's first question (/contact?for=<id>).
   ask: "I run a…",
   starts: [
@@ -26,6 +28,13 @@ export const hero = {
   ctaLabel: "Start your brief",
   // Sits under the button, after the Launch price and time from `brief`
   ctaNote: "Four taps and a name, no blank box.",
+  // The monthly plan first, the one-off as the cheaper alternative.
+  offer: {
+    monthly: "€250",
+    monthlyText: "your site built in and looked after",
+    once: "€500",
+    onceText: "Or built once from",
+  },
   workLink: "See the work",
   // The hero demo walks every audience in `audiences` and every example site
   // in each; `phrases` finishes "I run …" for each audience id.
@@ -42,7 +51,7 @@ export const hero = {
       community: "a charity",
     } as Record<string, string>,
   },
-  proof: "8+ years, 20+ projects, one designer from first sketch to launch.",
+  proof: "10+ years in tech designing processes, UI and UX. 2 years designing and building websites, one designer from first sketch to launch.",
 };
 
 // #process — a planner, not a list. Durations match the FAQ: Launch is
@@ -437,8 +446,8 @@ export const audiences: {
     ],
     examples: [
       {
-        title: "Yoyogi",
-        meta: "Matcha house, Madrid",
+        title: "Yoyogi (concept)",
+        meta: "Concept site for a Madrid matcha house. Not affiliated with Yoyogi.",
         kind: "New build",
         image: "/work/yoyogi.jpg",
         href: "https://yoyogimadrid.vercel.app",
@@ -704,7 +713,7 @@ export const about = {
   intro:
     "I design and build websites that look sharp and work hard: clear messaging, smooth experiences and results you can measure. Always shipping, always learning, always finishing what I start.",
   story:
-    "I studied design and UX, then spent years in IT, from engineer to Service Delivery Manager, making systems easier for the people who use them. Since 2025 I’ve been building websites for businesses in the UK and Europe.",
+    "I studied design and UX, then spent 10+ years in tech, from engineer to Service Delivery Manager, designing processes, UI and UX that make systems easier for the people who use them. For the last two years I’ve designed and built websites for businesses in the UK and Europe.",
   facts: [
     { label: "Based in", value: "Galicia, Spain, working with clients in the UK and Europe" },
     { label: "Clients include", value: "Elle Vie in Belper, Routes 2 Change CIC and James Agro" },
@@ -742,6 +751,15 @@ export const calm = {
   },
   ways: [
     {
+      plan: "partner",
+      when: "Monthly, your site built in · recommended",
+      name: "Partner",
+      body: "Your site built first, then hosting, SEO, upkeep and 10 to 25 design hours a month. You see your homepage working before the first payment.",
+      price: "From €250 a month",
+      amount: "€250",
+      cta: "Start with Partner",
+    },
+    {
       plan: "launch",
       when: "One page, 3–4 weeks",
       name: "Launch",
@@ -759,17 +777,8 @@ export const calm = {
       amount: "€1,200",
       cta: "Start a Site brief",
     },
-    {
-      plan: "partner",
-      when: "Monthly, your site built in",
-      name: "Partner",
-      body: "Your site built first, then hosting, SEO, upkeep and 10 to 25 design hours a month. You see your homepage working before the first payment.",
-      price: "From €250 a month",
-      amount: "€250",
-      cta: "Discuss Partner",
-    },
   ],
-  terms: "One-off projects: 50% to book your start date, 50% when your site goes live. Partner: 3-month minimum, then month to month with 30 days’ notice.",
+  terms: "Partner: you see your homepage working before the first payment, then a 3-month minimum and month to month with 30 days’ notice. One-off projects: 50% to book your start date, 50% when your site goes live.",
   cta: "Have something to build? Let’s talk.",
   hours: "Weekdays 9 to 6, Spain time",
 };
