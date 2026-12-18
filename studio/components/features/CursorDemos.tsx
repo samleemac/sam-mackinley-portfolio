@@ -395,7 +395,7 @@ const LIST = [
   {
     word: "Cafés",
     image: "/work/yoyogi.jpg",
-    name: "Yoyogi, Madrid",
+    name: "Yoyogi, Madrid (concept)",
     caption: "Coffee and matcha, with both shops and the menu up front.",
   },
   {

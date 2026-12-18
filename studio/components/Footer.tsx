@@ -29,7 +29,7 @@ const RECENT = [
   { name: "Ostara East", href: "https://www.ostaraeast.co.uk" },
   { name: "Routes2Change", href: "https://www.routes2change.co.uk" },
   { name: "Wrangle & Bloom", href: "https://wrangle-and-bloom-website.vercel.app/index.html" },
-  { name: "Yoyogi", href: "https://yoyogimadrid.vercel.app" },
+  { name: "Yoyogi (concept)", href: "https://yoyogimadrid.vercel.app" },
   { name: "Recipy", href: "https://recipy-henna.vercel.app" },
 ];
 
@@ -200,6 +200,7 @@ export function Footer() {
 
           <div className="sf-legal">
             <span>© {new Date().getFullYear()} {site.name} · Galicia, Spain</span>
+            <span>{site.conceptNote}</span>
             <Link className="sf-more" href="/footers">
               This footer is one of six. Pick one for your site
             </Link>

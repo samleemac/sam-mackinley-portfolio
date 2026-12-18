@@ -45,6 +45,7 @@ export function CalmFooter() {
       </div>
       <div className={styles.footBottom}>
         <span>© {site.name} {new Date().getFullYear()}</span>
+        <span>{site.conceptNote}</span>
       </div>
     </footer>
   );

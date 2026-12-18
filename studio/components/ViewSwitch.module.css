@@ -22,7 +22,10 @@
   view-transition-name: view-dock;
   transform: perspective(60rem) translateY(calc(var(--near) * -0.3rem))
     rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 6deg)) scale(calc(1 + var(--near) * 0.025));
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease,
+    translate 0.3s ease;
   animation: dock-in 0.8s 0.6s backwards cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -307,10 +310,33 @@
   }
 }
 
+/* Home page, while the hero is on screen: out of the way. */
+.tucked {
+  opacity: 0;
+  translate: 0 1.6rem;
+  pointer-events: none;
+}
+
+/* Phones, first visit: a short glow on the switch instead of the question. */
+.hint .bar {
+  animation: dock-hint 1.3s ease-in-out 2;
+}
+
+@keyframes dock-hint {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(0 0 0 / 0.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dock,
   .thumb,
-  .ask {
+  .ask,
+  .hint .bar {
     animation: none;
     transition: none;
   }

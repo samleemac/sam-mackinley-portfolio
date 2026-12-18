@@ -74,15 +74,72 @@ const HIDE_ON = [/^\/gate/, /^\/templates\/[^/]+$/];
 
 /**
  * The one place to choose how to see the site, the same in both views:
- * a small glass dock in the corner. On a first visit it opens with the
- * question; after that it's a two-way switch. It leans and catches the
- * light as the pointer comes near.
+ * a small glass dock in the corner, always closed when the page loads so it
+ * never sits over the hero and its button. On a first visit, once the
+ * visitor has scrolled past the hero, a wide screen opens the question once
+ * and closes it again if they keep scrolling; a phone only gives the switch
+ * a short glow. Either way the question is asked once, then it's a two-way
+ * switch. It leans and catches the light as the pointer comes near.
  */
 export function ViewDock({ current, ask }: { current: View; ask: boolean }) {
   const pathname = usePathname();
   const { pending, switchTo } = useSwitchView(current);
-  const [open, setOpen] = useState(ask);
+  const [open, setOpen] = useState(false);
+  const [hint, setHint] = useState(false);
+  // On the home page the switch waits below the hero, so nothing sits over
+  // the hero's button or its prices.
+  const [tucked, setTucked] = useState(pathname === "/");
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      const id = window.setTimeout(() => setTucked(false), 0);
+      return () => window.clearTimeout(id);
+    }
+    function onScroll() {
+      setTucked(window.scrollY < window.innerHeight * 0.7);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
   const dock = useRef<HTMLDivElement>(null);
+
+  // First visit: wait until the hero is behind the visitor, then ask once.
+  useEffect(() => {
+    if (!ask) return;
+    const wide = window.matchMedia("(min-width: 720px)").matches;
+    let shownAt = -1;
+    let timer = 0;
+
+    function done() {
+      window.removeEventListener("scroll", onScroll);
+      saveView(current); // asked once; the switch stays for later
+    }
+
+    function onScroll() {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      if (shownAt < 0 && y > vh * 1.1) {
+        shownAt = y;
+        if (wide) {
+          setOpen(true);
+        } else {
+          setHint(true);
+          timer = window.setTimeout(() => setHint(false), 2600);
+          done();
+        }
+      } else if (shownAt >= 0 && wide && Math.abs(y - shownAt) > vh * 1.2) {
+        setOpen(false);
+        done();
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [ask, current]);
 
   // Proximity: within ~240px the dock tilts toward the pointer and a soft
   // highlight follows it. Nothing happens on touch or with reduced motion.
@@ -145,7 +202,7 @@ export function ViewDock({ current, ask }: { current: View; ask: boolean }) {
   }
 
   return (
-    <div ref={dock} className={cx(styles.dock, open && styles.open)} data-view-dock>
+    <div ref={dock} className={cx(styles.dock, open && styles.open, hint && styles.hint, tucked && !open && styles.tucked)} data-view-dock>
       <div className={styles.glass} aria-hidden="true" />
       <div className={styles.ask} aria-hidden={!open} inert={!open}>
         <div className={styles.askInner}>

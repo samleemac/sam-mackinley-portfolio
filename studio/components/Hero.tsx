@@ -1,11 +1,8 @@
 import Link from "next/link";
-import { brief, hero } from "@/content";
+import { hero } from "@/content";
 import { MoneyLabel } from "./Money";
-import { HalfPrice } from "./LaunchPartners";
 import { HeroDemo } from "./HeroDemo";
 import styles from "./Hero.module.css";
-
-const launch = brief.questions.plan.options.find((option) => option.id === "launch")!;
 
 export function Hero() {
   return (
@@ -42,13 +39,12 @@ export function Hero() {
               </a>
             </div>
             <p className={styles.terms}>
-              <strong>
-                From <MoneyLabel text={launch.price} />
-              </strong>
-              , {launch.time} to launch. {hero.ctaNote}{" "}
-              <a href="#launch-partners">
-                Or <HalfPrice eur={500} small />
+              <a href="#plans">
+                <strong>
+                  From <MoneyLabel text={hero.offer.monthly} /> a month
+                </strong>
               </a>
+              , {hero.offer.monthlyText}. {hero.offer.onceText} <MoneyLabel text={hero.offer.once} />. {hero.ctaNote}
             </p>
           </div>
 
