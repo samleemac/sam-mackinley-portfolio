@@ -66,18 +66,24 @@ const CLIP = [
     text: "We booked for the kayaking and came back for the people. Small group, the right pace, and a guide who knew every cove by name.",
     name: "Lucía Otero",
     role: "Ría de Arousa day trip",
+    from: "Valencia",
+    at: [-0.38, 39.47] as [number, number],
   },
   {
     img: "trip-peaks",
     text: "Everything was sorted before we arrived. All we had to do was turn up with walking boots and an appetite.",
     name: "Tom Ashworth",
     role: "Three days in the Ancares",
+    from: "Barcelona",
+    at: [2.17, 41.39] as [number, number],
   },
   {
     img: "trip-galicia",
     text: "It felt like being shown round by a friend who lives there. We've already booked the autumn one.",
     name: "Marta Iglesias",
     role: "Costa da Morte weekend",
+    from: "Seville",
+    at: [-5.98, 37.39] as [number, number],
   },
 ];
 
@@ -99,7 +105,9 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
   });
 
   const N = CLIP.length;
-  const f = p * N; // card i owns [i, i+1)
+  // The first review is already in place when you arrive and the last one
+  // stays put at the end, so no part of the scroll shows an empty map.
+  const f = 0.5 + p * (N - 1); // card i owns [i, i+1)
   // Flowers bloom in the gap between one card leaving and the next arriving.
   let bloomAmt = 0;
   for (let k = 1; k < N; k++) bloomAmt = Math.max(bloomAmt, 1 - Math.abs(f - k) / 0.14);
@@ -117,9 +125,9 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
               <span className={s.crBook}>Book</span>
             </nav>
             <h3 className={s.crTitle}>
-              Trusted by 3,400+
+              3,400 guests,
               <br />
-              paddlers across Spain
+              from all over Spain
             </h3>
             <svg className={s.crMap} viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true">
               {DOTS.map((d, i) =>
@@ -128,7 +136,7 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
                     <path
                       key={i}
                       d={FLOWER}
-                      transform={`translate(${d.x} ${d.y}) rotate(${d.ph * 70}) scale(${0.4 + bloomAmt * (0.6 + d.ph * 0.7)})`}
+                      transform={`translate(${d.x} ${d.y}) rotate(${d.ph * 70}) scale(${0.5 + bloomAmt * (1.1 + d.ph * 0.9)})`}
                       className={s.crFlower}
                     />
                   ) : (
@@ -138,6 +146,21 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
                   <circle key={i} cx={d.x} cy={d.y} r={0.24} className={s.crDot} />
                 ),
               )}
+              {/* Where each guest came from, lit while their review is up. */}
+              {CLIP.map((c, i) => {
+                const [px, py] = toXY(c.at);
+                const on = clamp(1 - Math.abs(f - i - 0.5) / 0.32);
+                if (on <= 0) return null;
+                return (
+                  <g key={c.from} className={s.crPin} style={{ opacity: on }}>
+                    <circle cx={px} cy={py} r={2.6} className={s.crPulse} />
+                    <circle cx={px} cy={py} r={1.15} />
+                    <text x={px + 2.4} y={py + 0.9}>
+                      {c.from}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
 
             {CLIP.map((c, i) => {
@@ -145,7 +168,8 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
               if (u < -0.05 || u > 1.05) return null;
               const enter = smooth(u / 0.4);
               const leave = smooth((u - 0.62) / 0.38);
-              const y = (1 - enter) * 62 - leave * 62; // cqh
+              // It leaves by clipping away from the top before it reaches the heading.
+              const y = (1 - enter) * 50 - leave * 20; // cqh
               const sc = 0.84 + enter * 0.16 - leave * 0.08;
               const clipB = (1 - enter) * 100;
               const clipT = leave * 100;
@@ -165,13 +189,16 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
                   <figcaption>
                     <blockquote>&ldquo;{c.text}&rdquo;</blockquote>
                     <p>
-                      <b>{c.name}</b>
+                      <b>
+                        {c.name}, {c.from}
+                      </b>
                       <span>{c.role}</span>
                     </p>
                   </figcaption>
                 </figure>
               );
             })}
+            <a className={s.crCta}>See this season&rsquo;s trips</a>
           </div>
         </div>
       </div>
@@ -191,7 +218,7 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
 
 const PANELS = [
   {
-    img: "ph-lisbon-tower",
+    img: "ph-lisbon-dome",
     text: "Every hotel was a short walk from the old town, and the tram tips alone were worth it. We didn't waste a single morning.",
     name: "Hannah Price",
     role: "Four nights in Lisbon",
@@ -199,7 +226,7 @@ const PANELS = [
     sticker: "Booked again",
   },
   {
-    img: "ph-copenhagen-palace",
+    img: "ph-copenhagen-dome",
     text: "I'm the one who usually plans everything. This time I just packed a bag, and it was the best weekend we've had in years.",
     name: "Daniel Okafor",
     role: "Copenhagen long weekend",
@@ -210,7 +237,7 @@ const PANELS = [
     img: "ph-dunes",
     text: "The day out to the dunes was the part we still talk about. Quiet, a bit wild, and nobody else there.",
     name: "Inés Ferreira",
-    role: "Coast and dunes, five days",
+    role: "Five days on the Corrubedo dunes",
     accent: "#d9a033",
     sticker: "Off the map",
   },
@@ -238,8 +265,8 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
     await g.wait(1000);
     await g.move([0.55, 0.6], 700);
     const max = sc.scrollHeight - sc.clientHeight;
-    for (let i = 1; i <= PANELS.length - 1; i++) {
-      stop.current = scrollToEased(sc, Math.min(max, (max * i) / (PANELS.length - 1)), 2600);
+    for (let i = 1; i <= PANELS.length + 1; i++) {
+      stop.current = scrollToEased(sc, Math.min(max, (max * i) / (PANELS.length + 1)), 2600);
       await g.wait(3400);
     }
   });
@@ -251,8 +278,16 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
     <div ref={frameRef} className={cx(t.frame, s.mp)}>
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
         <div className={s.mpList} style={{ paddingTop: GAP, paddingBottom: GAP }}>
+          {/* An opening panel that says who this is, before the first window. */}
+          <section className={cx(s.mpPanel, s.mpIntro)} style={{ height: panelH, marginBottom: GAP }}>
+            <div>
+              <b className={s.mpBrand}>Wander</b>
+              <h3>Weekends people are still talking about.</h3>
+              <p>We plan city breaks right down to the breakfast table. Here&rsquo;s what people told us when they got home.</p>
+            </div>
+          </section>
           {PANELS.map((pn, i) => {
-            const panelTop = GAP + i * (panelH + GAP);
+            const panelTop = GAP + (i + 1) * (panelH + GAP);
             // The photo is held still against the window.
             const hold = top - panelTop;
             return (
@@ -260,7 +295,7 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
                 <img className={s.mpImg} src={m(pn.img)} alt="" style={{ height: h, transform: `translateY(${hold}px)` }} />
                 {/* The card leans and lifts a little as its panel passes, like a note pinned to the photo. */}
                 <figure
-                  className={s.mpCard}
+                  className={cx(s.mpCard, i % 2 ? s.mpRight : s.mpLeft)}
                   style={{
                     ["--accent" as string]: pn.accent,
                     transform: `translateY(${clamp(hold / panelH, -1, 1) * -22}px) rotate(${(i % 2 ? 1 : -1) * 1.6 + clamp(hold / panelH, -1, 1) * -3.5}deg)`,
@@ -276,12 +311,7 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
                       ★★★★★
                     </span>
                   </div>
-                  <blockquote>
-                    <span className={s.mpMark} aria-hidden="true">
-                      &ldquo;
-                    </span>
-                    {pn.text}
-                  </blockquote>
+                  <blockquote>{pn.text}</blockquote>
                   <figcaption>
                     <b>{pn.name}</b>
                     <span className={s.mpChip}>{pn.role}</span>
@@ -290,6 +320,13 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
               </section>
             );
           })}
+          <section className={cx(s.mpPanel, s.mpIntro, s.mpEnd)} style={{ height: panelH * 0.7 }}>
+            <div>
+              <h3>Where are you going next?</h3>
+              <p>Tell us the city and the dates. We&rsquo;ll send a plan within two days, and you only pay once you like it.</p>
+              <a className={s.mpCta}>Plan my trip</a>
+            </div>
+          </section>
         </div>
       </div>
       <Ghost ghostRef={ghostRef} />
@@ -321,6 +358,9 @@ const SWITCH = [
     shot: "ostara-phone",
     phone: true,
     tint: "#cfe0d2",
+    card: "#dde9dd",
+    ink: "#1e3a26",
+    mark: "ostara",
   },
   {
     id: "ellevie",
@@ -330,7 +370,10 @@ const SWITCH = [
     role: ellevie?.role ?? "Owner · Elle Vie",
     shot: "ellevie",
     phone: false,
-    tint: "#ead8c8",
+    tint: "#f3ede4",
+    card: "#ecdfc9",
+    ink: "#3b2e1c",
+    mark: "ellevie",
   },
   {
     id: "recipy",
@@ -341,6 +384,9 @@ const SWITCH = [
     shot: "recipy-phone",
     phone: true,
     tint: "#2b2622",
+    card: "#3a312b",
+    ink: "#f3e9dc",
+    mark: "recipy",
   },
   {
     id: "gijs",
@@ -350,7 +396,10 @@ const SWITCH = [
     role: quote.role,
     shot: "gijs",
     phone: false,
-    tint: "#d9dfe8",
+    tint: "#efe9e6",
+    card: "#f6d7cf",
+    ink: "#3a120c",
+    mark: "gijs",
   },
 ];
 
@@ -405,18 +454,22 @@ export function LogoSwitcherDemo({ playKey }: DemoProps) {
               <img src={w(c.shot)} alt={leaving ? "" : `${c.logo} on a phone`} />
             </span>
           ) : (
-            <img className={s.lsShot} src={w(c.shot)} alt={leaving ? "" : `${c.logo} website`} />
+            // Desktop sites sit whole in a small browser window, so nothing is cut off.
+            <span className={s.lsBrowser}>
+              <i aria-hidden="true" />
+              <img src={w(c.shot)} alt={leaving ? "" : `${c.logo} website`} />
+            </span>
           )}
         </div>
-        <figure className={s.lsQuote}>
+        <figure className={s.lsQuote} style={{ background: c.card, color: c.ink }}>
           <blockquote>
-            &ldquo;
-            {c.text.split(" ").map((word, k) => (
+            {c.text.split(" ").map((word, k, all) => (
               <span key={k} style={{ animationDelay: `${120 + k * 22}ms` }}>
-                {word}{" "}
+                {k === 0 ? "\u201c" : ""}
+                {word}
+                {k === all.length - 1 ? "\u201d" : " "}
               </span>
             ))}
-            &rdquo;
           </blockquote>
           <figcaption>
             <span>— {c.name}</span>
@@ -430,6 +483,7 @@ export function LogoSwitcherDemo({ playKey }: DemoProps) {
   return (
     <div ref={frameRef} className={cx(t.frame, s.ls)}>
       <nav className={s.lsNav}>
+        <h3 className={s.lsTitle}>Clients, in their own words</h3>
         <span>Work</span>
         <span className={s.lsTouch}>Get in touch</span>
       </nav>
@@ -445,7 +499,7 @@ export function LogoSwitcherDemo({ playKey }: DemoProps) {
             role="tab"
             aria-selected={i === at}
             data-logo={i}
-            className={cx(s.lsLogo, i === at && s.on)}
+            className={cx(s.lsLogo, s[`lm_${c.mark}`], i === at && s.on)}
             onClick={() => pick(i)}
           >
             {c.logo}

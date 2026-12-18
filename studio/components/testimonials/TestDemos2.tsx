@@ -57,7 +57,7 @@ export function PostcardsDemo({ playKey, full }: DemoProps) {
   const scRef = useRef<HTMLDivElement>(null);
   const stop = useRef<() => void>(() => {});
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const { p, w: W } = useScroll(scRef);
+  const { p, w: W, h: H } = useScroll(scRef);
   useReset(playKey, scRef, stop);
 
   // Each card is a little pendulum. Scroll speed pushes it, then it settles.
@@ -103,8 +103,10 @@ export function PostcardsDemo({ playKey, full }: DemoProps) {
   });
 
   // The line is pulled along so that each card passes the middle in turn.
-  const cardW = Math.min(W * (W < 700 ? 0.74 : 0.4), 600);
-  const step = cardW * 1.12;
+    // As big as fits between the line and the button underneath.
+  const cardW = Math.min(W * (W < 700 ? 0.78 : 0.44), W < 700 ? 9999 : H * 0.72, 640);
+  // On a phone the next card peeks in at the side, so it still reads as a line.
+  const step = cardW * (W < 700 ? 1.04 : 1.1);
   const first = W / 2 - cardW / 2;
   const shift = -p * step * (CARDS.length - 1);
   const center = W / 2;
@@ -119,6 +121,7 @@ export function PostcardsDemo({ playKey, full }: DemoProps) {
               <span>Guesthouse on the Costa da Morte</span>
             </header>
             <h3 className={s.pcTitle}>Letters from our guests</h3>
+            <p className={s.pcIntro}>Rosa has run Casa Mareira since 2009. These came back to her in the post.</p>
 
             <svg className={s.pcLine} viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
               <path d="M-2 2 Q 50 9 102 2" />
@@ -195,6 +198,7 @@ const JOBS = [
     text: "We'd given up on the back garden. Six weeks later it's where we have breakfast, and the neighbours keep asking who did it.",
     name: "Carmen and Luis",
     job: "Back garden · six weeks",
+    did: "Cleared, levelled, a stone path, new borders and two raised beds",
     focus: "42% 50%",
   },
   {
@@ -203,6 +207,7 @@ const JOBS = [
     text: "They saved the old granary, laid the stone by hand and left the place cleaner than they found it every single day.",
     name: "Xosé Rivas",
     job: "Farmhouse courtyard · ten weeks",
+    did: "Granite setts laid by hand, the granary restored, new oak gates",
     focus: "34% 50%",
   },
 ];
@@ -230,6 +235,25 @@ export function BeforeAfterDemo({ playKey, full }: DemoProps) {
   const f = p * JOBS.length;
   const at = Math.min(JOBS.length - 1, Math.floor(f));
 
+  // Dragging the handle moves the page to the matching point, so the wipe and
+  // the words stay in step whether you scroll or drag.
+  const dragTo = (i: number, e: React.PointerEvent<HTMLElement>) => {
+    const sc = scRef.current;
+    const box = e.currentTarget.parentElement?.getBoundingClientRect();
+    if (!sc || !box) return;
+    const want = clamp((e.clientX - box.left) / box.width);
+    let lo = 0;
+    let hi = 1;
+    for (let k = 0; k < 20; k++) {
+      const mid = (lo + hi) / 2;
+      if (smooth(mid) < want) lo = mid;
+      else hi = mid;
+    }
+    const u = 0.08 + 0.7 * lo;
+    stop.current();
+    sc.scrollTop = ((i + u) / JOBS.length) * (sc.scrollHeight - sc.clientHeight);
+  };
+
   return (
     <div ref={frameRef} className={cx(t.frame, s.ba)}>
       <div ref={scRef} className={cx(t.scroller, full && t.free)}>
@@ -253,7 +277,18 @@ export function BeforeAfterDemo({ playKey, full }: DemoProps) {
                   <div className={s.baBefore} style={{ clipPath: `inset(0 0 0 ${wipe * 100}%)` }}>
                     <img className={s.baImg} style={{ objectPosition: j.focus }} src={m(j.before)} alt={i === at ? `${j.job}, before` : ""} />
                   </div>
-                  <span className={s.baHandle} style={{ left: `${wipe * 100}%` }} aria-hidden="true">
+                  <span
+                    className={s.baHandle}
+                    style={{ left: `${wipe * 100}%` }}
+                    aria-hidden="true"
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      dragTo(i, e);
+                    }}
+                    onPointerMove={(e) => {
+                      if (e.currentTarget.hasPointerCapture(e.pointerId)) dragTo(i, e);
+                    }}
+                  >
                     <i />
                   </span>
                   <span className={s.baTag} style={{ left: 16, opacity: wipe > 0.12 ? 1 : 0 }}>
@@ -274,6 +309,7 @@ export function BeforeAfterDemo({ playKey, full }: DemoProps) {
                       <b>{j.name}</b>
                       <span>{j.job}</span>
                     </figcaption>
+                    <p className={s.baDid}>{j.did}</p>
                   </figure>
                 </section>
               );

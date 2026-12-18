@@ -14,7 +14,7 @@ import s from "./test4.module.css";
 
 /* ================================================================== */
 /* 8. Overheard at the counter                                         */
-/* A ring of takeaway cups (shot from above with Higgsfield) turns as  */
+/* A ring of the drinks people ordered (shot from above with Higgsfield) turns as  */
 /* you scroll, like a lazy Susan on the counter. The cup at the front  */
 /* grows, steams and says its piece in a speech bubble, and the whole  */
 /* shop changes to that cup's colour. Tap the cup for a little wiggle  */
@@ -23,7 +23,7 @@ import s from "./test4.module.css";
 
 const CUPS = [
   {
-    cup: "cup-0",
+    cup: "cupx-flatwhite",
     bg: "#f6a25e",
     ink: "#3b1f0e",
     text: "Came in for one flat white. Stayed for three and learned the barista's whole life story.",
@@ -31,15 +31,17 @@ const CUPS = [
     drink: "Oat flat white",
   },
   {
-    cup: "cup-1",
+    cup: "cupx-cortado",
+    iced: true,
     bg: "#f4bfc8",
     ink: "#4a1626",
     text: "The cortado is so good I've started planning my walks around it.",
     name: "Dev",
-    drink: "Cortado, no sugar",
+    drink: "Iced cortado, no sugar",
   },
   {
-    cup: "cup-3",
+    cup: "cupx-iced",
+    iced: true,
     bg: "#a9dcc0",
     ink: "#0f3b2a",
     text: "They remembered my order on my second visit. Second! I'm a regular now, apparently.",
@@ -47,7 +49,7 @@ const CUPS = [
     drink: "Iced latte",
   },
   {
-    cup: "cup-4",
+    cup: "cupx-cappuccino",
     bg: "#f2dc94",
     ink: "#3d300a",
     text: "Best croissant this side of the river, and nobody judges you for getting two.",
@@ -55,7 +57,7 @@ const CUPS = [
     drink: "Cappuccino and a croissant",
   },
   {
-    cup: "cup-5",
+    cup: "cupx-mocha",
     bg: "#9fd3ae",
     ink: "#123a1f",
     text: "My dog gets a biscuit, I get a mocha. Everyone goes home happy.",
@@ -63,7 +65,7 @@ const CUPS = [
     drink: "Mocha, one dog biscuit",
   },
   {
-    cup: "cup-8",
+    cup: "cupx-decaf",
     bg: "#f3c08f",
     ink: "#3e220a",
     text: "Ordered a decaf by mistake. Still the best coffee I had all week.",
@@ -125,7 +127,7 @@ export function CounterDemo({ playKey, full }: DemoProps) {
           <div className={s.coStage}>
             <header className={s.coBar}>
               <b>pingo</b>
-              <span>Coffee, cakes and good chat</span>
+              <span>Neighbourhood coffee in Lugo, since 2016</span>
               <a className={s.coOrder}>Order ahead</a>
             </header>
             <h3 className={s.coTitle}>Overheard at the counter</h3>
@@ -146,6 +148,8 @@ export function CounterDemo({ playKey, full }: DemoProps) {
                     data-front={isFront || undefined}
                     className={cx(s.coCup, isFront && s.front, isFront && pop % 2 === 1 && s.wig)}
                     style={{
+                      // The cups at the back fade out, so the bubble only ever points at the front one.
+                      opacity: Math.max(0, Math.min(1, (depth + 0.55) / 0.5)),
                       width: cupBase,
                       transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${sc})`,
                       zIndex: Math.round(depth * 10) + 20,
@@ -156,11 +160,13 @@ export function CounterDemo({ playKey, full }: DemoProps) {
                     <img src={m(c.cup)} alt="" />
                     {isFront && (
                       <>
-                        <span className={s.steam}>
-                          <i />
-                          <i />
-                          <i />
-                        </span>
+                        {!("iced" in c) && (
+                          <span className={s.steam}>
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                        )}
                         <span key={pop} className={s.beans}>
                           {pop > 0 &&
                             BEANS.map((b) => (
