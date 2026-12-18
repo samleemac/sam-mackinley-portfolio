@@ -3,6 +3,8 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { ClipRevealDemo, LogoSwitcherDemo, MaskedPanelsDemo } from "./TestDemos1";
 import { BeforeAfterDemo, PostcardsDemo } from "./TestDemos2";
+import { StatCardsDemo, TwoInOneDemo } from "./TestDemos3";
+import { CounterDemo } from "./TestDemos4";
 
 const DEMOS: Demo[] = [
   {
@@ -55,6 +57,36 @@ const DEMOS: Demo[] = [
     Component: BeforeAfterDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down to wipe to the after", touch: "Swipe up to wipe to the after" },
   },
+  {
+    id: "numbers",
+    group: "proof",
+    title: "The numbers say it",
+    tags: ["Scroll", "Count up"],
+    desc: "Each review sits beside the one number that changed for that customer. The heading stays put while the cards come up past it, and as each one arrives its number counts up and two small bars show the before and after it's made of, so the number means something.",
+    who: "Mesa, a made-up booking app for small restaurants",
+    Component: StatCardsDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down through the cards", touch: "Swipe up through the cards" },
+  },
+  {
+    id: "services",
+    group: "proof",
+    title: "What I do, and who says so",
+    tags: ["Hover", "Real reviews"],
+    desc: "Services and reviews in one section instead of two. Point at a service and it lights up with a line on what it is, a picture of that work glides level with it, and the review beside it changes to a client who hired Sam for exactly that. Arrows step through them too.",
+    who: "Sam's own services, with his real clients' words",
+    Component: TwoInOneDemo,
+    tryHint: { kind: "pointer", mouse: "Point at a service, or use the arrows", touch: "Tap a service, or use the arrows" },
+  },
+  {
+    id: "counter",
+    group: "made",
+    title: "Overheard at the counter",
+    tags: ["Scroll", "Higgsfield", "Playful"],
+    desc: "A ring of takeaway cups, shot from above with Higgsfield, turns as you scroll like a lazy Susan on the counter. The cup at the front grows, steams and says its piece in a speech bubble, and the whole shop changes to that cup's colour. Tap the cup for a wiggle and a burst of beans.",
+    who: "Pingo, a made-up coffee shop",
+    Component: CounterDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll to turn the cups, then click the front one", touch: "Swipe up to turn the cups, then tap the front one" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -64,9 +96,14 @@ const GROUPS: DemoGroup[] = [
     text: "Each one keeps a single review in focus and gives it room, with movement that follows your scroll or your click instead of sliding on its own.",
   },
   {
+    id: "proof",
+    title: "Proof that sells",
+    text: "Reviews that do more than praise: one puts a hard number next to every quote, the other pairs each service with the client who bought it.",
+  },
+  {
     id: "made",
     title: "Made with AI, built by hand",
-    text: "Pictures made with ElevenLabs, so the reviews come with something to look at: a guest's postcard, or the proof of the work itself.",
+    text: "Pictures made with ElevenLabs and Higgsfield, so the reviews come with something to look at: a guest's postcard, the proof of the work itself, or the cups people actually ordered.",
   },
 ];
 
@@ -78,8 +115,8 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       pill="testimonials"
       noun="Section"
       heading="Reviews people actually read"
-      intro="Five ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, and a before and after that lights up the words as the work appears. Watch them play, or try each one yourself full size."
-      note="Businesses are made up apart from Pick a client, which uses Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs."
+      intro="Eight ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the words as the work appears, reviews beside the numbers behind them, services paired with the clients who bought them, and a ring of coffee cups that each have something to say. Watch them play, or try each one yourself full size."
+      note="Businesses are made up apart from Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the coffee cups with Higgsfield."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."
       endNote="I'd like a testimonials section like the ones on /testimonials."
