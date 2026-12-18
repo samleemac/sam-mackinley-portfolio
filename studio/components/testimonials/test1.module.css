@@ -1,0 +1,497 @@
+/* Testimonials 1 to 3: clip reveal, masked panels, logo switcher. */
+
+/* ================= 1. Clip reveal ================= */
+
+.cr {
+  background: #e7eeeb;
+  color: #17323a;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.crTrack {
+  height: 520cqh;
+}
+
+.crStage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.crNav {
+  position: absolute;
+  top: max(12px, 2.6cqh);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: max(12px, 1.6cqw);
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.75);
+  font-size: max(13px, 1.05cqw);
+}
+
+.crNav b {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: 1.2em;
+}
+
+.crBook {
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: #17323a;
+  color: #e7eeeb;
+}
+
+.crTitle {
+  position: absolute;
+  top: max(58px, 11cqh);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--tx-serif, Georgia), serif;
+  font-weight: 400;
+  font-size: max(22px, min(3.4cqw, 5.6cqh));
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.crMap {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: min(56cqw, 74cqh);
+  height: auto;
+}
+
+.crDot {
+  fill: #8fa7a0;
+}
+
+.crBig {
+  fill: #17323a;
+}
+
+.crFlower {
+  fill: #17323a;
+}
+
+.crCard {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  z-index: 2;
+  margin: 0;
+  width: min(44cqw, 74cqh);
+  aspect-ratio: 16 / 9.2;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: max(10px, 1.3cqw);
+  padding: max(8px, 0.9cqw);
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 18px 50px -24px rgb(23 50 58 / 0.45);
+  will-change: transform, clip-path;
+}
+
+.crPhoto {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.crPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.crCard figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(4px, 0.4cqw) max(4px, 0.4cqw) 0 0;
+  min-width: 0;
+}
+
+.crCard blockquote {
+  margin: 0;
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(14px, min(1.45cqw, 2.5cqh));
+  line-height: 1.3;
+}
+
+.crCard p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: max(12px, 0.85cqw);
+}
+
+.crCard p span {
+  opacity: 0.6;
+  text-align: right;
+}
+
+@container (aspect-ratio < 1) {
+  .crMap {
+    width: 94cqw;
+    top: 56%;
+  }
+
+  .crTitle {
+    font-size: max(24px, 7.5cqw);
+    top: max(64px, 10cqh);
+  }
+
+  .crCard {
+    width: 86cqw;
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: 30cqh auto;
+    top: 60%;
+  }
+
+  .crCard blockquote {
+    font-size: max(16px, 4.2cqw);
+    margin-bottom: 14px;
+  }
+}
+
+/* ================= 2. Masked panels ================= */
+
+.mp {
+  background: #f3ede4;
+  color: #2c241d;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.mpList {
+  padding-inline: 10px;
+}
+
+.mpPanel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+/* Held still against the window while the panel moves past it. */
+.mpImg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.mpCard {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(34cqw, 60cqh);
+  min-height: min(26cqw, 46cqh);
+  display: flex;
+  flex-direction: column;
+  padding: max(14px, 1.6cqw);
+  background: #fffaf3;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px -30px rgb(44 36 29 / 0.55);
+}
+
+.mpAvatar {
+  display: grid;
+  place-items: center;
+  width: max(30px, 2.6cqw);
+  height: max(30px, 2.6cqw);
+  border-radius: 50%;
+  background: #c4603d;
+  color: #fffaf3;
+  font-size: max(11px, 0.85cqw);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mpCard blockquote {
+  margin: max(12px, 2cqh) 0 0;
+  padding-top: max(14px, 2cqh);
+  border-top: 1px solid rgb(44 36 29 / 0.1);
+  font-size: max(14px, min(1.35cqw, 2.3cqh));
+  line-height: 1.4;
+}
+
+.mpCard figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: max(16px, 3cqh);
+  font-size: max(13px, 1cqw);
+}
+
+.mpCard figcaption span {
+  opacity: 0.6;
+  font-size: 0.9em;
+}
+
+.mpArrow {
+  position: absolute;
+  right: max(14px, 1.6cqw);
+  bottom: max(14px, 1.6cqw);
+  font-style: normal;
+  opacity: 0.55;
+}
+
+@container (aspect-ratio < 1) {
+  .mpCard {
+    width: 80cqw;
+    min-height: 0;
+  }
+
+  .mpCard blockquote {
+    font-size: max(15px, 4cqw);
+  }
+}
+
+/* ================= 3. Logo switcher ================= */
+
+.ls {
+  background: #e9ece4;
+  color: #1f2a1f;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.lsNav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: max(12px, 1.4cqw);
+  padding: max(12px, 2.4cqh) max(16px, 3cqw);
+  font-size: max(13px, 1cqw);
+}
+
+.lsTouch {
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: #1f2a1f;
+  color: #e9ece4;
+}
+
+.lsStage {
+  position: relative;
+  min-height: 0;
+}
+
+.lsPair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(54cqw, 100cqh);
+  height: min(32cqw, 60cqh);
+  transform: translate(-50%, -50%);
+}
+
+.lsPic,
+.lsQuote {
+  position: absolute;
+  top: 0;
+  width: 46%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.lsPic {
+  left: 0;
+  transform: rotate(-4deg);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 20px 40px -26px rgb(31 42 31 / 0.5);
+}
+
+.lsShot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 50%;
+}
+
+.lsPhone {
+  display: block;
+  width: 46%;
+  aspect-ratio: 9 / 19;
+  border: max(4px, 0.4cqw) solid #141414;
+  border-radius: max(14px, 1.6cqw);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.5);
+}
+
+.lsPhone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.lsQuote {
+  right: 0;
+  top: 6%;
+  margin: 0;
+  transform: rotate(3deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: max(12px, 2cqh);
+  padding: max(16px, 2.2cqw);
+  background: #d3dccb;
+  text-align: center;
+  box-shadow: 0 20px 40px -26px rgb(31 42 31 / 0.5);
+}
+
+.lsQuote blockquote {
+  margin: 0;
+  font-weight: 700;
+  font-size: max(14px, min(1.45cqw, 2.6cqh));
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.lsQuote figcaption {
+  display: flex;
+  flex-direction: column;
+  font-size: max(12px, 0.9cqw);
+  opacity: 0.75;
+}
+
+/* In: the pair rises and the words come up one by one. Out: it drops away. */
+.lsIn .lsPic {
+  animation: picIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lsIn .lsQuote {
+  animation: quoteIn 0.75s 0.06s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lsIn blockquote span {
+  display: inline-block;
+  white-space: pre;
+  animation: wordIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lsOut {
+  pointer-events: none;
+  animation: pairOut 0.6s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+@keyframes picIn {
+  from {
+    opacity: 0;
+    transform: translateY(14%) rotate(-9deg);
+  }
+}
+
+@keyframes quoteIn {
+  from {
+    opacity: 0;
+    transform: translateY(16%) rotate(8deg);
+  }
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+    filter: blur(4px);
+  }
+}
+
+@keyframes pairOut {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -38%) scale(0.94);
+    filter: blur(6px);
+  }
+}
+
+.lsLogos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 max(12px, 3cqw) max(16px, 4cqh);
+}
+
+.lsLogo {
+  min-height: 40px;
+  padding: 0 1.1em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: max(13px, 1.05cqw);
+  letter-spacing: -0.01em;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+
+.lsLogo.on {
+  opacity: 1;
+  border-color: #1f2a1f;
+}
+
+@container (aspect-ratio < 1) {
+  .lsPair {
+    width: 88cqw;
+    height: 62cqh;
+  }
+
+  .lsPic {
+    width: 70%;
+    height: 54%;
+    left: 0;
+  }
+
+  .lsQuote {
+    width: 78%;
+    height: 56%;
+    top: 44%;
+  }
+
+  .lsQuote blockquote {
+    font-size: max(14px, 3.7cqw);
+  }
+
+  .lsPhone {
+    width: 34%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsIn .lsPic,
+  .lsIn .lsQuote,
+  .lsIn blockquote span,
+  .lsOut {
+    animation: none;
+  }
+
+  .lsOut {
+    display: none;
+  }
+}

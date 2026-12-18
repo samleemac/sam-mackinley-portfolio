@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features" | "heroes" | "how" | "contacts";
+export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features" | "heroes" | "how" | "testimonials" | "contacts";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "build", href: "/build", label: "Build your site" },
@@ -12,6 +12,7 @@ const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "transitions", href: "/transitions", label: "Transitions" },
   { id: "features", href: "/features", label: "Features" },
   { id: "how", href: "/how-it-works", label: "How it works" },
+  { id: "testimonials", href: "/testimonials", label: "Testimonials" },
   { id: "contacts", href: "/contact-pages", label: "Contact pages" },
 ];
 
@@ -53,6 +54,11 @@ function Glyph({ id }: { id: TemplatePage }) {
           <circle cx="14" cy="11" r="2.4" fill="currentColor" opacity=".55" />
           <circle cx="20.5" cy="11" r="2.4" fill="currentColor" opacity=".55" />
           <path d="M9.9 11h1.7M16.4 11h1.7" stroke="currentColor" strokeWidth="1.4" />
+        </>
+      ) : id === "testimonials" ? (
+        <>
+          <path d="M7 8.5h4v3.4c0 2-1.2 3.4-3.2 3.9l-.5-1.2c1-.4 1.6-1.1 1.7-2.2H7Z" fill="currentColor" />
+          <path d="M15.5 8.5h4v3.4c0 2-1.2 3.4-3.2 3.9l-.5-1.2c1-.4 1.6-1.1 1.7-2.2h-2Z" fill="currentColor" opacity=".55" />
         </>
       ) : id === "contacts" ? (
         <>
