@@ -14,7 +14,7 @@ import { clamp, m, smooth, useReset, useScroll, w } from "./shared";
 import s from "./test1.module.css";
 
 /* ================================================================== */
-/* 1. Clip reveal                                                      */
+/* 1. Postcards from the map                                         */
 /* A dotted map of Spain stays put. Each review card rises from below, */
 /* growing and unclipping as it comes, its photo drifting the other    */
 /* way inside it, then slides off the top clipping away. Between       */
@@ -181,7 +181,7 @@ export function ClipRevealDemo({ playKey, full }: DemoProps) {
 }
 
 /* ================================================================== */
-/* 2. Masked panels                                                    */
+/* 2. Window seats                                                   */
 /* Full-width photo panels stacked with a small gap. Each photo is     */
 /* pinned to the window, so as you scroll the panels act like moving   */
 /* windows: one shrinks away at the top while the next grows from the  */
@@ -195,24 +195,32 @@ const PANELS = [
     text: "Every hotel was a short walk from the old town, and the tram tips alone were worth it. We didn't waste a single morning.",
     name: "Hannah Price",
     role: "Four nights in Lisbon",
+    accent: "#e0684b",
+    sticker: "Booked again",
   },
   {
     img: "ph-copenhagen-palace",
     text: "I'm the one who usually plans everything. This time I just packed a bag, and it was the best weekend we've had in years.",
     name: "Daniel Okafor",
     role: "Copenhagen long weekend",
+    accent: "#2f7d74",
+    sticker: "Zero planning",
   },
   {
     img: "ph-dunes",
     text: "The day out to the dunes was the part we still talk about. Quiet, a bit wild, and nobody else there.",
     name: "Inés Ferreira",
     role: "Coast and dunes, five days",
+    accent: "#d9a033",
+    sticker: "Off the map",
   },
   {
     img: "ph-paris",
     text: "Small things done right: the table booked by the window, the late check-out, a note with where to get breakfast.",
     name: "Claire Martin",
     role: "Paris, three nights",
+    accent: "#8a4a8f",
+    sticker: "Little touches",
   },
 ];
 
@@ -250,16 +258,34 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
             return (
               <section key={pn.img} className={s.mpPanel} style={{ height: panelH, marginBottom: GAP }}>
                 <img className={s.mpImg} src={m(pn.img)} alt="" style={{ height: h, transform: `translateY(${hold}px)` }} />
-                <figure className={s.mpCard}>
-                  <span className={s.mpAvatar}>{pn.name.split(" ").map((x) => x[0]).join("")}</span>
-                  <blockquote>{pn.text}</blockquote>
+                {/* The card leans and lifts a little as its panel passes, like a note pinned to the photo. */}
+                <figure
+                  className={s.mpCard}
+                  style={{
+                    ["--accent" as string]: pn.accent,
+                    transform: `translateY(${clamp(hold / panelH, -1, 1) * -22}px) rotate(${(i % 2 ? 1 : -1) * 1.6 + clamp(hold / panelH, -1, 1) * -3.5}deg)`,
+                  }}
+                >
+                  <span className={s.mpTape} aria-hidden="true" />
+                  <span className={s.mpSticker} aria-hidden="true">
+                    {pn.sticker}
+                  </span>
+                  <div className={s.mpTop}>
+                    <span className={s.mpAvatar}>{pn.name.split(" ").map((x) => x[0]).join("")}</span>
+                    <span className={s.mpStars} aria-label="5 out of 5">
+                      ★★★★★
+                    </span>
+                  </div>
+                  <blockquote>
+                    <span className={s.mpMark} aria-hidden="true">
+                      &ldquo;
+                    </span>
+                    {pn.text}
+                  </blockquote>
                   <figcaption>
                     <b>{pn.name}</b>
-                    <span>{pn.role}</span>
+                    <span className={s.mpChip}>{pn.role}</span>
                   </figcaption>
-                  <i className={s.mpArrow} aria-hidden="true">
-                    →
-                  </i>
                 </figure>
               </section>
             );
@@ -272,7 +298,7 @@ export function MaskedPanelsDemo({ playKey, full }: DemoProps) {
 }
 
 /* ================================================================== */
-/* 3. Logo switcher                                                    */
+/* 3. Pick a client                                                  */
 /* Two tilted cards side by side, a picture of the project and the     */
 /* review, with the clients' names along the bottom. Pick a name and   */
 /* the pair drops away while the next rises in, its words coming up    */

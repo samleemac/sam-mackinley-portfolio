@@ -195,6 +195,7 @@ const JOBS = [
     text: "We'd given up on the back garden. Six weeks later it's where we have breakfast, and the neighbours keep asking who did it.",
     name: "Carmen and Luis",
     job: "Back garden · six weeks",
+    focus: "42% 50%",
   },
   {
     before: "ba-yard-before",
@@ -202,6 +203,7 @@ const JOBS = [
     text: "They saved the old granary, laid the stone by hand and left the place cleaner than they found it every single day.",
     name: "Xosé Rivas",
     job: "Farmhouse courtyard · ten weeks",
+    focus: "34% 50%",
   },
 ];
 
@@ -247,9 +249,9 @@ export function BeforeAfterDemo({ playKey, full }: DemoProps) {
                   style={i > 0 ? { clipPath: `inset(${(1 - rise) * 100}% 0 0 0)` } : undefined}
                   aria-hidden={i !== at || undefined}
                 >
-                  <img className={s.baImg} src={m(j.after)} alt={i === at ? `${j.job}, after` : ""} />
+                  <img className={s.baImg} style={{ objectPosition: j.focus }} src={m(j.after)} alt={i === at ? `${j.job}, after` : ""} />
                   <div className={s.baBefore} style={{ clipPath: `inset(0 0 0 ${wipe * 100}%)` }}>
-                    <img className={s.baImg} src={m(j.before)} alt={i === at ? `${j.job}, before` : ""} />
+                    <img className={s.baImg} style={{ objectPosition: j.focus }} src={m(j.before)} alt={i === at ? `${j.job}, before` : ""} />
                   </div>
                   <span className={s.baHandle} style={{ left: `${wipe * 100}%` }} aria-hidden="true">
                     <i />

@@ -8,9 +8,9 @@ const DEMOS: Demo[] = [
   {
     id: "clip",
     group: "classic",
-    title: "Clip reveal",
-    tags: ["Scroll", "Map"],
-    desc: "A dotted map of Spain stays put under the heading. Each review card rises from below, growing as it comes and unclipping from the bottom edge up, while its photo drifts the other way inside it. Then it slides off the top, clipping away, and the busiest dots on the map bloom into little flowers before the next one arrives.",
+    title: "Postcards from the map",
+    tags: ["Scroll", "Where they came from"],
+    desc: "Shows how far the word has spread. A dotted map of Spain sits under one big number, and each guest's review rises up out of it, opening from the bottom as it grows while their trip photo drifts slowly inside. It carries on up and away, and the busiest spots on the map burst into flowers before the next one surfaces.",
     who: "Ría, a made-up trips company",
     Component: ClipRevealDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down through the reviews", touch: "Swipe up through the reviews" },
@@ -18,9 +18,9 @@ const DEMOS: Demo[] = [
   {
     id: "masked",
     group: "classic",
-    title: "Masked panels",
-    tags: ["Scroll", "Full screen"],
-    desc: "Full-screen photo panels with a review card in the middle of each. The photos are held still while the panels move, so each panel works like a window sliding over its picture: one shrinks away at the top as the next grows from the bottom.",
+    title: "Window seats",
+    tags: ["Scroll", "Full screen", "Stickers"],
+    desc: "Each trip gets the whole screen. The photos stay perfectly still while the frames around them slide, so scrolling feels like moving from one window seat to the next. The reviews are pinned on like notes: taped on, tipped at an angle, with a bright offset shadow, a sticker and stars in that trip's colour, leaning a little as their window passes.",
     who: "Wander, a made-up city break company",
     Component: MaskedPanelsDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down through the panels", touch: "Swipe up through the panels" },
@@ -28,9 +28,9 @@ const DEMOS: Demo[] = [
   {
     id: "logos",
     group: "classic",
-    title: "Logo switcher",
+    title: "Pick a client",
     tags: ["Click", "Real reviews"],
-    desc: "A picture of the project and the review on two tilted cards, with the clients' names along the bottom. Pick a name and the pair drops away as the next rises in, its words coming up one at a time. These are Sam's real clients, in their own words.",
+    desc: "Lets visitors choose whose story to hear. Every client is a name along the bottom; tap one and their site and their words land as a pair of tilted cards, the old pair dropping out of focus and the new quote arriving a word at a time. Sam's real clients, quoted exactly.",
     who: "Sam's own clients: Ostara East, Elle Vie, Recipy and Gijs Running",
     Component: LogoSwitcherDemo,
     tryHint: { kind: "click", mouse: "Click a client's name", touch: "Tap a client's name" },
@@ -50,7 +50,7 @@ const DEMOS: Demo[] = [
     group: "made",
     title: "Before and after, in their words",
     tags: ["Scroll", "AI-made", "Proof"],
-    desc: "A garden as it was and as it is now. ElevenLabs made the finished photo first, then edited that same photo back to how it started, so nothing but the work changes. Scrolling wipes from before to after, and the customer's words light up in step with the wipe, so the review is read as the work appears.",
+    desc: "A garden as it was and as it is now, shot like a real site photo on an overcast day. ElevenLabs made the finished photo first, then edited that same photo back to how it started, so nothing but the work changes. Scrolling wipes from before to after, and the customer's words light up in step with the wipe, so the review is read as the work appears.",
     who: "Pedra & Horta, a made-up garden and stonework firm",
     Component: BeforeAfterDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down to wipe to the after", touch: "Swipe up to wipe to the after" },
@@ -78,8 +78,8 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       pill="testimonials"
       noun="Section"
       heading="Reviews people actually read"
-      intro="Five ways to show what customers say without a grid of grey quote boxes: reviews that clip in over a map, full-screen masked panels, a logo switcher with Sam's real clients, guests' postcards on a washing line, and a before and after that lights up the words as the work appears. Watch them play, or try each one yourself full size."
-      note="Businesses are made up apart from the logo switcher, which uses Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs."
+      intro="Five ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, and a before and after that lights up the words as the work appears. Watch them play, or try each one yourself full size."
+      note="Businesses are made up apart from Pick a client, which uses Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."
       endNote="I'd like a testimonials section like the ones on /testimonials."
