@@ -1,0 +1,429 @@
+/* Testimonials 4 and 5: postcards on the line, before and after in their words. */
+
+/* ================= 4. Postcards ================= */
+
+.pc {
+  --line-y: 31cqh;
+  background: #f5ede1;
+  color: #183f44;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.pcTrack {
+  height: 400cqh;
+}
+
+.pcStage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.pcHead {
+  position: absolute;
+  top: max(14px, 3cqh);
+  left: max(16px, 3cqw);
+  right: max(16px, 3cqw);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: max(13px, 1.05cqw);
+}
+
+.pcHead b {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(19px, 1.7cqw);
+  color: #e0574a;
+}
+
+.pcHead span {
+  opacity: 0.7;
+}
+
+.pcTitle {
+  position: absolute;
+  top: max(52px, 10cqh);
+  left: max(16px, 3cqw);
+  margin: 0;
+  font-family: var(--tx-hand, var(--tx-serif, Georgia)), cursive;
+  font-weight: 600;
+  font-size: max(30px, min(4.2cqw, 7cqh));
+  line-height: 1;
+  color: #183f44;
+}
+
+.pcLine {
+  position: absolute;
+  left: 0;
+  top: calc(var(--line-y) - 1.4cqh);
+  width: 100%;
+  height: 9cqh;
+  overflow: visible;
+}
+
+.pcLine path {
+  fill: none;
+  stroke: #183f44;
+  stroke-width: 0.25;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.6px;
+}
+
+.pcRow {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.pcCard {
+  --swing: 0deg;
+  position: absolute;
+  transform-origin: 50% 0;
+  transform: rotate(calc(var(--tilt) + var(--swing)));
+  perspective: 1200px;
+}
+
+.peg {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -10px;
+  width: 12px;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c98d55, #e0aa73 50%, #b77a44);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.2);
+}
+
+.pcInner {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip .pcInner {
+  transform: rotateY(180deg);
+}
+
+.pcFront,
+.pcBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 30px -18px rgb(24 63 68 / 0.55);
+}
+
+.pcFront img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pcBack {
+  transform: rotateY(180deg);
+  background: #fbf6ec;
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  grid-template-rows: 1fr auto;
+  padding: max(12px, 4%);
+  column-gap: 6%;
+}
+
+.pcText {
+  grid-row: 1;
+  margin: 0;
+  font-family: var(--tx-hand, cursive), cursive;
+  font-size: max(16px, min(1.7cqw, 3cqh));
+  line-height: 1.18;
+  color: #22424a;
+  align-self: center;
+}
+
+.pcSign {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0.5em 0 0;
+  font-family: var(--tx-hand, cursive), cursive;
+  font-size: max(15px, min(1.5cqw, 2.6cqh));
+  color: #e0574a;
+}
+
+.pcStamp {
+  justify-self: end;
+  width: 42%;
+  aspect-ratio: 4 / 5;
+  padding: 3px;
+  background: #fff;
+  outline: 2px dashed #e0574a;
+  outline-offset: -1px;
+}
+
+.pcStamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pcMark {
+  position: absolute;
+  right: 5%;
+  top: 40%;
+  display: grid;
+  place-items: center;
+  width: 20%;
+  aspect-ratio: 1;
+  border: 1.5px solid rgb(24 63 68 / 0.5);
+  border-radius: 50%;
+  font-size: max(9px, 0.7cqw);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: rgb(24 63 68 / 0.75);
+  transform: rotate(-12deg);
+}
+
+.pcLines {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  height: 40%;
+  min-height: 34px;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(33% - 1px), rgb(24 63 68 / 0.3) calc(33% - 1px) 33%);
+}
+
+.pcCta {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, 5cqh);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4em;
+  border-radius: 999px;
+  background: #e0574a;
+  color: #fbf6ec;
+  font-weight: 600;
+  font-size: max(15px, 1.2cqw);
+  white-space: nowrap;
+}
+
+@container (aspect-ratio < 1) {
+  .pc {
+    --line-y: 38cqh;
+  }
+
+  .pcTitle {
+    font-size: max(30px, 10cqw);
+  }
+
+  .pcHead span {
+    display: none;
+  }
+
+  .pcText {
+    font-size: max(15px, 4.1cqw);
+  }
+
+  .pcMark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcInner {
+    transition: none;
+  }
+}
+
+/* ================= 5. Before and after ================= */
+
+.ba {
+  background: #1d221b;
+  color: #f4f1e8;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.baTrack {
+  height: 380cqh;
+}
+
+.baStage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.baJob {
+  position: absolute;
+  inset: 0;
+}
+
+.baImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.baBefore {
+  position: absolute;
+  inset: 0;
+}
+
+.baHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #f4f1e8;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.baHandle i {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f4f1e8;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+}
+
+.baHandle i::before,
+.baHandle i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-left: 2px solid #1d221b;
+  border-bottom: 2px solid #1d221b;
+}
+
+.baHandle i::before {
+  left: 10px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.baHandle i::after {
+  right: 10px;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.baTag {
+  position: absolute;
+  top: max(70px, 12cqh);
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: rgb(29 34 27 / 0.62);
+  backdrop-filter: blur(6px);
+  font-size: max(13px, 1cqw);
+  font-weight: 600;
+  transition: opacity 0.3s;
+}
+
+.baQuote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 14cqh max(18px, 4cqw) max(22px, 5cqh);
+  background: linear-gradient(to top, rgb(16 20 14 / 0.86), rgb(16 20 14 / 0.55) 55%, rgb(16 20 14 / 0));
+}
+
+.baQuote blockquote {
+  margin: 0 0 max(12px, 2cqh);
+  max-width: 30ch;
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(22px, min(3.2cqw, 5.4cqh));
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.baQuote blockquote span {
+  opacity: 0.28;
+  transition: opacity 0.35s;
+}
+
+.baQuote blockquote span.lit {
+  opacity: 1;
+}
+
+.baQuote figcaption {
+  display: flex;
+  gap: 0.8em;
+  align-items: baseline;
+  font-size: max(14px, 1.1cqw);
+}
+
+.baQuote figcaption span {
+  opacity: 0.7;
+}
+
+.baHead {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(12px, 2.4cqh) max(16px, 3cqw);
+  background: linear-gradient(to bottom, rgb(16 20 14 / 0.55), rgb(16 20 14 / 0));
+  font-size: max(13px, 1.05cqw);
+}
+
+.baHead b {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-size: max(19px, 1.7cqw);
+  font-weight: 500;
+}
+
+.baHead span {
+  opacity: 0.75;
+}
+
+.baCta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1.1em;
+  border-radius: 999px;
+  background: #f4f1e8;
+  color: #1d221b;
+  font-weight: 600;
+}
+
+@container (aspect-ratio < 1) {
+  .baImg {
+    object-position: 50% 50%;
+  }
+
+  .baHead span {
+    display: none;
+  }
+
+  .baQuote blockquote {
+    font-size: max(22px, 6.4cqw);
+  }
+
+  .baTag {
+    top: max(64px, 9cqh);
+  }
+}
