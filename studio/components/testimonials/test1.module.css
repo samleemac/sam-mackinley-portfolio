@@ -46,6 +46,59 @@
   color: #e7eeeb;
 }
 
+.crPin {
+  fill: #e0684b;
+  transition: opacity 0.3s;
+}
+
+.crPin text {
+  font-family: var(--tx-sans, system-ui), sans-serif;
+  font-size: 2.6px;
+  font-weight: 700;
+  fill: #17323a;
+  paint-order: stroke;
+  stroke: #e7eeeb;
+  stroke-width: 0.8px;
+}
+
+.crPulse {
+  fill: none;
+  stroke: #e0684b;
+  stroke-width: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crPulse 1.6s ease-out infinite;
+}
+
+@keyframes crPulse {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.crCta {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: max(18px, 4.5cqh);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.3em;
+  border-radius: 999px;
+  background: #17323a;
+  color: #e7eeeb;
+  font-weight: 600;
+  font-size: max(14px, 1.1cqw);
+  white-space: nowrap;
+}
+
 .crTitle {
   position: absolute;
   top: max(58px, 11cqh);
@@ -62,7 +115,7 @@
 
 .crMap {
   position: absolute;
-  left: 50%;
+  left: 31%;
   top: 60%;
   transform: translate(-50%, -50%);
   width: min(56cqw, 74cqh);
@@ -83,7 +136,7 @@
 
 .crCard {
   position: absolute;
-  left: 50%;
+  left: 67%;
   top: 60%;
   z-index: 2;
   margin: 0;
@@ -143,8 +196,14 @@
 
 @container (aspect-ratio < 1) {
   .crMap {
+    left: 50%;
     width: 94cqw;
-    top: 56%;
+    top: 42%;
+  }
+
+  .crCard {
+    left: 50%;
+    top: 68%;
   }
 
   .crTitle {
@@ -156,8 +215,7 @@
     width: 86cqw;
     aspect-ratio: auto;
     grid-template-columns: 1fr;
-    grid-template-rows: 30cqh auto;
-    top: 60%;
+    grid-template-rows: 22cqh auto;
   }
 
   .crCard blockquote {
@@ -293,6 +351,74 @@
   font-weight: 500;
 }
 
+.mpLeft {
+  justify-self: start;
+  margin-left: 8cqw;
+}
+
+.mpRight {
+  justify-self: end;
+  margin-right: 8cqw;
+}
+
+.mpIntro {
+  background: #241f1a;
+  color: #f5f2ec;
+  text-align: center;
+}
+
+.mpIntro > div {
+  max-width: 62cqw;
+  padding: 0 4cqw;
+}
+
+.mpBrand {
+  display: block;
+  margin-bottom: 1em;
+  font-size: max(15px, 1.2cqw);
+  letter-spacing: 0.02em;
+  color: #e0684b;
+}
+
+.mpIntro h3 {
+  margin: 0 0 0.4em;
+  font-family: var(--tx-serif, Georgia), serif;
+  font-weight: 400;
+  font-size: max(30px, min(5cqw, 9cqh));
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.mpIntro p {
+  margin: 0 auto;
+  max-width: 44ch;
+  font-size: max(15px, 1.25cqw);
+  line-height: 1.5;
+  color: #cfc8bd;
+}
+
+.mpEnd {
+  background: #e0684b;
+  color: #241f1a;
+}
+
+.mpEnd p {
+  color: #3a2a22;
+}
+
+.mpCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 1.2em;
+  padding: 0 1.5em;
+  border-radius: 999px;
+  background: #241f1a;
+  color: #f5f2ec;
+  font-weight: 600;
+  font-size: max(15px, 1.15cqw);
+}
+
 .mpMark {
   display: block;
   height: 0.55em;
@@ -324,6 +450,21 @@
 @container (aspect-ratio < 1) {
   .mpCard {
     width: 78cqw;
+  }
+
+  .mpLeft,
+  .mpRight {
+    justify-self: center;
+    margin: 0;
+  }
+
+  .mpIntro > div {
+    max-width: none;
+    padding: 0 7cqw;
+  }
+
+  .mpIntro h3 {
+    font-size: max(30px, 9cqw);
   }
 
   .mpSticker {
@@ -395,16 +536,41 @@
   box-shadow: 0 20px 40px -26px rgb(31 42 31 / 0.5);
 }
 
-.lsShot {
+.lsTitle {
+  margin: 0 auto 0 0;
+  font-size: max(20px, min(2.2cqw, 4cqh));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.lsBrowser {
+  display: flex;
+  flex-direction: column;
+  width: 88%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 16px 30px -16px rgb(0 0 0 / 0.45);
+}
+
+.lsBrowser i {
+  height: max(14px, 1.3cqw);
+  background:
+    radial-gradient(circle at 10px 50%, #e8695a 3px, transparent 3.5px),
+    radial-gradient(circle at 21px 50%, #e8b65a 3px, transparent 3.5px),
+    radial-gradient(circle at 32px 50%, #6cc07a 3px, transparent 3.5px),
+    #ece9e4;
+}
+
+.lsBrowser img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0% 50%;
+  height: auto;
 }
 
 .lsPhone {
   display: block;
-  width: 46%;
+  width: 58%;
   aspect-ratio: 9 / 19;
   border: max(4px, 0.4cqw) solid #141414;
   border-radius: max(14px, 1.6cqw);
@@ -503,7 +669,8 @@
 .lsLogos {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 8px;
   padding: 0 max(12px, 3cqw) max(16px, 4cqh);
 }
@@ -529,6 +696,40 @@
   border-color: #1f2a1f;
 }
 
+.lsLogo {
+  flex: none;
+}
+
+/* each client's name set in the spirit of their own wordmark */
+.lm_ostara {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #2f6b3a;
+}
+
+.lm_ellevie {
+  font-family: var(--tx-serif, Georgia), serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #9a7a3c;
+}
+
+.lm_recipy {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #1b1714;
+}
+
+.lm_gijs {
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #d23a2a;
+}
+
 @container (aspect-ratio < 1) {
   .lsPair {
     width: 88cqw;
@@ -552,7 +753,19 @@
   }
 
   .lsPhone {
-    width: 34%;
+    width: 40%;
+  }
+
+  .lsLogos {
+    justify-content: flex-start;
+  }
+
+  .lsTitle {
+    font-size: max(18px, 5.4cqw);
+  }
+
+  .lsNav > span:not(.lsTouch) {
+    display: none;
   }
 }
 

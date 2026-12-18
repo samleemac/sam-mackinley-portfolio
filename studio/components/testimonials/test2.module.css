@@ -3,7 +3,7 @@
 /* ================= 4. Postcards ================= */
 
 .pc {
-  --line-y: 31cqh;
+  --line-y: 36cqh;
   background: #f5ede1;
   color: #183f44;
   font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
@@ -51,6 +51,18 @@
   font-size: max(30px, min(4.2cqw, 7cqh));
   line-height: 1;
   color: #183f44;
+}
+
+.pcIntro {
+  position: absolute;
+  top: calc(max(52px, 10cqh) + max(36px, min(5cqw, 8cqh)));
+  left: max(16px, 3cqw);
+  right: max(16px, 3cqw);
+  margin: 0;
+  max-width: 46ch;
+  font-size: max(14px, 1.1cqw);
+  line-height: 1.4;
+  opacity: 0.8;
 }
 
 .pcLine {
@@ -229,7 +241,20 @@
   }
 
   .pcText {
-    font-size: max(15px, 4.1cqw);
+    font-size: max(17px, 4.9cqw);
+    line-height: 1.12;
+  }
+
+  .pcSign {
+    font-size: max(16px, 4.4cqw);
+  }
+
+  .pcStamp {
+    width: 36%;
+  }
+
+  .pcIntro {
+    top: calc(max(52px, 10cqh) + max(64px, 22cqw));
   }
 
   .pcMark {
@@ -282,20 +307,32 @@
 
 .baHandle {
   position: absolute;
+  z-index: 2;
   top: 0;
   bottom: 0;
   width: 2px;
+  cursor: ew-resize;
+  touch-action: none;
   margin-left: -1px;
   background: #f4f1e8;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.baHandle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -18px;
+  width: 38px;
 }
 
 .baHandle i {
   position: absolute;
   left: 50%;
   top: 46%;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #f4f1e8;
@@ -325,12 +362,13 @@
 
 .baTag {
   position: absolute;
-  top: max(70px, 12cqh);
-  padding: 0.35em 0.8em;
+  top: max(74px, 13cqh);
+  padding: 0.4em 1em;
   border-radius: 999px;
-  background: rgb(29 34 27 / 0.62);
+  background: rgb(29 34 27 / 0.72);
   backdrop-filter: blur(6px);
-  font-size: max(13px, 1cqw);
+  font-size: max(15px, 1.3cqw);
+  letter-spacing: 0.02em;
   font-weight: 600;
   transition: opacity 0.3s;
 }
@@ -371,7 +409,13 @@
 }
 
 .baQuote figcaption span {
-  opacity: 0.7;
+  opacity: 0.75;
+}
+
+.baDid {
+  margin: 0.5em 0 0;
+  font-size: max(14px, 1.05cqw);
+  color: #d9e6c7;
 }
 
 .baHead {
@@ -384,7 +428,8 @@
   align-items: center;
   gap: 10px;
   padding: max(12px, 2.4cqh) max(16px, 3cqw);
-  background: linear-gradient(to bottom, rgb(16 20 14 / 0.55), rgb(16 20 14 / 0));
+  background: rgb(16 20 14 / 0.7);
+  backdrop-filter: blur(8px);
   font-size: max(13px, 1.05cqw);
 }
 
@@ -420,10 +465,19 @@
   }
 
   .baQuote blockquote {
-    font-size: max(22px, 6.4cqw);
+    font-size: max(20px, 5.6cqw);
+  }
+
+  /* On a phone the words go to the top, so the ground, where the change shows, stays clear. */
+  .baQuote {
+    top: max(52px, 7cqh);
+    bottom: auto;
+    padding: 6cqh 5cqw 14cqh;
+    background: linear-gradient(to bottom, rgb(16 20 14 / 0.85), rgb(16 20 14 / 0.55) 60%, rgb(16 20 14 / 0));
   }
 
   .baTag {
-    top: max(64px, 9cqh);
+    top: auto;
+    bottom: max(18px, 4cqh);
   }
 }

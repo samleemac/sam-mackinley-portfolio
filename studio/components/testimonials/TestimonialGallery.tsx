@@ -82,7 +82,7 @@ const DEMOS: Demo[] = [
     group: "made",
     title: "Overheard at the counter",
     tags: ["Scroll", "Higgsfield", "Playful"],
-    desc: "A ring of takeaway cups, shot from above with Higgsfield, turns as you scroll like a lazy Susan on the counter. The cup at the front grows, steams and says its piece in a speech bubble, and the whole shop changes to that cup's colour. Tap the cup for a wiggle and a burst of beans.",
+    desc: "A ring of the drinks people actually ordered, shot from above with Higgsfield, turns as you scroll like a lazy Susan on the counter. The cup at the front grows, steams if it's hot and says its piece in a speech bubble, and the whole shop changes to that cup's colour. Tap the cup for a wiggle and a burst of beans.",
     who: "Pingo, a made-up coffee shop",
     Component: CounterDemo,
     tryHint: { kind: "scroll", mouse: "Scroll to turn the cups, then click the front one", touch: "Swipe up to turn the cups, then tap the front one" },

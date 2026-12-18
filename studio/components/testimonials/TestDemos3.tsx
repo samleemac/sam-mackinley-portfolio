@@ -31,8 +31,9 @@ const STATS = [
     value: 61.8,
     unit: "%",
     label: "of tables booked online",
-    before: { label: "Before, % online", v: 9.4 },
+    before: { label: "Before", v: 9.4 },
     after: { label: "With Mesa", v: 61.8 },
+    per: "%",
     max: 70,
   },
   {
@@ -44,8 +45,9 @@ const STATS = [
     value: 3.1,
     unit: "x",
     label: "fewer empty tables from no-shows",
-    before: { label: "No-shows a month, before", v: 31 },
+    before: { label: "Before", v: 31 },
     after: { label: "With Mesa", v: 10 },
+    per: " no-shows a month",
     max: 34,
     lowerIsBetter: true,
   },
@@ -58,8 +60,9 @@ const STATS = [
     value: 11,
     unit: "h",
     label: "saved every week on admin",
-    before: { label: "Hours before", v: 14 },
-    after: { label: "Hours now", v: 3 },
+    before: { label: "Before", v: 14 },
+    after: { label: "With Mesa", v: 3 },
+    per: " h a week",
     max: 15,
     lowerIsBetter: true,
   },
@@ -112,9 +115,10 @@ function StatCard({ c, seen }: { c: (typeof STATS)[number]; seen: boolean }) {
         <div className={s.scBars} aria-hidden="true">
           {[c.before, c.after].map((b, k) => (
             <div key={k} className={cx(s.scBar, k === 1 && s.now)}>
-              <span>{b.label}</span>
+              <span>
+                {b.label} <em>{b.v}{c.per}</em>
+              </span>
               <i style={{ transform: `scaleX(${seen ? b.v / c.max : 0})`, transitionDelay: `${200 + k * 250}ms` }} />
-              <em>{b.v}</em>
             </div>
           ))}
         </div>
@@ -176,6 +180,17 @@ export function StatCardsDemo({ playKey, full }: DemoProps) {
             <div className={s.scSide}>
               <h3>Why small kitchens take their bookings with Mesa.</h3>
               <p>Three owners, in their own words, and what changed once they switched.</p>
+              <dl className={s.scSum}>
+                <div>
+                  <dt>Venues</dt>
+                  <dd>640</dd>
+                </div>
+                <div>
+                  <dt>Average rating</dt>
+                  <dd>4.8</dd>
+                </div>
+              </dl>
+              <a className={s.scSideCta}>Try Mesa free for 30 days</a>
             </div>
             <div ref={listRef} className={s.scList}>
               {STATS.map((c, i) => (
@@ -184,6 +199,7 @@ export function StatCardsDemo({ playKey, full }: DemoProps) {
                 </div>
               ))}
               <p className={s.scFoot}>Numbers from each venue&rsquo;s own Mesa dashboard, first six months against the six before.</p>
+              <a className={s.scEndCta}>Start taking bookings tonight</a>
             </div>
           </div>
         </div>
@@ -246,10 +262,11 @@ const SERVICES = [
     role: quote.role,
   },
   {
-    name: "Hosting and care",
-    line: "Hosting, updates, backups and changes each month, so you never think about it.",
+    name: "Advice and care",
+    line: "Plain-English advice on what your site needs, then hosting, updates and backups each month.",
     shot: "routes2change-inner",
-    text: phrase("trouble"),
+    // Paula's whole sentence, word for word.
+    text: "He was also able to give us helpful advice about current website practices, which was particularly useful as we didn’t always know what we should be asking for.",
     who: testimonial.name,
     role: testimonial.role,
   },
