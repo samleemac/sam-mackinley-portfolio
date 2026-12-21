@@ -3,7 +3,8 @@
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { ClipRevealDemo, LogoSwitcherDemo, MaskedPanelsDemo } from "./TestDemos1";
 import { BeforeAfterDemo, PostcardsDemo } from "./TestDemos2";
-import { StatCardsDemo, TwoInOneDemo } from "./TestDemos3";
+import { StatCardsDemo } from "./NumbersDemo";
+import { TwoInOneDemo } from "./TestDemos3";
 import { CounterDemo } from "./TestDemos4";
 
 const DEMOS: Demo[] = [
@@ -61,8 +62,8 @@ const DEMOS: Demo[] = [
     id: "numbers",
     group: "proof",
     title: "The numbers say it",
-    tags: ["Scroll", "Count up"],
-    desc: "Each review sits beside the one number that changed for that customer. The heading stays put while the cards come up past it, and as each one arrives its number counts up and two small bars show the before and after it's made of, so the number means something.",
+    tags: ["Scroll", "Countable"],
+    desc: "Percentages are easy to shrug off, so every number here is a crowd you can count. One set of dots tells three customers' stories: tables light up, no-shows drop away, hours of admin fall off the week. The big number is just how many dots are left.",
     who: "Mesa, a made-up booking app for small restaurants",
     Component: StatCardsDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down through the cards", touch: "Swipe up through the cards" },

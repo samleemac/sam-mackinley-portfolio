@@ -1,0 +1,237 @@
+/* 6. The numbers say it: one crowd of dots, three stories. */
+
+.nu {
+  background: #123a37;
+  color: #fff;
+  font-family: var(--tx-sans, var(--font-body, system-ui)), sans-serif;
+}
+
+.track {
+  height: 520cqh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 5cqw;
+  row-gap: 4cqh;
+  height: 100cqh;
+  padding: 3.4cqh 4cqw 3.4cqh;
+  overflow: hidden;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: max(13px, 1.1cqw);
+}
+
+.nav b {
+  font-size: max(20px, 2cqw);
+  letter-spacing: -0.03em;
+}
+
+.nav span {
+  color: #b9d2cd;
+}
+
+.nav a {
+  margin-left: auto;
+  padding: 0.8em 1.3em;
+  border-radius: 8px;
+  background: #ffcf3f;
+  color: #17322f;
+  font-weight: 700;
+}
+
+.words {
+  position: relative;
+}
+
+.story {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+
+.story[data-on="1"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s 0.12s;
+}
+
+.num {
+  margin: 0;
+}
+
+.num b {
+  display: block;
+  font-size: max(92px, min(19cqw, 36cqh));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.78;
+  margin-left: -0.04em;
+}
+
+.num span {
+  display: block;
+  max-width: 24ch;
+  min-height: 2.5em;
+  margin-top: 2.6cqh;
+  font-size: max(17px, min(1.9cqw, 3.5cqh));
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffcf3f;
+}
+
+.story blockquote {
+  max-width: 40ch;
+  margin: auto 0 0;
+  font-size: max(15px, min(1.5cqw, 2.8cqh));
+  line-height: 1.45;
+}
+
+.who {
+  margin: 1.6cqh 0 0;
+  font-size: max(13px, 1.15cqw);
+  color: #b9d2cd;
+}
+
+.who b {
+  color: #fff;
+}
+
+.key {
+  margin-top: 2.4cqh;
+  font-size: max(12px, 1.05cqw);
+  color: #b9d2cd;
+}
+
+.dots {
+  position: relative;
+  min-height: 0;
+}
+
+.dots canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  /* Taller than its box, so dots that fall keep going past the edge. */
+  height: 140%;
+  pointer-events: none;
+}
+
+.foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 2cqh;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: max(12px, 1.05cqw);
+  color: #b9d2cd;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.steps {
+  display: flex;
+  gap: 6px 22px;
+}
+
+.steps button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: max(13px, 1.15cqw);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.35em;
+  white-space: nowrap;
+}
+
+.steps button:hover {
+  text-decoration-color: #ffcf3f;
+}
+
+.steps button:focus-visible {
+  outline: 2px solid #ffcf3f;
+  outline-offset: 4px;
+}
+
+@container (aspect-ratio < 1) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 0.62fr) minmax(0, 1fr) auto;
+    row-gap: 2.4cqh;
+    padding: 16px 6cqw 14px;
+  }
+
+  .nav span {
+    display: none;
+  }
+
+  .dots {
+    grid-row: 2;
+  }
+
+  .words {
+    grid-row: 3;
+  }
+
+  .num b {
+    font-size: min(30cqw, 17cqh);
+  }
+
+  .num span {
+    max-width: none;
+    margin-top: 1.4cqh;
+    font-size: max(17px, 3cqw);
+  }
+
+  .story blockquote {
+    font-size: max(16px, 2.9cqw);
+  }
+
+  .who,
+  .key {
+    font-size: max(13px, 2.1cqw);
+  }
+
+  .key {
+    margin-top: 1cqh;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 4px;
+  }
+
+  .steps button {
+    font-size: max(13px, 2.1cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story[data-on="1"] {
+    transition: none;
+  }
+}

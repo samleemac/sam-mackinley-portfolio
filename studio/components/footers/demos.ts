@@ -12,8 +12,11 @@ import {
   fitTo,
   q,
   reducedMotion,
+  type Ctx,
   type FooterDemo,
+  type Wired,
 } from "./engine";
+import { PEN_H, PEN_W, flourish, penFor, type Pen } from "./pen";
 
 const pulls = new WeakMap<HTMLElement, number>();
 
@@ -49,6 +52,112 @@ const FOOD=[
  '<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><rect width="100" height="130" fill="#56662a"/><path d="M12 30c30 10 50 40 76 80" stroke="#3b471b" stroke-width="3" fill="none"/><ellipse cx="34" cy="30" rx="16" ry="5" transform="rotate(25 34 30)" fill="#a9b86a"/><ellipse cx="66" cy="62" rx="16" ry="5" transform="rotate(-30 66 62)" fill="#a9b86a"/><ellipse cx="40" cy="58" rx="11" ry="14" fill="#2b3118"/><ellipse cx="62" cy="92" rx="11" ry="14" fill="#9aa84a"/><ellipse cx="34" cy="96" rx="10" ry="13" fill="#2b3118"/><ellipse cx="37" cy="53" rx="3" ry="4" fill="#fff" opacity=".2"/></svg>',
  '<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><rect width="100" height="130" fill="#c8693b"/><ellipse cx="50" cy="74" rx="38" ry="24" fill="#e7ad66"/><ellipse cx="50" cy="68" rx="34" ry="17" fill="#d99449"/><path d="M28 64q8-9 16 0M44 60q8-9 16 0M60 64q8-9 16 0" stroke="#f3cf93" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="102" rx="30" ry="4" fill="#000" opacity=".15"/></svg>'
 ];
+
+// Signs the name on a canvas. The pen aims for where the scroll says it
+// should be and gets there at a hand's speed, so a flick doesn't teleport it.
+function signature(root: HTMLElement, c: Ctx): Partial<Wired> {
+  const foot = q(root, ".g-foot");
+  const sig = q(root, ".g-sig");
+  const canvas = sig.querySelector("canvas") as HTMLCanvasElement;
+  const nib = sig.querySelector(".g-nib") as unknown as SVGElement;
+  const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+  const name = sig.getAttribute("aria-label") ?? "";
+  const strokes = document.createElement("canvas");
+  strokes.width = PEN_W * 2;
+  strokes.height = PEN_H * 2;
+  const sx = strokes.getContext("2d") as CanvasRenderingContext2D;
+  sx.setTransform(2, 0, 0, 2, 0, 0);
+  sx.lineCap = "round";
+  let pen: Pen | null = null;
+  let tail: [number, number, number][] = [];
+  let at = 0;
+  let drawn = 0;
+  let goal = 0;
+  let raf = 0;
+  const SPEED = 12;
+
+  const paint = () => {
+    if (!pen) return;
+    const n = Math.min(pen.n, Math.floor(at));
+    if (n < drawn) {
+      sx.clearRect(0, 0, PEN_W, PEN_H);
+      drawn = 0;
+    }
+    for (let i = Math.max(1, drawn); i < n; i++) {
+      const from = pen.start[i] ? i : i - 1;
+      sx.lineWidth = pen.r[i] * 2.5 + 2.4;
+      sx.beginPath();
+      sx.moveTo(pen.x[from], pen.y[from]);
+      sx.lineTo(pen.x[i] + 0.01, pen.y[i]);
+      sx.stroke();
+    }
+    drawn = n;
+    // Drawn at the size it's shown, so hairlines stay whole on a phone.
+    const wide = Math.max(300, Math.min(2000, Math.round(sig.clientWidth * Math.min(2, window.devicePixelRatio || 1))));
+    if (canvas.width !== wide) {
+      canvas.width = wide;
+      canvas.height = Math.round((wide * PEN_H) / PEN_W);
+    }
+    const k = wide / PEN_W;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.imageSmoothingQuality = "high";
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, PEN_W, PEN_H);
+    if (n >= pen.n) ctx.drawImage(pen.glyph, 0, 0, PEN_W, PEN_H);
+    else {
+      ctx.drawImage(strokes, 0, 0, PEN_W, PEN_H);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(pen.glyph, 0, 0, PEN_W, PEN_H);
+      ctx.globalCompositeOperation = "source-over";
+    }
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#000";
+    const t = Math.max(0, Math.floor((at - pen.n) / 4));
+    for (let i = 1; i < Math.min(t, tail.length); i++) {
+      ctx.lineWidth = Math.max(1.1 / k, tail[i][2] * 2);
+      ctx.beginPath();
+      ctx.moveTo(tail[i - 1][0], tail[i - 1][1]);
+      ctx.lineTo(tail[i][0], tail[i][1]);
+      ctx.stroke();
+    }
+    // One colour for all of it, so a new palette only needs a repaint.
+    ctx.globalCompositeOperation = "source-in";
+    ctx.fillStyle = getComputedStyle(root).getPropertyValue("--acc") || "#a5764b";
+    ctx.fillRect(0, 0, PEN_W, PEN_H);
+    const total = pen.n + tail.length * 4;
+    const [nx, ny] = at < pen.n ? [pen.x[Math.min(pen.n - 1, n)], pen.y[Math.min(pen.n - 1, n)]] : tail[Math.min(tail.length - 1, t)];
+    nib.style.left = `${(nx / PEN_W) * 100}%`;
+    nib.style.top = `${(ny / PEN_H) * 100}%`;
+    nib.style.opacity = at > 4 && at < total - 6 ? "1" : "0";
+  };
+
+  const step = () => {
+    raf = 0;
+    if (!pen || !root.isConnected) return;
+    const gap = goal - at;
+    const max = SPEED + Math.abs(gap) * 0.006;
+    at = reducedMotion() ? goal : at + clamp(gap, -max * 2.4, max);
+    paint();
+    if (Math.abs(goal - at) > 0.5) raf = requestAnimationFrame(step);
+  };
+
+  const family = getComputedStyle(sig).fontFamily;
+  const ready = () => {
+    if (!root.isConnected) return;
+    pen = penFor(name, family);
+    if (!pen) return;
+    tail = flourish(pen);
+    update();
+  };
+  const update = () => {
+    if (!pen) return;
+    const p = reducedMotion() ? 1 : c.end(foot.offsetHeight + c.H() * 0.05);
+    goal = clamp(p * 1.12) * (pen.n + tail.length * 4);
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  document.fonts.load(`italic 400 100px ${family}`, name).then(ready, ready);
+  return { start: () => Math.max(0, c.top(foot) - c.H() * 0.7), update };
+}
 
 export const FOOTERS: FooterDemo[] = [
 {id:'reveal',title:'Background reveal',brand:'Morrow',who:'a slow-travel company',tags:['On scroll','Live clocks'],
@@ -200,9 +309,9 @@ export const FOOTERS: FooterDemo[] = [
    auto(t){if(t<0){set(-1);return}const i=Math.floor(t/430)%(ls.length+3);set(i<ls.length?i:-1)}}}
 }
 ,
-{id:'sign',title:'Signature',brand:'Ines Vale',who:'a wedding photographer',tags:['On scroll','Hand-drawn'],
- desc:'Your name writes itself across the bottom of the page, stroke by stroke, as people scroll down. It ends on a personal sign-off rather than a wall of links.',
- hint:'Scroll slowly to the bottom and watch the name write itself.',
+{id:'sign',title:'Signature',brand:'Ines Vale',who:'a wedding photographer',tags:['On scroll','Any name'],
+ desc:'Your name, signed with a real pen stroke as people scroll. The path is found inside the letters themselves, so the nib goes the way a hand would, presses on the thick strokes and lifts between letters. It works for any name you type.',
+ hint:'Scroll down to sign it. Then type your own name above.',
  pals:[{n:'Ivory',v:{'--bg':'#f5f0e8','--ink':'#2b2420','--acc':'#a5764b'}},{n:'Blush',v:{'--bg':'#f6e9e6','--ink':'#3a2326','--acc':'#b0606a'}},{n:'Night',v:{'--bg':'#1b1918','--ink':'#efe7dc','--acc':'#d5a76f'}}],
  sw:p=>[p['--bg'],p['--ink'],p['--acc']],
  build:(n,s)=>`<div class="g">
@@ -211,12 +320,11 @@ export const FOOTERS: FooterDemo[] = [
  <p class="g-scroll">Keep scrolling</p></section>
 <footer class="g-foot">
  <p class="g-note">Thank you for looking. If it feels like us, write to me and tell me about your day.</p>
- <svg class="g-sig" viewBox="0 0 1000 240" aria-label="${esc(n)}" role="img"><text x="500" y="168" text-anchor="middle">${esc(n)}</text></svg>
+ <div class="g-sig" role="img" aria-label="${esc(n)}"><canvas width="2000" height="540"></canvas><svg class="g-nib" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 0C24 14 15 26 15 42l5 20h20l5-20C45 26 36 14 30 0z" fill="#c9a24f"/><path d="M30 4v32" stroke="#4b3710" stroke-width="1.6"/><circle cx="30" cy="38" r="3.2" fill="#4b3710"/><path d="M18 62h24l4 58H14z" fill="#1d1a18"/><path d="M18 62h24l.6 8H17.4z" fill="#8d6d2c"/></svg></div>
  <div class="g-row"><a class="g-btn">Tell me about your day</a><span><a>hello@${s}.photo</a><a>Instagram</a><a>Pinterest</a></span></div>
  <div class="g-legal"><span>Booking 2027 weddings now</span><span>© 2026 ${esc(n)} Photography</span><span><a>Privacy</a><a>Cookies</a></span></div>
 </footer></div>`,
- wire(root,vp,c){const foot=q(root,'.g-foot');
-  return{start:()=>Math.max(0,c.top(foot)-c.H()*.7),update(){root.style.setProperty('--p',(reducedMotion()?1:c.end(foot.offsetHeight+c.H()*.25)).toFixed(3))}}}
+ wire(root,vp,c){return signature(root,c)}
 },
 {id:'ticket',title:'Ticket stub',brand:'Paloma',who:'a music venue',tags:['On scroll','Tap to tear'],
  desc:'A ticket prints out of a slot as you reach the bottom, with the next show, the doors time and a barcode made from your name. Tap the stub and it tears off.',

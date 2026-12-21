@@ -2,7 +2,8 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { PixelXDemo } from "../tenx/PixelX";
-import { ArchDemo, GlowDemo, TiltStackDemo } from "./SectionDemos";
+import { BurnDemo } from "./BurnDemo";
+import { ArchDemo, TiltStackDemo } from "./SectionDemos";
 import { RiseTiltDemo, ShuffleDemo } from "./PageDemos";
 import { CoverDemo, RevealDemo } from "./StudioPageDemos";
 import { ExpandDemo } from "./ExpandDemo";
@@ -43,11 +44,12 @@ const DEMOS: Demo[] = [
   {
     id: "glow",
     group: "section",
-    title: "Glow dome",
-    tags: ["Scroll", "SVG blur"],
-    desc: "A black section rises as a tall dome wrapped in an ember glow, from peach to orange to deep red, until the whole screen is night.",
+    title: "Burn through",
+    tags: ["Scroll", "Canvas", "Reversible"],
+    desc: "The page is paper, and scrolling sets fire to it. The edge scorches, catches and crawls through the fibres, throwing sparks, and tonight's menu is left glowing in the dark. Every pixel knows when it burns, so the fire stops when you stop and un-burns when you scroll back.",
     who: "Ember & Oak, a wood-fired kitchen",
-    Component: GlowDemo,
+    Component: BurnDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll slowly, then back up", touch: "Swipe slowly, then back" },
   },
   {
     id: "shuffle",

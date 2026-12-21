@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, DM_Sans, Newsreader } from "next/font/google";
+import { Anton, Caveat, DM_Sans, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactGallery } from "@/components/contacts/ContactGallery";
 import { site } from "@/content";
@@ -14,6 +14,8 @@ const newsreader = Newsreader({
 });
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], variable: "--tx-hand", display: "swap" });
+const fonts = [newsreader, dmSans, anton, hand].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Contact pages - ${site.name}`,
@@ -24,8 +26,8 @@ export const metadata: Metadata = {
 export default function ContactPagesPage() {
   return (
     <>
-      <main id="main" className={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
-        <ContactGallery fontClass={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
+      <main id="main" className={fonts}>
+        <ContactGallery fontClass={fonts} />
       </main>
       <SiteFooter />
     </>

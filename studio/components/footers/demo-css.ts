@@ -246,8 +246,9 @@ a{color:inherit;text-decoration:none}
 .g-pics i{display:block;height:clamp(120px,18cqw,240px);border-radius:clamp(10px,1.2cqw,18px);background:radial-gradient(70% 60% at 30% 30%,var(--c1),transparent),linear-gradient(160deg,var(--c1),var(--c2))}
 .g-foot{padding:clamp(28px,5cqw,72px) clamp(16px,3cqw,48px) 16px;border-top:1px solid color-mix(in srgb,var(--ink),transparent 85%)}
 .g-note{max-width:34ch;font:400 clamp(20px,2.2cqw,30px)/1.25 var(--fx-newsreader),Newsreader,Georgia,serif}
-.g-sig{display:block;width:100%;height:auto;margin:clamp(8px,2cqw,24px) 0}
-.g-sig text{font:italic 400 168px var(--fx-newsreader),Newsreader,Georgia,serif;letter-spacing:-.02em;fill:var(--acc);fill-opacity:clamp(0,calc((var(--p) - .88) * 8),1);stroke:var(--acc);stroke-width:1.6;stroke-dasharray:700;stroke-dashoffset:calc((1 - var(--p)) * 700)}
+.g-sig{position:relative;margin:0 auto;max-width:1240px;font-family:var(--fx-newsreader),Newsreader,Georgia,serif}
+.g-sig canvas{display:block;width:100%;height:auto}
+.g-nib{position:absolute;width:3.6%;min-width:22px;height:auto;margin-left:-1.8%;transform-origin:50% 0;transform:rotate(-38deg);opacity:0;transition:opacity .25s;pointer-events:none;filter:drop-shadow(14px 10px 8px rgb(0 0 0/.22))}
 .g-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-size:14px}
 .g-row span{display:flex;flex-wrap:wrap;gap:6px 20px}
 .g-btn{padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600}

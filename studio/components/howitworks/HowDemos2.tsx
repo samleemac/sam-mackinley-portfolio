@@ -11,7 +11,6 @@ import { Ghost } from "../features/CursorDemos";
 import { useGhostScript } from "../features/pointer";
 import { clamp, easeOut, m, stepTop, useScrollP } from "./shared";
 import s from "./how.module.css";
-import s2 from "./how2.module.css";
 
 function useReset(playKey: number, scRef: React.RefObject<HTMLDivElement | null>, stop: React.RefObject<() => void>) {
   useEffect(() => {
@@ -27,87 +26,6 @@ function useReset(playKey: number, scRef: React.RefObject<HTMLDivElement | null>
     return () => window.clearTimeout(id);
   }, [playKey, scRef, stop]);
   useEffect(() => () => stop.current(), [stop]);
-}
-
-/* ------------------------------------------------------------------ */
-/* H4. Sticky list. A photographer's process, pinned in place: four    */
-/* short steps on the left, with the one you're on in black and a red  */
-/* dot beside it, and the photo on the right changing to match. Every  */
-/* step stays in view, so you always know how much is left.            */
-/* ------------------------------------------------------------------ */
-
-const STICKY = [
-  { title: "A call first", text: "Twenty minutes on the phone: who's in the photos, what they're for and which times of day suit you.", img: m("ph-lisbon-tower") },
-  { title: "Where we'll shoot", text: "Three places that suit the light at your time, each with a photo, so you can picture yourself there.", img: m("ph-boardwalk") },
-  { title: "The day itself", text: "An hour, walking more than posing. I'll tell you what to do with your hands, because nobody knows.", img: m("ph-madrid") },
-  { title: "Your gallery", text: "Forty photos, coloured by hand, on a private link within two weeks. Download, print and share them.", img: m("ph-copenhagen-palace") },
-];
-
-export function StickyListDemo({ playKey, full }: DemoProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const ghostRef = useRef<HTMLSpanElement>(null);
-  const scRef = useRef<HTMLDivElement>(null);
-  const stop = useRef<() => void>(() => {});
-  const p = useScrollP(scRef);
-  useReset(playKey, scRef, stop);
-  const N = STICKY.length;
-  const active = Math.min(N - 1, Math.floor(p * N));
-
-  const goTo = (i: number, ms = 700) => {
-    const sc = scRef.current;
-    if (!sc) return;
-    stop.current();
-    stop.current = scrollToEased(sc, ((sc.scrollHeight - sc.clientHeight) * (i + 0.5)) / N, ms);
-  };
-
-  useGhostScript(frameRef, ghostRef, playKey, async (g) => {
-    await g.wait(1000);
-    await g.move([0.3, 0.55], 700);
-    for (let i = 1; i < N; i++) {
-      goTo(i, 1100);
-      await g.wait(1800);
-    }
-  });
-
-  return (
-    <div ref={frameRef} className={cx(t.frame, s2.sl)}>
-      <div ref={scRef} className={cx(t.scroller, full && t.free)}>
-        <div style={{ height: `${100 + N * 40}cqh` }}>
-          <div className={s2.slStage}>
-            <header className={s2.bar}>
-              <b>Lume</b>
-              <nav>
-                <a>Portfolio</a>
-                <a>Prices</a>
-                <a>Book</a>
-              </nav>
-            </header>
-            <div className={s2.slHead}>
-              <h3>How it works</h3>
-              <span>Process</span>
-            </div>
-            <ol className={s2.slList}>
-              {STICKY.map((st, i) => (
-                <li key={st.title} className={cx(i === active && s2.on, i < active && s2.past)} aria-current={i === active ? "step" : undefined}>
-                  <button type="button" onClick={() => goTo(i)}>
-                    <small>{String(i + 1).padStart(2, "0")}</small>
-                    <b>{st.title}</b>
-                  </button>
-                  <p>{st.text}</p>
-                </li>
-              ))}
-            </ol>
-            <figure className={s2.slPhoto}>
-              {STICKY.map((st, i) => (
-                <img key={st.title} src={st.img} alt="" className={cx(i === active && s2.on)} />
-              ))}
-            </figure>
-          </div>
-        </div>
-      </div>
-      <Ghost ghostRef={ghostRef} />
-    </div>
-  );
 }
 
 /* ------------------------------------------------------------------ */
