@@ -97,7 +97,6 @@
 .s1cta,
 .s2cta,
 .s3cta,
-.s4cta,
 .p1btn,
 .p2btn {
   appearance: none;
@@ -113,7 +112,6 @@
 .s1cta:hover,
 .s2cta:hover,
 .s3cta:hover,
-.s4cta:hover,
 .p1btn:hover,
 .p2btn:hover {
   transform: translateY(-2px);
@@ -122,7 +120,6 @@
 .s1cta:focus-visible,
 .s2cta:focus-visible,
 .s3cta:focus-visible,
-.s4cta:focus-visible,
 .p1btn:focus-visible,
 .p2btn:focus-visible,
 .p1top button:focus-visible,
@@ -458,94 +455,6 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-/* ---------- S4 Glow dome ---------- */
-
-.s4 {
-  background: #fff;
-}
-
-.s4white {
-  position: relative;
-  /* Extra room below the fold so the glow starts out of sight. */
-  height: 165cqh;
-  padding: 4cqh 4cqw;
-  background: #fff;
-  color: #111;
-}
-
-.s4nav {
-  display: flex;
-  justify-content: space-between;
-  font-size: max(1rem, 1.3cqw);
-}
-
-.s4title {
-  margin: 14cqh 0 4cqh;
-  font-weight: 500;
-  font-size: max(2rem, 5.2cqw);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.s4cta {
-  background: #111;
-  color: #fff;
-}
-
-.s4black {
-  position: relative;
-  z-index: 1;
-  min-height: 140cqh;
-  background: #000;
-  color: #fff;
-}
-
-.s4glowWrap {
-  position: absolute;
-  left: 0;
-  /* Overlaps the black section by 3px so no seam shows when it is scaled. */
-  bottom: calc(100% - 3px);
-  width: 100%;
-  height: 180cqh;
-  pointer-events: none;
-  transform-origin: 50% 100%;
-  will-change: transform;
-  contain: strict;
-}
-
-.s4glow {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.s4menu {
-  position: relative;
-  padding: 30cqh 4cqw 0 30cqw;
-}
-
-.s4menu p {
-  margin: 0 0 3cqh;
-  color: #ff7a05;
-  font-size: max(1rem, 1.3cqw);
-}
-
-.s4menu ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 50cqw;
-}
-
-.s4menu li {
-  display: flex;
-  justify-content: space-between;
-  gap: 2cqw;
-  padding: 1.6cqh 0;
-  border-top: 1px solid #2a2a2a;
-  font-size: max(1.1rem, 1.8cqw);
 }
 
 /* ---------- P1 Card shuffle ---------- */
@@ -1004,8 +913,7 @@
   .s1cta,
   .s2cta,
   .s3cta,
-  .s4cta,
-  .p1btn,
+    .p1btn,
   .p2btn {
     transition: none;
   }

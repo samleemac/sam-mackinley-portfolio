@@ -8,7 +8,8 @@ import { CallbackNavDemo, WordmarkNavDemo } from "./MoreNavDemos2";
 import { DockNavDemo, PushNavDemo } from "./MoreNavDemos3";
 import { CommandNavDemo, StickyBookDemo } from "./MoreNavDemos4";
 import { AnnounceXDemo } from "../tenx/AnnounceX";
-import { NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
+import { NextSlotDemo } from "./NextSlotDemo";
+import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 import { AimNavDemo } from "../toolparts/AimNav";
 
 const DEMOS: Demo[] = [
@@ -118,8 +119,8 @@ const DEMOS: Demo[] = [
     id: "next-slot",
     group: "found",
     title: "Next-slot nav",
-    tags: ["Bookings", "Two taps"],
-    desc: "The Book button tells people when: “next free: Tue 10:30”. Tap it and a three-day strip of free times drops down, soonest marked, so booking takes two taps from any page.",
+    tags: ["Bookings", "Real diary"],
+    desc: "The Book button tells people when, and there's a working diary behind it. Say where it hurts and the visit changes length, so it searches again for the first gap that fits and the time in the bar changes with it. Pick one and it lands in the day.",
     who: "a made-up physio clinic",
     Component: NextSlotDemo,
     tryHint: { kind: "click", mouse: "Click Book, pick a time, then Request it", touch: "Tap Book, pick a time, then Request it" },

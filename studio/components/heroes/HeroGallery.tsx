@@ -3,7 +3,8 @@
 import { WindowXDemo } from "../tenx/WindowX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
-import { CamerasHeroDemo, DarkroomHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
+import { DarkroomHeroDemo } from "./Darkroom";
+import { CamerasHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
 import { PrintHeroDemo } from "../toolparts/PrintHero";
 import { DepthHeroDemo } from "./DepthHero";
@@ -144,8 +145,8 @@ const DEMOS: Demo[] = [
     id: "darkroom",
     group: "photo",
     title: "Darkroom",
-    tags: ["Hold to reveal", "Hand-made"],
-    desc: "A sheet of paper lies in the developer tray under a red safelight. Rock the tray by moving over it, or press and hold, and the picture comes up out of the white while the liquid wobbles. When it's done it's pegged on the line to dry and a fresh sheet goes in. Click a print on the line to see it big and buy it. Press-and-hold reveals are a favourite on award sites; this one is about the craft itself.",
+    tags: ["Stir to reveal", "Simulated"],
+    desc: "A sheet of paper lies in the developer tray under a red safelight. The liquid is a real wave simulation: stir it and ripples spread, bend the picture and bounce off the sides. Where you stir, the photo comes up first, shadows before highlights, like a real print. Then it's pegged up to dry and a fresh sheet drops in.",
     who: "Plata, a made-up film photographer",
     Component: DarkroomHeroDemo,
     tryHint: { kind: "pointer", mouse: "Move over the tray, or press and hold on it", touch: "Press and hold on the tray" },

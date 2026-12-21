@@ -1,0 +1,594 @@
+/* C5 Write a letter. --pw and --ph are the sheet; everything that folds is a
+   third of --ph, so the pieces always meet. */
+
+.lt {
+  --pw: min(46cqw, 92cqh);
+  --ph: 84cqh;
+  --ink: #23376b;
+  background: #d8cdb9;
+  color: #2c2620;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  width: 44cqw;
+  height: 100%;
+  object-fit: cover;
+}
+
+.side {
+  position: absolute;
+  left: 3.4cqw;
+  bottom: 6cqh;
+  width: 34cqw;
+  color: #fff;
+  text-shadow: 0 1px 24px rgb(0 10 30 / 0.65);
+}
+
+.side h3 {
+  margin: 0 0 1.4cqh;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: max(34px, 5.4cqw);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.side p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: max(14px, 1.35cqw);
+  line-height: 1.45;
+}
+
+.desk {
+  position: absolute;
+  inset: 0 0 0 44cqw;
+  display: grid;
+  place-items: center;
+  perspective: 1800px;
+}
+
+/* ---------- The sheet ---------- */
+
+.paper,
+.face > div {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--pw);
+  height: var(--ph);
+  padding: 5cqh 3.4cqw;
+  background: #fbf8f0;
+  font-family: var(--tx-hand, var(--tx-serif)), Georgia, serif;
+  font-size: max(20px, min(2.5cqw, 4.4cqh));
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.paper {
+  box-shadow: 0 1px 2px rgb(60 40 10 / 0.25), 0 26px 50px -26px rgb(60 40 10 / 0.6);
+}
+
+.paper p,
+.face p {
+  margin: 0 0 0.3em;
+}
+
+.date {
+  font-size: 0.82em;
+  text-align: right;
+}
+
+.gap {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--w);
+  max-width: 100%;
+  height: 1.3em;
+  padding: 0 0.15em;
+  border: 0;
+  border-bottom: 2px solid rgb(35 55 107 / 0.35);
+  border-radius: 0;
+  background: none;
+  color: #14265a;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: baseline;
+  white-space: nowrap;
+  overflow: hidden;
+  outline: none;
+  transition: width 0.2s, background 0.2s, border-color 0.2s;
+}
+
+/* Where the browser can, a gap is exactly as wide as what's in it. */
+@supports (field-sizing: content) {
+  .gap {
+    width: auto;
+    field-sizing: content;
+  }
+}
+
+span.gap {
+  border-bottom-color: transparent;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.paper .gap:focus {
+  border-bottom-color: #23376b;
+  background: rgb(243 178 60 / 0.25);
+}
+
+.paper .gap::placeholder {
+  color: #68759b;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.paper .gap[aria-invalid="true"] {
+  border-bottom-color: #b3361b;
+  background: rgb(179 54 27 / 0.1);
+}
+
+.paper .sign,
+.face .sign {
+  margin-top: 0.8em;
+}
+
+.name {
+  font-size: 1.5em;
+  line-height: 1.1;
+}
+
+.send {
+  position: absolute;
+  inset: auto 3.4cqw 4cqh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  line-height: 1.3;
+}
+
+.send p {
+  margin: 0;
+  font-size: max(13px, 1.15cqw);
+  font-weight: 600;
+  color: #a12f16;
+}
+
+.send button,
+.done button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 1.5em;
+  border: 0;
+  border-radius: 8px;
+  background: #23376b;
+  color: #fff;
+  font-size: max(14px, 1.3cqw);
+  font-weight: 700;
+}
+
+.send button:focus-visible,
+.done button:focus-visible {
+  outline: 2px solid #23376b;
+  outline-offset: 3px;
+}
+
+/* ---------- Folding and posting ---------- */
+
+.post {
+  --third: calc(var(--ph) / 3);
+  /* Shrinks as it folds, so sheet and envelope both fit the desk. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--pw) + 2cqw);
+  height: calc(var(--third) + 5cqh);
+  margin: calc((var(--third) + 5cqh) / -2) 0 0 calc((var(--pw) + 2cqw) / -2);
+  transform-style: preserve-3d;
+}
+
+.env {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: turnOver 1s 3.05s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes turnOver {
+  0% {
+    transform: translateY(0) rotateY(0);
+  }
+  50% {
+    transform: translateY(-6cqh) rotateY(90deg) rotateZ(-2deg);
+  }
+  100% {
+    transform: translateY(-5cqh) rotateY(180deg) rotateZ(2deg);
+  }
+}
+
+.inside,
+.pocket,
+.front {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.inside {
+  background: repeating-linear-gradient(45deg, #2c4a86 0 2px, #3a5a9b 2px 7px);
+  transform: translateZ(-6px);
+  animation: slideIn 0.7s 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pocket {
+  background:
+    linear-gradient(to top right, #efe2c6 50%, transparent 50.2%) left / 50% 100% no-repeat,
+    linear-gradient(to top left, #ead9b8 50%, transparent 50.2%) right / 50% 100% no-repeat;
+  filter: drop-shadow(0 -1px 1px rgb(80 50 10 / 0.25));
+  transform: translateZ(14px);
+  backface-visibility: hidden;
+  animation: slideIn 0.7s 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    translate: 0 40cqh;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  animation:
+    slideIn 0.7s 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    shut 0.55s 2.5s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.flap i {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 52% 97%, 50% 100%, 48% 97%);
+  background: #e3cfa7;
+  backface-visibility: hidden;
+}
+
+.flap i + i {
+  background: repeating-linear-gradient(45deg, #2c4a86 0 2px, #3a5a9b 2px 7px);
+  transform: rotateX(180deg);
+}
+
+@keyframes shut {
+  from {
+    transform: translateZ(-5px) rotateX(180deg);
+  }
+  to {
+    transform: translateZ(18px) rotateX(0);
+  }
+}
+
+.letter {
+  position: absolute;
+  left: 1cqw;
+  top: 2.5cqh;
+  width: var(--pw);
+  height: var(--third);
+  transform-style: preserve-3d;
+  animation: drop 1.3s 1.2s ease-in-out both;
+}
+
+/* Lifts clear while the envelope comes up, then goes down into it. */
+@keyframes drop {
+  0% {
+    transform: translateY(0) translateZ(4px);
+  }
+  40%,
+  48% {
+    transform: translateY(-15cqh) translateZ(4px);
+  }
+  100% {
+    transform: translateY(0) translateZ(4px) scale(0.985);
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.face,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fbf8f0;
+  backface-visibility: hidden;
+}
+
+.back {
+  background: linear-gradient(#efe9db, #f7f3e8);
+  transform: rotateX(180deg);
+}
+
+.mid .face > div {
+  top: calc(var(--third) * -1);
+}
+
+.low {
+  top: 100%;
+  transform-origin: 50% 0;
+  animation: foldUp 0.62s 0.15s cubic-bezier(0.5, 0, 0.25, 1) both;
+}
+
+.low .face > div {
+  top: calc(var(--third) * -2);
+}
+
+.top {
+  top: -100%;
+  transform-origin: 50% 100%;
+  animation: foldDown 0.62s 0.68s cubic-bezier(0.5, 0, 0.25, 1) both;
+}
+
+@keyframes foldUp {
+  from {
+    transform: rotateX(0);
+  }
+  to {
+    transform: translateZ(1px) rotateX(179.6deg);
+  }
+}
+
+@keyframes foldDown {
+  from {
+    transform: rotateX(0);
+  }
+  to {
+    transform: translateZ(2.5px) rotateX(-179.4deg);
+  }
+}
+
+/* Paper turning away from the lamp goes dark, then catches it again. */
+.low::after,
+.top::after,
+.low .back::after,
+.top .back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #4a3514;
+  opacity: 0;
+  backface-visibility: hidden;
+}
+
+.low .face::after,
+.top .face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #4a3514;
+  animation: shade 0.62s linear both;
+}
+
+.low .face::after {
+  animation-delay: 0.15s;
+}
+
+.top .face::after {
+  animation-delay: 0.68s;
+}
+
+@keyframes shade {
+  from {
+    opacity: 0;
+  }
+  50%,
+  to {
+    opacity: 0.38;
+  }
+}
+
+.low .back,
+.top .back {
+  animation: relight 0.62s linear both;
+}
+
+.low .back {
+  animation-delay: 0.15s;
+}
+
+.top .back {
+  animation-delay: 0.68s;
+}
+
+@keyframes relight {
+  0%,
+  50% {
+    filter: brightness(0.7);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.front {
+  background: #efe2c6;
+  box-shadow: 0 26px 50px -26px rgb(60 40 10 / 0.7);
+  color: var(--ink);
+  font-family: var(--tx-hand, var(--tx-serif)), Georgia, serif;
+  transform: translateZ(-8px) rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.front p {
+  position: absolute;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.from {
+  left: 5%;
+  top: 9%;
+  max-width: 55%;
+  font-size: max(16px, 1.75cqw);
+  overflow-wrap: anywhere;
+}
+
+.to {
+  left: 40%;
+  top: 56%;
+  font-size: max(24px, 3cqw);
+  font-weight: 700;
+}
+
+.stamp {
+  position: absolute;
+  top: 9%;
+  right: 4%;
+  width: 13%;
+  padding: 0.5cqw;
+  background: #fff;
+  line-height: 0;
+  rotate: 1.5deg;
+}
+
+.stamp svg {
+  width: 100%;
+  height: auto;
+}
+
+/* The postmark lands hard, a little off true, like they do. */
+.mark {
+  position: absolute;
+  top: 6%;
+  right: 9%;
+  width: 34%;
+  color: #1b1b22;
+  opacity: 0.78;
+  rotate: -7deg;
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  animation: thump 0.28s 4.25s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes thump {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.done {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 8cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-size: max(16px, 1.6cqw);
+  line-height: 1.35;
+  animation: arrive 0.5s 4.4s ease both;
+}
+
+.done p {
+  margin: 0;
+}
+
+.done b {
+  display: block;
+  font-size: 1.5em;
+  letter-spacing: -0.02em;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .pic {
+    width: 100%;
+    height: 40cqh;
+  }
+
+  .side {
+    left: 6cqw;
+    top: 4cqh;
+    bottom: auto;
+    width: 88cqw;
+  }
+
+  .side h3 {
+    margin-bottom: 8px;
+    font-size: max(36px, 8cqw);
+  }
+
+  .side p {
+    font-size: max(14px, 2.2cqw);
+  }
+
+  .desk {
+    --pw: 90cqw;
+    --ph: min(68cqh, 150cqw);
+    inset: 24cqh 0 0;
+  }
+
+  .paper,
+  .face > div {
+    padding: 3cqh 5.5cqw;
+    font-size: max(22px, min(4.4cqw, 3.4cqh));
+    line-height: 1.5;
+  }
+
+  .send {
+    inset: auto 5.5cqw 2.4cqh;
+    gap: 12px;
+  }
+
+  .done {
+    justify-content: space-between;
+    bottom: 5cqh;
+  }
+
+  .to {
+    font-size: max(26px, 5cqw);
+  }
+
+  .from {
+    font-size: max(16px, 2.8cqw);
+  }
+
+  .send p,
+  .send button,
+  .done button {
+    font-size: max(14px, 2.1cqw);
+  }
+
+  .done {
+    font-size: max(16px, 2.6cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post *,
+  .done {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}

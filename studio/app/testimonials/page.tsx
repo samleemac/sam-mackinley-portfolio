@@ -20,7 +20,7 @@ const fonts = [newsreader, dmSans, hand, fun].map((f) => f.variable).join(" ");
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,
   description:
-    "Eight testimonial sections to watch or try: reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, reviews beside the numbers behind them, services paired with real clients, and a ring of coffee cups with something to say.",
+    "Eight testimonial sections to watch or try: reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, numbers you can count dot by dot, services paired with real clients, and a ring of coffee cups with something to say.",
 };
 
 export default function TestimonialsPage() {

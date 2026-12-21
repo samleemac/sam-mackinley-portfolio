@@ -1,0 +1,207 @@
+/* S4 Burn through. The page is paper, the fire is a canvas over it, and the
+   menu is lit by what's left. Container units with pixel floors. */
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: #0b0707;
+  font-family: var(--tx-sans), "DM Sans", system-ui, sans-serif;
+  text-align: left;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.free {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.track {
+  height: 340cqh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4cqh 4cqw 5cqh;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgb(160 110 50 / 0.16), transparent 60%),
+    #f1e7d3;
+  color: #2a1a10;
+}
+
+.paper nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 2.4cqh;
+  border-bottom: 1px solid rgb(42 26 16 / 0.25);
+  font-size: max(13px, 1.25cqw);
+}
+
+.paper nav b {
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: max(20px, 2.1cqw);
+  font-weight: 500;
+}
+
+.paper h3 {
+  max-width: 13ch;
+  margin: auto 0;
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: max(40px, min(8.4cqw, 15.5cqh));
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4cqw;
+}
+
+.foot p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: max(14px, 1.3cqw);
+  line-height: 1.45;
+}
+
+.foot button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 max(20px, 2.2cqw);
+  border: 0;
+  border-radius: 6px;
+  background: #2a1a10;
+  color: #f1e7d3;
+  font: inherit;
+  font-size: max(14px, 1.35cqw);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.foot button:focus-visible {
+  outline: 2px solid #c4501b;
+  outline-offset: 3px;
+}
+
+.fire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Each line warms up out of the dark once the fire has passed it, bottom
+   line first, because that's the way it burned. */
+.menu {
+  --lit: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(78cqw, 900px);
+  margin: 0 auto;
+  color: #f6e6d2;
+  pointer-events: none;
+}
+
+.menu p,
+.menu li,
+.menu a {
+  --on: clamp(0, calc(var(--lit) * 3 - var(--i, 4) * 0.4), 1);
+  opacity: var(--on);
+}
+
+.menu p {
+  margin: 0 0 2.6cqh;
+  color: #ff9a4d;
+  font-size: max(14px, 1.4cqw);
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 1.9cqh 0;
+  border-top: 1px solid rgb(255 154 77 / 0.24);
+  font-family: var(--tx-serif), Georgia, serif;
+  font-size: max(19px, min(3cqw, 5.4cqh));
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-shadow: 0 0 calc((1.4 - var(--on)) * 1.4em) rgb(255 120 30 / 0.9);
+}
+
+.menu li b {
+  font-family: var(--tx-sans), system-ui, sans-serif;
+  font-size: 0.62em;
+  font-weight: 500;
+  color: #ffb27a;
+}
+
+.menu a {
+  align-self: flex-start;
+  margin-top: 3.4cqh;
+  padding: max(12px, 1.5cqh) max(20px, 2.2cqw);
+  border-radius: 6px;
+  background: #ff7a2b;
+  color: #1a0b05;
+  font-size: max(14px, 1.35cqw);
+  font-weight: 700;
+}
+
+@container (aspect-ratio < 1) {
+  .paper {
+    padding: 3cqh 6cqw 5cqh;
+  }
+
+  .paper h3 {
+    font-size: min(16cqw, 11cqh);
+  }
+
+  .foot {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .menu {
+    width: 86cqw;
+  }
+}

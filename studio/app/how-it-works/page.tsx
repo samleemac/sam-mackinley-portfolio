@@ -24,7 +24,7 @@ const fonts = [newsreader, dmSans, dial, terra, lume, fonte, bright].map((f) => 
 export const metadata: Metadata = {
   title: `How it works sections - ${site.name}`,
   description:
-    "Six how it works sections to watch or try: a dial that ticks round a kayak trip, a photo stack of a web project, a spotlight on a groundworks job, a sticky list for a photographer, tilted cards for a guesthouse stay, and every message a window cleaner's customers get, arriving on a phone as you scroll.",
+    "Six how it works sections to watch or try: a dial that ticks round a kayak trip, a photo stack of a web project, a spotlight on a groundworks job, a photographer's plan that follows the real sunset, tilted cards for a guesthouse stay, and every message a window cleaner's customers get, arriving on a phone as you scroll.",
 };
 
 export default function HowItWorksPage() {

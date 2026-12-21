@@ -2,7 +2,8 @@
 
 import { ReasonXDemo } from "../tenx/ReasonX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
+import { CallContactDemo, ChatContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
+import { LetterContactDemo } from "./LetterDemo";
 import { SentenceContactDemo } from "../toolparts/SentenceContact";
 
 const DEMOS: Demo[] = [
@@ -70,8 +71,8 @@ const DEMOS: Demo[] = [
     id: "letter",
     group: "visit",
     title: "Write a letter",
-    tags: ["Fill the gaps", "Playful"],
-    desc: "The form is a letter with gaps, on paper: \"My name is ___ and we'd love to stay ___.\" It asks only four things and reads like writing to a person. Send it and it folds into an envelope and goes.",
+    tags: ["Fill the gaps", "3D fold"],
+    desc: "The form is a letter with four gaps. Send it and the same sheet, with your words on it, folds in thirds, drops into an envelope and turns over to show today's postmark. Miss a gap and the letter says which one, in plain words.",
     who: "Casa Lume, a made-up farmhouse stay",
     Component: LetterContactDemo,
     tryHint: { kind: "click", mouse: "Fill in the gaps and send it", touch: "Fill in the gaps and send it" },

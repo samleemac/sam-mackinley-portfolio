@@ -8,7 +8,8 @@ import { QuoteXDemo } from "../tenx/QuoteX";
 import { ChatDemo, FindUsDemo, ReviewWallDemo, VoucherDemo } from "./ClientDemos";
 import { ClassesDemo, MenuDemo } from "./MoreClientDemos";
 import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
-import { PricingDemo, ProjectsDemo } from "./MoreClientDemos3";
+import { ProjectsDemo } from "./MoreClientDemos3";
+import { PricingDemo } from "./PricingDemo";
 import { LiveTickerDemo } from "../toolparts/LiveTicker";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
@@ -158,8 +159,8 @@ const DEMOS: Demo[] = [
     id: "pricing",
     group: "sell",
     title: "Pricing plans",
-    tags: ["Prices", "Monthly or yearly"],
-    desc: "Three plans side by side, the middle one lifted as the one most people pick. Switch to yearly and the prices roll to their new numbers, with the saving in euros. What's included is in plain words, with no joining fee hiding at the bottom.",
+    tags: ["Prices", "Works it out"],
+    desc: "Instead of telling everyone to pick the middle plan, it asks how often you'd come. Slide, and it works out the cheapest plan for you, what each class costs and where the answer changes. It'll tell people to buy the small one, which is why they believe it.",
     who: "Raíz, a made-up yoga studio",
     Component: PricingDemo,
     tryHint: { kind: "click", mouse: "Switch to yearly, then pick a plan", touch: "Tap Yearly, then pick a plan" },

@@ -2,7 +2,8 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { DialDemo, PileDemo, SpotlightDemo } from "./HowDemos1";
-import { MessagesDemo, StickyListDemo, TiltCardsDemo } from "./HowDemos2";
+import { StickyListDemo } from "./StickyListDemo";
+import { MessagesDemo, TiltCardsDemo } from "./HowDemos2";
 
 const DEMOS: Demo[] = [
   {
@@ -39,8 +40,8 @@ const DEMOS: Demo[] = [
     id: "sticky",
     group: "scroll",
     title: "Sticky list",
-    tags: ["Scroll", "Photos"],
-    desc: "A much quieter one. All the steps sit in a list that stays put, with the one you're on in black and a small red dot beside it, and the photo on the right changes to match. Click any step to jump to it.",
+    tags: ["Scroll", "Pick a date"],
+    desc: "Pick a Saturday and the steps fill in with that day's plan. The sun's path is worked out for Galicia on that date, so when to meet, which way to face and when the photos arrive are all real. Scroll and the sun goes down, and the picture takes on its light.",
     who: "Lume, a made-up photographer",
     Component: StickyListDemo,
     tryHint: { kind: "scroll", mouse: "Scroll down, or click a number", touch: "Swipe up, or tap a number" },

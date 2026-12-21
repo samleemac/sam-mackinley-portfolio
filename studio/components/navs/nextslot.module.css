@@ -1,0 +1,457 @@
+/* N10 Next-slot nav: a bar, a runner and a real diary. */
+
+.ns {
+  background: #dfe9ee;
+  color: #10243a;
+}
+
+.bar {
+  position: absolute;
+  inset: 2.6cqh 2.6cqw auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 7px 7px 7px max(16px, 1.8cqw);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 36 58 / 0.12), 0 14px 30px -20px rgb(16 36 58 / 0.45);
+  font-size: max(13px, 1.25cqw);
+}
+
+.logo {
+  font-size: max(20px, 2.1cqw);
+  letter-spacing: -0.045em;
+}
+
+.links {
+  display: flex;
+  flex: 1;
+  gap: 2.4cqw;
+}
+
+.book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-left: auto;
+  padding: 0 7px 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #10243a;
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.3s;
+}
+
+.book em {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #ff6b4a;
+  color: #2a0a02;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: roll 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booked {
+  background: #0f5c46;
+}
+
+.booked em {
+  background: #bff0d6;
+  color: #06301f;
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+.drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max(330px, 38cqw);
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 30px 60px -24px rgb(16 36 58 / 0.55), 0 1px 2px rgb(16 36 58 / 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.35s;
+}
+
+.dropOn {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drop p {
+  margin: 0 0 12px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.days > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.days small {
+  font-size: max(12px, 1.05cqw);
+  color: #51647a;
+}
+
+.days button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 7px;
+  background: #e8eff3;
+  color: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.days button span {
+  font-weight: 500;
+}
+
+.days button:hover {
+  background: #d3e0e8;
+}
+
+.days button[aria-pressed="true"] {
+  background: #ff6b4a;
+  color: #2a0a02;
+}
+
+.go {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #10243a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.go:disabled {
+  background: #d3dbe2;
+  color: #51647a;
+}
+
+.ns button:focus-visible {
+  outline: 2px solid #10243a;
+  outline-offset: 2px;
+}
+
+/* ---------- The page ---------- */
+
+.page {
+  position: absolute;
+  inset: 15cqh 4.4cqw 3cqh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 2cqh 3cqw;
+}
+
+.ask {
+  align-self: center;
+}
+
+.ask h3 {
+  margin: 0;
+  max-width: 9ch;
+  font-size: max(38px, min(7.2cqw, 13cqh));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 3cqh 0 2cqh;
+}
+
+.chips button {
+  min-height: 44px;
+  padding: 0 1.2em;
+  border: 1.5px solid #10243a;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font-size: max(14px, 1.4cqw);
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chips button[aria-pressed="true"] {
+  background: #10243a;
+  color: #fff;
+}
+
+.line {
+  max-width: 46ch;
+  min-height: 3em;
+  margin: 0;
+  font-size: max(15px, 1.45cqw);
+  line-height: 1.5;
+}
+
+.line button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.runner {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  height: 46cqh;
+  margin-right: 5cqw;
+  aspect-ratio: 320 / 440;
+}
+
+.runner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #2c67a0;
+}
+
+.far {
+  color: #1c4774;
+}
+
+.spot {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 5px, rgb(255 255 255 / 0.3) 6px 11px, transparent 12px);
+}
+
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6b4a 0 16%, rgb(255 107 74 / 0.75) 34%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spot.on::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- The diary ---------- */
+
+.diary {
+  --name: max(38px, 4cqw);
+  --lane: max(9px, 1.7cqh);
+  position: relative;
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  font-size: max(12px, 1.05cqw);
+}
+
+.hours {
+  position: absolute;
+  inset: 0 0 auto var(--name);
+  height: 18px;
+  color: #51647a;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours span {
+  position: absolute;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.day small {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.lanes {
+  display: grid;
+  gap: 2px;
+}
+
+.lane {
+  position: relative;
+  height: var(--lane);
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f7fafb;
+}
+
+.lane i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border-right: 1px solid #f7fafb;
+  background: #aebfcc;
+}
+
+.lane .gone {
+  left: 0;
+  background: repeating-linear-gradient(135deg, #cfdbe3 0 3px, transparent 3px 7px);
+}
+
+/* The gap it found. It slides to the next one when the visit changes. */
+.found {
+  position: absolute;
+  left: calc(var(--name) + (100% - var(--name)) * var(--x));
+  top: calc(22px + var(--row, 0) * (var(--lane) * 2 + 10px) + (var(--lane) + 2px) * var(--who, 0));
+  width: calc((100% - var(--name)) * var(--w));
+  height: calc(var(--lane) + 8px);
+  margin-top: -4px;
+  border-radius: 5px;
+  background: #ff6b4a;
+  box-shadow: 0 6px 14px -4px rgb(255 107 74 / 0.8);
+  color: #2a0a02;
+  transition:
+    left 0.65s cubic-bezier(0.3, 1.15, 0.4, 1),
+    top 0.65s cubic-bezier(0.3, 1.15, 0.4, 1),
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s;
+}
+
+.found b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: max(11px, 1cqw);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kept {
+  background: #0f5c46;
+  box-shadow: none;
+  color: #fff;
+}
+
+.diary p {
+  margin: 0;
+  color: #40546a;
+}
+
+@container (aspect-ratio < 1) {
+  .links {
+    display: none;
+  }
+
+  .bar {
+    inset: 10px 10px auto;
+    gap: 10px;
+  }
+
+  .book {
+    padding-left: 14px;
+  }
+
+  .drop {
+    width: 100%;
+  }
+
+  .page {
+    inset: 84px 5cqw 2cqh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 1.4cqh;
+  }
+
+  .ask h3 {
+    max-width: none;
+    font-size: max(36px, 9.4cqw);
+  }
+
+  .chips {
+    gap: 6px;
+    margin: 1.8cqh 0 1.4cqh;
+  }
+
+  .chips button {
+    padding: 0 0.95em;
+    font-size: max(14px, 2.4cqw);
+  }
+
+  .line {
+    min-height: 4.5em;
+    font-size: max(15px, 2.4cqw);
+  }
+
+  .runner {
+    justify-self: center;
+    align-self: center;
+    height: 100%;
+    margin: 0;
+  }
+
+  .diary {
+    font-size: max(12px, 1.9cqw);
+  }
+
+  .diary p {
+    margin-top: 2px;
+  }
+
+  /* Too narrow to hold a time; the bar above says it. */
+  .found b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book em {
+    animation: none;
+  }
+
+  .found,
+  .spot::after,
+  .drop {
+    transition: none;
+  }
+}

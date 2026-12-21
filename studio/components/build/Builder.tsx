@@ -46,7 +46,8 @@ import {
 import { Preview, type Media } from "./Preview";
 import { logoColours } from "./logoColours";
 import s from "./builder.module.css";
-import { NextSlotDemo, OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
+import { NextSlotDemo } from "@/components/navs/NextSlotDemo";
+import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
 import { BeforeAfterDemo } from "@/components/features/BeforeAfterDemo";
 import { ChatDemo, FindUsDemo, ReviewWallDemo, VoucherDemo } from "@/components/features/ClientDemos";
 import { ExpandDemo } from "@/components/transitions/ExpandDemo";
@@ -59,10 +60,12 @@ import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroD
 import { DockNavDemo, PushNavDemo } from "@/components/navs/MoreNavDemos3";
 import { ApertureDemo, ZoomThroughDemo } from "@/components/transitions/LensDemos";
 import { FaqDemo, LoyaltyDemo } from "@/components/features/MoreClientDemos2";
-import { CallContactDemo, ChatContactDemo, LetterContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "@/components/contacts/ContactDemos";
+import { CallContactDemo, ChatContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "@/components/contacts/ContactDemos";
+import { LetterContactDemo } from "@/components/contacts/LetterDemo";
 import { CommandNavDemo, StickyBookDemo } from "@/components/navs/MoreNavDemos4";
 import { BrushDemo, DoorsDemo } from "@/components/transitions/PaintDemos";
-import { PricingDemo, ProjectsDemo } from "@/components/features/MoreClientDemos3";
+import { ProjectsDemo } from "@/components/features/MoreClientDemos3";
+import { PricingDemo } from "@/components/features/PricingDemo";
 
 const STORE = "sm-build-v1";
 

@@ -1844,12 +1844,6 @@
   user-select: none;
 }
 
-.drDefs {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
 .drLamp {
   position: absolute;
   inset: 0;
@@ -1894,6 +1888,7 @@
 
 .drBook {
   margin-left: auto;
+  white-space: nowrap;
   padding: 1.3cqh 2.2cqw;
   border: 0;
   border-radius: 99px;
@@ -1933,6 +1928,7 @@
 }
 
 .drCopy em {
+  white-space: nowrap;
   color: #ff5a45;
   text-shadow: 0 0 2.4cqw rgb(255 70 50 / 0.6);
 }
@@ -2044,23 +2040,25 @@
   outline-offset: 0.3cqw;
 }
 
-/* The tray, seen from above at an angle, rocking as you agitate it. */
+/* The tray, seen from above at an angle, rocking as you agitate it. The
+   liquid and the print are drawn by tray.ts. */
 .drTray {
   --tilt: 0deg;
   position: absolute;
-  left: 52cqw;
-  top: 33cqh;
+  left: 51cqw;
+  top: 31cqh;
   z-index: 2;
-  width: 40cqw;
-  height: 54cqh;
-  padding: 1.6cqw;
+  width: 44cqw;
+  height: 63cqh;
+  padding: 1.5cqw;
   border-radius: 1.6cqw;
-  background: linear-gradient(160deg, #3a3a3e, #1d1d20);
+  background: linear-gradient(160deg, #6b1f18, #2a0b09 60%, #3d110d);
   box-shadow:
-    inset 0 0.3cqw 0 rgb(255 255 255 / 0.12),
+    inset 0 0.25cqw 0 rgb(255 150 130 / 0.3),
+    inset 0 -0.3cqw 0.4cqw rgb(0 0 0 / 0.5),
     0 3cqw 5cqw -1cqw rgb(0 0 0 / 0.8);
   box-sizing: border-box;
-  transform: perspective(1400px) rotateX(22deg) rotate(var(--tilt));
+  transform: perspective(1400px) rotateX(12deg) rotate(var(--tilt));
   cursor: grab;
   touch-action: none;
 }
@@ -2071,85 +2069,63 @@
 
 .drLiquid {
   position: relative;
-  display: grid;
-  place-items: center;
   width: 100%;
   height: 100%;
   overflow: hidden;
   border-radius: 0.8cqw;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.08), transparent 50%),
-    #24201d;
+  background: #240a07;
+  box-shadow: inset 0 0.6cqw 1.4cqw rgb(0 0 0 / 0.7);
 }
 
-.drPrint {
-  --p: 0;
-  width: 46%;
-  aspect-ratio: 3 / 4;
-  padding: 0.7cqw;
-  background: #fbf8f2;
-  box-shadow: 0 0.4cqw 0.8cqw rgb(0 0 0 / 0.45);
-  transform: rotate(-2deg);
-  animation: drDrop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes drDrop {
-  from {
-    transform: translateY(-18cqh) rotate(8deg) scale(1.1);
-    opacity: 0;
-  }
-}
-
-.drPrint img {
-  display: block;
+.drCanvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: calc(0.04 + var(--p) * 0.96);
-  filter: grayscale(1) contrast(calc(0.35 + var(--p) * 0.85)) brightness(calc(1.9 - var(--p) * 0.9));
 }
 
-.drLift {
-  animation: drLift 1.3s cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-
-@keyframes drLift {
-  30% {
-    transform: translateY(-2cqh) rotate(0deg) scale(1.04);
-  }
-  100% {
-    transform: translateY(-60cqh) rotate(-10deg) scale(0.3);
-    opacity: 0;
-  }
-}
-
-/* The safelight turns the whole tray red. */
-.drTray::after {
+.drLiquid::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgb(255 70 50 / 0.62);
-  mix-blend-mode: multiply;
+  box-shadow: inset 0 0.5cqw 1.6cqw rgb(20 0 0 / 0.75);
   pointer-events: none;
 }
 
-.drSheen {
+/* The finished print, lifted out of the liquid and up to the line. */
+.drLift {
   position: absolute;
-  inset: 1.6cqw;
-  border-radius: 0.8cqw;
-  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.1) 45%, transparent 55%);
-  background-size: 300% 100%;
-  animation: drSheen 6s linear infinite;
+  left: 50%;
+  top: 4%;
+  height: 92%;
+  aspect-ratio: 3 / 4;
+  padding: 1%;
+  background: #ff9c8a;
+  transform: translateX(-50%) rotate(-2deg);
+  animation: drLift 1.3s cubic-bezier(0.6, 0, 0.3, 1) both;
   pointer-events: none;
 }
 
-@keyframes drSheen {
-  from {
-    background-position: 100% 0;
+.drLift img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: multiply;
+}
+
+@keyframes drLift {
+  30% {
+    transform: translate(-50%, -3cqh) rotate(0deg) scale(1.03);
   }
-  to {
-    background-position: -200% 0;
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -58cqh) rotate(-8deg) scale(0.26);
+    opacity: 0;
   }
 }
 
@@ -2306,7 +2282,7 @@
   .drBook,
   .drBar > span,
   .drFix {
-    font-size: 3cqw;
+    font-size: max(13px, 3.4cqw);
   }
 
   .drCopy p {
@@ -2329,10 +2305,22 @@
   }
 
   .drTray {
-    left: 14cqw;
-    top: 44cqh;
-    width: 72cqw;
-    height: 40cqh;
+    left: 10cqw;
+    top: 38cqh;
+    width: 80cqw;
+    height: 41cqh;
+  }
+
+  .drBar > span {
+    display: none;
+  }
+
+  .drEmpty {
+    font-size: 12px;
+  }
+
+  .drBook {
+    padding: 1.2cqh 5cqw;
   }
 
   .drTimer {
@@ -2345,6 +2333,19 @@
 
   .drOpen img {
     height: 50cqh;
+  }
+}
+
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .drCopy p,
+  .drCopy small,
+  .drCtas,
+  .drBook {
+    font-size: 2.2cqw;
+  }
+
+  .drCopy h3 {
+    font-size: 10cqw;
   }
 }
 
