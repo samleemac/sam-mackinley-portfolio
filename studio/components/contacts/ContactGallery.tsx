@@ -13,7 +13,7 @@ const DEMOS: Demo[] = [
     group: "lead",
     title: "Point at the problem",
     tags: ["Helps first", "One field"],
-    desc: "Someone with water coming through the ceiling won't fill in a form. They point at it, and the page tells them what to turn off before it asks for anything. The water stops, and it says who's coming, when and for how much. All that's left to type is a phone number.",
+    desc: "Someone with water coming through the ceiling won't fill in a form. They point at it on a doll's house, and the page tells them what to turn off before it asks for anything. The water stops, and it says who's coming, when and for how much. All that's left to type is a phone number.",
     who: "Fontela, made-up plumbers",
     Component: PointContactDemo,
     tryHint: { kind: "click", mouse: "Click what's leaking", touch: "Tap what's leaking" },
@@ -127,7 +127,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       noun="Contact page"
       heading="Contact pages people actually use"
       intro="Nine ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
-      note="Businesses are made up; photos are from Sam's projects."
+      note="Businesses are made up. The doll's house was made with Higgsfield; the photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."
       endNote="I'd like a contact page like the ones on /contact-pages."

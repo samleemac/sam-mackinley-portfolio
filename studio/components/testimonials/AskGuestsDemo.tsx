@@ -19,6 +19,13 @@ import s from "./askguests.module.css";
 /* because a wall with no bad news on it isn't believed.                */
 /* ================================================================== */
 
+/** The house, with a picture for each thing people ask about (made with Higgsfield). The open window is the rest. */
+const PHOTOS = [
+  { n: "gh-table", for: ["food", "diet", "host"] },
+  { n: "gh-fire", for: ["cold", "rain"] },
+  { n: "gh-car", for: ["parking", "arriving", "price", "stairs"] },
+  { n: "gh-garden", for: ["kids", "dogs"] },
+];
 const TRY = ["Is it noisy?", "Where do we park?", "Can we bring the kids?", "Is it cold in winter?"];
 
 export function AskGuestsDemo({ playKey }: DemoProps) {
@@ -29,6 +36,8 @@ export function AskGuestsDemo({ playKey }: DemoProps) {
   const [q, setQ] = useState("");
   const [asked, setAsked] = useState("");
   const [told, setTold] = useState(false);
+  const film = useRef<HTMLVideoElement>(null);
+  const inView = useRef(false);
   const found = useMemo(() => ask(asked), [asked]);
   const top = useMemo(() => choose(found), [found]);
   const lit = useMemo(() => new Set(found.hits.map((h) => `${h.r}-${h.l}`)), [found]);
@@ -104,6 +113,21 @@ export function AskGuestsDemo({ playKey }: DemoProps) {
     await g.wait(2400);
   });
 
+  // The curtain only moves while someone's there to see it.
+  const photo = PHOTOS.find((x) => x.for.includes(found.id))?.n ?? "";
+  useEffect(() => {
+    const v = film.current;
+    if (!v || reduce()) return;
+    const run = () => (inView.current && !photo ? void v.play().catch(() => {}) : v.pause());
+    const io = new IntersectionObserver(([e]) => {
+      inView.current = e.isIntersecting;
+      run();
+    });
+    io.observe(v);
+    run();
+    return () => io.disconnect();
+  }, [photo]);
+
   const none = found.asked && !found.hits.length;
   const n = found.people;
   const shown = top.filter((h) => REVIEWS[h.r].lines[h.l][1] < 0).length;
@@ -127,6 +151,13 @@ export function AskGuestsDemo({ playKey }: DemoProps) {
         ))}
       </div>
 
+      <div className={s.house} aria-hidden="true">
+        <video ref={film} src="/studio/media/gh-window.mp4" poster="/studio/media/gh-window.webp" muted loop playsInline preload="none" />
+        {PHOTOS.map((x) => (
+          // eslint-disable-next-line @next/next/no-img-element -- demo photo, sized by its box
+          <img key={x.n} src={`/studio/media/${x.n}.webp`} alt="" className={cx(photo === x.n && s.now)} />
+        ))}
+      </div>
       <div className={s.desk}>
         <p className={s.brand}>Casa Mareira</p>
         <h3>Don&rsquo;t ask us. Ask the last {REVIEWS.length} people who stayed.</h3>

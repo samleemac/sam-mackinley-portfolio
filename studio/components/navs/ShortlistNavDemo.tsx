@@ -34,62 +34,10 @@ const CHAIRS: Chair[] = [
   { id: "no", name: "Nó", line: "Woven by hand in Malpica, from paper cord.", price: 420, tone: "#8aa4d6", facts: { "Good for": "Dinners that run late", Seat: "Woven cord", Width: "52 cm", Stacks: "No", Made: "In 6 weeks", Wood: "Galician oak" } },
 ];
 
+/** Made with Higgsfield on white paper, then cut out with its own shadow, so the wall behind can change colour. */
 function ChairArt({ id }: { id: string }) {
-  const wood = { fill: "none", stroke: "#2b2118", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg viewBox="0 0 200 240" aria-hidden="true">
-      <ellipse cx="100" cy="226" rx="74" ry="7" fill="#000" opacity="0.13" />
-      {id === "carballa" && (
-        <g {...wood} strokeWidth="6">
-          <path d="M66 142 L46 224 M134 142 L154 224" />
-          <path d="M80 142 L72 214 M120 142 L128 214" opacity="0.55" />
-          <path d="M55 190 H145" strokeWidth="4" />
-          <path d="M52 132 C44 40 70 18 100 18 C130 18 156 40 148 132" />
-          <path d="M68 132 L74 34 M84 132 L88 22 M100 132 V18 M116 132 L112 22 M132 132 L126 34" strokeWidth="3.4" />
-          <path d="M44 138 C60 128 140 128 156 138 C150 150 50 150 44 138Z" fill="#2b2118" />
-        </g>
-      )}
-      {id === "lua" && (
-        <g>
-          <path {...wood} strokeWidth="8" d="M56 190 L46 224 M144 190 L154 224" />
-          <path d="M22 122 C14 52 56 30 100 30 C144 30 186 52 178 122 C176 172 150 194 100 194 C50 194 24 172 22 122Z" fill="#2b2118" />
-          <path d="M44 120 C40 74 66 54 100 54 C134 54 160 74 156 120 C146 132 54 132 44 120Z" fill="#54402f" />
-          <path d="M34 134 C40 116 160 116 166 134 C168 158 146 170 100 170 C54 170 32 158 34 134Z" fill="#6d543e" />
-        </g>
-      )}
-      {id === "faro" && (
-        <g {...wood} strokeWidth="6">
-          <path d="M72 66 L48 224 M128 66 L152 224" />
-          <path d="M86 66 L78 212 M114 66 L122 212" opacity="0.55" />
-          <path d="M58 164 H142" strokeWidth="5" />
-          <path d="M66 112 H134" strokeWidth="4" opacity="0.7" />
-          <path d="M56 56 C70 46 130 46 144 56 C142 72 58 72 56 56Z" fill="#2b2118" />
-        </g>
-      )}
-      {id === "duna" && (
-        <g {...wood}>
-          <path strokeWidth="13" d="M58 22 C52 70 60 96 66 124 C70 140 80 142 96 142 H142 C160 142 160 158 152 170 L132 222" />
-          <path strokeWidth="13" d="M84 142 L56 222" />
-          <path strokeWidth="4" stroke="#7a6350" d="M66 26 C60 70 68 96 74 120 C77 131 84 134 98 134 H144" />
-        </g>
-      )}
-      {id === "no" && (
-        <g {...wood} strokeWidth="7">
-          <path d="M54 34 L50 224 M146 34 L150 224" />
-          <path d="M66 150 L64 212 M134 150 L136 212" opacity="0.55" strokeWidth="6" />
-          <path d="M54 44 C80 34 120 34 146 44 M54 80 C80 71 120 71 146 80" strokeWidth="9" />
-          <path d="M42 132 H158 L150 154 H50Z" fill="#54402f" stroke="none" />
-          <g strokeWidth="2.4" stroke="#b69a7b">
-            {Array.from({ length: 11 }, (_, i) => (
-              <path key={i} d={`M${50 + i * 10} 133 L${54 + i * 9.2} 153`} />
-            ))}
-            <path d="M46 140 H154 M48 147 H152" />
-          </g>
-          <path d="M52 192 H148" strokeWidth="5" />
-        </g>
-      )}
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element -- demo photo, sized by its box
+  return <img src={`/studio/media/chr-${id}.webp`} alt="" draggable={false} />;
 }
 
 /** Milliseconds of real looking before something counts. */

@@ -221,7 +221,7 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       noun="Hero"
       heading="The first screen, done properly"
       intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, a painted vineyard that turns through the seasons, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
-      note="Businesses and reviews are made up; photos are from Sam's projects."
+      note="Businesses and reviews are made up. The bookcase was made with Higgsfield; other photos are from Sam's projects unless the card says so."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a hero like the ones on /heroes."

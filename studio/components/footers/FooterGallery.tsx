@@ -340,7 +340,7 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
             name on it, try the colours and keep the ones you want.
           </p>
           <TemplatePills current="footers" />
-          <p className={styles.note}>The brands in these footers are made up for the demo.</p>
+          <p className={styles.note}>The brands in these footers are made up for the demo. The pool was made with Higgsfield.</p>
         </header>
 
         <ul className={styles.grid}>

@@ -133,7 +133,7 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       noun="Section"
       heading="Reviews people actually read"
       intro="Nine ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the words as the work appears, reviews beside the numbers behind them, services paired with the clients who bought them, and a ring of coffee cups that each have something to say. Watch them play, or try each one yourself full size."
-      note="Businesses are made up apart from Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the coffee cups with Higgsfield."
+      note="Businesses are made up apart from Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the coffee cups and the guesthouse with Higgsfield."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."
       endNote="I'd like a testimonials section like the ones on /testimonials."

@@ -219,7 +219,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       noun="Transition"
       heading="Transitions that carry you through"
       intro="Eighteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
-      note="The businesses in these demos are made up."
+      note="The businesses in these demos are made up. The narrowboat and the barn were made with Higgsfield."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."
       endNote="I'd like page or section transitions like the ones on /transitions."

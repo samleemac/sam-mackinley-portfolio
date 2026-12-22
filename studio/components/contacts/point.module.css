@@ -1,7 +1,7 @@
 /* C9 Point at the problem */
 
 .pt {
-  background: #a9d3e8;
+  background: #8fb9cf;
   color: #14232c;
 }
 
@@ -15,16 +15,20 @@
   display: grid;
   align-items: end;
   min-height: 0;
-  background: linear-gradient(transparent 80%, #7fae5e 80%);
+  overflow: hidden;
+  background: linear-gradient(#8fb9cf 74%, #62823a 78%);
 }
 
 .scene {
   position: relative;
-  width: min(100%, calc(100cqh * 900 / 640));
-  justify-self: center;
-  aspect-ratio: 900 / 640;
+  /* Covers its half of the page: the photo has room to lose at the sides. */
+  width: max(100%, calc(100cqh * 4 / 3));
+  left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 4 / 3;
 }
 
+.photo,
 .scene svg,
 .scene canvas {
   position: absolute;
@@ -290,10 +294,6 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .house {
-    padding-top: 8px;
-  }
-
   .spot span {
     padding: 4px 6px;
     font-size: max(11px, 1.7cqw);
@@ -321,7 +321,7 @@
   }
 
   .scene {
-    width: min(100%, calc(42cqh * 900 / 640));
+    width: max(100%, calc(41cqh * 4 / 3));
   }
 
   .panel {
@@ -347,8 +347,14 @@
 
 /* A short phone: the house gives up room so the button never drops off. */
 @container (aspect-ratio < 1) and (height < 680px) {
+  .house {
+    display: block;
+    height: 43cqh;
+  }
+
   .scene {
-    width: min(100%, calc(35cqh * 900 / 640));
+    width: max(100%, calc(47cqh * 4 / 3));
+    top: -2.5%;
   }
 
   .panel {

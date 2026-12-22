@@ -1,8 +1,8 @@
 /* H17 Made to measure */
 
 .mm {
-  background: #b9c8c4;
-  color: #16211f;
+  background: #75766a;
+  color: #fbf7ec;
 }
 
 .room {
@@ -85,8 +85,8 @@
   padding: 0 1.5em;
   border: 0;
   border-radius: 12px;
-  background: #16211f;
-  color: #fff;
+  background: #ffd873;
+  color: #16211f;
   font-size: max(16px, 1.5cqw);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -126,9 +126,9 @@
   top: var(--t);
   width: 9px;
   height: calc(var(--f) - var(--t));
-  border: solid rgb(22 33 31 / 0.6);
+  border: solid rgb(255 255 255 / 0.75);
   border-width: 1px 0;
-  background: linear-gradient(rgb(22 33 31 / 0.6), rgb(22 33 31 / 0.6)) center / 1px 100% no-repeat;
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.75)) center / 1px 100% no-repeat;
 }
 
 .grips b {
@@ -138,6 +138,7 @@
   padding: 4px 9px;
   border-radius: 6px;
   background: #fff;
+  color: #16211f;
   font-size: 13px;
   font-style: normal;
   line-height: 1.2;
