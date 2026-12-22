@@ -230,7 +230,7 @@ export function FeatureGallery({ fontClass }: { fontClass?: string }) {
       noun="Feature"
       heading="Little features that feel expensive"
       intro="Cursor touches, photo showcases and features that sell, shown with my own projects and some made-up businesses. Watch them play, or try each one yourself full size."
-      note="Made with Sam's real client sites, apart from the garden builder, who's made up."
+      note="A few use Sam's real projects. The other businesses are made up, and each card says which."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your photos and colours, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a feature like the ones on /features."
