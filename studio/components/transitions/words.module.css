@@ -1,0 +1,256 @@
+/* P18 Word for word */
+
+.wo {
+  background: #f4f6fb;
+  color: #171c4a;
+}
+
+.list,
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hidden, but still laid out, so the other page can be measured. */
+.wo [data-hide] {
+  visibility: hidden;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 4cqh 4cqw 3cqh;
+}
+
+.list header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: max(14px, 1.25cqw);
+}
+
+.list header b {
+  font-size: max(24px, 2.3cqw);
+  letter-spacing: -0.045em;
+}
+
+.list ul {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(3, 1fr);
+  margin: 3cqh 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  border-top: 1.5px solid #171c4a;
+}
+
+.list button {
+  display: grid;
+  grid-template-columns: 17cqw minmax(0, 1fr);
+  align-items: center;
+  gap: 3cqw;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.list img {
+  width: 100%;
+  height: 20cqh;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.line {
+  font-size: max(25px, min(4.3cqw, 7.4cqh));
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.list button:hover .line {
+  color: #3346d8;
+}
+
+.list button:focus-visible,
+.back:focus-visible,
+.book:focus-visible {
+  outline: 3px solid #3346d8;
+  outline-offset: 3px;
+}
+
+.w {
+  display: inline-block;
+}
+
+.page > img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46cqw;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.detail {
+  position: absolute;
+  inset: 0 0 0 46cqw;
+  display: flex;
+  flex-direction: column;
+  padding: 4cqh 4cqw 5cqh;
+}
+
+.back {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #3346d8;
+  font-size: max(14px, 1.25cqw);
+  font-weight: 600;
+}
+
+.detail h3 {
+  margin: auto 0 0;
+  font-size: max(46px, min(7.4cqw, 13cqh));
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.fresh {
+  display: block;
+  color: #3346d8;
+}
+
+.more {
+  max-width: 40ch;
+  margin: 3cqh 0 auto;
+  font-size: max(16px, 1.45cqw);
+  line-height: 1.5;
+}
+
+.plan {
+  display: grid;
+  gap: 2cqh;
+  padding-top: 2.6cqh;
+  border-top: 1.5px solid #171c4a;
+}
+
+.plan p {
+  margin: 0;
+  font-size: max(18px, 1.8cqw);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.plan .price {
+  font-size: max(34px, 3.8cqw);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.price small {
+  font-size: max(14px, 1.2cqw);
+  letter-spacing: 0;
+}
+
+.book {
+  min-height: 56px;
+  border: 0;
+  border-radius: 10px;
+  background: #3346d8;
+  color: #fff;
+  font-size: max(16px, 1.4cqw);
+  font-weight: 700;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.word,
+.fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.fly {
+  background-position: 50% 50%;
+  background-size: cover;
+}
+
+@container (aspect-ratio < 1) {
+  .list {
+    padding: 16px 5cqw 10px;
+  }
+
+  .list button {
+    grid-template-columns: 25cqw minmax(0, 1fr);
+    gap: 4cqw;
+  }
+
+  .line {
+    font-size: max(24px, 5cqw);
+  }
+
+  .page > img {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 37cqh;
+  }
+
+  .detail {
+    inset: 37cqh 0 0;
+    padding: 1.4cqh 5cqw 2.4cqh;
+  }
+
+  .detail h3 {
+    font-size: min(13cqw, 8cqh);
+  }
+
+  .more {
+    margin-top: 1.6cqh;
+    font-size: max(15px, 2.4cqw);
+  }
+
+  .plan {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 1.4cqh 12px;
+    padding-top: 1.6cqh;
+  }
+
+  .plan p {
+    font-size: max(16px, 2.6cqw);
+  }
+
+  .price {
+    text-align: right;
+  }
+
+  .price small {
+    display: block;
+    font-size: 13px;
+  }
+
+  .book {
+    grid-column: 1 / -1;
+  }
+}

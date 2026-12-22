@@ -6,8 +6,19 @@ import { BeforeAfterDemo, PostcardsDemo } from "./TestDemos2";
 import { StatCardsDemo } from "./NumbersDemo";
 import { TwoInOneDemo } from "./TestDemos3";
 import { CounterDemo } from "./TestDemos4";
+import { AskGuestsDemo } from "./AskGuestsDemo";
 
 const DEMOS: Demo[] = [
+  {
+    id: "ask",
+    group: "lead",
+    title: "Ask the guests",
+    tags: ["Type a worry", "Bad ones too"],
+    desc: "Plenty of people come to reviews with one worry. Every review is on the wall, with a box to ask. The sentences that answer lift off it, word for word, with who said them. If anyone was unhappy, one of those is always included, and if nobody's mentioned it, it says so.",
+    who: "Casa Mareira, a made-up guesthouse",
+    Component: AskGuestsDemo,
+    tryHint: { kind: "click", mouse: "Type a worry, like \"is it noisy?\"", touch: "Tap a question, or type your own" },
+  },
   {
     id: "clip",
     group: "classic",
@@ -92,6 +103,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "Reviews that answer the question someone actually has, honestly enough to be believed.",
+  },
+  {
     id: "classic",
     title: "Three that move well",
     text: "Each one keeps a single review in focus and gives it room, with movement that follows your scroll or your click instead of sliding on its own.",
@@ -116,7 +132,7 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       pill="testimonials"
       noun="Section"
       heading="Reviews people actually read"
-      intro="Eight ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the words as the work appears, reviews beside the numbers behind them, services paired with the clients who bought them, and a ring of coffee cups that each have something to say. Watch them play, or try each one yourself full size."
+      intro="Nine ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the words as the work appears, reviews beside the numbers behind them, services paired with the clients who bought them, and a ring of coffee cups that each have something to say. Watch them play, or try each one yourself full size."
       note="Businesses are made up apart from Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the coffee cups with Higgsfield."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."

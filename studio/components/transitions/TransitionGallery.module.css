@@ -69,6 +69,36 @@
   min-width: 0;
 }
 
+/* The one each page opens with gets the whole row, words beside it. */
+@media (min-width: 1060px) {
+  .lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    column-gap: 2.4rem;
+  }
+
+  .lead .body {
+    justify-content: center;
+    gap: 1.8rem;
+    padding: 1.6rem 1.6rem 1.6rem 0.8rem;
+  }
+
+  .lead .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lead .title {
+    font-size: clamp(3.2rem, 3.2vw, 4.8rem);
+  }
+
+  .lead .desc {
+    font-size: 1.8rem;
+    line-height: 1.5;
+  }
+}
+
 .preview {
   position: relative;
   aspect-ratio: 16 / 10;

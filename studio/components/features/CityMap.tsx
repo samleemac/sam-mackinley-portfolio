@@ -30,7 +30,8 @@ const PARK = { i: 3, j: 2, w: 2, h: 2 }; // cells covered by the park
 // Seeded wobble, so the map is the same on every render.
 const wob = (i: number, j: number, k: number) => {
   const v = Math.sin(i * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453;
-  return v - Math.floor(v) - 0.5;
+  // Rounded: the server and the browser disagree in the last few digits of a sine.
+  return Math.round((v - Math.floor(v) - 0.5) * 1e4) / 1e4;
 };
 
 function buildCity() {
@@ -325,7 +326,7 @@ export function CityMap({
           return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className={s.bikeLane} />;
         })}
       {base.labels.map((l, i) => (
-        <text key={i} x={l.x} y={l.y} transform={`rotate(${l.ang} ${l.x} ${l.y})`} className={s.label} dy="0.35em">
+        <text key={i} x={l.x} y={l.y} transform={`rotate(${l.ang.toFixed(3)} ${l.x.toFixed(2)} ${l.y.toFixed(2)})`} className={s.label} dy="0.35em">
           {l.t}
         </text>
       ))}

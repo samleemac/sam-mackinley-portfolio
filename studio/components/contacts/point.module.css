@@ -1,0 +1,394 @@
+/* C9 Point at the problem */
+
+.pt {
+  background: #a9d3e8;
+  color: #14232c;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(340px, 33cqw);
+  height: 100%;
+}
+
+.house {
+  display: grid;
+  align-items: end;
+  min-height: 0;
+  background: linear-gradient(transparent 80%, #7fae5e 80%);
+}
+
+.scene {
+  position: relative;
+  width: min(100%, calc(100cqh * 900 / 640));
+  justify-self: center;
+  aspect-ratio: 900 / 640;
+}
+
+.scene svg,
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene canvas {
+  pointer-events: none;
+}
+
+.stain {
+  transition: rx 2.5s ease-out;
+}
+
+.valve {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.valve.show {
+  opacity: 1;
+}
+
+.ping {
+  animation: ping 1.5s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.spot {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  transform: translate(-50%, -32px);
+}
+
+.spot i {
+  width: 26px;
+  height: 26px;
+  margin: 19px 0 5px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #14232c;
+  box-shadow: 0 2px 8px rgb(20 35 44 / 0.5);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.spot span {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #14232c;
+  color: #fff;
+  font-size: max(12px, 1.02cqw);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: opacity 0.25s;
+}
+
+.above span {
+  order: -1;
+}
+
+.above {
+  align-content: end;
+  transform: translate(-50%, calc(-100% + 32px));
+}
+
+.above i {
+  margin: 5px 0 19px;
+}
+
+.spot:hover i {
+  transform: scale(1.25);
+}
+
+.at i {
+  background: #d8391b;
+}
+
+.at span {
+  opacity: 0;
+}
+
+.at i {
+  opacity: 0;
+}
+
+.rest i {
+  transform: scale(0.72);
+}
+
+.rest span {
+  opacity: 0;
+}
+
+.rest:hover span,
+.rest:focus-visible span {
+  opacity: 1;
+}
+
+.pt button:focus-visible,
+.talk input:focus-visible {
+  outline: 3px solid #1467c4;
+  outline-offset: 2px;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 4cqh 3cqw;
+  background: #fff;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(13px, 1.05cqw);
+  line-height: 1.4;
+  color: #46565f;
+}
+
+.brand b {
+  display: block;
+  font-size: max(23px, 2cqw);
+  letter-spacing: -0.045em;
+  color: #14232c;
+}
+
+.talk {
+  margin: auto 0;
+  animation: say 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.talk h3 {
+  margin: 0;
+  font-size: max(33px, min(3.7cqw, 6.8cqh));
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.talk p {
+  margin: 1.8cqh 0;
+  font-size: max(16px, 1.38cqw);
+  line-height: 1.45;
+}
+
+.talk .also {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ffe9a8;
+  font-size: max(15px, 1.2cqw);
+  font-weight: 600;
+}
+
+.big {
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 13px;
+  background: #1467c4;
+  color: #fff;
+  font-size: max(18px, 1.5cqw);
+  font-weight: 700;
+}
+
+.soft {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: #1467c4;
+  font-size: max(15px, 1.2cqw);
+  font-weight: 600;
+}
+
+.talk label {
+  font-size: max(14px, 1.1cqw);
+  font-weight: 600;
+}
+
+.talk input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 62px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 2px solid #14232c;
+  border-radius: 13px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.talk input::placeholder {
+  color: #7b8a93;
+  font-weight: 400;
+}
+
+.talk input[aria-invalid="true"] {
+  border-color: #c2321a;
+}
+
+.talk .note {
+  min-height: 2.8em;
+  margin: 8px 0 12px;
+  font-size: max(14px, 1.1cqw);
+  color: #46565f;
+}
+
+.talk .wrong {
+  color: #b02c15;
+  font-weight: 600;
+}
+
+.ring {
+  margin: 0;
+  font-size: max(14px, 1.15cqw);
+}
+
+.ring a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@container (aspect-ratio < 1) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .house {
+    padding-top: 8px;
+  }
+
+  .spot span {
+    padding: 4px 6px;
+    font-size: max(11px, 1.7cqw);
+  }
+
+  .spot {
+    min-width: 48px;
+    min-height: 48px;
+    transform: translate(-50%, -24px);
+  }
+
+  .spot i {
+    width: 20px;
+    height: 20px;
+    margin: 14px 0 3px;
+    border-width: 4px;
+  }
+
+  .above {
+    transform: translate(-50%, calc(-100% + 24px));
+  }
+
+  .above i {
+    margin: 3px 0 14px;
+  }
+
+  .scene {
+    width: min(100%, calc(42cqh * 900 / 640));
+  }
+
+  .panel {
+    padding: 14px 5cqw 16px;
+  }
+
+  .talk h3 {
+    font-size: max(31px, 5.4cqw);
+  }
+
+  .talk p {
+    margin: 10px 0;
+    font-size: max(16px, 2.3cqw);
+  }
+
+  .talk .also,
+  .talk .note,
+  .ring,
+  .brand {
+    font-size: max(14px, 1.9cqw);
+  }
+}
+
+/* A short phone: the house gives up room so the button never drops off. */
+@container (aspect-ratio < 1) and (height < 680px) {
+  .scene {
+    width: min(100%, calc(35cqh * 900 / 640));
+  }
+
+  .panel {
+    padding: 10px 5cqw;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .talk h3 {
+    font-size: 27px;
+  }
+
+  .talk p {
+    margin: 7px 0;
+    font-size: 15px;
+    line-height: 1.38;
+  }
+
+  .talk .also {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .talk input,
+  .big {
+    height: 50px;
+    min-height: 50px;
+  }
+
+  .talk .note {
+    min-height: 0;
+    margin: 6px 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping,
+  .talk {
+    animation: none;
+  }
+}

@@ -11,8 +11,19 @@ import { AnnounceXDemo } from "../tenx/AnnounceX";
 import { NextSlotDemo } from "./NextSlotDemo";
 import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 import { AimNavDemo } from "../toolparts/AimNav";
+import { ShortlistNavDemo } from "./ShortlistNavDemo";
 
 const DEMOS: Demo[] = [
+  {
+    id: "shortlist",
+    group: "lead",
+    title: "Shortlist nav",
+    tags: ["Notices", "Compares"],
+    desc: "Hardly anyone presses the heart. This bar notices which things you slow down for and keeps them for you. Linger on two and it offers to compare them, showing only what's different, with one button to go and see both. It's all worked out in the page, and one press forgets it.",
+    who: "Asento, a made-up chair maker",
+    Component: ShortlistNavDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll, and stop on two chairs you like. Then press the pill", touch: "Scroll, stop on two chairs, then tap the pill" },
+  },
   {
     id: "storefront",
     group: "classic",
@@ -219,6 +230,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "Most people leave a shop torn between two things. This one notices, and helps them choose.",
+  },
+  {
     id: "classic",
     title: "The classic, made better",
     text: "The shop nav most sites need, with the details that make it feel finished. Make it yours to see it in your trade.",
@@ -248,7 +264,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Nineteen working nav bars, twelve of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Twenty working nav bars, thirteen of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

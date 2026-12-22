@@ -16,6 +16,7 @@ import {
   type FooterDemo,
   type Wired,
 } from "./engine";
+import { body, room, step as tumble, type Body } from "./bodies";
 import { PEN_H, PEN_W, flourish, penFor, type Pen } from "./pen";
 
 const pulls = new WeakMap<HTMLElement, number>();
@@ -52,6 +53,156 @@ const FOOD=[
  '<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><rect width="100" height="130" fill="#56662a"/><path d="M12 30c30 10 50 40 76 80" stroke="#3b471b" stroke-width="3" fill="none"/><ellipse cx="34" cy="30" rx="16" ry="5" transform="rotate(25 34 30)" fill="#a9b86a"/><ellipse cx="66" cy="62" rx="16" ry="5" transform="rotate(-30 66 62)" fill="#a9b86a"/><ellipse cx="40" cy="58" rx="11" ry="14" fill="#2b3118"/><ellipse cx="62" cy="92" rx="11" ry="14" fill="#9aa84a"/><ellipse cx="34" cy="96" rx="10" ry="13" fill="#2b3118"/><ellipse cx="37" cy="53" rx="3" ry="4" fill="#fff" opacity=".2"/></svg>',
  '<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice"><rect width="100" height="130" fill="#c8693b"/><ellipse cx="50" cy="74" rx="38" ry="24" fill="#e7ad66"/><ellipse cx="50" cy="68" rx="34" ry="17" fill="#d99449"/><path d="M28 64q8-9 16 0M44 60q8-9 16 0M60 64q8-9 16 0" stroke="#f3cf93" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="102" rx="30" ry="4" fill="#000" opacity=".15"/></svg>'
 ];
+
+const DOUBTS: [string, string][] = [
+  ["I'm too old", "Carme started at 71. She swam a length by Easter, and she's now insufferable about it."],
+  ["I can't float", "Nor can most people on day one. You stay where you can stand until you can."],
+  ["Everyone will look", "There's no gallery, and the other five are too busy worrying about you looking."],
+  ["No time", "It's 45 minutes. Come straight from work, and you're home by half eight."],
+  ["It'll be freezing", "31 degrees. Warmer than the sea has ever been here."],
+  ["Too dear", "The first one's €12. After that it's €48 a month, and you can stop any month."],
+  ["Next year", "The January group has six places. This is usually the one people regret."],
+];
+
+// Doubts as blocks with weight: they fall when the footer arrives, pile up,
+// and each one you tap is answered and taken away.
+function doubts(root: HTMLElement, vp: HTMLElement, c: Ctx, mode: string): Partial<Wired> {
+  const foot = q(root, ".q-foot");
+  const pit = q(root, ".q-pit");
+  const say = q(root, ".q-say");
+  const first = say.innerHTML;
+  type Block = { el: HTMLButtonElement; b: Body; n: number };
+  let blocks: Block[] = [];
+  let walls: Body[] = [];
+  let raf = 0;
+  let quiet = 0;
+  let timer = 0;
+  let left = DOUBTS.length;
+  let held: null | { k: Block; x: number; y: number; moved: number; dx: number; dy: number } = null;
+
+  const paint = () => blocks.forEach(({ el, b }) => (el.style.transform = `translate(${b.x - b.hw}px, ${b.y - b.hh}px) rotate(${b.a}rad)`));
+  const frame = () => {
+    raf = 0;
+    if (!root.isConnected) return;
+    if (held) {
+      const { b } = held.k;
+      b.vx = clamp((held.x + held.dx - b.x) * 0.22, -38, 38);
+      b.vy = clamp((held.y + held.dy - b.y) * 0.22, -38, 38);
+      b.va *= 0.8;
+    }
+    const busy = tumble(blocks.map((x) => x.b), walls);
+    paint();
+    quiet = busy < 0.7 ? quiet + 1 : 0;
+    if (quiet < 40 || held) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => {
+    quiet = 0;
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  const clear = () => {
+    window.clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    raf = 0;
+    blocks.forEach((x) => x.el.remove());
+    blocks = [];
+    held = null;
+    left = DOUBTS.length;
+    say.innerHTML = first;
+    foot.classList.remove("q-done");
+  };
+  const answer = (k: Block) => {
+    const [ask, reply] = DOUBTS[k.n];
+    blocks = blocks.filter((x) => x !== k);
+    left--;
+    k.el.disabled = true;
+    k.el.animate([{ transform: k.el.style.transform, opacity: 1 }, { transform: `${k.el.style.transform} scale(1.25)`, opacity: 0 }], { duration: reducedMotion() ? 1 : 260, easing: "ease-out", fill: "forwards" }).onfinish = () => k.el.remove();
+    say.innerHTML = `<h4>${ask}?</h4><p>${reply}${left ? "" : " That was the last one."}</p>`;
+    // Whatever was leaning on it wakes up and falls.
+    blocks.forEach(({ b }) => (b.va += (Math.random() - 0.5) * 0.01));
+    if (!left) foot.classList.add("q-done");
+    wake();
+  };
+  const drop = () => {
+    const W = pit.clientWidth;
+    const H = pit.clientHeight;
+    walls = room(W, H);
+    blocks = DOUBTS.map(([ask], n) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "q-b";
+      el.dataset.n = String((n % 3) + 1);
+      el.textContent = ask;
+      pit.append(el);
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const lane = [0.3, 0.72, 0.5, 0.22, 0.78, 0.42, 0.62][n];
+      const b = body(clamp(W * lane, w / 2 + 6, W - w / 2 - 6), -h - n * (h * 1.25), w, h, [0.2, -0.28, 0.12, 0.5, -0.4, -0.15, 0.32][n]);
+      const k: Block = { el, b, n };
+      el.addEventListener("click", (e) => {
+        // Pointer taps are handled on release; this is the keyboard.
+        if (e.detail === 0) answer(k);
+      });
+      el.addEventListener("pointerdown", (e) => {
+        const p = at(e);
+        held = { k, x: p.x, y: p.y, moved: 0, dx: b.x - p.x, dy: b.y - p.y };
+        el.setPointerCapture(e.pointerId);
+        wake();
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!held || held.k !== k) return;
+        const p = at(e);
+        held.moved += Math.hypot(p.x - held.x, p.y - held.y);
+        held.x = p.x;
+        held.y = p.y;
+      });
+      const up = (e: PointerEvent) => {
+        if (!held || held.k !== k) return;
+        const tap = held.moved < 7 && e.type === "pointerup";
+        held = null;
+        if (tap) answer(k);
+      };
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
+      return k;
+    });
+    if (reducedMotion()) {
+      for (let i = 0; i < 900; i++) tumble(blocks.map((x) => x.b), walls);
+      paint();
+      return;
+    }
+    paint();
+    wake();
+    if (mode === "preview") {
+      const next = () => {
+        if (!root.isConnected || !blocks.length) return;
+        answer(blocks[Math.floor(blocks.length / 2)]);
+        timer = window.setTimeout(next, 1500);
+      };
+      timer = window.setTimeout(next, 3400);
+    }
+  };
+  const at = (e: PointerEvent) => {
+    const r = pit.getBoundingClientRect();
+    const z = pit.offsetWidth / (r.width || 1);
+    return { x: (e.clientX - r.left) * z, y: (e.clientY - r.top) * z };
+  };
+  let wide = 0;
+  return {
+    start: () => Math.max(0, c.top(foot) - c.H() * 0.5),
+    fit: () => {
+      if (wide && Math.abs(vp.clientWidth - wide) > 2 && blocks.length) {
+        clear();
+        drop();
+      }
+      wide = vp.clientWidth;
+    },
+    update: () => {
+      const p = c.end(foot.offsetHeight * 0.75);
+      if (p > 0.35 && !blocks.length && left === DOUBTS.length) drop();
+      else if (p <= 0 && left < DOUBTS.length + 1 && (blocks.length || left < DOUBTS.length)) clear();
+    },
+  };
+}
 
 // Signs the name on a canvas. The pen aims for where the scroll says it
 // should be and gets there at a hand's speed, so a flick doesn't teleport it.
@@ -160,6 +311,20 @@ function signature(root: HTMLElement, c: Ctx): Partial<Wired> {
 }
 
 export const FOOTERS: FooterDemo[] = [
+{id:'doubts',title:'Clear the doubts',brand:'Braza',who:'swimming lessons for grown-ups',tags:['On scroll','Tap or throw','Real physics'],
+ desc:"The footer is where people decide not to. So the reasons they'd give fall in as real, heavy blocks, piled on top of the words they're hiding. Tap one and it's answered in a sentence and gone, and the rest tumble into the gap. The booking button stays in reach the whole time.",
+ hint:'Scroll down, then tap the blocks, or pick one up and throw it.',
+ pals:[{n:'Pool',v:{'--bg':'#0d4f8b','--ink':'#ffffff','--acc':'#ffe14d','--b1':'#ffffff','--b2':'#7fd6ea','--b3':'#ff8f7a'}},{n:'Lido',v:{'--bg':'#0f5e4d','--ink':'#ffffff','--acc':'#ffc2d4','--b1':'#ffffff','--b2':'#9fe0b4','--b3':'#ffd24a'}},{n:'Night swim',v:{'--bg':'#16162e','--ink':'#ffffff','--acc':'#8ef0d0','--b1':'#e8e6ff','--b2':'#8a86ff','--b3':'#ff7eb0'}}],
+ sw:p=>[p['--bg'],p['--b2'],p['--b3']],
+ build:(n,s)=>`<div class="q">
+<section class="q-pre"><p class="q-k">${esc(n)}, swimming lessons for grown-ups</p><h3>Half our swimmers couldn't float in September.</h3><p>Warm pool, six to a class, nobody watching from the side.</p><p class="q-more">Keep scrolling</p></section>
+<footer class="q-foot">
+ <div class="q-top"><div class="q-say" aria-live="polite"><h4>So what's stopping you?</h4><p>Tap whichever one it is.</p></div><a class="q-btn">Try one lesson, €12</a></div>
+ <div class="q-pit"><p class="q-big" aria-hidden="true"><span>See you</span><span>Tuesday.</span></p></div>
+ <div class="q-row"><span>Tuesdays and Thursdays, 19:30</span><span><a>hola@${s}.es</a><a>600 555 012</a></span><span>© 2026 ${esc(n)}</span></div>
+</footer></div>`,
+ wire(root,vp,c,mode){return doubts(root,vp,c,mode)}
+},
 {id:'reveal',title:'Background reveal',brand:'Morrow',who:'a slow-travel company',tags:['On scroll','Live clocks'],
  desc:'The page lifts away like a curtain. Behind it sits a soft, moving scene and one last line that turns white, then the footer slides up over the top.',
  hint:'Scroll down. The page lifts like a curtain.',

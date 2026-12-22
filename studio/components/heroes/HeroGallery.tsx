@@ -9,8 +9,19 @@ import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroD
 import { PrintHeroDemo } from "../toolparts/PrintHero";
 import { DepthHeroDemo } from "./DepthHero";
 import { SeasonHeroDemo } from "./SeasonHero";
+import { MeasureHeroDemo } from "./MeasureHero";
 
 const DEMOS: Demo[] = [
+  {
+    id: "measure",
+    group: "lead",
+    title: "Made to measure",
+    tags: ["Drag to resize", "Live price"],
+    desc: "The headline is the order form. Type your wall's size, or pull the bookcase by its corner, and it rebuilds to fit: another bay before a shelf would sag, books and all, priced from the boards it uses. By the time you'd be pressing Learn more, you've designed one.",
+    who: "Estante, a made-up bookcase maker",
+    Component: MeasureHeroDemo,
+    tryHint: { kind: "pointer", mouse: "Pull the corner of the bookcase, or type in the headline", touch: "Drag the corner of the bookcase, or tap the numbers" },
+  },
   {
     id: "depth",
     group: "depth",
@@ -174,6 +185,11 @@ const DEMOS: Demo[] = [
 ];
 
 const GROUPS: DemoGroup[] = [
+  {
+    id: "lead",
+    title: "Start with this one",
+    text: "The first screen usually promises something. This one lets people make the thing they came for.",
+  },
   {
     id: "depth",
     title: "Made with AI, built by hand",
