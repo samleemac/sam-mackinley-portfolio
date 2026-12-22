@@ -1,0 +1,344 @@
+/* 9 Ask the guests */
+
+.ag {
+  background: #dfe5f7;
+  color: #1a1f3d;
+}
+
+.wall {
+  position: absolute;
+  inset: 0 0 0 47cqw;
+  columns: 3;
+  column-gap: 1.8cqw;
+  box-sizing: border-box;
+  padding: 3cqh 2.4cqw 0 0;
+  overflow: hidden;
+  font-size: max(12px, min(1.12cqw, 1.95cqh));
+  line-height: 1.5;
+}
+
+.wall blockquote {
+  margin: 0 0 1.25em;
+  break-inside: avoid;
+}
+
+.wall blockquote > span {
+  transition: color 0.35s;
+}
+
+.wall cite {
+  display: block;
+  margin-top: 0.2em;
+  color: #59608a;
+  font-size: 0.88em;
+  font-style: normal;
+}
+
+.asked blockquote > span,
+.asked cite {
+  color: #9da6cb;
+}
+
+.lit {
+  padding: 0.1em 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 3px;
+  background: #ffe15c;
+  color: #1a1f3d;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.desk {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 43cqw;
+  box-sizing: border-box;
+  padding: 3.6cqh 0 3cqh 3.6cqw;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(16px, 1.4cqw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.desk h3 {
+  max-width: 17ch;
+  margin: 2.6cqh 0;
+  font-size: max(29px, min(3.7cqw, 6.7cqh));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.desk form {
+  position: relative;
+}
+
+.desk input {
+  box-sizing: border-box;
+  width: 100%;
+  height: max(56px, 7.6cqh);
+  padding: 0 56px 0 20px;
+  border: 2px solid #1a1f3d;
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: max(17px, 1.6cqw);
+}
+
+.desk input::placeholder {
+  color: #59608a;
+  opacity: 1;
+}
+
+.desk input:focus {
+  outline: 3px solid #ffe15c;
+  outline-offset: 0;
+}
+
+.desk form button {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+}
+
+.tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+}
+
+.tries button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2b3fb8;
+  font-size: max(14px, 1.15cqw);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(43 63 184 / 0.35);
+  text-underline-offset: 0.3em;
+}
+
+.tries button[aria-pressed="true"] {
+  color: #1a1f3d;
+  text-decoration-color: #1a1f3d;
+}
+
+.ag button:focus-visible {
+  outline: 3px solid #2b3fb8;
+  outline-offset: 2px;
+}
+
+.answers {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.3cqh;
+  min-height: 0;
+  margin-top: 1.4cqh;
+}
+
+.count {
+  margin: 0 0 0.2cqh;
+  font-size: max(14px, 1.2cqw);
+  line-height: 1.4;
+}
+
+.card {
+  margin: 0;
+  padding: 1.7cqh 1.4cqw;
+  border-radius: 12px;
+  background: #fff;
+  transform-origin: 0 0;
+}
+
+.card blockquote {
+  margin: 0;
+  font-size: max(16px, min(1.55cqw, 2.75cqh));
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+}
+
+.card figcaption {
+  margin-top: 0.5cqh;
+  font-size: max(13px, 1.05cqw);
+  color: #59608a;
+}
+
+.bad {
+  background: #1a1f3d;
+  color: #fff;
+}
+
+.bad figcaption {
+  color: #b9c1e6;
+}
+
+.none {
+  padding: 2.2cqh 1.6cqw;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.none p {
+  margin: 0 0 1.6cqh;
+  font-size: max(16px, 1.4cqw);
+  line-height: 1.45;
+}
+
+.none button {
+  min-height: 50px;
+  padding: 0 1.4em;
+  border: 0;
+  border-radius: 10px;
+  background: #2b3fb8;
+  color: #fff;
+  font-size: max(15px, 1.2cqw);
+  font-weight: 700;
+}
+
+@container (aspect-ratio < 1) {
+  .wall {
+    inset: auto 0 0;
+    height: 24cqh;
+    columns: auto;
+    padding: 14px 5cqw;
+    overflow-y: auto;
+    border-top: 2px solid #1a1f3d;
+    font-size: max(14px, 2cqw);
+  }
+
+  .desk {
+    inset: 0 0 24cqh;
+    width: auto;
+    padding: 2cqh 5cqw 0;
+  }
+
+  .desk h3 {
+    margin: 1.2cqh 0 1.4cqh;
+    font-size: max(27px, 4.8cqw);
+  }
+
+  .tries {
+    flex-wrap: nowrap;
+    gap: 0 18px;
+    margin-inline: -5cqw;
+    padding-inline: 5cqw;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tries button {
+    flex: none;
+  }
+
+  .tries button,
+  .count {
+    font-size: max(14px, 2.1cqw);
+  }
+
+  .card {
+    padding: 11px 14px;
+  }
+
+  .card blockquote {
+    font-size: max(15px, 2.5cqw);
+  }
+
+  .card figcaption {
+    margin-top: 3px;
+    font-size: max(12.5px, 1.9cqw);
+  }
+
+  .none {
+    padding: 16px;
+  }
+
+  .none p {
+    font-size: max(16px, 2.4cqw);
+  }
+}
+
+/* A short phone: the answers matter more than the wall. */
+@container (aspect-ratio < 1) and (height < 680px) {
+  .wall {
+    height: 17cqh;
+  }
+
+  .desk {
+    inset: 0 0 17cqh;
+  }
+
+  .desk .brand {
+    display: none;
+  }
+
+  .desk h3 {
+    font-size: 24px;
+  }
+
+  .desk input {
+    height: 50px;
+  }
+
+  .card {
+    padding: 8px 12px;
+  }
+}
+
+/* The gallery card and small laptops: one line of questions, tighter answers. */
+@container (aspect-ratio >= 1) and (height < 680px) {
+  .wall {
+    font-size: 11px;
+  }
+
+  .desk h3 {
+    margin: 10px 0 12px;
+  }
+
+  .desk input {
+    height: 48px;
+  }
+
+  .tries {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    mask: linear-gradient(90deg, #000 88%, transparent);
+  }
+
+  .tries button {
+    flex: none;
+  }
+
+  .answers {
+    gap: 7px;
+    margin-top: 4px;
+  }
+
+  .card {
+    padding: 8px 12px;
+  }
+
+  .card blockquote {
+    font-size: 15px;
+  }
+}

@@ -11,10 +11,21 @@ import { FaqDemo, LoyaltyDemo } from "./MoreClientDemos2";
 import { ProjectsDemo } from "./MoreClientDemos3";
 import { PricingDemo } from "./PricingDemo";
 import { LiveTickerDemo } from "../toolparts/LiveTicker";
+import { BudgetDemo } from "./BudgetDemo";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
 const DEMOS: Demo[] = [
+  {
+    id: "budget",
+    group: "lead",
+    title: "Your budget, spent well",
+    tags: ["Works it out", "Playful"],
+    desc: "Quote forms ask for your budget and go quiet. This one spends it in front of you. Slide to what you've got, say what the garden's for, and it finds the best mix that fits and plants it. Tap something to keep it and the rest reshuffles. It'll even say what a little more would add.",
+    who: "Iago, a made-up garden builder",
+    Component: BudgetDemo,
+    tryHint: { kind: "click", mouse: "Slide the budget, then click things in the list to keep them", touch: "Slide the budget, then tap things in the list to keep them" },
+  },
   {
     id: "sticker",
     group: "cursor",
@@ -189,6 +200,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "\"How much will it cost?\" is what people most want to know and least like to ask. This turns the question round.",
+  },
+  {
     id: "cursor",
     title: "Cursor interactions",
     text: "Parts of the page that answer your pointer. Press Replay to watch, or Try it yourself to have a go.",
@@ -214,7 +230,7 @@ export function FeatureGallery({ fontClass }: { fontClass?: string }) {
       noun="Feature"
       heading="Little features that feel expensive"
       intro="Cursor touches, photo showcases and features that sell, shown with my own projects and some made-up businesses. Watch them play, or try each one yourself full size."
-      note="Shown with Sam's real client sites."
+      note="Made with Sam's real client sites, apart from the garden builder, who's made up."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your photos and colours, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a feature like the ones on /features."

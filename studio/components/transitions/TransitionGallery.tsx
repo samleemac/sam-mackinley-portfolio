@@ -12,8 +12,19 @@ import { BlindsDemo, PageTurnDemo } from "./TurnDemos";
 import { ApertureDemo, ZoomThroughDemo } from "./LensDemos";
 import { BrushDemo, DoorsDemo } from "./PaintDemos";
 import { ZoomOverviewDemo } from "../toolparts/ZoomOverview";
+import { WordsDemo } from "./WordsDemo";
 
 const DEMOS: Demo[] = [
+  {
+    id: "words",
+    group: "lead",
+    title: "Word for word",
+    tags: ["Between pages", "Reversible"],
+    desc: "A new page usually throws away what you just read and says it again somewhere else. Here the words you clicked are carried across: each one flies to its place in the next page's headline, plan and price, and only what's really new fades in. Go back and they all go home.",
+    who: "Lonxe, five made-up places to stay",
+    Component: WordsDemo,
+    tryHint: { kind: "click", mouse: "Click a place, then go back", touch: "Tap a place, then go back" },
+  },
   {
     id: "arch",
     group: "section",
@@ -183,6 +194,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "People get lost between pages. This keeps hold of what they chose the whole way to the booking button.",
+  },
+  {
     id: "section",
     title: "Section transitions",
     text: "Between one part of a page and the next. These follow the scroll, so try them with your own wheel or finger at full size.",
@@ -202,7 +218,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Seventeen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Eighteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

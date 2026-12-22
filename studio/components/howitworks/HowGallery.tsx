@@ -4,8 +4,19 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { DialDemo, PileDemo, SpotlightDemo } from "./HowDemos1";
 import { StickyListDemo } from "./StickyListDemo";
 import { MessagesDemo, TiltCardsDemo } from "./HowDemos2";
+import { YourPartDemo } from "./YourPartDemo";
 
 const DEMOS: Demo[] = [
+  {
+    id: "your-part",
+    group: "lead",
+    title: "Your part",
+    tags: ["Scroll", "Two clocks"],
+    desc: "What people want to know is how much of it lands on them. So six weeks go by in one scroll and a kitchen gets built, while two clocks run: ours races, yours barely moves. Then our weeks fold away and only your four short jobs are left.",
+    who: "Talla, made-up kitchen fitters",
+    Component: YourPartDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll right to the end", touch: "Swipe right to the end" },
+  },
   {
     id: "dial",
     group: "scroll",
@@ -70,6 +81,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "The others explain what the business does. This one answers what people are really asking: what do I have to do?",
+  },
+  {
     id: "scroll",
     title: "Scroll through it",
     text: "The steps follow the page as it scrolls, so reading on is all it takes. Each keeps one step in focus at a time.",
@@ -84,7 +100,7 @@ export function HowGallery({ fontClass }: { fontClass?: string }) {
       pill="how"
       noun="Section"
       heading="How it works, made clear"
-      intro="Six ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, stacking cards for Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
+      intro="Seven ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, stacking cards for Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
       note="Businesses are made up, apart from Sam's own process; photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your steps, your photos and your words, laid out so people know exactly what they're signing up for, and a calmer version for visitors who prefer less movement."

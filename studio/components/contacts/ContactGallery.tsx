@@ -5,8 +5,19 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { CallContactDemo, ChatContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
 import { LetterContactDemo } from "./LetterDemo";
 import { SentenceContactDemo } from "../toolparts/SentenceContact";
+import { PointContactDemo } from "./PointDemo";
 
 const DEMOS: Demo[] = [
+  {
+    id: "point",
+    group: "lead",
+    title: "Point at the problem",
+    tags: ["Helps first", "One field"],
+    desc: "Someone with water coming through the ceiling won't fill in a form. They point at it, and the page tells them what to turn off before it asks for anything. The water stops, and it says who's coming, when and for how much. All that's left to type is a phone number.",
+    who: "Fontela, made-up plumbers",
+    Component: PointContactDemo,
+    tryHint: { kind: "click", mouse: "Click what's leaking", touch: "Tap what's leaking" },
+  },
   {
     id: "chat",
     group: "talk",
@@ -91,6 +102,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead",
+    title: "Start with this one",
+    text: "For when it's urgent. It's useful before it's a form, so people have a reason to finish it.",
+  },
+  {
     id: "talk",
     title: "Start a conversation",
     text: "Three to five things to ask at most, one at a time when there's more, and an honest reply time on every form.",
@@ -110,7 +126,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       pill="contacts"
       noun="Contact page"
       heading="Contact pages people actually use"
-      intro="Eight ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
+      intro="Nine ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
       note="Businesses are made up; photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."
