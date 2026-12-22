@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { DemoProps } from "@/components/DemoGallery";
 import t from "../transitions/demos.module.css";
@@ -73,178 +73,24 @@ function spend(budget: number, wants: Want[], keep: string[], skip: string[]) {
   return { ids, cost: ITEMS.filter((x) => ids.includes(x.id)).reduce((a, x) => a + x.cost, 0), over: false };
 }
 
-/* ---- The garden, drawn on a slant ---- */
-const I = (x: number, y: number, z = 0): [number, number] => [400 + (x - y) * 34, 128 + (x + y) * 17.5 - z * 34];
-const pts = (list: [number, number][]) => list.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ");
-function Box({ x, y, z = 0, w, d, h, top, left, right }: { x: number; y: number; z?: number; w: number; d: number; h: number; top: string; left: string; right: string }) {
-  return (
-    <>
-      <polygon points={pts([I(x, y + d, z), I(x + w, y + d, z), I(x + w, y + d, z + h), I(x, y + d, z + h)])} fill={left} />
-      <polygon points={pts([I(x + w, y, z), I(x + w, y + d, z), I(x + w, y + d, z + h), I(x + w, y, z + h)])} fill={right} />
-      <polygon points={pts([I(x, y, z + h), I(x + w, y, z + h), I(x + w, y + d, z + h), I(x, y + d, z + h)])} fill={top} />
-    </>
-  );
-}
-const Flat = ({ x, y, w, d, fill, z = 0 }: { x: number; y: number; w: number; d: number; fill: string; z?: number }) => <polygon points={pts([I(x, y, z), I(x + w, y, z), I(x + w, y + d, z), I(x, y + d, z)])} fill={fill} />;
-const At = ({ x, y, z = 0, children }: { x: number; y: number; z?: number; children: ReactNode }) => {
-  const [a, b] = I(x, y, z);
-  return <g transform={`translate(${a.toFixed(1)} ${b.toFixed(1)})`}>{children}</g>;
-};
-const wood = { top: "#e2b277", left: "#b9834a", right: "#99683a" };
-
-/** Back to front, so nearer things cover farther ones. */
-const ART: [string, ReactNode][] = [
-  [
-    "hedge",
-    <g key="h">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Box key={i} x={0.15 + i * 1.9} y={0.1} w={1.84} d={0.7} h={1.7} top="#5fa463" left="#3c7f49" right="#2f6a3d" />
-      ))}
-    </g>,
-  ],
-  [
-    "house",
-    <g key="g">
-      <Box x={0.5} y={1.2} w={2.3} d={2.8} h={0.35} top="#d8cdbb" left="#b5a892" right="#998c77" />
-      <g opacity="0.82">
-        <Box x={0.6} y={1.3} z={0.35} w={2.1} d={2.6} h={1.5} top="#dff3f1" left="#bfe3e2" right="#a3d2d3" />
-      </g>
-      <polygon points={pts([I(0.6, 3.9, 1.85), I(2.7, 3.9, 1.85), I(1.65, 3.9, 2.75)])} fill="#cdeceb" />
-      <polygon points={pts([I(2.7, 1.3, 1.85), I(2.7, 3.9, 1.85), I(1.65, 3.9, 2.75), I(1.65, 1.3, 2.75)])} fill="#b4dcdd" />
-      <g stroke="#fff" strokeWidth="2.4" fill="none">
-        {[1.3, 2.17, 3.03, 3.9].map((y) => (
-          <path key={y} d={`M${I(2.7, y, 0.35)} L${I(2.7, y, 1.85)} L${I(1.65, y, 2.75)}`} />
-        ))}
-        <path d={`M${I(0.6, 3.9, 0.35)} L${I(0.6, 3.9, 1.85)} L${I(1.65, 3.9, 2.75)} M${I(1.3, 3.9, 0.35)} L${I(1.3, 3.9, 1.85)} H${I(2, 3.9, 1.85)[0]} L${I(2, 3.9, 0.35)}`} />
-        <path d={`M${I(0.6, 3.9, 1.85)} L${I(2.7, 3.9, 1.85)} L${I(2.7, 1.3, 1.85)} M${I(1.65, 3.9, 2.75)} L${I(1.65, 1.3, 2.75)}`} />
-      </g>
-    </g>,
-  ],
-  ["path", <g key="p">{[[3.4, 8.9], [3.7, 8], [4.05, 7.1], [4.1, 6.2], [3.9, 5.3], [3.75, 4.4], [3.6, 3.5]].map(([x, y], i) => <Box key={i} x={x} y={y} w={1.05} d={0.66} h={0.07} top="#d9dad3" left="#a8aaa0" right="#94968c" />)}</g>],
-  [
-    "pond",
-    <At key="po" x={2.1} y={6.3}>
-      <ellipse rx="74" ry="38" fill="#c3bfb0" />
-      <ellipse rx="64" ry="31" cy="2" fill="#2d7f93" />
-      <ellipse rx="52" ry="22" cx="-3" cy="6" fill="#4aa3b3" />
-      <ellipse rx="22" ry="3.4" cx="-16" cy="-6" fill="#a9dbe0" />
-      <path d="M22 6a14 7 0 1 0 14 7l-13-1z" fill="#76b26a" />
-      <path d="M-34 10a10 5 0 1 0 10 5l-9-1z" fill="#8cc47b" />
-      <circle cx="29" cy="6" r="4.4" fill="#ffd9e3" />
-      <g stroke="#3c7f49" strokeWidth="3" strokeLinecap="round">
-        <path d="M-60 2 V-34 M-53 4 V-46 M-46 6 V-28" />
-      </g>
-      <g stroke="#7a4d2a" strokeWidth="7" strokeLinecap="round">
-        <path d="M-60 -34 V-42 M-53 -46 V-56" />
-      </g>
-    </At>,
-  ],
-  [
-    "swing",
-    <g key="s">
-      <g stroke="#8c5a30" strokeWidth="7" strokeLinecap="round" fill="none">
-        <path d={`M${I(5.4, 1.1)} L${I(5.4, 1.6, 2.7)} L${I(5.4, 2.1)}`} />
-        <path d={`M${I(7.9, 1.1)} L${I(7.9, 1.6, 2.7)} L${I(7.9, 2.1)}`} />
-        <path d={`M${I(5.4, 1.6, 2.7)} L${I(7.9, 1.6, 2.7)}`} />
-      </g>
-      <g className={s.sway} style={{ transformOrigin: `${I(6.6, 1.6, 2.7)[0]}px ${I(6.6, 1.6, 2.7)[1]}px` }}>
-        <path d={`M${I(6.3, 1.6, 2.7)} L${I(6.3, 1.6, 0.8)} M${I(6.9, 1.6, 2.7)} L${I(6.9, 1.6, 0.8)}`} stroke="#efe6d2" strokeWidth="2.4" />
-        <Box x={6.15} y={1.4} z={0.7} w={0.9} d={0.42} h={0.1} top="#ff7d63" left="#d65b43" right="#b94a35" />
-      </g>
-    </g>,
-  ],
-  [
-    "deck",
-    <g key="d">
-      <Box x={5.2} y={3.6} w={4.4} d={3.6} h={0.26} {...wood} />
-      {[1, 2, 3, 4, 5, 6].map((i) => (
-        <path key={i} d={`M${I(5.2, 3.6 + i * 0.514, 0.26)} L${I(9.6, 3.6 + i * 0.514, 0.26)}`} stroke="#b9834a" strokeWidth="1.6" />
-      ))}
-    </g>,
-  ],
-  [
-    "table",
-    <g key="t">
-      <Box x={6} y={4.25} z={0.26} w={2.9} d={0.3} h={0.42} top="#f3efe4" left="#cfc7b4" right="#b7ae9a" />
-      <Box x={6.15} y={4.95} z={0.26} w={0.16} d={0.9} h={0.62} {...wood} />
-      <Box x={8.6} y={4.95} z={0.26} w={0.16} d={0.9} h={0.62} {...wood} />
-      <Box x={5.95} y={4.85} z={0.88} w={3} d={1.1} h={0.1} top="#fbf8ef" left="#d8d0be" right="#beb5a1" />
-      {[6.5, 7.4, 8.3].map((x) => (
-        <At key={x} x={x} y={5.4} z={1}>
-          <ellipse rx="10" ry="5" fill="#e06a4c" />
-          <ellipse rx="6" ry="3" fill="#ffd27a" />
-        </At>
-      ))}
-      <Box x={6} y={6.3} z={0.26} w={2.9} d={0.3} h={0.42} top="#f3efe4" left="#cfc7b4" right="#b7ae9a" />
-    </g>,
-  ],
-  ["herbs", <g key="he">{[0, 1].map((k) => <g key={k}><Box x={0.4} y={7.9 + k * 0.95} w={2.5} d={0.62} h={0.36} top="#5b3f2b" left="#b9834a" right="#99683a" />{[0, 1, 2, 3, 4].map((i) => <At key={i} x={0.7 + i * 0.48} y={8.2 + k * 0.95} z={0.36}><circle r="9" cy="-6" fill={["#6fae5d", "#8cc47b", "#4f9455", "#a7b8d8", "#7bbd6b"][(i + k * 2) % 5]} /><circle r="5" cx="4" cy="-11" fill={["#8cc47b", "#6fae5d", "#7bbd6b", "#c3b1e1", "#5fa463"][(i + k) % 5]} /></At>)}</g>)}</g>],
-  [
-    "sand",
-    <g key="sa">
-      <Box x={6.6} y={7.7} w={1.9} d={1.7} h={0.26} {...wood} />
-      <Flat x={6.78} y={7.88} w={1.54} d={1.34} z={0.27} fill="#f6dfa4" />
-      <At x={7.6} y={8.5} z={0.26}>
-        <path d="M-22 4 L-8 -18 L6 4Z" fill="#e9c777" />
-        <path d="M8 6 l3 -15 h12 l3 15z" fill="#3f8fd0" />
-      </At>
-    </g>,
-  ],
-  [
-    "fire",
-    <At key="f" x={4.9} y={8.6}>
-      <ellipse rx="33" ry="17" fill="#8d8a84" />
-      <ellipse rx="33" ry="17" cy="-9" fill="#b5b1a9" />
-      <ellipse rx="23" ry="11" cy="-9" fill="#3a2a22" />
-      <g className={s.flame}>
-        <path d="M-13 -8 C-18 -28 -4 -32 -2 -50 C10 -38 18 -26 12 -8Z" fill="#ff8a2b" />
-        <path d="M-6 -8 C-8 -20 0 -24 1 -34 C8 -26 9 -16 6 -8Z" fill="#ffe07a" />
-      </g>
-    </At>,
-  ],
-  [
-    "tree",
-    <At key="tr" x={9.1} y={8.6}>
-      <ellipse rx="34" ry="12" fill="#000" opacity="0.14" />
-      <path d="M-5 0 L-3 -50 H4 L6 0Z" fill="#7a5233" />
-      <circle cx="0" cy="-74" r="38" fill="#4f9455" />
-      <circle cx="-22" cy="-58" r="22" fill="#4f9455" />
-      <circle cx="22" cy="-60" r="23" fill="#418049" />
-      <circle cx="-8" cy="-86" r="22" fill="#6fae5d" />
-      {[[-24, -62], [4, -52], [24, -72], [-4, -96], [12, -84], [-30, -46]].map(([x, y]) => (
-        <circle key={`${x}${y}`} cx={x} cy={y} r="5" fill="#e2432f" />
-      ))}
-    </At>,
-  ],
-  [
-    "lights",
-    <g key="l">
-      <g stroke="#4a3626" strokeWidth="4" strokeLinecap="round">
-        <path d={`M${I(5, 7.4)} L${I(5, 7.4, 3.2)} M${I(9.8, 3.3)} L${I(9.8, 3.3, 3.2)}`} />
-      </g>
-      {(() => {
-        const [ax, ay] = I(5, 7.4, 3.2);
-        const [bx, by] = I(9.8, 3.3, 3.2);
-        return (
-          <>
-            <path d={`M${ax} ${ay} Q${(ax + bx) / 2} ${(ay + by) / 2 + 62} ${bx} ${by}`} fill="none" stroke="#4a3626" strokeWidth="1.8" />
-            {[0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92].map((u) => {
-              const v = 1 - u;
-              const x = v * v * ax + 2 * u * v * ((ax + bx) / 2) + u * u * bx;
-              const y = v * v * ay + 2 * u * v * ((ay + by) / 2 + 62) + u * u * by;
-              return (
-                <g key={u}>
-                  <circle cx={x} cy={y + 6} r="15" fill="#ffe28a" opacity="0.32" />
-                  <circle cx={x} cy={y + 6} r="5" fill="#fff3c4" />
-                </g>
-              );
-            })}
-          </>
-        );
-      })()}
-    </g>,
-  ],
+/* ---- The garden: a scale model, one picture for each thing in it ----
+   Made with Higgsfield, each over the same bare lawn from the same spot, then
+   lifted off it with its own shadow, so any mix of them sits together. Back to front. */
+const SHOTS: [id: string, x: number, y: number, w: number, h: number][] = [
+  ["hedge", 445.9, 33.5, 523.2, 258.2],
+  ["house", 337.6, 21.6, 252.6, 195.3],
+  ["path", 190.2, 156.6, 479.9, 190.1],
+  ["pond", 185.1, 148.9, 216.5, 118.0],
+  ["swing", 593.8, 54.6, 235.6, 228.2],
+  ["deck", 401.0, 239.1, 397.4, 173.1],
+  ["table", 479.4, 247.8, 244.8, 131.9],
+  ["herbs", 74.2, 176.7, 323.2, 163.9],
+  ["sand", 356.7, 345.7, 192.8, 96.4],
+  ["fire", 291.2, 295.2, 122.2, 82.4],
+  ["tree", 420.1, 289.6, 211.9, 172.1],
+  ["lights", 435.6, 39.7, 363.4, 280.8],
 ];
+const shot = (n: string) => `/studio/media/gd-${n}.webp`;
 
 export function BudgetDemo({ playKey }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -351,14 +197,11 @@ export function BudgetDemo({ playKey }: DemoProps) {
           </div>
         </div>
 
-        <svg className={s.garden} viewBox="40 20 720 480" role="img" aria-label={`A garden with ${ITEMS.filter((x) => now.ids.includes(x.id)).map((x) => x.name.toLowerCase()).join(", ") || "just a lawn"}`}>
-          <Box x={0} y={0} z={-0.7} w={10} d={10} h={0.7} top="#8fc46f" left="#6b4a33" right="#543826" />
-          {[1, 3, 5, 7, 9].map((i) => (
-            <Flat key={i} x={0} y={i - 1} w={10} d={1} fill="#9ace79" />
-          ))}
-          {ART.map(([id, art]) => (
+        <svg className={s.garden} viewBox="0 0 1000 608" role="img" aria-label={`A garden with ${ITEMS.filter((x) => now.ids.includes(x.id)).map((x) => x.name.toLowerCase()).join(", ") || "just a lawn"}`}>
+          <image href={shot("ground")} x="10.3" y="97.9" width="983" height="505.5" />
+          {SHOTS.map(([id, x, y, w, h]) => (
             <g key={id} className={cx(s.thing, now.ids.includes(id) && s.in)}>
-              {art}
+              <image href={shot(id)} x={x} y={y} width={w} height={h} className={cx(id === "fire" && s.flame)} />
             </g>
           ))}
         </svg>

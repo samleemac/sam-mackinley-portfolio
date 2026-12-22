@@ -3,7 +3,7 @@
 // it is; neighbours level out, so a leak spreads into a puddle on its own.
 
 export type Leak = { x: number; y: number; left: number; right: number; floor: number; rate: number; spray?: number };
-export const VIEW = { w: 900, h: 640 };
+export const VIEW = { w: 900, h: 675 };
 const COL = 5;
 
 export function makeWater(canvas: HTMLCanvasElement) {
@@ -41,7 +41,7 @@ export function makeWater(canvas: HTMLCanvasElement) {
       while (owed > 1) {
         owed--;
         const a = (Math.random() - 0.5) * (L.spray ?? 0.5);
-        drops.push({ x: L.x + (Math.random() - 0.5) * 7, y: L.y, vx: a * 3.4, vy: Math.random() * 0.8 - Math.abs(a) * 1.6, r: 1.8 + Math.random() * 2.4, splash: false });
+        drops.push({ x: L.x + (Math.random() - 0.5) * 7, y: L.y, vx: a * 3.4, vy: Math.random() * 0.8 - Math.abs(a) * 1.6, r: 0.8 + Math.random() * 1.3, splash: false });
       }
       drops = drops.filter((d) => {
         d.vy += 0.26;
@@ -51,7 +51,7 @@ export function makeWater(canvas: HTMLCanvasElement) {
         d.x = Math.min(L.right - 2, Math.max(L.left + 2, d.x));
         const i = Math.min(depth.length - 1, Math.max(0, Math.floor((d.x - L.left) / COL)));
         if (d.y < L.floor - depth[i]) return true;
-        depth[i] += d.splash ? 0.08 : 0.62;
+        depth[i] += d.splash ? 0.05 : 0.36;
         if (!d.splash && d.vy > 3) {
           for (let k = 0; k < 2; k++) drops.push({ x: d.x, y: L.floor - depth[i] - 1, vx: (Math.random() - 0.5) * 3, vy: -1 - Math.random() * 1.9, r: 0.9, splash: true });
         }
@@ -80,7 +80,7 @@ export function makeWater(canvas: HTMLCanvasElement) {
         for (let i = 0; i < depth.length; i++) c.lineTo(L.left + (i + 0.5) * COL, L.floor - depth[i]);
         c.lineTo(L.right, L.floor);
         c.closePath();
-        c.fillStyle = "rgba(38,132,214,.72)";
+        c.fillStyle = "rgba(70,120,150,.62)";
         c.fill();
         c.beginPath();
         for (let i = 0; i < depth.length; i++) {
@@ -89,13 +89,13 @@ export function makeWater(canvas: HTMLCanvasElement) {
           else c.moveTo(x, L.floor - depth[i]);
         }
         c.lineWidth = 1.6;
-        c.strokeStyle = "rgba(205,238,255,.95)";
+        c.strokeStyle = "rgba(236,248,255,.9)";
         c.stroke();
       }
-      c.strokeStyle = "#3a9be6";
+      c.strokeStyle = "rgba(222,240,250,.78)";
       c.lineCap = "round";
       for (const d of drops) {
-        c.lineWidth = d.r * 1.7;
+        c.lineWidth = d.r * 1.5;
         c.beginPath();
         c.moveTo(d.x, d.y);
         c.lineTo(d.x - d.vx * 0.9, d.y - d.vy * 0.9);

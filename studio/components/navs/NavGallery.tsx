@@ -265,7 +265,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       noun="Nav bar"
       heading="Nav bars, made yours"
       intro="Twenty working nav bars, thirteen of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
-      note="Hover, scroll and click: they all really work."
+      note="Hover, scroll and click: they all really work. The chairs were made with Higgsfield."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a nav bar like the ones on /navbars."

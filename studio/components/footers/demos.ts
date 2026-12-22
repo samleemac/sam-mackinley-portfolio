@@ -71,6 +71,8 @@ function doubts(root: HTMLElement, vp: HTMLElement, c: Ctx, mode: string): Parti
   const pit = q(root, ".q-pit");
   const say = q(root, ".q-say");
   const first = say.innerHTML;
+  const film = root.querySelector<HTMLVideoElement>(".q-water video");
+  if (film) film.muted = true;
   type Block = { el: HTMLButtonElement; b: Body; n: number };
   let blocks: Block[] = [];
   let walls: Body[] = [];
@@ -100,6 +102,7 @@ function doubts(root: HTMLElement, vp: HTMLElement, c: Ctx, mode: string): Parti
     if (!raf) raf = requestAnimationFrame(frame);
   };
   const clear = () => {
+    film?.pause();
     window.clearTimeout(timer);
     cancelAnimationFrame(raf);
     raf = 0;
@@ -165,6 +168,7 @@ function doubts(root: HTMLElement, vp: HTMLElement, c: Ctx, mode: string): Parti
       el.addEventListener("pointercancel", up);
       return k;
     });
+    if (!reducedMotion()) void film?.play().catch(() => {});
     if (reducedMotion()) {
       for (let i = 0; i < 900; i++) tumble(blocks.map((x) => x.b), walls);
       paint();
@@ -319,6 +323,7 @@ export const FOOTERS: FooterDemo[] = [
  build:(n,s)=>`<div class="q">
 <section class="q-pre"><p class="q-k">${esc(n)}, swimming lessons for grown-ups</p><h3>Half our swimmers couldn't float in September.</h3><p>Warm pool, six to a class, nobody watching from the side.</p><p class="q-more">Keep scrolling</p></section>
 <footer class="q-foot">
+ <div class="q-water" aria-hidden="true"><video src="/studio/media/pool.mp4" poster="/studio/media/pool.webp" muted loop playsinline preload="none"></video></div>
  <div class="q-top"><div class="q-say" aria-live="polite"><h4>So what's stopping you?</h4><p>Tap whichever one it is.</p></div><a class="q-btn">Try one lesson, €12</a></div>
  <div class="q-pit"><p class="q-big" aria-hidden="true"><span>See you</span><span>Tuesday.</span></p></div>
  <div class="q-row"><span>Tuesdays and Thursdays, 19:30</span><span><a>hola@${s}.es</a><a>600 555 012</a></span><span>© 2026 ${esc(n)}</span></div>

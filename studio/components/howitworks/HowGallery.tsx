@@ -101,7 +101,7 @@ export function HowGallery({ fontClass }: { fontClass?: string }) {
       noun="Section"
       heading="How it works, made clear"
       intro="Seven ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, stacking cards for Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
-      note="Businesses are made up, apart from Sam's own process; photos are from Sam's projects."
+      note="Businesses are made up, apart from Sam's own process; the kitchen was made with Higgsfield, and other photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your steps, your photos and your words, laid out so people know exactly what they're signing up for, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a how it works section like the ones on /how-it-works."

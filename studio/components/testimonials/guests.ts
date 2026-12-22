@@ -45,12 +45,12 @@ const cut = (s: string) => s.toLowerCase().replace(/[\u2019']/g, "").match(/[a-z
 const stem = (w: string) => (w.length > 3 ? w.replace(/(ing|ed|es|s|y)$/, "") : w);
 
 export type Found = { r: number; l: number; score: number };
-export type Answer = { topic: string; hits: Found[]; people: number; bad: number; asked: boolean };
+export type Answer = { topic: string; id: string; hits: Found[]; people: number; bad: number; asked: boolean };
 
 /** Finds the sentences that answer a question, best first. */
 export function ask(q: string): Answer {
   const words = cut(q).filter((w) => !EMPTY.has(w));
-  const none = { topic: "", hits: [], people: 0, bad: 0, asked: cut(q).length > 2 };
+  const none = { topic: "", id: "", hits: [], people: 0, bad: 0, asked: cut(q).length > 2 };
   if (!words.length) return none;
   const stems = new Set(words.map(stem));
   let topic: (typeof TOPICS)[number] | null = null;
@@ -74,7 +74,7 @@ export function ask(q: string): Answer {
   });
   if (!hits.length) return { ...none, asked: true };
   hits.sort((a, b) => b.score - a.score);
-  return { topic: topic?.name ?? `\u201c${words[0]}\u201d`, hits, people: new Set(hits.map((h) => h.r)).size, bad: new Set(hits.filter((h) => REVIEWS[h.r].lines[h.l][1] < 0).map((h) => h.r)).size, asked: true };
+  return { id: topic?.id ?? "", topic: topic?.name ?? `\u201c${words[0]}\u201d`, hits, people: new Set(hits.map((h) => h.r)).size, bad: new Set(hits.filter((h) => REVIEWS[h.r].lines[h.l][1] < 0).map((h) => h.r)).size, asked: true };
 }
 
 /** The three to lift out. If anyone was unhappy, one of them is always in. */

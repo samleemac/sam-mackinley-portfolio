@@ -21,8 +21,8 @@ import s from "./words.module.css";
 type Part = [key: string, text: string];
 const STAYS: { img: string; alt: string; list: Part[]; title: Part[]; plan: Part[]; price: Part; new1: string; more: string }[] = [
   {
-    img: "ph-canal",
-    alt: "Mist over a canal in the early morning",
+    img: "st-boat",
+    alt: "A green narrowboat on a misty canal, breakfast laid on the deck",
     list: [["n", "Two"], ["n2", "nights"], ["", "on"], ["a", "a"], ["b", "narrowboat,"], ["c", "breakfast"], ["d", "on"], ["e", "deck,"], ["p", "€240"]],
     title: [["a", "A"], ["b", "narrowboat"]],
     plan: [["n", "Two"], ["n2", "nights,"], ["c", "breakfast"], ["d", "on"], ["e", "deck."]],
@@ -41,14 +41,14 @@ const STAYS: { img: string; alt: string; list: Part[]; title: Part[]; plan: Part
     more: "A timber cabin with the sea at the end of the path. Nobody will find you, which is the idea.",
   },
   {
-    img: "ph-field",
-    alt: "Evening sun through a tree at the edge of a meadow",
+    img: "st-barn",
+    alt: "A timber barn in a long-grass meadow with a dog lying on the path",
     list: [["n", "A"], ["n2", "week"], ["", "in"], ["a", "the"], ["b", "meadow"], ["c", "barn,"], ["d", "dogs"], ["e", "welcome,"], ["p", "€610"]],
     title: [["a", "The"], ["b", "meadow"], ["c", "barn"]],
     plan: [["n", "A"], ["n2", "week,"], ["d", "dogs"], ["e", "welcome."]],
     price: ["p", "€610"],
-    new1: "and its orchard",
-    more: "Stone walls, a long table and four acres for the dogs. Eggs on the doorstep every morning.",
+    new1: "under the oaks",
+    more: "A bed, a lamp, one big sliding door and four acres for the dog. Eggs on the doorstep every morning.",
   },
 ];
 const src = (n: string) => `/studio/media/${n}.webp`;

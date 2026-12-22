@@ -7,7 +7,7 @@ import t from "../transitions/demos.module.css";
 import { Ghost } from "../features/CursorDemos";
 import { useGhostScript } from "../features/pointer";
 import { reduce } from "../remade/loop";
-import { drawShelf, plan } from "./shelf";
+import { drawRoom, drawShelf, loadArt, plan, type Art } from "./shelf";
 import s from "./measure.module.css";
 
 /* ------------------------------------------------------------------ */
@@ -78,47 +78,21 @@ export function MeasureHeroDemo({ playKey }: DemoProps) {
     let raf = 0;
     let W = 0;
     let H = 0;
+    let pics: Art | null = null;
+    let gone = false;
     const paint = () => {
       if (!W) return;
       const tallFrame = W < H;
       // Fixed scale, so pulling an edge moves exactly that edge.
       const left = tallFrame ? W * 0.07 : W * 0.42;
       const floor = H * (tallFrame ? 0.8 : 0.875);
-      const k = Math.min((W * (tallFrame ? 0.86 : 0.535)) / LIM.w[1], (floor - (tallFrame ? Math.max(H * 0.335, W < 600 ? 238 : 0) : H * 0.13)) / (LIM.h[1] + 34));
+      const k = Math.min((W * (tallFrame ? 0.86 : 0.535)) / LIM.w[1], (floor - (tallFrame ? Math.max(H * 0.335, W < 600 ? 238 : 0) : H * 0.13)) / (LIM.h[1] + 38));
       const cx0 = left + (now.w * k) / 2;
       view.current = { k, right: left + now.w * k, floor };
-      const wall = c.createLinearGradient(0, 0, W, H);
-      wall.addColorStop(0, "#c7d3cf");
-      wall.addColorStop(1, "#a9bbb7");
-      c.fillStyle = wall;
-      c.fillRect(0, 0, W, floor);
-      // Late light from a window, across the wall.
-      c.fillStyle = "rgba(255,246,214,.26)";
-      for (let i = 0; i < 2; i++) {
-        const x = W * (tallFrame ? 0.2 : 0.55) + i * k * 58;
-        c.beginPath();
-        c.moveTo(x, H * 0.02);
-        c.lineTo(x + k * 50, H * 0.02);
-        c.lineTo(x + k * 112, floor * 0.86);
-        c.lineTo(x + k * 62, floor * 0.86);
-        c.fill();
+      if (pics) {
+        drawRoom(c, pics, W, H, floor);
+        drawShelf(c, pics, { cx: cx0, floor, k, vx: now.ex, vy: now.ey }, now.w, now.h);
       }
-      c.fillStyle = "#e9efec";
-      c.fillRect(0, floor - k * 7, W, k * 7);
-      const wood = c.createLinearGradient(0, floor, 0, H);
-      wood.addColorStop(0, "#6b5442");
-      wood.addColorStop(1, "#8a6e57");
-      c.fillStyle = wood;
-      c.fillRect(0, floor, W, H - floor);
-      c.strokeStyle = "rgba(40,24,12,.3)";
-      c.lineWidth = 1;
-      for (let i = -14; i < 30; i++) {
-        c.beginPath();
-        c.moveTo(cx0 + i * k * 20, floor);
-        c.lineTo(cx0 + i * k * 44, H);
-        c.stroke();
-      }
-      drawShelf(c, { cx: cx0, floor, k, vx: now.ex, vy: now.ey }, now.w, now.h, 1);
       const g = grips.current;
       if (g) {
         g.style.setProperty("--l", `${left}px`);
@@ -153,7 +127,16 @@ export function MeasureHeroDemo({ playKey }: DemoProps) {
       wake.current();
     });
     ro.observe(frame);
+    loadArt().then(
+      (a) => {
+        if (gone) return;
+        pics = a;
+        paint();
+      },
+      () => {},
+    );
     return () => {
+      gone = true;
       ro.disconnect();
       cancelAnimationFrame(raf);
       raf = 0;
