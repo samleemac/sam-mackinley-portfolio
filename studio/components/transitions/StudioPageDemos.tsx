@@ -845,7 +845,7 @@ export function CoverDemo({ playKey, full }: DemoProps) {
           <p className={s.qEyebrow}>Recent work</p>
           <div className={s.qShots}>
             {[
-              ["Yoyogi", "/work/yoyogi.jpg"],
+              ["Yoyogi (concept)", "/work/yoyogi.jpg"],
               ["Elle Vie", "/work/ellevie.jpg"],
               ["James Agro", "/work/james.jpg"],
             ].map(([name, src]) => (

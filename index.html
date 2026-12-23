@@ -966,6 +966,12 @@ body.touch .fact-link{cursor:pointer}
   background:rgba(20,18,16,.72);padding:4px 9px;border-radius:20px;transition:opacity .3s}
 .polaroid .badge b{width:0;height:0;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
 .polaroid:hover .badge,.polaroid.playing .badge{opacity:0}
+.concept-tape{position:absolute;z-index:4;left:-10px;top:12px;padding:5px 16px 6px 20px;pointer-events:none;
+  font-family:var(--font-script);font-weight:700;font-size:21px;line-height:1;color:#23211c;background:#f3d77c;
+  transform:rotate(-5deg);box-shadow:0 5px 10px -5px rgba(20,14,4,.7);
+  clip-path:polygon(0 0,100% 0,calc(100% - 4px) 20%,100% 40%,calc(100% - 4px) 60%,100% 80%,calc(100% - 4px) 100%,0 100%)}
+.lb-media .concept-tape{left:-8px;top:clamp(8px,1.7vw,24px);font-size:clamp(18px,2.1vw,30px);padding:.27em .8em .33em .95em}
+.concept-tape[hidden]{display:none}
 .polaroid .cap{margin-top:11px;padding:0 4px}
 .polaroid .cap .nm{display:block;font-size:13px;font-weight:700;color:#23211c;letter-spacing:-.01em}
 .polaroid .cap .role{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;
@@ -3856,7 +3862,7 @@ const PROJECTS = [
   { name: 'ellevie', title: 'Elle Vie', role: 'Hair & Beauty Salon',    link: 'https://www.elleviebelper.co.uk' },
   { name: 'routes2change', title: 'Routes2Change', role: 'Community Wellbeing', link: 'https://routes2change.co.uk' },
   { name: 'ostara',  title: 'Ostara East', role: 'Women’s Community CIC', link: 'https://www.ostaraeast.co.uk' },
-  { name: 'yoyogi',  title: 'Yoyogi',   role: 'Matcha House · New build', link: 'https://yoyogimadrid.vercel.app' },
+  { name: 'yoyogi',  title: 'Yoyogi (concept)', role: 'My own design idea · Not a client', concept: 'A design study I made for myself. Yoyogi in Madrid didn’t commission it, and it isn’t affiliated with them.', link: 'https://yoyogimadrid.vercel.app' },
   { name: 'torc',    title: 'TORC',     role: 'Outdoor Trips · New build', link: 'https://torc-website-umber.vercel.app' },
   { name: 'wrangle', title: 'Wrangle & Bloom', role: 'Equine Coaching · New build', link: 'https://wrangle-and-bloom-website.vercel.app/index.html' },
   { name: 'faye',    title: 'Faye Ranch', role: 'Equine Sanctuary · New build', link: 'https://fayeranch.com' },
@@ -3880,6 +3886,7 @@ if (gallery) {
       <div class="lb-media">
         <video class="vid" muted loop playsinline preload="none"></video>
         <img class="shot" alt="">
+        <span class="concept-tape" hidden>Concept site</span>
       </div>
       <div class="lb-foot">
         <div class="meta"><span class="nm"></span><span class="role"></span></div>
@@ -3893,6 +3900,7 @@ if (gallery) {
   const lbName = lb.querySelector('.nm');
   const lbRole = lb.querySelector('.role');
   const lbLink = lb.querySelector('.lb-link');
+  const lbTape = lb.querySelector('.concept-tape');
   const lbMedia = lb.querySelector('.lb-media');
   const lbPlay = () => { if (reduced) return; const pr = lbVid.play(); if (pr && pr.catch) pr.catch(() => {}); };
 
@@ -3903,7 +3911,8 @@ if (gallery) {
     lbShot.src = `media/${p.name}.jpg`;
     lbShot.alt = `${p.title} website`;
     lbName.textContent = p.title;
-    lbRole.textContent = p.role;
+    lbRole.textContent = p.concept || p.role;
+    lbTape.hidden = !p.concept;
     if (p.link) {
       lbLink.href = p.link;
       lbLink.style.display = '';
@@ -3952,6 +3961,7 @@ if (gallery) {
         <video class="vid" muted loop playsinline preload="none" poster="media/${p.name}.jpg"
                src="media/${p.name}.mp4"></video>
         <img class="shot" src="media/${p.name}.jpg" alt="${p.title} website" loading="lazy">
+        ${p.concept ? '<span class="concept-tape">Concept site</span>' : ''}
         <span class="badge">click to enlarge <b></b></span>
       </div>
       <div class="cap"><span class="nm">${p.title}</span><span class="role">${p.role}</span></div>`;
