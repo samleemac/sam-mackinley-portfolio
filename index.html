@@ -1519,7 +1519,7 @@ footer .made svg{width:14px;height:14px}
   <div class="work-head">
     <div class="eyebrow">PLAYGROUND</div>
     <h2>Sites I've designed &amp; built</h2>
-    <p>A clothesline of client sites and new builds — hover any photo to watch it scroll. The last peg’s free.</p>
+    <p>A clothesline of client sites, concepts and new builds — hover any photo to watch it scroll. The last peg’s free.</p>
   </div>
   <div class="clothesline" id="siteGallery"></div>
 </section>
@@ -3856,8 +3856,8 @@ sideLinks.forEach(a => a.addEventListener('click', () => switchView(a.dataset.vi
    PLAYGROUND — website projects (poster + hover-to-play video)
    ========================================================= */
 const PROJECTS = [
-  { name: 'gijs',    title: 'Gijs',     role: 'Running Coach',          link: '' },
-  { name: 'james',   title: 'James',    role: 'Earthworks & Transport', link: 'https://james-agro-website.vercel.app/index.html' },
+  { name: 'gijs',    title: 'Gijs (concept)', role: 'Running Coach · Concept site', concept: 'A concept site I designed and built for a running coach.', link: '' },
+  { name: 'james',   title: 'James (concept)', role: 'Earthworks & Transport · Concept site', concept: 'A concept site I designed and built for an earthworks and transport business.', link: 'https://james-agro-website.vercel.app/index.html' },
   { name: 'recipy',  title: 'Recipy',   role: 'Recipe App',             link: 'https://recipy-henna.vercel.app/index.html' },
   { name: 'ellevie', title: 'Elle Vie', role: 'Hair & Beauty Salon',    link: 'https://www.elleviebelper.co.uk' },
   { name: 'routes2change', title: 'Routes2Change', role: 'Community Wellbeing', link: 'https://routes2change.co.uk' },
@@ -3920,7 +3920,7 @@ if (gallery) {
     } else {
       lbLink.removeAttribute('href');
       lbLink.style.display = 'none';
-      lbUrl.textContent = p.title.toLowerCase();
+      lbUrl.textContent = p.name;
     }
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
