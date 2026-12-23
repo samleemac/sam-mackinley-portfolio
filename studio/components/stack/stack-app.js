@@ -129,12 +129,12 @@ const PROOF={
  charity:{site:'Routes2Change',m:'Community wellbeing CIC',u:'https://www.routes2change.co.uk',img:2,q:'He understood our brand so quickly, even though we only had a few ideas to start with.',by:'Paula Dawson · Routes 2 Change CIC'},
  coach:{site:'Gijs Running',m:'Running coach',u:'https://sammackinley.com',th:'/studio/stack/gijs_t.webp',q:'It has become my best tool for bringing new runners on board.',by:'Gijs de Jong · Gijs Running'},
  creative:{site:'Wrangle & Bloom',m:'Equine coaching & photography',u:'https://wrangle-and-bloom-website.vercel.app/index.html',th:'/studio/stack/wrangle_t.webp',kind:1},
- cafe:{site:'Yoyogi',m:'Matcha house, Madrid',u:'https://yoyogimadrid.vercel.app',th:'/studio/stack/yoyogi_t.webp',kind:1}
+ cafe:{site:'Yoyogi',m:'Matcha house, Madrid. Not a client or affiliated.',u:'https://yoyogimadrid.vercel.app',th:'/studio/stack/yoyogi_t.webp',kind:2}
 };
 function proofCard(t){const p=PROOF[t.id],box=$('#proof');if(!p||!box)return;
  const src=p.img!=null&&SITES[p.img]?SITES[p.img].img:p.th,pos=p.img!=null&&SITES[p.img]?SITES[p.img].pos:'50% 30%';
  const im=src?`<img src="${src}" alt="" style="object-position:${pos}">`:`<i aria-hidden="true">${p.site.charAt(0)}</i>`;
- box.innerHTML=`<a class="pf" href="${p.u}" target="_blank" rel="noopener">${im}<span><small>${p.kind?'A recent build':'Built for '+({salon:'a salon',trades:'a trades business',cafe:'a café',coach:'a coach',creative:'a creative studio',charity:'a charity'}[t.id]||'a business')+' like yours'}</small><b>${p.site} <em>${p.m}</em></b>${p.q?`<q>${p.q}</q><cite>${p.by}</cite>`:''}</span></a>`;
+ box.innerHTML=`<a class="pf" href="${p.u}" target="_blank" rel="noopener">${im}<span><small>${p.kind===2?'A concept site of mine':p.kind?'A recent build':'Built for '+({salon:'a salon',trades:'a trades business',cafe:'a café',coach:'a coach',creative:'a creative studio',charity:'a charity'}[t.id]||'a business')+' like yours'}</small><b>${p.site} <em>${p.m}</em></b>${p.q?`<q>${p.q}</q><cite>${p.by}</cite>`:''}</span></a>`;
  window.__sfFirst=SITES.findIndex(x=>x.t===p.site)}
 const ASK={
  salon:{s:'a three-tap booking block',chip:'Book in 3 taps',k:'Book in three taps',h:'What can we do for you?',status:1,
