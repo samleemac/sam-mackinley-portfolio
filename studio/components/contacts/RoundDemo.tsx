@@ -459,7 +459,8 @@ export function RoundContactDemo({ playKey }: DemoProps) {
       <canvas ref={canvasRef} data-map aria-hidden="true" />
       <button ref={pinRef} type="button" data-map data-pin className={cx(s.pin, !best && !wet && s.idle)} aria-label="Your pin. Move it with the arrow keys." disabled={sent} onKeyDown={nudge}>
         <svg viewBox="0 0 40 60" aria-hidden="true">
-          <path d="M20 26L20 59" stroke="#22343d" strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M20 26L20 58" stroke="#0a2433" strokeWidth="6" strokeLinecap="round" />
+          <path d="M20 26L20 58" stroke="#eef3f4" strokeWidth="2.8" strokeLinecap="round" />
           <circle cx="20" cy="17" r="15" fill="#ff5a2c" />
           <circle cx="20" cy="17" r="15" fill="none" stroke="#b83510" strokeWidth="1.5" />
           <ellipse cx="14.5" cy="11" rx="5" ry="3.6" fill="#ffd3c0" transform="rotate(-32 14.5 11)" />
