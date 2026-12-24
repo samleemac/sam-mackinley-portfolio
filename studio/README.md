@@ -164,3 +164,13 @@ wood in a shader), the team by their coats (`CoatsDemo`, cloth and drawings in
 `coats.ts`), the team by their lunches (`LunchDemo`, drawings in `lunch.ts`) and
 a life in cross-stitch (`SamplerDemo`, patterns in `sampler.ts`). Businesses and
 people are made up.
+
+## Pricing (`/pricing-sections`)
+
+Five pricing sections in `components/pricing/`, one gallery
+(`PricingGallery.tsx`): a hairdresser who charges by length (`HairDemo`, strands
+in `hair.ts`), a year of prices as hills (`YearDemo`, prices, shader and drawings
+in `year.ts`: change the prices in `BUMPS` and the hills follow), a chocolate bar
+you snap to see where the money goes (`ChocDemo`, breaks and shader in
+`choc.ts`), laundry on a scale (`LaundryDemo`, cloth in `laundry.ts`) and a dog
+walker (`PackDemo`, dogs in `pack.ts`). Businesses and prices are made up.

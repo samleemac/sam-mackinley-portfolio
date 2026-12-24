@@ -1,0 +1,325 @@
+/* P1 By the centimetre */
+
+.hr {
+  background: #c3adf3;
+  color: #2a1145;
+  font-family: var(--tx-sans), sans-serif;
+  touch-action: none;
+}
+
+.hr > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.head {
+  position: absolute;
+  top: max(16px, 4.4cqh);
+  left: 4cqw;
+  width: 34cqw;
+  pointer-events: none;
+}
+
+.head p {
+  margin: 0;
+  font-size: max(16px, 1.2cqw);
+  font-weight: 700;
+}
+
+.head h3 {
+  margin: 2.6cqh 0 0;
+  font: 400 min(4.1cqw, 8cqh) / 1.02 var(--pr-abril), serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---------- Where it's cut ---------- */
+
+.line {
+  position: absolute;
+  top: 0;
+  left: calc(var(--hx) - var(--hq) * 1.9);
+  width: calc(var(--hq) * 3.8);
+  height: 0;
+  border-top: 2px dashed #2a1145;
+  pointer-events: none;
+}
+
+.shears {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--hq) * 0.95);
+  transform: translate(-6%, -50%);
+}
+
+.shears svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 5px rgb(60 20 100 / 0.3));
+}
+
+.blade {
+  transform: rotate(var(--open, 14deg));
+}
+
+.other {
+  transform: rotate(calc(var(--open, 14deg) * -1));
+}
+
+/* ---------- The list, hung where the lengths are ---------- */
+
+.hr .cuts button {
+  position: absolute;
+  top: calc(var(--hy) + var(--hq) * var(--at));
+  left: calc(var(--hx) + var(--hq) * 3.2);
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0 14px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #2a1145;
+  font-size: max(16px, 1.25cqw);
+  line-height: 44px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.cuts b {
+  font: 400 1.35em / 1 var(--pr-abril), serif;
+}
+
+.hr .cuts button:hover {
+  background: rgb(255 255 255 / 0.4);
+}
+
+.hr .cuts button[aria-pressed="true"] {
+  background: #2a1145;
+  color: #fff3c4;
+}
+
+/* ---------- The bill ---------- */
+
+.bill {
+  position: absolute;
+  bottom: max(16px, 5cqh);
+  left: 4cqw;
+  width: 25cqw;
+}
+
+.price {
+  margin: 0;
+}
+
+.price > span {
+  display: block;
+  font: 400 min(11cqw, 21cqh) / 0.86 var(--pr-abril), serif;
+  letter-spacing: -0.05em;
+  animation: up 0.35s cubic-bezier(0.2, 1.4, 0.35, 1);
+}
+
+@keyframes up {
+  from {
+    transform: translateY(0.12em);
+    opacity: 0.2;
+  }
+}
+
+.price small {
+  display: block;
+  margin-top: 2cqh;
+  font-size: max(16px, min(1.3cqw, 2.6cqh));
+  line-height: 1.3;
+}
+
+.price b::after {
+  content: ". ";
+}
+
+.say {
+  margin: 1.2cqh 0 2.8cqh;
+  font-size: max(18px, min(1.7cqw, 3.3cqh));
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.hr .bill button {
+  min-height: 50px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 99px;
+  background: #2a1145;
+  color: #fff;
+  font-size: max(17px, 1.2cqw);
+  font-weight: 700;
+}
+
+.hr button:focus-visible {
+  outline: 3px solid #2a1145;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    top: 12px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+  }
+
+  .head p {
+    font-size: 14.5px;
+  }
+
+  .head h3 {
+    margin-top: 3px;
+    font-size: min(6.3cqw, 4.1cqh);
+  }
+
+  .hr .cuts button {
+    right: 8px;
+    left: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: rgb(195 173 243 / 0.88);
+    font-size: max(14.5px, 2.1cqw);
+    line-height: 1.15;
+  }
+
+  .bill {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 14px;
+    width: auto;
+    padding: 14px 18px 16px;
+    background: #fff3c4;
+  }
+
+  .line {
+    left: calc(var(--hx) - var(--hq) * 1.45);
+    width: calc(var(--hq) * 2.9);
+  }
+
+  .shears {
+    width: calc(var(--hq) * 0.85);
+  }
+
+  .price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .price b {
+    display: block;
+  }
+
+  .price b::after {
+    content: none;
+  }
+
+  .price > span {
+    font-size: min(19cqw, 11cqh);
+  }
+
+  .price small {
+    margin: 0;
+    font-size: max(14.5px, 2.1cqw);
+    line-height: 1.25;
+  }
+
+  .say {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    font-size: max(16px, 2.3cqw);
+  }
+
+  .hr .bill button {
+    padding: 0 18px;
+    font-size: 16px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .bill {
+    padding: 9px 18px 11px;
+  }
+
+  .say {
+    font-size: 15px;
+  }
+
+  .hr .cuts button {
+    min-height: 40px;
+    padding: 2px 10px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 10px;
+    left: 26px;
+    width: 38cqw;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .head h3 {
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .hr .cuts button {
+    min-height: 38px;
+    font-size: 15px;
+    line-height: 38px;
+  }
+
+  .bill {
+    bottom: 10px;
+    left: 26px;
+    width: 38cqw;
+  }
+
+  .price > span {
+    font-size: 72px;
+  }
+
+  .price small {
+    font-size: 14.5px;
+  }
+
+  .say {
+    margin: 10px 0 9px;
+    font-size: 15.5px;
+    line-height: 1.25;
+  }
+
+  .hr .bill button {
+    min-height: 44px;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .price > span {
+    animation: none;
+  }
+}
