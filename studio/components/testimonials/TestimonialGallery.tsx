@@ -10,6 +10,7 @@ import { AskGuestsDemo } from "./AskGuestsDemo";
 import { SameDemo } from "./SameDemo";
 import { DenimDemo } from "./DenimDemo";
 import { VineDemo } from "./VineDemo";
+import { WhaleDemo } from "./WhaleDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -62,6 +63,16 @@ const DEMOS: Demo[] = [
     who: "Ramiro Pena, a made-up plumber",
     Component: VineDemo,
     tryHint: { kind: "click", mouse: "Press any bunch of grapes", touch: "Tap any bunch of grapes" },
+  },
+  {
+    id: "whale",
+    group: "showpieces",
+    title: "The whale in words",
+    tags: ["Magnifying glass", "Drawn in type"],
+    desc: "Fourteen people went out in a boat, and what they wrote afterwards is set into the whale they saw. From across the room it's a picture. Move the glass over it and it's all of them talking, one at a time.",
+    who: "Marola Boat Trips, a made-up boat",
+    Component: WhaleDemo,
+    tryHint: { kind: "pointer", mouse: "Move the magnifying glass along the whale", touch: "Drag the magnifying glass along the whale" },
   },
   {
     id: "clip",
