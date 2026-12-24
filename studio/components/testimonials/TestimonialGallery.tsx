@@ -11,6 +11,7 @@ import { SameDemo } from "./SameDemo";
 import { DenimDemo } from "./DenimDemo";
 import { VineDemo } from "./VineDemo";
 import { WhaleDemo } from "./WhaleDemo";
+import { CapsuleDemo } from "./CapsuleDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -73,6 +74,16 @@ const DEMOS: Demo[] = [
     who: "Marola Boat Trips, a made-up boat",
     Component: WhaleDemo,
     tryHint: { kind: "pointer", mouse: "Move the magnifying glass along the whale", touch: "Drag the magnifying glass along the whale" },
+  },
+  {
+    id: "capsule",
+    group: "showpieces",
+    title: "The capsule machine",
+    tags: ["Turn", "Real tumbling"],
+    desc: "Turn the handle and a capsule rattles out with somebody's review folded up inside, along with what they ordered. You read every word because you won it, and you leave knowing what to have.",
+    who: "Bola Bola, a made-up ice cream parlour",
+    Component: CapsuleDemo,
+    tryHint: { kind: "click", mouse: "Wind the handle round, or just press it", touch: "Wind the handle round, or just tap it" },
   },
   {
     id: "clip",
