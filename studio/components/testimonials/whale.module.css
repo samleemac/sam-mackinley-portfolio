@@ -1,0 +1,196 @@
+/* T14 The whale in words */
+
+.wh {
+  color: #0e2b38;
+  font-family: var(--ts-fell), serif;
+  touch-action: none;
+}
+
+.wh > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) {
+  .wh > canvas {
+    cursor: none;
+  }
+}
+
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: max(16px, 3.4cqh) 4cqw;
+  font-size: max(17px, 1.35cqw);
+  pointer-events: none;
+}
+
+.head b {
+  font-size: 1.45em;
+  font-weight: 400;
+}
+
+.head p {
+  margin: 0;
+}
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding: 0 4cqw max(16px, 4.4cqh);
+  pointer-events: none;
+}
+
+.foot blockquote {
+  flex: 1;
+  margin: 0;
+  animation: surface 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.foot blockquote p {
+  max-width: 22em;
+  margin: 0;
+  font-size: min(3.5cqw, 6.6cqh);
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.foot footer {
+  margin-top: 1.4cqh;
+  color: #a82811;
+  font-size: max(19px, 1.7cqw);
+  font-style: italic;
+}
+
+.acts {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.wh .acts button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid #0e2b38;
+  border-radius: 2px;
+  background: #d9eee9;
+  color: #0e2b38;
+  font: 400 max(18px, 1.3cqw) / 1 var(--ts-fell), serif;
+  white-space: nowrap;
+}
+
+.wh .acts .go {
+  background: #0e2b38;
+  color: #fff;
+}
+
+.wh button:focus-visible {
+  outline: 3px solid #d23a1e;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    display: block;
+    padding: 16px 20px;
+  }
+
+  .head p {
+    max-width: 24em;
+    margin-top: 4px;
+    font-size: max(17px, 2.5cqw);
+    line-height: 1.3;
+  }
+
+  .foot {
+    display: block;
+    padding: 0 20px 18px;
+  }
+
+  .foot blockquote {
+    min-height: 9.6em;
+  }
+
+  .foot blockquote p {
+    font-size: min(7.2cqw, 4.4cqh);
+    text-wrap: wrap;
+  }
+
+  .foot footer {
+    margin-top: 6px;
+    font-size: max(19px, 2.8cqw);
+  }
+
+  .acts {
+    margin-top: 14px;
+  }
+
+  .wh .acts button {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .foot blockquote {
+    min-height: 7em;
+  }
+
+  .foot blockquote p {
+    font-size: 24px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    padding: 10px 26px;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .foot {
+    padding: 0 26px 12px;
+  }
+
+  .foot blockquote p {
+    font-size: 22px;
+  }
+
+  .foot footer {
+    margin-top: 2px;
+    font-size: 17px;
+  }
+
+  .wh .acts button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot blockquote {
+    animation: none;
+  }
+}

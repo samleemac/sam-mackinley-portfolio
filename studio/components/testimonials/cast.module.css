@@ -1,0 +1,243 @@
+/* T16 Signed on the way out */
+
+.ca {
+  background: #09594a;
+  color: #fff;
+  font-family: var(--ts-lexend), sans-serif;
+}
+
+.ca > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  /* Ink soaks in: the plaster's own light and shade shows through it. */
+  mix-blend-mode: multiply;
+}
+
+.ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1300px;
+  height: 760px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ca .sign {
+  position: absolute;
+  padding: 0;
+  transform: translate(-50%, -50%) rotate(var(--a));
+  border: 0;
+  background: none;
+  text-align: left;
+  transition: opacity 0.4s;
+}
+
+.sign b {
+  display: inline-block;
+  margin-left: 0.15em;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.near .sign:not([aria-pressed="true"]) {
+  opacity: 0.42;
+}
+
+.pen {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 62cqw;
+  padding: max(16px, 4cqh) 0 0 4cqw;
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.near .head {
+  transform: translateY(-20px);
+  opacity: 0;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(15px, 1.15cqw);
+  font-weight: 300;
+}
+
+.brand b {
+  margin-right: 0.3em;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.head h3 {
+  margin: 1.8cqh 0 0;
+  font-size: min(4.3cqw, 8cqh);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7cqh 4cqw max(16px, 3.8cqh);
+  background: linear-gradient(transparent, rgb(3 52 42 / 0.92) 62%);
+  pointer-events: none;
+}
+
+.who {
+  margin: 0;
+  font-size: max(17px, 1.4cqw);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.who span {
+  display: block;
+  animation: told 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes told {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+.who b {
+  display: block;
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.acts {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.ca .acts button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #0c6b58;
+  color: #fff;
+  font: 600 max(16px, 1.15cqw) / 1 var(--ts-lexend), sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ca .acts .go {
+  background: #ffe45c;
+  color: #1b2a10;
+}
+
+.ca .acts button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.ca .sign:focus-visible {
+  outline: 4px dashed #0b7a3c;
+  outline-offset: 8px;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    right: 0;
+    width: auto;
+    padding: 16px 20px 34px;
+    background: linear-gradient(#075141 72%, transparent);
+  }
+
+  .brand {
+    font-size: max(15px, 2.1cqw);
+  }
+
+  .head h3 {
+    margin-top: 6px;
+    font-size: min(8cqw, 5cqh);
+  }
+
+  .foot {
+    display: block;
+    padding: 50px 20px 18px;
+  }
+
+  .who {
+    min-height: 3.7em;
+    font-size: max(17px, 2.5cqw);
+  }
+
+  .acts {
+    margin-top: 8px;
+  }
+
+  .ca .acts button {
+    flex: 1;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .who {
+    min-height: 2.7em;
+    font-size: 15px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    padding: 10px 0 0 26px;
+  }
+
+  .head h3 {
+    margin-top: 2px;
+    font-size: 24px;
+  }
+
+  .foot {
+    padding: 24px 26px 12px;
+  }
+
+  .ca .acts button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who span {
+    animation: none;
+  }
+}

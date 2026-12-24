@@ -1,0 +1,289 @@
+/* T18 Pulled quotes */
+
+.pq {
+  background: #1549dc;
+  color: #fff;
+  user-select: none;
+}
+
+.brolly {
+  position: absolute;
+  top: -8cqh;
+  left: 26cqw;
+  width: 92cqh;
+  transform: rotate(152deg);
+  fill: #0f3cc0;
+  stroke: #0f3cc0;
+}
+
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: max(16px, 3.4cqh) 4cqw 0;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(15px, 1.15cqw);
+  font-weight: 500;
+}
+
+.brand b {
+  margin-right: 0.35em;
+  font-family: var(--ts-rozha), serif;
+  font-size: 1.45em;
+  font-weight: 400;
+}
+
+.head h3 {
+  margin: 0.6cqh 0 0;
+  font-family: var(--ts-rozha), serif;
+  font-size: min(2.8cqw, 5.8cqh);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+.pq .head button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #17130a;
+  font-size: max(16px, 1.15cqw);
+  font-weight: 700;
+}
+
+/* ---------- The bills ---------- */
+
+.pq .bill {
+  --dim: 0;
+  --e: 0;
+  --end: 100%;
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ts-rozha), serif;
+  text-align: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bill:active {
+  cursor: grabbing;
+}
+
+.word,
+.fold {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background: linear-gradient(rgb(255 255 255 / 0.1), transparent 30%), var(--bg);
+  white-space: nowrap;
+}
+
+.word {
+  position: relative;
+  padding: 0.1em 0 0.24em;
+  box-shadow: 0 10px 26px rgb(4 12 60 / calc(0.32 * (1 - var(--e))));
+  font-size: var(--word);
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+/* Everyone else steps back while one's being read. */
+.word::after {
+  position: absolute;
+  inset: 0;
+  background: #1549dc;
+  opacity: var(--dim);
+  content: "";
+  pointer-events: none;
+}
+
+.word em {
+  position: absolute;
+  bottom: 0.16em;
+  font-size: 0.4em;
+  font-style: normal;
+  opacity: calc(1 - var(--e) * 3);
+}
+
+.word em:first-child {
+  left: 0.12em;
+}
+
+.word em:last-child {
+  right: 0.12em;
+}
+
+.fold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.22em 0 0.28em;
+  font-size: var(--line);
+  line-height: 1.1;
+  visibility: hidden;
+  backface-visibility: visible;
+}
+
+.over {
+  transform-origin: 50% 100%;
+}
+
+.under {
+  transform-origin: 50% 0;
+}
+
+.fold i {
+  position: absolute;
+  inset: 0 0 -0.5px;
+  background: #060a2c;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.by {
+  padding: 0.7em 0 0.9em;
+  font-family: var(--tx-sans), sans-serif;
+  font-size: max(16px, calc(var(--line) * 0.56));
+  font-weight: 600;
+}
+
+/* A tab of the same paper, to get hold of. */
+.tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 58px;
+  height: 34px;
+  margin-left: -29px;
+  transform: translateY(calc(var(--end) - 1px));
+  border-radius: 0 0 17px 17px;
+  background: var(--bg);
+  box-shadow: 0 7px 12px rgb(4 12 60 / 0.26);
+}
+
+.tab::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #1549dc;
+  opacity: var(--dim);
+  content: "";
+}
+
+.tab svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 5px;
+  transform: rotate(calc(var(--e) * 180deg));
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pq .bill:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 5px;
+}
+
+.pq .head button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    display: block;
+    padding: 16px 20px 0;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .brand b {
+    display: block;
+  }
+
+  .head h3 {
+    margin-top: 8px;
+    font-size: min(7.2cqw, 4.2cqh);
+  }
+
+  .pq .head button {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .brolly {
+    top: 24cqh;
+    left: -20cqw;
+    width: 140cqw;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .head {
+    padding-top: 10px;
+  }
+
+  .head h3 {
+    margin-top: 4px;
+    font-size: 23px;
+  }
+
+  .tab {
+    height: 26px;
+  }
+
+  .tab svg {
+    margin-top: 1px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    padding: 10px 26px 0;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .head h3 {
+    font-size: 21px;
+  }
+
+  .pq .head button {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .tab {
+    height: 24px;
+  }
+
+  .tab svg {
+    margin-top: 0;
+  }
+}

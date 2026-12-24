@@ -1,0 +1,259 @@
+/* T19 Hold it up to the light */
+
+.xr {
+  background: #371d21;
+  color: #fff;
+  font-family: var(--ts-atkinson), sans-serif;
+  user-select: none;
+}
+
+.xr > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  position: absolute;
+  top: max(16px, 4.4cqh);
+  left: 4cqw;
+  margin: 0;
+  font-size: max(16px, 1.25cqw);
+}
+
+.brand b {
+  margin-right: 0.2em;
+  font-size: 1.5em;
+}
+
+.words {
+  position: absolute;
+  top: 14cqh;
+  bottom: calc(var(--peek, 130px) + 10cqh);
+  left: 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(var(--boxl, 60cqw) - 4cqw - 4.4cqw);
+  animation: found 0.5s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes found {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.words h3 {
+  margin: 0;
+  font-size: min(4.5cqw, 8.4cqh);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.words blockquote {
+  margin: 2.8cqh 0 0;
+  font-size: min(2.1cqw, 4cqh);
+  line-height: 1.22;
+}
+
+.words p {
+  margin: 2.2cqh 0 0;
+  color: #f3cfc8;
+  font-size: max(17px, 1.35cqw);
+  line-height: 1.35;
+}
+
+.xr .lit {
+  position: absolute;
+  top: var(--boxt);
+  left: var(--boxl);
+  width: calc(var(--fw) + 14px);
+  height: calc(var(--fw) / 1.5 + 14px);
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rack {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--peek);
+}
+
+/* Each button is the bit of the film you can see. */
+.xr .film {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(4cqw + var(--i) * var(--step));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: calc(var(--step) - 8px);
+  padding: 0 0 0 1.4cqw;
+  border: 0;
+  background: none;
+  color: #dfeaf0;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+}
+
+.film b {
+  font-size: max(19px, 1.75cqw);
+  line-height: 1.1;
+}
+
+.film span {
+  color: #a9bcc8;
+  font-size: max(15px, 1.15cqw);
+}
+
+/* Its place in the rack, while it's out. */
+.film[aria-pressed="true"] {
+  color: #f3cfc8;
+}
+
+.film[aria-pressed="true"] span {
+  color: #d9a9a2;
+}
+
+.xr .go {
+  position: absolute;
+  bottom: calc(var(--peek) + 4cqh);
+  left: 4cqw;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: #ff8a73;
+  color: #2a0e10;
+  font-size: max(17px, 1.25cqw);
+  font-weight: 700;
+}
+
+.xr button:focus-visible {
+  outline: 3px solid #ff8a73;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    top: 14px;
+    left: 20px;
+  }
+
+  .xr .go {
+    top: 10px;
+    right: 16px;
+    bottom: auto;
+    left: auto;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .words {
+    top: calc(var(--boxb) + 26px);
+    right: 20px;
+    bottom: auto;
+    left: 20px;
+    width: auto;
+  }
+
+  .words h3 {
+    font-size: min(10.6cqw, 6cqh);
+  }
+
+  .words blockquote {
+    margin-top: 10px;
+    font-size: min(6cqw, 3.4cqh);
+  }
+
+  .words p {
+    margin-top: 10px;
+    font-size: max(17px, 2.5cqw);
+  }
+
+  .xr .film {
+    left: calc(var(--i) * var(--step));
+    width: calc(var(--step) - 4px);
+    padding-left: 13px;
+  }
+
+  .film b {
+    font-size: max(16px, 2.7cqw);
+  }
+
+  .film span {
+    font-size: max(14px, 2cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .words {
+    top: calc(var(--boxb) + 20px);
+  }
+
+  .words h3 {
+    font-size: 27px;
+  }
+
+  .words blockquote {
+    margin-top: 6px;
+    font-size: 18px;
+  }
+
+  .words p {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    top: 10px;
+    left: 26px;
+  }
+
+  .words {
+    top: 46px;
+    bottom: calc(var(--peek) + 8px);
+    left: 26px;
+    justify-content: flex-start;
+    width: calc(var(--boxl) - 60px);
+  }
+
+  .words h3 {
+    font-size: 26px;
+  }
+
+  .words blockquote {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
+  .words p {
+    margin-top: 5px;
+    font-size: 15px;
+  }
+
+  .xr .go {
+    bottom: calc(var(--peek) + 10px);
+    left: 26px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words {
+    animation: none;
+  }
+}
