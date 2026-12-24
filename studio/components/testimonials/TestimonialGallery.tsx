@@ -13,6 +13,7 @@ import { VineDemo } from "./VineDemo";
 import { WhaleDemo } from "./WhaleDemo";
 import { CapsuleDemo } from "./CapsuleDemo";
 import { CastDemo } from "./CastDemo";
+import { ClimbDemo } from "./ClimbDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -95,6 +96,16 @@ const DEMOS: Demo[] = [
     who: "Buena Pata, a made-up physio",
     Component: CastDemo,
     tryHint: { kind: "click", mouse: "Press a scribble, or press Sign it yourself and draw", touch: "Tap a scribble, or tap Sign it yourself and draw" },
+  },
+  {
+    id: "climb",
+    group: "showpieces",
+    title: "The way up",
+    tags: ["Scroll", "Hand over foot"],
+    desc: "Reviews of a climbing wall in the order you'd feel them, from somebody's first day to somebody's ninth year. Scroll and she climbs to the next one, hand over foot. Scroll back and they let her down on the rope.",
+    who: "Magnesio, a made-up climbing wall",
+    Component: ClimbDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll up the wall, then back down", touch: "Scroll up the wall, then back down" },
   },
   {
     id: "clip",

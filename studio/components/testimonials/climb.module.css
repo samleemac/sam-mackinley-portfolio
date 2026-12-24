@@ -1,0 +1,170 @@
+/* T17 The way up */
+
+.cl {
+  background: #ff7d38;
+  color: #17142e;
+}
+
+.track {
+  height: 820cqh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  position: absolute;
+  top: max(14px, 3cqh);
+  left: 4cqw;
+  margin: 0;
+  padding: 0.35em 0.7em 0.4em;
+  border-radius: 7px;
+  background: #17142e;
+  color: #fff3e2;
+  font: 400 max(17px, 1.5cqw) / 1 var(--ts-tilt), sans-serif;
+}
+
+/* Painted on the wall, so it goes by as she climbs. */
+.world {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.stop {
+  position: absolute;
+  top: calc(100cqh - 0.7 * var(--b, 300px) - var(--i) * 120cqh);
+  left: 4cqw;
+  width: 43cqw;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+/* The first one stands on the mat. */
+.stop:first-child {
+  transform: translateY(-62%);
+}
+
+.right {
+  left: 54cqw;
+}
+
+.stop h3,
+.stop blockquote {
+  margin: 0;
+  font-family: var(--ts-tilt), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.stop h3 {
+  font-size: min(6.4cqw, 12cqh);
+  line-height: 0.94;
+}
+
+.stop blockquote {
+  font-size: min(4.1cqw, 7.8cqh);
+  line-height: 1.02;
+}
+
+.stop p,
+.stop figcaption {
+  max-width: 22em;
+  margin: 2.4cqh 0 0;
+  font-size: max(17px, 1.55cqw);
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.stop .when {
+  display: inline-block;
+  margin: 0 0 2cqh;
+  padding: 0.32em 0.65em 0.36em;
+  transform: rotate(-1.6deg);
+  background: #fff3e2;
+  font-size: max(17px, 1.4cqw);
+  line-height: 1.1;
+}
+
+.cl .stop button {
+  min-height: 52px;
+  margin-top: 3cqh;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #17142e;
+  color: #fff3e2;
+  font: 400 max(19px, 1.6cqw) / 1 var(--ts-tilt), sans-serif;
+}
+
+.cl .stop button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .stop {
+    left: 18px;
+    width: 50cqw;
+  }
+
+  .right {
+    right: 14px;
+    left: auto;
+    width: 49cqw;
+  }
+
+  .stop h3 {
+    font-size: min(10.6cqw, 6.6cqh);
+  }
+
+  .stop blockquote {
+    font-size: min(6.9cqw, 4.4cqh);
+    line-height: 1.06;
+  }
+
+  .stop p,
+  .stop figcaption {
+    margin-top: 12px;
+    font-size: max(17px, 2.4cqw);
+  }
+
+  .stop .when {
+    margin-bottom: 12px;
+    font-size: max(16px, 2.2cqw);
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .stop blockquote {
+    font-size: 24px;
+  }
+
+  .stop p,
+  .stop figcaption {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .stop .when {
+    margin-bottom: 7px;
+  }
+
+  .cl .stop button {
+    min-height: 46px;
+    margin-top: 10px;
+  }
+}

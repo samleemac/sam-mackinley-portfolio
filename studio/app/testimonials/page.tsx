@@ -16,6 +16,7 @@ import {
   Reenie_Beanie,
   Rokkitt,
   Rozha_One,
+  Tilt_Warp,
 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TestimonialGallery } from "@/components/testimonials/TestimonialGallery";
@@ -47,7 +48,8 @@ const reenie = Reenie_Beanie({ subsets: ["latin"], display: "swap", preload: fal
 const apple = Homemade_Apple({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-apple" });
 const gochi = Gochi_Hand({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-gochi" });
 const grace = Covered_By_Your_Grace({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-grace" });
-const fonts = [newsreader, dmSans, hand, fun, bowlby, rokkitt, fell, fredoka, lexend, shoulders, rozha, gabarito, reenie, apple, gochi, grace].map((f) => f.variable).join(" ");
+const tilt = Tilt_Warp({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-tilt" });
+const fonts = [tilt, newsreader, dmSans, hand, fun, bowlby, rokkitt, fell, fredoka, lexend, shoulders, rozha, gabarito, reenie, apple, gochi, grace].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,
