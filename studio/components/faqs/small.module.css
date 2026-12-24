@@ -1,0 +1,154 @@
+/* Q3 The small print, out loud */
+
+.sm {
+  background: #e3e6e6;
+  color: #15181c;
+  font-family: var(--fq-news), serif;
+}
+
+.sm > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 31cqw;
+  padding: max(16px, 5cqh) 0 max(16px, 5cqh) 4cqw;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(16px, 1.2cqw);
+}
+
+.brand b {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+
+.side h3 {
+  margin: auto 0 4cqh;
+  font-size: min(4.3cqw, 8.4cqh);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.side ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid;
+  list-style: none;
+}
+
+.side li {
+  border-bottom: 1.5px solid;
+}
+
+.sm .side button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 0 0 0;
+  border: 0;
+  background: linear-gradient(#ff6fae, #ff6fae) 0 50% / 0 72% no-repeat;
+  color: inherit;
+  font: 500 max(19px, 1.65cqw) / 1.15 var(--fq-news), serif;
+  letter-spacing: -0.015em;
+  text-align: left;
+  transition: background-size 0.45s cubic-bezier(0.3, 0, 0.1, 1), padding 0.45s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.sm .side button:hover {
+  background-size: 9px 72%;
+  padding-left: 18px;
+}
+
+.sm .side [aria-expanded="true"],
+.sm .side [aria-expanded="true"]:hover {
+  padding-left: 10px;
+  background-size: 100% 72%;
+}
+
+.sm button:focus-visible {
+  outline: 3px solid #15181c;
+  outline-offset: 2px;
+}
+
+.hear {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container (aspect-ratio < 1) {
+  .side {
+    inset: 0 0 auto;
+    width: auto;
+    padding: 14px 20px 0;
+  }
+
+  .brand b {
+    display: inline;
+  }
+
+  .side h3 {
+    margin: 10px 0 12px;
+    font-size: min(8.6cqw, 5cqh);
+  }
+
+  .side ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+
+  .sm .side button {
+    min-height: 48px;
+    font-size: max(17px, 2.5cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .side h3 {
+    margin: 6px 0 8px;
+    font-size: 25px;
+  }
+
+  .sm .side button {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    padding: 10px 0 10px 26px;
+  }
+
+  .side h3 {
+    margin: auto 0 8px;
+    font-size: 25px;
+  }
+
+  .sm .side button {
+    min-height: 44px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm .side button {
+    transition: none;
+  }
+}

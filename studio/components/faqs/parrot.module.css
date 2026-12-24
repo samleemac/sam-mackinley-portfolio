@@ -1,0 +1,279 @@
+/* Q2 The parrot at the ticket window */
+
+.pt {
+  background: #0e9a94;
+  color: #fff;
+  font-family: var(--tx-sans), sans-serif;
+}
+
+/* The office wall, tongue and groove, down to the rail. */
+.pt::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #0b8f8a 0 max(54px, 5.4cqw), #087a76 max(54px, 5.4cqw) calc(max(54px, 5.4cqw) + 3px));
+  content: "";
+}
+
+.pt::after {
+  position: absolute;
+  inset: var(--rail, 80%) 0 0;
+  background: #065e60;
+  content: "";
+}
+
+.pt > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.brand,
+.say,
+.asks,
+.sound {
+  z-index: 2;
+}
+
+.brand {
+  position: absolute;
+  top: max(16px, 4cqh);
+  left: 4cqw;
+  margin: 0;
+  font-size: max(16px, 1.25cqw);
+}
+
+.brand b {
+  margin-right: 0.2em;
+  font-family: var(--fq-lilita), sans-serif;
+  font-size: 1.45em;
+  font-weight: 400;
+}
+
+.say {
+  position: absolute;
+  top: 14cqh;
+  left: 4cqw;
+  width: 51cqw;
+}
+
+.say h3 {
+  margin: 0;
+  font-family: var(--fq-lilita), sans-serif;
+  font-size: min(6.4cqw, 12.6cqh);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.93;
+}
+
+/* Not said yet, but it holds the lines where they'll be. */
+.say h3 span {
+  opacity: 0;
+}
+
+.more {
+  max-width: 28em;
+  margin: 2.2cqh 0 0;
+  transform: translateY(8px);
+  font-size: max(17px, 1.55cqw);
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.on {
+  transform: none;
+  opacity: 1;
+}
+
+.hear {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.asks {
+  position: absolute;
+  bottom: calc(100cqh - var(--rail, 80cqh) + 3cqh);
+  left: 4cqw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: 54cqw;
+}
+
+/* Tickets. */
+.pt .asks button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  background:
+    radial-gradient(circle at 0 50%, transparent 7px, #ffd84d 7.5px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 7px, #ffd84d 7.5px) 100% 0 / 51% 100% no-repeat;
+  color: #3a1206;
+  font: 400 max(18px, 1.4cqw) / 1.1 var(--fq-lilita), sans-serif;
+  transition: transform 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.pt .asks button:hover {
+  transform: rotate(-1.6deg) scale(1.03);
+}
+
+.pt .asks [aria-pressed="true"] {
+  background:
+    radial-gradient(circle at 0 50%, transparent 7px, #fff 7.5px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 7px, #fff 7.5px) 100% 0 / 51% 100% no-repeat;
+}
+
+.pt .sound {
+  position: absolute;
+  right: 4cqw;
+  bottom: max(12px, 3cqh);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #033f42;
+  color: #fff;
+  font-size: max(15px, 1.05cqw);
+  font-weight: 600;
+}
+
+.pt .sound[aria-pressed="true"] {
+  background: #fff;
+  color: #033f42;
+}
+
+.pt button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    top: 19px;
+    left: 20px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .say {
+    top: calc(var(--rail) + 24px);
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+
+  .say h3 {
+    font-size: min(8.4cqw, 4.6cqh);
+  }
+
+  .more {
+    margin-top: 8px;
+    font-size: max(16px, 2.3cqw);
+    line-height: 1.35;
+  }
+
+  .asks {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    gap: 7px;
+    justify-content: center;
+    width: auto;
+  }
+
+  .pt .asks button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: max(16px, 2.3cqw);
+  }
+
+  .pt .sound {
+    top: 10px;
+    right: 14px;
+    bottom: auto;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .say {
+    top: calc(var(--rail) + 16px);
+  }
+
+  .say h3 {
+    font-size: 25px;
+  }
+
+  .more {
+    margin-top: 5px;
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+
+  .asks {
+    bottom: 8px;
+    gap: 5px;
+  }
+
+  .pt .asks button {
+    padding: 0 11px;
+    font-size: 15px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    top: 9px;
+    left: 26px;
+  }
+
+  .say {
+    top: 44px;
+    left: 26px;
+  }
+
+  .say h3 {
+    font-size: 31px;
+  }
+
+  .more {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .asks {
+    bottom: 12px;
+    left: 26px;
+    gap: 6px;
+    width: 62cqw;
+  }
+
+  .pt .asks button {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 16px;
+  }
+
+  .pt .sound {
+    top: 9px;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .pt .asks button {
+    transition: none;
+  }
+}

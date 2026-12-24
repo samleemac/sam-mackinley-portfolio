@@ -1,0 +1,181 @@
+/* Q4 Pick a number */
+
+.ft {
+  background: #ffd12b;
+  color: #1c2670;
+  font-family: var(--fq-grand), sans-serif;
+}
+
+.ft > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 40cqw;
+  padding: max(16px, 4cqh) 0 max(14px, 4cqh) 4cqw;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(16px, 1.25cqw);
+  font-weight: 500;
+}
+
+.brand b {
+  margin-right: 0.15em;
+  font-size: 1.4em;
+  font-weight: 800;
+}
+
+.side h3 {
+  margin: auto 0 2.6cqh;
+  font-size: min(6.4cqw, 12cqh);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft .side button {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 44px;
+  height: min(6.7cqh, 62px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 max(18px, min(1.7cqw, 3.1cqh)) / 1.1 var(--fq-grand), sans-serif;
+  text-align: left;
+}
+
+.side i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding-top: 0.12em;
+  border: 2.5px solid currentColor;
+  border-radius: 50%;
+  background: #fffdf6;
+  font-style: normal;
+  font-weight: 800;
+  transition: transform 0.4s cubic-bezier(0.2, 2, 0.4, 1), background 0.15s, color 0.15s;
+}
+
+.ft .side button:hover i {
+  transform: rotate(-12deg) scale(1.14);
+}
+
+.ft .side [aria-expanded="true"] i {
+  transform: scale(1.14);
+  background: #1c2670;
+  color: #fff;
+}
+
+.ft button:focus-visible {
+  outline: 3px solid #1c2670;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.hear {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container (aspect-ratio < 1) {
+  .side {
+    inset: 0;
+    width: auto;
+    padding: 14px 18px 12px;
+    pointer-events: none;
+  }
+
+  .side h3 {
+    margin: auto 0 6px;
+    font-size: min(9.6cqw, 5.4cqh);
+  }
+
+  .side ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+    pointer-events: auto;
+  }
+
+  .ft .side button {
+    height: max(44px, 6cqh);
+    gap: 9px;
+    font-size: max(15.5px, 2.4cqw);
+  }
+
+  .side i {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .side h3 {
+    display: none;
+  }
+
+  .side ol {
+    margin-top: auto;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    width: 47cqw;
+    padding: 9px 0 8px 26px;
+  }
+
+  .side h3 {
+    margin: auto 0 4px;
+    font-size: 27px;
+  }
+
+  .side ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+
+  .ft .side button {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  .side i {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side i {
+    transition: none;
+  }
+}
