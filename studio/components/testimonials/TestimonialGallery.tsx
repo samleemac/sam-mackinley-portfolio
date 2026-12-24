@@ -12,6 +12,7 @@ import { DenimDemo } from "./DenimDemo";
 import { VineDemo } from "./VineDemo";
 import { WhaleDemo } from "./WhaleDemo";
 import { CapsuleDemo } from "./CapsuleDemo";
+import { CastDemo } from "./CastDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -84,6 +85,16 @@ const DEMOS: Demo[] = [
     who: "Bola Bola, a made-up ice cream parlour",
     Component: CapsuleDemo,
     tryHint: { kind: "click", mouse: "Wind the handle round, or just press it", touch: "Wind the handle round, or just tap it" },
+  },
+  {
+    id: "cast",
+    group: "showpieces",
+    title: "Signed on the way out",
+    tags: ["Press to read", "Draw on it"],
+    desc: "A physio's reviews, written where people really write things: all over a plaster cast, in their own hands and at their own angles. Press a scribble and the leg swings round so you can read it. There's a pen if you want to sign it too.",
+    who: "Buena Pata, a made-up physio",
+    Component: CastDemo,
+    tryHint: { kind: "click", mouse: "Press a scribble, or press Sign it yourself and draw", touch: "Tap a scribble, or tap Sign it yourself and draw" },
   },
   {
     id: "clip",
