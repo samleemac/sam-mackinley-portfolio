@@ -1,0 +1,249 @@
+/* N27 Floor plan nav */
+
+.pl {
+  color: #fff;
+  font-family: var(--nv-jost), "Futura", sans-serif;
+  user-select: none;
+}
+
+.pl canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pl canvas:active {
+  cursor: grabbing;
+}
+
+.name {
+  position: absolute;
+  left: 2.4cqw;
+  top: max(16px, 2.4cqh);
+  margin: 0;
+  padding: 7px 12px 8px;
+  background: #fbfaf7;
+  color: #14171a;
+  font-size: max(16px, 1.35cqw);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* The leaflet */
+.plan {
+  position: absolute;
+  left: 2.4cqw;
+  bottom: max(16px, 2.4cqw);
+  width: max(236px, 22cqw);
+  padding: max(12px, 1cqw);
+  background: #fbfaf7;
+  color: #14171a;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+/* On a big screen the words are on the wall; these are for reading out. */
+.told {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.plan svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.plan rect {
+  fill: #fbfaf7;
+  stroke: #14171a;
+  stroke-width: 0.34;
+  transition: fill 0.7s;
+}
+
+.plan text {
+  fill: #14171a;
+  font-size: 33px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  text-anchor: middle;
+  transition: fill 0.7s;
+}
+
+.plan a {
+  outline: none;
+}
+
+.plan a:hover rect {
+  fill: #dcd9d2;
+}
+
+.plan .seen rect,
+.plan .seen:hover rect {
+  fill: var(--paint);
+}
+
+.plan .seen text {
+  fill: var(--ink);
+}
+
+.plan .seen:hover text,
+.plan a:hover text {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.plan a:focus-visible rect {
+  stroke: #1f6bff;
+  stroke-width: 0.7;
+}
+
+.gap {
+  stroke: #fbfaf7;
+  stroke-width: 0.5;
+  pointer-events: none;
+}
+
+.me {
+  pointer-events: none;
+}
+
+.me path {
+  fill: #fbfaf7;
+  opacity: 0.55;
+}
+
+.me circle {
+  fill: #fbfaf7;
+  stroke: #14171a;
+  stroke-width: 0.28;
+}
+
+.count {
+  margin: 9px 0 0;
+  font-size: max(14px, 1.02cqw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.still {
+  position: absolute;
+  right: 14cqw;
+  top: 12cqh;
+  width: auto;
+  height: 70cqh;
+  border: 10px solid #14171a;
+}
+
+.flat canvas {
+  display: none;
+}
+
+.flat .told {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+.told h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.told p {
+  margin: 4px 0 12px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+@container (aspect-ratio < 1) {
+  .name {
+    left: 0;
+    top: 16px;
+    padding-left: 16px;
+  }
+
+  .plan {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 16px 16px 14px;
+    box-shadow: none;
+  }
+
+  .plan nav {
+    max-width: 62cqh;
+    margin: 0 auto;
+  }
+
+  .plan svg {
+    max-height: 38cqh;
+  }
+
+  .told {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .told p {
+    min-height: 2.5em;
+  }
+
+  .count {
+    text-align: center;
+  }
+
+  .still {
+    right: 20cqw;
+    top: 9cqh;
+    height: 34cqh;
+  }
+}
+
+@container (aspect-ratio < 1) and (width >= 600px) {
+  .told h3 {
+    font-size: 48px;
+  }
+
+  .told p {
+    min-height: 0;
+    font-size: 22px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .plan {
+    padding: 10px 16px 8px;
+  }
+
+  .told h3 {
+    font-size: 26px;
+  }
+
+  .told p {
+    margin: 2px 0 8px;
+    font-size: 15px;
+  }
+
+  .plan svg {
+    max-height: 32cqh;
+  }
+
+  .count {
+    margin-top: 5px;
+  }
+}

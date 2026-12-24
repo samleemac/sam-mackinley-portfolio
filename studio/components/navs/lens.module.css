@@ -1,0 +1,191 @@
+/* N21 Lens nav */
+
+.ln {
+  background: #17708f;
+  color: #fff;
+  font-family: var(--nv-krona), sans-serif;
+}
+
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo,
+.temp {
+  position: absolute;
+  top: max(20px, 3cqh);
+  margin: 0;
+  font-size: max(14px, 1.15cqw);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.logo {
+  left: max(16px, 4cqw);
+}
+
+.temp {
+  right: max(16px, 4cqw);
+}
+
+/* The name is painted on the wall by the shader; this one is for reading out. */
+.copy h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.copy:first-of-type {
+  visibility: visible;
+}
+
+.copy p {
+  position: absolute;
+  left: 4cqw;
+  bottom: calc(max(76px, 13cqh) + max(40px, 8cqh));
+  max-width: 21em;
+  margin: 0;
+  font-size: max(17px, 1.75cqw);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.copy dl {
+  position: absolute;
+  right: 4cqw;
+  bottom: calc(max(76px, 13cqh) + max(40px, 8cqh));
+  display: grid;
+  gap: 1.6cqh;
+  width: 29cqw;
+  margin: 0;
+  font-family: var(--tx-sans), sans-serif;
+  font-size: max(15px, 1.25cqw);
+  line-height: 1.25;
+}
+
+.copy dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.copy dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.bar {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  bottom: max(26px, 5cqh);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: max(76px, 13cqh);
+  max-height: 124px;
+  touch-action: none;
+  user-select: none;
+}
+
+.bar a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  font-size: max(17px, 1.9cqw);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  outline: none;
+}
+
+.bar a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 12px 8%;
+  border: 3px solid currentColor;
+  border-radius: 99px;
+}
+
+/* No WebGL: the same page with a plain bar and a plain pill. */
+.flat {
+  background: #0f5d7a url("/studio/media/pool.webp") center / cover;
+}
+
+.flat .water {
+  display: none;
+}
+
+.flat .copy h3 {
+  top: 12cqh;
+  left: 4cqw;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip-path: none;
+  font-size: 15cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.flat .bar {
+  border-radius: 99px;
+  background: rgb(2 40 66 / 0.82);
+}
+
+.flat .bar::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: calc(var(--x) - 4cqw - var(--w) / 2);
+  width: var(--w);
+  border-radius: 99px;
+  background: #e2fcff;
+}
+
+@container (aspect-ratio < 1) {
+  .copy p,
+  .copy dl {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .copy p {
+    bottom: calc(max(26px, 5cqh) + 230px);
+    max-width: 17em;
+    font-size: max(20px, 3.4cqw);
+    line-height: 1.3;
+  }
+
+  .copy dl {
+    bottom: calc(max(26px, 5cqh) + 118px);
+    gap: 12px;
+    font-size: max(16px, 2.4cqw);
+  }
+
+  .bar {
+    left: 12px;
+    right: 12px;
+    height: 70px;
+  }
+
+  .bar a {
+    font-size: max(13px, 2.4cqw);
+  }
+}

@@ -12,6 +12,16 @@ import { NextSlotDemo } from "./NextSlotDemo";
 import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "./MoreNavDemos";
 import { AimNavDemo } from "../toolparts/AimNav";
 import { ShortlistNavDemo } from "./ShortlistNavDemo";
+import { LensNavDemo } from "./LensNavDemo";
+import { FlickNavDemo } from "./FlickNavDemo";
+import { LiftNavDemo } from "./LiftNavDemo";
+import { MinimapNavDemo } from "./MinimapNavDemo";
+import { PlanNavDemo } from "./PlanNavDemo";
+import { TabsNavDemo } from "./TabsNavDemo";
+import { StringsNavDemo } from "./StringsNavDemo";
+import { BigTypeNavDemo } from "./BigTypeNavDemo";
+import { OrbitNavDemo } from "./OrbitNavDemo";
+import { DeparturesNavDemo } from "./DeparturesNavDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -23,6 +33,106 @@ const DEMOS: Demo[] = [
     who: "Asento, a made-up chair maker",
     Component: ShortlistNavDemo,
     tryHint: { kind: "scroll", mouse: "Scroll, and stop on two chairs you like. Then press the pill", touch: "Scroll, stop on two chairs, then tap the pill" },
+  },
+  {
+    id: "lens",
+    group: "showpieces",
+    title: "Lens nav",
+    tags: ["Click", "Drag"],
+    desc: "The bar is glass and the drop inside it is a lens, so it truly bends the page behind. It stretches when it hurries and wobbles when it lands. Then it swells until the next page is all you can see.",
+    who: "The Basin, a made-up lido",
+    Component: LensNavDemo,
+    tryHint: { kind: "click", mouse: "Click a link, or grab the drop and pull it along", touch: "Tap a link, or pull the drop along" },
+  },
+  {
+    id: "departures",
+    group: "showpieces",
+    title: "Departures nav",
+    tags: ["Click", "Live times"],
+    desc: "A split-flap board as the menu, with the one fact people want beside every page: the next boat, the lowest fare, the gate. Press a row and it clatters round. The page underneath is one enormous flap.",
+    who: "Illas Line, a made-up island ferry",
+    Component: DeparturesNavDemo,
+    tryHint: { kind: "click", mouse: "Run down the board, then press a row", touch: "Tap a row on the board" },
+  },
+  {
+    id: "orbit",
+    group: "showpieces",
+    title: "Orbit nav",
+    tags: ["Drag", "Many pages"],
+    desc: "Twenty pages is too many for a bar, so here they're a fan of paint cards on a pin, half off the edge. Throw it and it runs on, clicking past the pointer until it settles. Whatever stops there gets rolled onto the wall.",
+    who: "Tarry & Daughters, a made-up paint maker",
+    Component: OrbitNavDemo,
+    tryHint: { kind: "click", mouse: "Drag the fan and let go, or scroll", touch: "Swipe the fan and let go" },
+  },
+  {
+    id: "big-type",
+    group: "showpieces",
+    title: "Big type nav",
+    tags: ["Hover", "Photos"],
+    desc: "The menu is the page: six words, each as wide as the screen. The one you point at takes all the height, with its city inside the letters. Press and the picture bursts out, the word becomes the title and the others wait as slivers.",
+    who: "Onfoot, a made-up walking tour company",
+    Component: BigTypeNavDemo,
+    tryHint: { kind: "click", mouse: "Move over the words, then press one", touch: "Slide a finger over the words, then tap one" },
+  },
+  {
+    id: "strings",
+    group: "showpieces",
+    title: "Strings nav",
+    tags: ["Pluck", "Sound"],
+    desc: "Five strings with a word standing on each. Brush one and it rings from where you touched it, out loud if you turn the sound on. Choose a word and it grows until its weight pulls the string down, and that line becomes the page.",
+    who: "Cordal, a made-up chamber music hall",
+    Component: StringsNavDemo,
+    tryHint: { kind: "click", mouse: "Turn the sound on, run across the strings, press one", touch: "Turn the sound on, swipe the strings, tap one" },
+  },
+  {
+    id: "tabs",
+    group: "showpieces",
+    title: "Tabs nav",
+    tags: ["Pull", "WebGL"],
+    desc: "A guesthouse book with index tabs cut into its pages. Press one, or take hold and pull, and the leaf really bends over the spine. Skip ahead and the pages in between riffle past, taking their tabs with them.",
+    who: "Casa Marola, a made-up guesthouse",
+    Component: TabsNavDemo,
+    tryHint: { kind: "click", mouse: "Press a tab, or drag it across the book", touch: "Tap a tab, or pull it up" },
+  },
+  {
+    id: "floor-plan",
+    group: "showpieces",
+    title: "Floor plan nav",
+    tags: ["Click", "3D rooms"],
+    desc: "The menu is the leaflet from the front desk. Press a room on the plan and you walk there, through the right doorways. It shows where you're standing, which way you're facing, and colours in the rooms you've seen.",
+    who: "The Museum of Weather, made up",
+    Component: PlanNavDemo,
+    tryHint: { kind: "click", mouse: "Press a room on the plan, or drag to look around", touch: "Tap a room on the plan, or drag to look around" },
+  },
+  {
+    id: "minimap",
+    group: "showpieces",
+    title: "Minimap nav",
+    tags: ["Drag", "Long pages"],
+    desc: "The whole page in miniature down the side. Hold it and it swells under your finger with the name of what's there; drag and the page runs with you. It's live, so what you change on the page changes there too.",
+    who: "Halloran Mill, a made-up cloth maker",
+    Component: MinimapNavDemo,
+    tryHint: { kind: "click", mouse: "Hold the strip on the right and drag", touch: "Hold the strip on the right and slide" },
+  },
+  {
+    id: "lift",
+    group: "showpieces",
+    title: "Lift nav",
+    tags: ["Click", "Store floors"],
+    desc: "A department store seen from its old lift. Press a floor and the gate rattles shut, the other floors go past and the counterweight comes by the other way. It settles on its rope and the gate opens on the page you asked for.",
+    who: "Pomfret's, a made-up department store",
+    Component: LiftNavDemo,
+    tryHint: { kind: "click", mouse: "Press a floor, then change your mind", touch: "Tap a floor, then change your mind" },
+  },
+  {
+    id: "flick",
+    group: "showpieces",
+    title: "Flick nav",
+    tags: ["Hold", "Phones"],
+    desc: "No bar at all. Hold anywhere and the menu opens round your finger; flick towards a page and the sky moves that way. Once you know the way, a quick flick gets there before the menu opens. There's a button and arrow keys too.",
+    who: "Vento, a made-up kite maker",
+    Component: FlickNavDemo,
+    tryHint: { kind: "click", mouse: "Hold the mouse down anywhere, then flick", touch: "Hold a finger anywhere, then flick" },
   },
   {
     id: "storefront",
@@ -235,6 +345,11 @@ const GROUPS: DemoGroup[] = [
     text: "Most people leave a shop torn between two things. This one notices, and helps them choose.",
   },
   {
+    id: "showpieces",
+    title: "Showpieces",
+    text: "Ten navs people will remember you by. Each is one idea taken all the way, and each still gets you where you're going.",
+  },
+  {
     id: "classic",
     title: "The classic, made better",
     text: "The shop nav most sites need, with the details that make it feel finished. Make it yours to see it in your trade.",
@@ -264,8 +379,8 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Twenty working nav bars, thirteen of them built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
-      note="Hover, scroll and click: they all really work. The chairs were made with Higgsfield."
+      intro="Thirty working nav bars: ten showpieces to be remembered by, and thirteen built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      note="Hover, scroll and click: they all really work. The chairs, the department store’s shelves, the paint shop’s wall and the pool were made with AI. The city and museum photos are real."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a nav bar like the ones on /navbars."

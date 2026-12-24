@@ -336,11 +336,11 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
         <header className="section-header">
           <h1 className={`display-lg ${styles.heading}`}>Footers worth scrolling to</h1>
           <p className="body-lg centered">
-            Eighteen working footers. Open one full size, scroll it, put your business
+            Twenty-eight working footers. Open one full size, scroll it, put your business
             name on it, try the colours and keep the ones you want.
           </p>
           <TemplatePills current="footers" />
-          <p className={styles.note}>The brands in these footers are made up for the demo. The pool was made with Higgsfield.</p>
+          <p className={styles.note}>The brands in these footers are made up for the demo. The pool and the radio’s oak were made with AI.</p>
         </header>
 
         <ul className={styles.grid}>
