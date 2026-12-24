@@ -512,7 +512,15 @@ export function ClimbDemo({ playKey, full }: DemoProps) {
               <div className={cx(s.stop, STOPS % 2 === 0 && s.right)} style={{ "--i": STOPS - 1 } as CSSProperties}>
                 <h3>Ding.</h3>
                 <p>Your first go’s on us, and somebody will be holding the rope.</p>
-                <button type="button" onClick={() => setBooked(true)}>
+                <button
+                  type="button"
+                  // Tab to it and you're taken to the top.
+                  onFocus={() => {
+                    const sc = scRef.current;
+                    if (sc && full) sc.scrollTop = sc.scrollHeight;
+                  }}
+                  onClick={() => setBooked(true)}
+                >
                   {booked ? "Demo only" : "Have a go"}
                 </button>
               </div>

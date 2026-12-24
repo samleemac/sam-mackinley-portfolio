@@ -257,7 +257,7 @@ export function XrayDemo({ playKey }: DemoProps) {
       return;
     }
     const q = c.films[d.i];
-    const near = Math.abs(q.x.x - c.box.x) < c.box.w * 0.62 && Math.abs(q.y.x - c.box.y) < c.box.h * 0.8;
+    const near = Math.abs(q.x.x - c.box.x) < c.box.w * 0.5 && Math.abs(q.y.x - c.box.y) < c.box.h * 0.62;
     show(near ? d.i : c.up === d.i ? -1 : c.up);
   };
   const w = up >= 0 ? CASES[up] : null;

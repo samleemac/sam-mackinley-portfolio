@@ -86,6 +86,13 @@
   }
 }
 
+/* On a phone it comes up from the floor. Named apart, since keyframes ignore container queries. */
+@keyframes unrollUp {
+  from {
+    transform: translateY(50cqh) rotate(20deg) scale(0.06, 0.02);
+  }
+}
+
 .slip blockquote {
   margin: 0;
   font-size: min(4.7cqw, 8.9cqh);
@@ -180,12 +187,7 @@
   .slip {
     padding: 20px;
     transform-origin: 82% 100%;
-  }
-
-  @keyframes unroll {
-    from {
-      transform: translateY(50cqh) rotate(20deg) scale(0.06, 0.02);
-    }
+    animation-name: unrollUp;
   }
 
   .slip blockquote {
@@ -247,7 +249,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slip {
+  .slip.slip {
     animation: none;
   }
 

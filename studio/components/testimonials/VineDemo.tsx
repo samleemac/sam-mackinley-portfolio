@@ -25,13 +25,13 @@ const PEOPLE: Who[] = [
   { name: "Xoán", from: 0, rel: "her neighbour", said: "He turns up. No, that’s it. That’s the whole thing. He turns up.", wide: [0.545, 0.37], tall: [0.17, 0.645] },
   { name: "Sole", from: 0, rel: "her sister", said: "He takes his shoes off at the door. You don’t even have to ask.", wide: [0.61, 0.7], tall: [0.44, 0.835] },
   { name: "Evaristo", from: 1, rel: "his old boss", said: "He mended the old part and charged me for mending the old part.", wide: [0.655, 0.14], tall: [0.2, 0.455] },
-  { name: "Carme", from: 1, rel: "a friend from the bar", said: "He looked at it and told me I didn’t need him. I bought him lunch.", wide: [0.7, 0.42], tall: [0.45, 0.655] },
+  { name: "Carme", from: 1, rel: "his sister-in-law", said: "He looked at it and told me I didn’t need him. I bought him lunch.", wide: [0.7, 0.42], tall: [0.45, 0.655] },
   { name: "Nel", from: 2, rel: "her son", said: "It’s the one with the socks. Ring the one with the socks.", wide: [0.705, 0.8], tall: [0.7, 0.88] },
   { name: "Rosalía", from: 2, rel: "her dentist", said: "I left a message and he rang back. A plumber. He rang back.", wide: [0.78, 0.63], tall: [0.75, 0.74] },
-  { name: "Father Amaro", from: 3, rel: "the priest", said: "He’ll do your boiler, Father, and he won’t swear in front of it.", wide: [0.815, 0.115], tall: [0.53, 0.46] },
-  { name: "Tere", from: 4, rel: "the woman upstairs", said: "My ceiling’s been dry for four years. Some nights I just look at it.", wide: [0.845, 0.36], tall: [0.71, 0.6] },
-  { name: "Ibai", from: 6, rel: "a patient", said: "I couldn’t answer, she had both hands in my mouth. But I took the number.", wide: [0.895, 0.7], tall: [0.9, 0.665] },
-  { name: "Uxía", from: 8, rel: "her daughter", said: "Mum, just ring Ramiro. You’ve got a photo of your ceiling on your phone.", wide: [0.955, 0.24], tall: [0.84, 0.465] },
+  { name: "Father Amaro", from: 3, rel: "the priest,", said: "He’ll do your boiler, Father, and he won’t swear in front of it.", wide: [0.815, 0.115], tall: [0.53, 0.46] },
+  { name: "Tere", from: 4, rel: "her upstairs neighbour", said: "My ceiling’s been dry for four years. Some nights I just look at it.", wide: [0.845, 0.36], tall: [0.71, 0.6] },
+  { name: "Ibai", from: 6, rel: "her patient", said: "Don’t try to talk. Nod if it’s the boiler. Right, his name’s Ramiro.", wide: [0.895, 0.7], tall: [0.9, 0.665] },
+  { name: "Uxía", from: 8, rel: "her daughter", said: "Don’t touch that tap. Ring Ramiro. Do not touch that tap.", wide: [0.955, 0.24], tall: [0.84, 0.465] },
 ];
 const PARENT = PEOPLE.map((p) => p.from);
 /** How many generations down, so the vine reaches them in order. */

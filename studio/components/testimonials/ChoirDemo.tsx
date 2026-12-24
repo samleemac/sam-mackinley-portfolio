@@ -118,7 +118,7 @@ function voice(ac: AudioContext, out: AudioNode, hz: number) {
   return g;
 }
 
-export function ChoirDemo({ playKey }: DemoProps) {
+export function ChoirDemo({ playKey, full }: DemoProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -134,6 +134,7 @@ export function ChoirDemo({ playKey }: DemoProps) {
     on: Array(N).fill(false) as boolean[],
     loud: false,
     vol: 0.7,
+    left: 12,
     t: 0,
     at: null as null | { x: number; y: number },
     parts: [] as { head: Element | null; eyes: Element | null; lids: Element | null; mouth: Element | null; brows: Element | null; body: Element | null; x: number; y: number; k: number }[],
@@ -224,7 +225,9 @@ export function ChoirDemo({ playKey }: DemoProps) {
     c.vol += (want - c.vol) * (1 - Math.exp(-dt * 8));
     const a = audio.current;
     if (a) a.out.gain.setTargetAtTime(c.loud ? 0.1 + c.vol * 0.42 : 0, a.ac.currentTime, 0.06);
-    return pose(dt);
+    c.left -= dt;
+    // They'll hold it for as long as you're there, but a small card gets its breath back.
+    return pose(dt) && (full || c.left > 0);
   });
 
   const settle = () => {
@@ -281,6 +284,7 @@ export function ChoirDemo({ playKey }: DemoProps) {
     const c = st.current;
     const next = c.on.map((v, k) => (k === i ? !v : v));
     c.on = next;
+    c.left = 12;
     setOn(next);
     setLast(next[i] ? i : next.lastIndexOf(true));
     setSaved(false);
@@ -291,6 +295,7 @@ export function ChoirDemo({ playKey }: DemoProps) {
   const all = (v: boolean) => {
     const c = st.current;
     c.on = Array(N).fill(v);
+    c.left = 12;
     setOn([...c.on]);
     if (!v) setLast(-1);
     tune();

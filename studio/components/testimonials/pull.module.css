@@ -42,7 +42,7 @@
 .head h3 {
   margin: 0.6cqh 0 0;
   font-family: var(--ts-rozha), serif;
-  font-size: min(3cqw, 5.8cqh);
+  font-size: min(2.8cqw, 5.8cqh);
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.04;

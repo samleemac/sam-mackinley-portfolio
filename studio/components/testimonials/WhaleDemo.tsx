@@ -56,6 +56,7 @@ export function WhaleDemo({ playKey, full }: DemoProps) {
     zoom: 2.7,
     z: 2.7,
     zoomTo: 2.7,
+    held: false,
     mute: 0,
     W: 0,
     ox: 0,
@@ -128,9 +129,10 @@ export function WhaleDemo({ playKey, full }: DemoProps) {
         small = L.s[i];
       }
     }
-    c.run = best < (src * 0.7) ** 2 ? run : -1;
+    // Once the glass has stopped on somebody it stays with them, however the whale moves underneath.
+    if (!c.held) c.run = best < (src * 0.7) ** 2 ? run : -1;
     // Small print gets a stronger glass.
-    c.zoomTo = c.run >= 0 ? clamp((c.W < c.w ? 25 : 23) / small, c.zoom, 7.5) : c.zoom;
+    if (!c.held) c.zoomTo = c.run >= 0 ? clamp((c.W < c.w ? 25 : 23) / small, c.zoom, 7.5) : c.zoom;
     if (c.run >= 0) for (let i = 0; i < L.n; i++) if (L.of[i] === c.run) own.push(i);
 
     const put = (i: number, x: number, y: number, z: number) => {
@@ -255,6 +257,7 @@ export function WhaleDemo({ playKey, full }: DemoProps) {
       if (c.since > 0.16) setRead(c.run % WROTE.length);
     }
     const resting = settled(c.x, c.to.x, 0.1) && settled(c.y, c.to.y, 0.1);
+    c.held = resting && c.run >= 0 && c.since > 0.16;
     return !resting || c.since < 0.3 || (!still() && (full || c.left > 0));
   });
 
@@ -309,6 +312,7 @@ export function WhaleDemo({ playKey, full }: DemoProps) {
   const home = () => {
     const c = st.current;
     c.placed = true;
+    c.held = false;
     const scale = c.W / BOX.w;
     const x = c.w < c.h ? c.w * 0.4 : c.ox + 330 * scale;
     c.to = { x, y: c.oy + 268 * scale };
@@ -339,6 +343,7 @@ export function WhaleDemo({ playKey, full }: DemoProps) {
     if (c.t < c.mute) return;
     c.to = { x: clamp(x, c.R * 0.3, c.w - c.R * 0.3), y: clamp(y, c.R * 0.5, c.h - c.R * 0.4) };
     c.left = 16;
+    c.held = false;
     if (still()) {
       c.x = { x: c.to.x, v: 0 };
       c.y = { x: c.to.y, v: 0 };
