@@ -149,11 +149,11 @@ export function CounterDemo({ playKey, full }: DemoProps) {
                     className={cx(s.coCup, isFront && s.front, isFront && pop % 2 === 1 && s.wig)}
                     style={{
                       // The cups at the back fade out, so the bubble only ever points at the front one.
-                      opacity: Math.max(0, Math.min(1, (depth + 0.55) / 0.5)),
-                      width: cupBase,
-                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${sc})`,
+                      opacity: +Math.max(0, Math.min(1, (depth + 0.55) / 0.5)).toFixed(3),
+                      width: `${cupBase.toFixed(1)}px`,
+                      transform: `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)})`,
                       zIndex: Math.round(depth * 10) + 20,
-                      filter: `saturate(${0.7 + 0.3 * sc}) brightness(${0.85 + 0.15 * sc})`,
+                      filter: `saturate(${(0.7 + 0.3 * sc).toFixed(2)}) brightness(${(0.85 + 0.15 * sc).toFixed(2)})`,
                     }}
                     onClick={() => isFront && setPop((v) => v + 1)}
                   >

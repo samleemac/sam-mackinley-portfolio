@@ -1,5 +1,22 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, DM_Sans, Newsreader } from "next/font/google";
+import {
+  Big_Shoulders,
+  Bowlby_One,
+  Bricolage_Grotesque,
+  Caveat,
+  Covered_By_Your_Grace,
+  DM_Sans,
+  Fredoka,
+  Gabarito,
+  Gochi_Hand,
+  Homemade_Apple,
+  IM_Fell_English,
+  Lexend,
+  Newsreader,
+  Reenie_Beanie,
+  Rokkitt,
+  Rozha_One,
+} from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TestimonialGallery } from "@/components/testimonials/TestimonialGallery";
 import { site } from "@/content";
@@ -15,7 +32,22 @@ const newsreader = Newsreader({
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], variable: "--tx-hand", display: "swap" });
 const fun = Bricolage_Grotesque({ subsets: ["latin"], variable: "--tx-fun", display: "swap" });
-const fonts = [newsreader, dmSans, hand, fun].map((f) => f.variable).join(" ");
+
+// The showpieces each have their own voice, and a few have several people's
+// handwriting. None is preloaded: a font is fetched only when it's on the page.
+const bowlby = Bowlby_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-bowlby" });
+const rokkitt = Rokkitt({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-rokkitt" });
+const fell = IM_Fell_English({ subsets: ["latin"], display: "swap", preload: false, weight: "400", style: ["normal", "italic"], variable: "--ts-fell" });
+const fredoka = Fredoka({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-fredoka" });
+const lexend = Lexend({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-lexend" });
+const shoulders = Big_Shoulders({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-shoulders" });
+const rozha = Rozha_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-rozha" });
+const gabarito = Gabarito({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-gabarito" });
+const reenie = Reenie_Beanie({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-reenie" });
+const apple = Homemade_Apple({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-apple" });
+const gochi = Gochi_Hand({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-gochi" });
+const grace = Covered_By_Your_Grace({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-grace" });
+const fonts = [newsreader, dmSans, hand, fun, bowlby, rokkitt, fell, fredoka, lexend, shoulders, rozha, gabarito, reenie, apple, gochi, grace].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,

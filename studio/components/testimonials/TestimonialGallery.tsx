@@ -7,6 +7,8 @@ import { StatCardsDemo } from "./NumbersDemo";
 import { TwoInOneDemo } from "./TestDemos3";
 import { CounterDemo } from "./TestDemos4";
 import { AskGuestsDemo } from "./AskGuestsDemo";
+import { SameDemo } from "./SameDemo";
+import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -18,6 +20,26 @@ const DEMOS: Demo[] = [
     who: "Casa Mareira, a made-up guesthouse",
     Component: AskGuestsDemo,
     tryHint: { kind: "click", mouse: "Type a worry, like \"is it noisy?\"", touch: "Tap a question, or type your own" },
+  },
+  {
+    id: "choir",
+    group: "showpieces",
+    title: "The choir",
+    tags: ["Press", "Sound"],
+    desc: "Nine people who swore they couldn't sing. Press one and they do, while you read what joining did for them. Press more and it's a chord. They watch where you point, and pointing higher makes them louder.",
+    who: "Boca Abierta, a made-up choir",
+    Component: ChoirDemo,
+    tryHint: { kind: "click", mouse: "Turn the sound on, then press a few people", touch: "Turn the sound on, then tap a few people" },
+  },
+  {
+    id: "same",
+    group: "showpieces",
+    title: "Same words",
+    tags: ["Slider", "Weather"],
+    desc: "The one-star review and the five-star review say exactly the same thing. Slide the stars and the weather turns to suit whoever's talking. It sells the hut to the right people and gently puts off the wrong ones.",
+    who: "Casa Nada, a made-up hut",
+    Component: SameDemo,
+    tryHint: { kind: "pointer", mouse: "Slide the stars from one to five", touch: "Slide the stars from one to five" },
   },
   {
     id: "clip",
@@ -106,6 +128,11 @@ const GROUPS: DemoGroup[] = [
     id: "lead",
     title: "Start with this one",
     text: "Reviews that answer the question someone actually has, honestly enough to be believed.",
+  },
+  {
+    id: "showpieces",
+    title: "Showpieces",
+    text: "One idea each, taken all the way. Each finds its own reason for you to read the next review, instead of asking you to scroll past a wall of them.",
   },
   {
     id: "classic",
