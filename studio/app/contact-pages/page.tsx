@@ -29,7 +29,7 @@ const fonts = [newsreader, dmSans, anton, hand, familjen, gotisch, grenze, anybo
 export const metadata: Metadata = {
   title: `Contact pages - ${site.name}`,
   description:
-    "Nine contact pages to try: a house where you point at the leak, a chat that asks one question at a time, pick a reason with short forms and reply times, book a call, a map with hours, a letter with gaps to fill, WhatsApp first, one big question and a just-tell-us box that shows how it read you.",
+    "Fourteen contact pages to try: a house where you point at the leak, a message cut into a record as you say it, a drawing bent into steel with a price, a poster that gets louder with how urgent it is, a patch bay you plug in, a piano tuner's round that stretches to your door, a chat that asks one question at a time, pick a reason with short forms and reply times, book a call, a map with hours, a letter with gaps to fill, WhatsApp first, one big question and a just-tell-us box that shows how it read you.",
 };
 
 export default function ContactPagesPage() {

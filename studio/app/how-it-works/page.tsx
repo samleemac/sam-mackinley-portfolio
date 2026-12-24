@@ -43,7 +43,7 @@ const fonts = [newsreader, dmSans, dial, terra, lume, fonte, bright, rethink, de
 export const metadata: Metadata = {
   title: `How it works sections - ${site.name}`,
   description:
-    "Seven how it works sections to watch or try: a kitchen built in one scroll with a clock for your part, a dial that ticks round a kayak trip, a photo stack of a web project, a spotlight on a groundworks job, a photographer's plan that follows the real sunset, tilted cards for a guesthouse stay, and every message a window cleaner's customers get, arriving on a phone as you scroll.",
+    "Twelve how it works sections to watch or try: a kitchen built in one scroll with a clock for your part, a knot of paperwork that pulls out straight, a poster printed one ink at a time, a chair cut from one sheet of ply in 3D, a house seen by where its heat goes, a coffee bean followed from sack to doorstep, a dial that ticks round a kayak trip, a photo stack of a web project, a spotlight on a groundworks job, a photographer's plan that follows the real sunset, tilted cards for a guesthouse stay, and every message a window cleaner's customers get, arriving on a phone as you scroll.",
 };
 
 export default function HowItWorksPage() {

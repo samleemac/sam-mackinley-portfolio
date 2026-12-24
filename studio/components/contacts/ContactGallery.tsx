@@ -186,7 +186,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       pill="contacts"
       noun="Contact page"
       heading="Contact pages people actually use"
-      intro="Nine ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Watch them, or fill one in yourself."
+      intro="Fourteen ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Five of them go a bit further: cut a record, bend some steel, shout a poster, plug in a cable or pull a piano tuner's round to your door. Watch them, or try one yourself."
       note="Businesses are made up. The doll's house was made with Higgsfield; the photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."
