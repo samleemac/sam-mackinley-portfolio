@@ -8,7 +8,7 @@ import { Ghost } from "../features/CursorDemos";
 import { useGhostScript } from "../features/pointer";
 import { clamp } from "../transitions/motion";
 import { dprFor, family, fontReady, mix, settled, spring, still, useFrameSize, useLoop, useReset, type Spring } from "../navs/showpiece";
-import { NOISE, useQuad, type Quad } from "./quad";
+import { NOISE, soft, useQuad, type Quad } from "./quad";
 import s from "./denim.module.css";
 
 /* ------------------------------------------------------------------ */
@@ -119,8 +119,7 @@ function pattern(cut: HTMLCanvasElement, thread: HTMLCanvasElement, w: number, h
     paint(g);
     return g.getImageData(0, 0, c.width, c.height).data;
   };
-  const seams = layer((g) => {
-    g.filter = `blur(${2.2 * k}px)`;
+  const seams = layer((q) => soft(q, 2.2 * k, (g) => {
     g.lineWidth = 11 * u;
     g.strokeStyle = "#000";
     shape(g, 0);
@@ -129,9 +128,8 @@ function pattern(cut: HTMLCanvasElement, thread: HTMLCanvasElement, w: number, h
     g.moveTo(x - 6 * u, y + 34 * u);
     g.lineTo(x + W + 6 * u, y + 34 * u);
     g.stroke();
-  });
-  const keys = layer((g) => {
-    g.filter = `blur(${4.5 * u * k}px)`;
+  }));
+  const keys = layer((q) => soft(q, 4.5 * u * k, (g) => {
     g.translate(x + W * 0.53, y + H * 0.35);
     g.lineWidth = 9 * u;
     g.beginPath();
@@ -148,14 +146,15 @@ function pattern(cut: HTMLCanvasElement, thread: HTMLCanvasElement, w: number, h
       for (const n of [0, 1, 2]) g.fillRect(4 * u, (long - 12 - n * 17) * u, (14 - n * 3) * u, 9 * u);
       g.restore();
     }
-  });
-  const square = layer((g) => {
-    g.translate(mend.x + mend.w / 2, mend.y + mend.h / 2);
-    g.rotate(-0.07);
-    g.filter = `blur(${7 * u * k}px)`;
-    g.fillRect(-mend.w / 2, -mend.h / 2, mend.w, mend.h);
-    g.filter = "none";
-    g.fillRect(-mend.w / 2, -mend.h / 2, mend.w, mend.h);
+  }));
+  const square = layer((q) => {
+    const cloth = (g: CanvasRenderingContext2D) => {
+      g.translate(mend.x + mend.w / 2, mend.y + mend.h / 2);
+      g.rotate(-0.07);
+      g.fillRect(-mend.w / 2, -mend.h / 2, mend.w, mend.h);
+    };
+    soft(q, 7 * u * k, cloth);
+    cloth(q);
   });
   const inside = layer((g) => {
     shape(g, 0);

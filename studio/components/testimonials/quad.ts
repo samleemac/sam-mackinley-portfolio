@@ -73,3 +73,36 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+17.;a*=.5;}return v;}
 `;
+
+/**
+ * Paint something softly. Canvas has a blur of its own, but Safari doesn't, so
+ * this paints small and scales up, which every browser smooths the same way.
+ */
+export function soft(g: CanvasRenderingContext2D, radius: number, paint: (g: CanvasRenderingContext2D) => void) {
+  const { width: W, height: H } = g.canvas;
+  const f = Math.max(1, radius / 0.9);
+  const make = (w: number, h: number) => {
+    const c = document.createElement("canvas");
+    c.width = Math.max(2, Math.ceil(w));
+    c.height = Math.max(2, Math.ceil(h));
+    return c;
+  };
+  let at = make(W / f, H / f);
+  const q = at.getContext("2d")!;
+  q.setTransform(at.width / W, 0, 0, at.height / H, 0, 0);
+  q.transform(g.getTransform().a, 0, 0, g.getTransform().d, 0, 0);
+  paint(q);
+  // Up in steps: one big jump shows the squares.
+  while (at.width * 2 < W) {
+    const next = make(at.width * 2, at.height * 2);
+    const n = next.getContext("2d")!;
+    n.imageSmoothingQuality = "high";
+    n.drawImage(at, 0, 0, next.width, next.height);
+    at = next;
+  }
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.imageSmoothingQuality = "high";
+  g.drawImage(at, 0, 0, W, H);
+  g.restore();
+}

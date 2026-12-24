@@ -14,6 +14,7 @@ import { WhaleDemo } from "./WhaleDemo";
 import { CapsuleDemo } from "./CapsuleDemo";
 import { CastDemo } from "./CastDemo";
 import { ClimbDemo } from "./ClimbDemo";
+import { PullDemo } from "./PullDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -106,6 +107,16 @@ const DEMOS: Demo[] = [
     who: "Magnesio, a made-up climbing wall",
     Component: ClimbDemo,
     tryHint: { kind: "scroll", mouse: "Scroll up the wall, then back down", touch: "Scroll up the wall, then back down" },
+  },
+  {
+    id: "pull",
+    group: "showpieces",
+    title: "Pulled quotes",
+    tags: ["Drag", "Folding paper"],
+    desc: "Every theatre prints the one good word with three dots either side. Take hold of these and pull: they're folded like a concertina, and the rest of what was said is in the folds. Seeing what was left out is what makes you believe what was left in.",
+    who: "Teatro Menudo, a made-up theatre",
+    Component: PullDemo,
+    tryHint: { kind: "pointer", mouse: "Get hold of a poster and pull it down", touch: "Get hold of a poster and pull it down" },
   },
   {
     id: "clip",
