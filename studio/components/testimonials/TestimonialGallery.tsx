@@ -8,6 +8,8 @@ import { TwoInOneDemo } from "./TestDemos3";
 import { CounterDemo } from "./TestDemos4";
 import { AskGuestsDemo } from "./AskGuestsDemo";
 import { SameDemo } from "./SameDemo";
+import { DenimDemo } from "./DenimDemo";
+import { VineDemo } from "./VineDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -40,6 +42,26 @@ const DEMOS: Demo[] = [
     who: "Casa Nada, a made-up hut",
     Component: SameDemo,
     tryHint: { kind: "pointer", mouse: "Slide the stars from one to five", touch: "Slide the stars from one to five" },
+  },
+  {
+    id: "denim",
+    group: "showpieces",
+    title: "Ten years on",
+    tags: ["Slider", "Real cloth"],
+    desc: "Five reviews from one person about one pair of jeans, across ten years. Drag the years and the cloth fades, creases, takes the shape of her keys and gets mended at the knee, with what she said worn into it.",
+    who: "Dobladillo, made-up jeans",
+    Component: DenimDemo,
+    tryHint: { kind: "pointer", mouse: "Pull the copper rivet along the years", touch: "Pull the copper rivet along the years" },
+  },
+  {
+    id: "vine",
+    group: "showpieces",
+    title: "The grapevine",
+    tags: ["Press", "Drawn in code"],
+    desc: "A plumber who's never advertised, and everyone who's ever told anyone about him, grown as a vine. Press a bunch and the word travels up from the root to that person, with exactly what they were told.",
+    who: "Ramiro Pena, a made-up plumber",
+    Component: VineDemo,
+    tryHint: { kind: "click", mouse: "Press any bunch of grapes", touch: "Tap any bunch of grapes" },
   },
   {
     id: "clip",
