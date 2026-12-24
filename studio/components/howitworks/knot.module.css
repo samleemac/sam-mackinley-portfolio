@@ -329,6 +329,46 @@
   }
 }
 
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    padding-top: 10px;
+  }
+
+  .head p,
+  .tag p {
+    display: none;
+  }
+
+  .head h3 {
+    margin: 0;
+    font-size: 34px;
+  }
+
+  .head h3 span {
+    max-width: none;
+  }
+
+  .tag > b {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  .tag > div {
+    min-height: 0;
+    padding: 0 10px 9px;
+    text-align: center;
+  }
+
+  .foot {
+    bottom: 10px;
+  }
+
+  .kn .foot button {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .head h3 span {
     transition: none;

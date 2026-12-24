@@ -44,6 +44,10 @@
   letter-spacing: -0.05em;
 }
 
+.brand i {
+  font-style: normal;
+}
+
 .area {
   position: absolute;
   inset: max(62px, 9.6cqh) 3cqw 3.4cqh;
@@ -340,6 +344,10 @@
 
   .brand span {
     font-size: 14px;
+  }
+
+  .brand i {
+    display: none;
   }
 
   .area {

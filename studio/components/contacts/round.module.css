@@ -282,6 +282,52 @@
   }
 }
 
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    display: none;
+  }
+
+  .panel {
+    padding-block: 8px;
+  }
+
+  .talk h3 {
+    font-size: 34px;
+  }
+
+  .talk p {
+    margin: 6px 0;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .talk label {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  .talk input,
+  .talk select {
+    height: 42px;
+    margin-top: 2px;
+  }
+
+  .talk .note {
+    min-height: 0;
+    margin: 4px 0;
+  }
+
+  .rd .soft {
+    min-height: 34px;
+    font-size: 14px;
+  }
+
+  .rd .big {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .idle svg {
     animation: none;

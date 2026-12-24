@@ -369,6 +369,39 @@
   }
 }
 
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    display: none;
+  }
+
+  .words {
+    padding: 10px 0 66px 4cqw;
+  }
+
+  .step h3 {
+    font-size: 31px;
+  }
+
+  .step p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .order.on {
+    height: 62px;
+  }
+
+  .ik .order button {
+    min-height: 44px;
+  }
+
+  .pots {
+    bottom: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ik,
   .step h3,

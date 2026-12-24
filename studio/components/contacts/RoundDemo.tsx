@@ -103,7 +103,7 @@ export function RoundContactDemo({ playKey }: DemoProps) {
   };
   const home = () => {
     const c = st.current;
-    const at = c.w < c.h ? { x: c.w * 0.1, y: c.h * (c.h < 680 ? 0.45 : 0.44) } : { x: c.w * 0.352, y: c.h * 0.76 };
+    const at = c.w < c.h ? { x: c.w * (c.w > 600 ? 0.07 : 0.1), y: c.h * (c.w > 600 ? 0.53 : c.h < 680 ? 0.45 : 0.44) } : { x: c.w * 0.352, y: c.h * 0.76 };
     return { x: at.x / c.view.k + c.view.x, y: at.y / c.view.k + c.view.y };
   };
 
@@ -459,7 +459,7 @@ export function RoundContactDemo({ playKey }: DemoProps) {
       <canvas ref={canvasRef} data-map aria-hidden="true" />
       <button ref={pinRef} type="button" data-map data-pin className={cx(s.pin, !best && !wet && s.idle)} aria-label="Your pin. Move it with the arrow keys." disabled={sent} onKeyDown={nudge}>
         <svg viewBox="0 0 40 60" aria-hidden="true">
-          <path d="M20 26L20 59" stroke="#e8eef0" strokeWidth="3" strokeLinecap="round" />
+          <path d="M20 26L20 59" stroke="#22343d" strokeWidth="3.4" strokeLinecap="round" />
           <circle cx="20" cy="17" r="15" fill="#ff5a2c" />
           <circle cx="20" cy="17" r="15" fill="none" stroke="#b83510" strokeWidth="1.5" />
           <ellipse cx="14.5" cy="11" rx="5" ry="3.6" fill="#ffd3c0" transform="rotate(-32 14.5 11)" />

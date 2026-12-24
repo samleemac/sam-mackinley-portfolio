@@ -260,7 +260,9 @@ export function LoudContactDemo({ playKey }: DemoProps) {
       </div>
       <div className={s.sheet}>
         <p className={s.brand}>
-          <b>Bando</b> <span>Poster printers since the town crier retired</span>
+          <b>Bando</b> <span>
+            Poster printers<i> since the town crier retired</i>
+          </span>
         </p>
         <h3 className={s.sr}>{EMPTY}</h3>
         <div ref={areaRef} className={cx(s.area, loud > 0.9 && s.shout)} aria-hidden="true">

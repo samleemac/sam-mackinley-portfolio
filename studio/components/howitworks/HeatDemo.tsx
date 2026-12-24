@@ -245,7 +245,7 @@ export function HeatDemo({ playKey, full }: DemoProps) {
     cv.width = Math.round(w * c.k);
     cv.height = Math.round(h * c.k);
     const tall = w < h;
-    c.c = tall ? w / 88 : h / 112;
+    c.c = tall ? Math.min(w / 88, h * 0.0069) : h / 112;
     const plan = planFor(Math.ceil(w / c.c), Math.ceil(h / c.c), tall);
     const was = c.house?.plan;
     if (!was || was.cols !== plan.cols || was.rows !== plan.rows) {

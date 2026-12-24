@@ -433,7 +433,7 @@ export function SteelContactDemo({ playKey }: DemoProps) {
   return (
     <div ref={frameRef} className={cx(t.frame, s.st)} onPointerMove={move}>
       <canvas ref={canvasRef} aria-hidden="true" onPointerDown={down} onPointerUp={up} onPointerCancel={up} />
-      <div className={cx(s.panel, step === "drawing" && s.quiet)}>
+      <div className={cx(s.panel, step === "drawing" && s.quiet, made && s.made)}>
         <p className={s.brand}>
           <b>Forxa</b> Brais &amp; daughter, smiths
         </p>

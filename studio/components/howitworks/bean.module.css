@@ -267,6 +267,58 @@
   }
 }
 
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand,
+  .ticks {
+    display: none;
+  }
+
+  .slip {
+    bottom: 8px;
+    width: 286px;
+    min-height: 0;
+    padding: 12px 14px;
+  }
+
+  .step {
+    padding: 0 0 6px;
+  }
+
+  .step h3 {
+    font-size: 23px;
+  }
+
+  .step p {
+    margin-top: 5px;
+    font-size: 13.5px;
+    line-height: 1.28;
+  }
+
+  .order label {
+    font-size: 13px;
+  }
+
+  .order input {
+    height: 38px;
+    margin-top: 2px;
+    font-size: 19px;
+  }
+
+  .order > div,
+  .bn .order .go {
+    margin-top: 6px;
+  }
+
+  .bn .order button {
+    font-size: 12.5px;
+  }
+
+  .bn .order .go {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .step {
     animation: none;

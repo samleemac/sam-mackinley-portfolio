@@ -272,6 +272,42 @@
   }
 }
 
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand,
+  .dots {
+    display: none;
+  }
+
+  .words {
+    padding-block: 10px;
+  }
+
+  .step h3 {
+    font-size: 34px;
+  }
+
+  .step p {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.28;
+  }
+
+  .acts {
+    min-height: 112px;
+    padding-top: 6px;
+  }
+
+  .acts label {
+    font-size: 14.5px;
+  }
+
+  .sh .acts button {
+    min-height: 44px;
+    margin-top: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .step h3,
   .step p {

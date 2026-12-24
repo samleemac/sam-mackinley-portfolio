@@ -257,3 +257,24 @@
     margin: 0;
   }
 }
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .panel {
+    justify-content: center;
+    padding-block: 10px;
+  }
+
+  .talk h3 {
+    font-size: 54px;
+  }
+
+  .brand,
+  .made .talk p:not(.note) {
+    display: none;
+  }
+
+  .size input {
+    height: 38px;
+  }
+}

@@ -407,3 +407,76 @@
     margin-top: 3px;
   }
 }
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .rig {
+    grid-template-rows: minmax(0, 1fr) 92px;
+  }
+
+  .head {
+    padding: 10px 14px;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .head h3 {
+    font-size: 24px;
+  }
+
+  .bank {
+    padding: 7px 10px 2px;
+  }
+
+  .bank h4,
+  .bank em {
+    font-size: 12.5px;
+  }
+
+  .pb .bank button {
+    min-height: 0;
+  }
+
+  .hole {
+    width: 64px;
+  }
+
+  .hole i {
+    width: 29px;
+  }
+
+  .out {
+    gap: 3px 10px;
+    padding: 0 10px;
+  }
+
+  .out input,
+  .pb .out button {
+    height: 38px;
+  }
+
+  .out input {
+    margin-top: 2px;
+  }
+
+  .out label,
+  .out p {
+    font-size: 12px;
+  }
+
+  .out p {
+    min-height: 0;
+    line-height: 1.2;
+  }
+
+  .out .say {
+    font-size: 14px;
+  }
+
+  .screen p {
+    bottom: 7%;
+    font-size: 13px;
+  }
+}
