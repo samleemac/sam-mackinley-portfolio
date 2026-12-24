@@ -1,0 +1,261 @@
+/* A4 Six lunches */
+
+.ln {
+  --tile: max(46px, 5.4cqw);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 calc(var(--tile) - 2px), rgb(196 118 0 / 0.36) calc(var(--tile) - 2px) var(--tile)),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--tile) - 2px), rgb(196 118 0 / 0.36) calc(var(--tile) - 2px) var(--tile)),
+    #ffc23a;
+  color: #4b0f1e;
+  font-family: var(--tx-sans), sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+.ln > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.ln > canvas:active {
+  cursor: grabbing;
+}
+
+.brand {
+  position: absolute;
+  top: max(16px, 4cqh);
+  left: 4cqw;
+  margin: 0;
+  font: 400 max(17px, 1.35cqw) / 1.1 var(--ab-paytone), sans-serif;
+}
+
+.words {
+  position: absolute;
+  top: 50%;
+  left: 4cqw;
+  width: 27.5cqw;
+  transform: translateY(-54%);
+  pointer-events: none;
+}
+
+.words h3 {
+  margin: 0;
+  font: 400 min(3.9cqw, 7.6cqh) / 1 var(--ab-paytone), sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.words .name {
+  font-size: min(6.4cqw, 12.4cqh);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  animation: dish 0.45s cubic-bezier(0.2, 1.5, 0.35, 1);
+}
+
+@keyframes dish {
+  from {
+    transform: translateY(18px) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+.job {
+  width: max-content;
+  max-width: 100%;
+  margin: 2cqh 0 0;
+  padding: 0.3em 0.7em 0.34em;
+  border-radius: 6px;
+  background: #4b0f1e;
+  color: #ffe7b0;
+  font-size: max(16px, min(1.4cqw, 2.8cqh));
+  font-weight: 700;
+}
+
+.eats {
+  max-width: 24em;
+  margin: 2.4cqh 0 0;
+  font-size: max(18px, min(1.65cqw, 3.2cqh));
+  font-weight: 500;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.acts {
+  position: absolute;
+  bottom: max(16px, 5cqh);
+  left: 4cqw;
+  display: flex;
+  gap: 9px;
+}
+
+.ln .acts button {
+  display: grid;
+  place-items: center;
+  width: max(48px, 4cqw);
+  height: max(48px, 4cqw);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff8e6;
+  color: #4b0f1e;
+  box-shadow: 0 3px 0 rgb(75 15 30 / 0.24);
+  transition: transform 0.15s;
+}
+
+.ln .acts button:active {
+  transform: translateY(2px);
+}
+
+.acts svg {
+  width: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.4;
+}
+
+.ln .acts .go {
+  width: auto;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: #d62f33;
+  color: #fff;
+  font: 400 max(17px, 1.3cqw) / 1 var(--ab-paytone), sans-serif;
+}
+
+.ln .acts button:focus-visible {
+  outline: 3px solid #4b0f1e;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    top: 10px;
+    left: 50%;
+    padding: 5px 12px 6px;
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: #4b0f1e;
+    color: #ffe7b0;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .words {
+    top: 68.5cqh;
+    right: 18px;
+    left: 18px;
+    width: auto;
+    transform: none;
+  }
+
+  .words h3 {
+    font-size: min(7cqw, 4.4cqh);
+  }
+
+  .words .name {
+    display: inline;
+    font-size: min(10.5cqw, 6cqh);
+  }
+
+  .job {
+    display: inline-block;
+    margin: 0 0 0 10px;
+    vertical-align: 0.32em;
+    font-size: 15px;
+  }
+
+  .eats {
+    max-width: none;
+    margin-top: 7px;
+    font-size: max(16.5px, 2.5cqw);
+    line-height: 1.34;
+  }
+
+  .acts {
+    bottom: 14px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .ln .acts .go {
+    flex: 1;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .words {
+    top: 67.5cqh;
+  }
+
+  .eats {
+    margin-top: 3px;
+    font-size: 15px;
+    line-height: 1.28;
+  }
+
+  .ln .acts button {
+    height: 44px;
+  }
+
+  .acts {
+    bottom: 9px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    top: 10px;
+    left: 26px;
+  }
+
+  .words {
+    top: 46%;
+    left: 26px;
+    width: 31cqw;
+  }
+
+  .words h3 {
+    font-size: 25px;
+  }
+
+  .words .name {
+    font-size: 42px;
+  }
+
+  .job {
+    margin-top: 5px;
+    font-size: 14.5px;
+  }
+
+  .eats {
+    margin-top: 7px;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+
+  .acts {
+    bottom: 10px;
+    left: 26px;
+  }
+
+  .ln .acts button {
+    height: 46px;
+  }
+
+  .ln .acts .go {
+    padding: 0 16px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words .name {
+    animation: none;
+  }
+}
