@@ -154,3 +154,13 @@ you drop from a balloon (`BalloonDemo`, sky in a shader), the parrot
 English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
 (`FortuneDemo`, folding worked out in `origami.ts`) and a crossword
 (`CrossDemo`). Businesses, questions and answers are made up.
+
+## About and team (`/about-pages`)
+
+Five about and team sections in `components/abouts/`, one gallery
+(`AboutGallery.tsx`): two sisters whose faces make a bottle (`BetweenDemo`,
+profiles in `faces.ts`), a firm's history in the rings of a tree (`RingsDemo`,
+wood in a shader), the team by their coats (`CoatsDemo`, cloth and drawings in
+`coats.ts`), the team by their lunches (`LunchDemo`, drawings in `lunch.ts`) and
+a life in cross-stitch (`SamplerDemo`, patterns in `sampler.ts`). Businesses and
+people are made up.

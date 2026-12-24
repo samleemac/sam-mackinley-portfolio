@@ -1,0 +1,185 @@
+/* A5 The bit I unpicked */
+
+.sm {
+  background: #1c2a5c;
+  color: #fff6e6;
+  font-family: var(--ab-podkova), serif;
+}
+
+.track {
+  height: 900cqh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.side {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: calc(38.5cqw - max(38px, 3.6cqw) + 1px);
+  padding: max(16px, 4.2cqh) 3cqw max(16px, 5cqh) 4cqw;
+  background: #c81e34;
+}
+
+.side p,
+.side h3 {
+  margin: 0;
+}
+
+.brand {
+  font-size: max(18px, 1.5cqw);
+}
+
+.brand b {
+  font-size: 1.3em;
+  font-weight: 800;
+}
+
+.words {
+  animation: read 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes read {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+.side .age {
+  color: #ffd95c;
+  font-size: max(22px, min(2.6cqw, 5cqh));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.words h3 {
+  margin: 0.6cqh 0 2.4cqh;
+  font-size: min(4.6cqw, 9cqh);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.words p:last-child {
+  max-width: 24em;
+  font-size: max(18px, min(1.75cqw, 3.4cqh));
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.sm .side button {
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 5px;
+  background: #fff6e6;
+  color: #1c2a5c;
+  font: 700 max(18px, 1.4cqw) / 1 var(--ab-podkova), serif;
+}
+
+.sm .side button:focus-visible {
+  outline: 3px solid #ffd95c;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .side {
+    inset: auto 0 0;
+    justify-content: flex-start;
+    width: auto;
+    height: calc(42cqh - max(30px, 4.4cqh) + 1px);
+    padding: 14px 18px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .side .age {
+    font-size: max(17px, 2.6cqw);
+  }
+
+  .words h3 {
+    margin: 2px 0 9px;
+    font-size: min(8.4cqw, 4.6cqh);
+  }
+
+  .words p:last-child {
+    max-width: none;
+    font-size: max(17.5px, 2.6cqw);
+    line-height: 1.32;
+  }
+
+  .sm .side button {
+    width: 100%;
+    margin-top: auto;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .side {
+    padding: 8px 18px 10px;
+  }
+
+  .words h3 {
+    margin-bottom: 3px;
+    font-size: min(7cqw, 24px);
+  }
+
+  .words p:last-child {
+    font-size: 15.5px;
+    line-height: 1.24;
+  }
+
+  .sm .side button {
+    min-height: 44px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    padding: 12px 16px 12px 26px;
+  }
+
+  .side .age {
+    font-size: 17px;
+  }
+
+  .words h3 {
+    margin: 0 0 6px;
+    font-size: 25px;
+  }
+
+  .words p:last-child {
+    font-size: 16px;
+    line-height: 1.24;
+  }
+
+  .sm .side button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words {
+    animation: none;
+  }
+}
