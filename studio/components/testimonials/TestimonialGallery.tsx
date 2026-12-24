@@ -15,6 +15,7 @@ import { CapsuleDemo } from "./CapsuleDemo";
 import { CastDemo } from "./CastDemo";
 import { ClimbDemo } from "./ClimbDemo";
 import { PullDemo } from "./PullDemo";
+import { XrayDemo } from "./XrayDemo";
 import { ChoirDemo } from "./ChoirDemo";
 
 const DEMOS: Demo[] = [
@@ -29,6 +30,16 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "click", mouse: "Type a worry, like \"is it noisy?\"", touch: "Tap a question, or type your own" },
   },
   {
+    id: "whale",
+    group: "showpieces",
+    title: "The whale in words",
+    tags: ["Magnifying glass", "Drawn in type"],
+    desc: "Fourteen people went out in a boat, and what they wrote afterwards is set into the whale they saw. From across the room it's a picture. Move the glass over it and it's all of them talking, one at a time.",
+    who: "Marola Boat Trips, a made-up boat",
+    Component: WhaleDemo,
+    tryHint: { kind: "pointer", mouse: "Move the magnifying glass along the whale", touch: "Drag the magnifying glass along the whale" },
+  },
+  {
     id: "choir",
     group: "showpieces",
     title: "The choir",
@@ -37,16 +48,6 @@ const DEMOS: Demo[] = [
     who: "Boca Abierta, a made-up choir",
     Component: ChoirDemo,
     tryHint: { kind: "click", mouse: "Turn the sound on, then press a few people", touch: "Turn the sound on, then tap a few people" },
-  },
-  {
-    id: "same",
-    group: "showpieces",
-    title: "Same words",
-    tags: ["Slider", "Weather"],
-    desc: "The one-star review and the five-star review say exactly the same thing. Slide the stars and the weather turns to suit whoever's talking. It sells the hut to the right people and gently puts off the wrong ones.",
-    who: "Casa Nada, a made-up hut",
-    Component: SameDemo,
-    tryHint: { kind: "pointer", mouse: "Slide the stars from one to five", touch: "Slide the stars from one to five" },
   },
   {
     id: "denim",
@@ -59,6 +60,26 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "pointer", mouse: "Pull the copper rivet along the years", touch: "Pull the copper rivet along the years" },
   },
   {
+    id: "same",
+    group: "showpieces",
+    title: "Same words",
+    tags: ["Slider", "Weather"],
+    desc: "The one-star review and the five-star review say exactly the same thing. Slide the stars and the weather turns to suit whoever's talking. It sells the hut to the right people and gently puts off the wrong ones.",
+    who: "Casa Nada, a made-up hut",
+    Component: SameDemo,
+    tryHint: { kind: "pointer", mouse: "Slide the stars from one to five", touch: "Slide the stars from one to five" },
+  },
+  {
+    id: "xray",
+    group: "showpieces",
+    title: "Hold it up to the light",
+    tags: ["Drag", "Real light"],
+    desc: "A vet's patients can't leave reviews, so here's the evidence. Pull an x-ray out of the rack and it only shows where there's light behind it. Then you see what they'd swallowed, with a word from whoever drove them in.",
+    who: "Rabo, made-up vets",
+    Component: XrayDemo,
+    tryHint: { kind: "pointer", mouse: "Drag an x-ray up on to the light", touch: "Drag an x-ray up on to the light" },
+  },
+  {
     id: "vine",
     group: "showpieces",
     title: "The grapevine",
@@ -67,26 +88,6 @@ const DEMOS: Demo[] = [
     who: "Ramiro Pena, a made-up plumber",
     Component: VineDemo,
     tryHint: { kind: "click", mouse: "Press any bunch of grapes", touch: "Tap any bunch of grapes" },
-  },
-  {
-    id: "whale",
-    group: "showpieces",
-    title: "The whale in words",
-    tags: ["Magnifying glass", "Drawn in type"],
-    desc: "Fourteen people went out in a boat, and what they wrote afterwards is set into the whale they saw. From across the room it's a picture. Move the glass over it and it's all of them talking, one at a time.",
-    who: "Marola Boat Trips, a made-up boat",
-    Component: WhaleDemo,
-    tryHint: { kind: "pointer", mouse: "Move the magnifying glass along the whale", touch: "Drag the magnifying glass along the whale" },
-  },
-  {
-    id: "capsule",
-    group: "showpieces",
-    title: "The capsule machine",
-    tags: ["Turn", "Real tumbling"],
-    desc: "Turn the handle and a capsule rattles out with somebody's review folded up inside, along with what they ordered. You read every word because you won it, and you leave knowing what to have.",
-    who: "Bola Bola, a made-up ice cream parlour",
-    Component: CapsuleDemo,
-    tryHint: { kind: "click", mouse: "Wind the handle round, or just press it", touch: "Wind the handle round, or just tap it" },
   },
   {
     id: "cast",
@@ -99,14 +100,14 @@ const DEMOS: Demo[] = [
     tryHint: { kind: "click", mouse: "Press a scribble, or press Sign it yourself and draw", touch: "Tap a scribble, or tap Sign it yourself and draw" },
   },
   {
-    id: "climb",
+    id: "capsule",
     group: "showpieces",
-    title: "The way up",
-    tags: ["Scroll", "Hand over foot"],
-    desc: "Reviews of a climbing wall in the order you'd feel them, from somebody's first day to somebody's ninth year. Scroll and she climbs to the next one, hand over foot. Scroll back and they let her down on the rope.",
-    who: "Magnesio, a made-up climbing wall",
-    Component: ClimbDemo,
-    tryHint: { kind: "scroll", mouse: "Scroll up the wall, then back down", touch: "Scroll up the wall, then back down" },
+    title: "The capsule machine",
+    tags: ["Turn", "Real tumbling"],
+    desc: "Turn the handle and a capsule rattles out with somebody's review folded up inside, along with what they ordered. You read every word because you won it, and you leave knowing what to have.",
+    who: "Bola Bola, a made-up ice cream parlour",
+    Component: CapsuleDemo,
+    tryHint: { kind: "click", mouse: "Wind the handle round, or just press it", touch: "Wind the handle round, or just tap it" },
   },
   {
     id: "pull",
@@ -117,6 +118,16 @@ const DEMOS: Demo[] = [
     who: "Teatro Menudo, a made-up theatre",
     Component: PullDemo,
     tryHint: { kind: "pointer", mouse: "Get hold of a poster and pull it down", touch: "Get hold of a poster and pull it down" },
+  },
+  {
+    id: "climb",
+    group: "showpieces",
+    title: "The way up",
+    tags: ["Scroll", "Hand over foot"],
+    desc: "Reviews of a climbing wall in the order you'd feel them, from somebody's first day to somebody's ninth year. Scroll and she climbs to the next one, hand over foot. Scroll back and they let her down on the rope.",
+    who: "Magnesio, a made-up climbing wall",
+    Component: ClimbDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll up the wall, then back down", touch: "Scroll up the wall, then back down" },
   },
   {
     id: "clip",
@@ -236,8 +247,8 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       pill="testimonials"
       noun="Section"
       heading="Reviews people actually read"
-      intro="Nine ways to show what customers say without a grid of grey quote boxes: reviews rising out of a map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the words as the work appears, reviews beside the numbers behind them, services paired with the clients who bought them, and a ring of coffee cups that each have something to say. Watch them play, or try each one yourself full size."
-      note="Businesses are made up apart from Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the coffee cups and the guesthouse with Higgsfield."
+      intro="Nineteen ways to show what customers say without a grid of grey quote boxes. Ten of them go a bit further: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade as ten years of them go by, a hut with one review and five opinions of it, x-rays you hold up to the light, a grapevine, a plaster cast, a capsule machine, posters you unfold and a climbing wall. Watch them play, or try each one yourself full size."
+      note="The businesses here are made up, and so are their customers and what they say. The two exceptions are Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the hut, the coffee cups and the guesthouse with Higgsfield."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."
       endNote="I'd like a testimonials section like the ones on /testimonials."

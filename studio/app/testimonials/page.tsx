@@ -56,7 +56,7 @@ const fonts = [atkinson, tilt, newsreader, dmSans, hand, fun, bowlby, rokkitt, f
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,
   description:
-    "Nine testimonial sections to watch or try: a wall of reviews you can question, reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, numbers you can count dot by dot, services paired with real clients, and a ring of coffee cups with something to say.",
+    "Nineteen testimonial sections to watch or try: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade over ten years of them, one review with five opinions, a vet's x-rays held up to the light, a grapevine of who told whom, a signed plaster cast, a capsule machine, folded theatre posters, a climbing wall, a wall of reviews you can question, reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, numbers you can count dot by dot, services paired with real clients, and a ring of coffee cups with something to say.",
 };
 
 export default function TestimonialsPage() {
