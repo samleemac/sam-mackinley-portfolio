@@ -2,8 +2,13 @@
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { DialDemo, PileDemo, SpotlightDemo } from "./HowDemos1";
+import { SheetDemo } from "./SheetDemo";
 import { StickyListDemo } from "./StickyListDemo";
 import { MessagesDemo, TiltCardsDemo } from "./HowDemos2";
+import { BeanDemo } from "./BeanDemo";
+import { HeatDemo } from "./HeatDemo";
+import { InkDemo } from "./InkDemo";
+import { KnotDemo } from "./KnotDemo";
 import { YourPartDemo } from "./YourPartDemo";
 
 const DEMOS: Demo[] = [
@@ -16,6 +21,56 @@ const DEMOS: Demo[] = [
     who: "Talla, made-up kitchen fitters",
     Component: YourPartDemo,
     tryHint: { kind: "scroll", mouse: "Scroll right to the end", touch: "Swipe right to the end" },
+  },
+  {
+    id: "knot",
+    group: "showpieces",
+    title: "Pull the end",
+    tags: ["Scroll", "Untangles"],
+    desc: "For anything people dread. It starts as a knot with all the frightening words caught in it. Scroll and the loose end comes out, the tangle rolls and shrinks, and each word drops free as a step on a straight line, in the only order that works.",
+    who: "Nudo, a made-up paperwork service",
+    Component: KnotDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down to pull the end", touch: "Swipe up to pull the end" },
+  },
+  {
+    id: "ink",
+    group: "showpieces",
+    title: "Ink by ink",
+    tags: ["Scroll", "Pull it yourself"],
+    desc: "A poster printed in front of you. The screen comes down, the squeegee is pulled and there's one more colour, plus the ones it makes with the last. Take hold and pull it yourself, or change an ink and watch the whole print change.",
+    who: "Tres Tintas, a made-up screen printer",
+    Component: InkDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down, or drag the squeegee when it lands", touch: "Swipe up, or drag the squeegee when it lands" },
+  },
+  {
+    id: "sheet",
+    group: "showpieces",
+    title: "One sheet, one chair",
+    tags: ["Scroll", "3D"],
+    desc: "Say how tall you are and the chair is drawn to fit. Then it comes to bits, the parts drop into the one sheet they're cut from, grain and all, get stacked flat for the post and knock back together. Drag to walk round it.",
+    who: "Tablero, a made-up chair maker",
+    Component: SheetDemo,
+    tryHint: { kind: "scroll", mouse: "Set your height, scroll down, drag to turn it", touch: "Set your height, swipe up, drag to turn it" },
+  },
+  {
+    id: "heat",
+    group: "showpieces",
+    title: "Where the heat goes",
+    tags: ["Scroll", "Live numbers"],
+    desc: "Insulation is invisible, so here's a house cut in half on a cold night, with heat really moving through it. Each job goes on as you scroll, that leak goes dark and the cost of the night drops. Point anywhere for the temperature, or open the door.",
+    who: "Quente, a made-up insulation firm",
+    Component: HeatDemo,
+    tryHint: { kind: "scroll", mouse: "Scroll down, and point at the house", touch: "Swipe up, and touch the house" },
+  },
+  {
+    id: "bean",
+    group: "showpieces",
+    title: "Follow the bean",
+    tags: ["Scroll", "Your name on it"],
+    desc: "One coffee bean goes through the whole works: out of the sack, round the drum until it's brown, past the fan, onto the scales it tips, into a bag stamped with your name and down to your step. Scroll back and it all runs in reverse.",
+    who: "Tostado, a made-up coffee roaster",
+    Component: BeanDemo,
+    tryHint: { kind: "scroll", mouse: "Type your name, then scroll down", touch: "Type your name, then swipe up" },
   },
   {
     id: "dial",
@@ -86,6 +141,11 @@ const GROUPS: DemoGroup[] = [
     text: "The others explain what the business does. This one answers what people are really asking: what do I have to do?",
   },
   {
+    id: "showpieces",
+    title: "Showpieces",
+    text: "One idea each, taken all the way. They explain by doing it in front of you, so nobody has to picture anything.",
+  },
+  {
     id: "scroll",
     title: "Scroll through it",
     text: "The steps follow the page as it scrolls, so reading on is all it takes. Each keeps one step in focus at a time.",
@@ -100,7 +160,7 @@ export function HowGallery({ fontClass }: { fontClass?: string }) {
       pill="how"
       noun="Section"
       heading="How it works, made clear"
-      intro="Seven ways to show what happens after someone gets in touch, so nobody has to ask: a dial for a kayak company, stacking cards for Sam's own process, a spotlight for a groundworks firm, a sticky list for a photographer, tilted cards for a guesthouse and every message a window cleaner's customers get. Watch them play, or try each one yourself full size."
+      intro="Twelve ways to show what happens after someone gets in touch, so nobody has to ask: a knot that pulls out straight, a poster printed ink by ink, a sheet of ply that turns into a chair, a house that shows where its heat goes, a coffee bean to follow, and quieter ones for a photographer, a guesthouse and a window cleaner. Watch them play, or try each one yourself full size."
       note="Businesses are made up, apart from Sam's own process; the kitchen was made with Higgsfield, and other photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your steps, your photos and your words, laid out so people know exactly what they're signing up for, and a calmer version for visitors who prefer less movement."
