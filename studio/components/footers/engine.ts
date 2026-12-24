@@ -20,6 +20,8 @@ export type Wired = {
   start: () => number;
   rest?: () => number;
   auto?: (t: number) => void;
+  /** Called when the footer is taken away: stop sound, observers, textures. */
+  stop?: () => void;
 };
 
 export type Palette = { n: string; v: Record<string, string> };
@@ -32,6 +34,8 @@ export type FooterDemo = {
   tags: string[];
   desc: string;
   hint: string;
+  /** Styles only this footer needs, added to its shadow root with it. */
+  css?: string;
   pals: Palette[];
   sw: (p: Record<string, string>) => string[];
   build: (name: string, slug: string) => string;
@@ -232,6 +236,8 @@ export function createStage(
   if (!clockTimer) clockTimer = window.setInterval(tickClocks, 20000);
 
   stage.dispose = () => {
+    stage.w?.stop?.();
+    stage.w = null;
     ro.disconnect();
     vp.removeEventListener("scroll", onScrollEvent);
     vp.removeEventListener("click", onClick);
@@ -258,7 +264,9 @@ export function mountInto(
   const palette = footer.pals[paletteIndex] ?? footer.pals[0];
   const y = keepScroll && stage.footerId === footer.id ? vp.scrollTop : 0;
 
-  vp.innerHTML = `<div class="pg">${footer.build(name, slug(name))}</div>`;
+  stage.w?.stop?.();
+  stage.w = null;
+  vp.innerHTML = `<div class="pg">${footer.build(name, slug(name))}</div>${footer.css ? `<style>${footer.css}</style>` : ""}`;
   const root = vp.firstElementChild?.firstElementChild as HTMLElement;
   for (const [k, v] of Object.entries(palette.v)) root.style.setProperty(k, v);
   vp.style.setProperty("--h", `${vp.clientHeight}px`);
