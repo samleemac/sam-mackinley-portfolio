@@ -58,13 +58,26 @@ export const loadFont = (family: string, text: string, style = "400") =>
 /** How many canvas pixels per CSS pixel: previews are shown at under half size. */
 export const density = (mode: Mode, cap = 2) => (mode === "preview" ? 0.75 : Math.min(cap, window.devicePixelRatio || 1));
 
-/** Sizes a canvas to its box. True when it changed. */
+/**
+ * Sizes a canvas to its box. True when it changed. Resizing wipes a canvas,
+ * so the old picture is stretched over the new one until the next frame:
+ * without it, a slow phone shows a blank footer each time it asks for less.
+ */
 export function fitCanvas(cv: HTMLCanvasElement, k: number, box: HTMLElement = cv) {
   const w = Math.max(2, Math.round(box.clientWidth * k));
   const h = Math.max(2, Math.round(box.clientHeight * k));
   if (cv.width === w && cv.height === h) return false;
+  let old: HTMLCanvasElement | null = null;
+  if (cv.dataset.sized) {
+    old = document.createElement("canvas");
+    old.width = cv.width;
+    old.height = cv.height;
+    old.getContext("2d")?.drawImage(cv, 0, 0);
+  }
   cv.width = w;
   cv.height = h;
+  cv.dataset.sized = "1";
+  if (old) cv.getContext("2d")?.drawImage(old, 0, 0, w, h);
   return true;
 }
 

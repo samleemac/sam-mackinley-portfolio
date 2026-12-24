@@ -421,7 +421,7 @@ export const shoreline: FooterDemo = {
  & .pre h3{font-size:clamp(46px,7.4cqw,118px);font-weight:600;line-height:.9;letter-spacing:-.055em}
  & .pre p{max-width:32ch;font-size:clamp(16px,1.5cqw,21px);line-height:1.4}
  & .pre img{width:100%;height:100%;min-height:240px;object-fit:cover;object-position:50% 58%;display:block;position:relative}
- & .foot{position:relative;height:max(620px,var(--h));overflow:hidden;background:var(--sand);isolation:isolate}
+ & .foot{position:relative;height:max(620px,var(--h));overflow:hidden;background:linear-gradient(var(--sand) 76%,color-mix(in srgb,var(--sand),#000 22%) 80%,#fff 80.6%,color-mix(in srgb,var(--sea),#fff 18%) 82.5%,var(--sea));isolation:isolate}
  & canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y;cursor:crosshair}
  & .over{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:20px 5cqw;padding:max(22px,2.6cqw) max(18px,3cqw) 0;pointer-events:none}
  & .over a{pointer-events:auto}
