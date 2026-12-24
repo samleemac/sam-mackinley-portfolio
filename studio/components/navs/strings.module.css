@@ -1,0 +1,252 @@
+/* N25 Strings nav */
+
+.sr {
+  background: #ff4b22;
+  color: #160606;
+  font-family: var(--nv-syne), sans-serif;
+  font-weight: 500;
+  user-select: none;
+}
+
+.sr canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  height: max(56px, 8cqh);
+  padding: 0 4cqw;
+  font-size: max(15px, 1.15cqw);
+  line-height: 1.2;
+}
+
+.top b {
+  font-size: max(22px, 1.8cqw);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.sr .top button {
+  min-height: 44px;
+  margin: 0 -10px 0 auto;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+.sr nav {
+  position: absolute;
+  inset: max(56px, 8cqh) 0 auto;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  height: max(160px, 27cqh);
+  touch-action: none;
+}
+
+.sr nav a {
+  outline: none;
+}
+
+.sr nav a:focus-visible {
+  outline: 3px solid #160606;
+  outline-offset: -4px;
+}
+
+/* Set once at full size and scaled down to stand on its string. */
+.word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 0.02em;
+  font-size: min(20cqw, 34cqh);
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.page {
+  position: absolute;
+  inset: 68.5cqh 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 4cqw;
+  padding: 3cqh 4cqw 0;
+  pointer-events: none;
+}
+
+.page p {
+  max-width: 21em;
+  margin: 0;
+  font-size: max(19px, min(2.05cqw, 3.8cqh));
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(15px, min(1.3cqw, 2.5cqh));
+  line-height: 1.2;
+}
+
+.page li {
+  overflow: hidden;
+}
+
+.page li span {
+  display: grid;
+  grid-template-columns: 10em 1fr auto;
+  align-items: center;
+  min-height: max(36px, 5.4cqh);
+}
+
+/* Syne's widest cut is for shouting, not for lists. */
+.page b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page em {
+  font-style: normal;
+}
+
+/* The string lands and knocks each line down after it. */
+.page p > span,
+.page li > span {
+  animation: knock 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+
+.page p > span {
+  display: block;
+}
+
+.page li:nth-child(1) > span {
+  animation-delay: 0.12s;
+}
+
+.page li:nth-child(2) > span {
+  animation-delay: 0.17s;
+}
+
+.page li:nth-child(3) > span {
+  animation-delay: 0.22s;
+}
+
+@keyframes knock {
+  from {
+    transform: translateY(-46px) rotate(-1.5deg);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  60% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.sr .page button {
+  min-width: 96px;
+  min-height: max(34px, 4.6cqh);
+  border: 2px solid #160606;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: max(14px, 1.1cqw);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.sr .page button[aria-pressed="true"] {
+  background: #160606;
+  color: #ffd3df;
+}
+
+.sr button:focus-visible {
+  outline: 3px solid #160606;
+  outline-offset: 2px;
+}
+
+@container (aspect-ratio < 1) {
+  .top {
+    padding: 0 16px;
+  }
+
+  .top span {
+    display: none;
+  }
+
+  .sr nav {
+    height: clamp(225px, 33cqh, 330px);
+  }
+
+  .page {
+    inset: 58.5cqh 0 0;
+    grid-template-columns: 1fr;
+    align-content: space-evenly;
+    gap: 6px;
+    padding: 2cqh 16px 0;
+  }
+
+  .page p {
+    font-size: max(21px, 3.6cqw);
+  }
+
+  .page ul {
+    font-size: max(15px, 2.2cqw);
+  }
+
+  .page li span {
+    grid-template-columns: 5.9em 1fr auto;
+    min-height: 48px;
+  }
+
+  .sr .page button {
+    min-height: 44px;
+    min-width: 88px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .page {
+    inset: 60cqh 0 0;
+    padding-top: 6px;
+  }
+
+  .page p {
+    font-size: 18px;
+  }
+
+  .page li span {
+    min-height: 34px;
+  }
+
+  .page li:has(button) span {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page p > span,
+  .page li > span {
+    animation: none;
+  }
+}

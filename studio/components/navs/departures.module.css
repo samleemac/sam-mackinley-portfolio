@@ -1,0 +1,366 @@
+/* N22 Departures nav */
+
+.dp {
+  display: flex;
+  flex-direction: column;
+  background: #ffd21a;
+  color: #111;
+  font-family: var(--nv-barlow), "Arial Narrow", sans-serif;
+  font-weight: 500;
+}
+
+/* The board */
+
+.board {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 0 3cqw 2.4cqh;
+  background: #0b0b0b;
+  color: #f6f3ea;
+}
+
+.board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  height: max(50px, 7cqh);
+  font-size: max(17px, 1.5cqw);
+  line-height: 1;
+}
+
+.strip b {
+  font-size: max(22px, 2cqw);
+  font-weight: 700;
+  color: #ffd21a;
+}
+
+.clock {
+  width: max(100px, 8.4cqw);
+  height: max(30px, 4.2cqh);
+  margin-left: auto;
+}
+
+.title {
+  display: block;
+  height: max(112px, 22cqh);
+  margin-bottom: 1.4cqh;
+}
+
+.board nav {
+  position: relative;
+  display: grid;
+  gap: max(4px, 0.6cqh);
+}
+
+.board nav a {
+  display: block;
+  height: max(33px, 5.4cqh);
+  outline: none;
+}
+
+.board nav a:focus-visible {
+  outline: 3px solid #ffd21a;
+  outline-offset: 2px;
+}
+
+/* The canvas shows the words; these are for reading out. */
+.board nav a span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The page: one great flap */
+
+.page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  perspective: 1500px;
+}
+
+.live,
+.turn,
+.half {
+  position: absolute;
+  inset: 0;
+}
+
+.live,
+.half {
+  background: #ffd21a;
+}
+
+.turn {
+  transform-style: preserve-3d;
+}
+
+.half {
+  backface-visibility: hidden;
+}
+
+.low {
+  clip-path: inset(50% 0 0);
+  animation: shade 0.62s linear both;
+}
+
+.fallTop {
+  clip-path: inset(0 0 50%);
+  animation: fallTop 0.34s cubic-bezier(0.6, 0, 0.95, 0.5) both;
+}
+
+.fallLow {
+  clip-path: inset(50% 0 0);
+  animation: fallLow 0.56s 0.34s linear both;
+}
+
+@keyframes shade {
+  60% {
+    filter: brightness(0.72);
+  }
+
+  to {
+    filter: brightness(0.6);
+  }
+}
+
+@keyframes fallTop {
+  to {
+    transform: rotateX(-90deg);
+    filter: brightness(0.7);
+  }
+}
+
+/* It lands, jumps a little, and lands again. */
+@keyframes fallLow {
+  0% {
+    transform: rotateX(90deg);
+    filter: brightness(1.12);
+    animation-timing-function: cubic-bezier(0.1, 0.5, 0.6, 1);
+  }
+
+  45% {
+    transform: rotateX(0);
+    animation-timing-function: ease-out;
+  }
+
+  64% {
+    transform: rotateX(11deg);
+    animation-timing-function: ease-in;
+  }
+
+  82% {
+    transform: rotateX(0);
+    animation-timing-function: ease-out;
+  }
+
+  90% {
+    transform: rotateX(3deg);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: rotateX(0);
+  }
+}
+
+.leaf {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 4cqw;
+  height: 100%;
+  padding: 0 3cqw;
+}
+
+.leaf h3 {
+  max-width: 17ch;
+  margin: 0;
+  font-family: inherit;
+  font-size: max(44px, min(6.4cqw, 12cqh));
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.leaf p {
+  max-width: 36em;
+  margin: 0;
+  font-size: max(18px, 1.9cqw);
+  line-height: 1.3;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(18px, min(2cqw, 3.6cqh));
+  line-height: 1.1;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 5.2em 5.6em 1fr;
+  align-items: baseline;
+  padding: max(6px, 1.1cqh) 0;
+  border-top: 2px solid #111;
+}
+
+.list li:last-child {
+  border-bottom: 2px solid #111;
+}
+
+.list b {
+  font-weight: 700;
+}
+
+.list span:last-child {
+  text-align: right;
+}
+
+.party {
+  display: grid;
+  gap: 14px;
+  font-size: max(22px, 2.2cqw);
+}
+
+.party div {
+  display: grid;
+  grid-template-columns: 1fr 52px 1.6em 52px;
+  align-items: center;
+  text-align: center;
+}
+
+.party span {
+  text-align: left;
+}
+
+.dp .party button {
+  height: 52px;
+  border: 0;
+  border-radius: 4px;
+  background: #111;
+  color: #ffd21a;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dp .party button:active {
+  transform: translateY(2px);
+}
+
+.dp .party button:disabled {
+  opacity: 0.3;
+}
+
+.dp .party button:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .board {
+    padding: 0 12px 12px;
+  }
+
+  .strip {
+    height: 54px;
+  }
+
+  .strip span:not(.clock) {
+    display: none;
+  }
+
+  .title {
+    height: max(64px, 10cqh);
+    margin-bottom: 8px;
+  }
+
+  .board nav a {
+    height: max(44px, 5.4cqh);
+  }
+
+  .leaf {
+    grid-template-columns: 1fr;
+    align-content: space-evenly;
+    gap: 10px;
+    padding: 6px 14px;
+  }
+
+  .leaf h3 {
+    font-size: max(42px, min(12cqw, 7cqh));
+  }
+
+  .leaf p {
+    font-size: max(18px, 2.8cqw);
+  }
+
+  .list {
+    font-size: max(19px, 3cqw);
+  }
+
+  .list li {
+    grid-template-columns: 4em 4.2em 1fr;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .title {
+    height: 54px;
+    margin-bottom: 6px;
+  }
+
+  .strip {
+    height: 46px;
+  }
+
+  .leaf {
+    padding: 2px 14px;
+    gap: 6px;
+  }
+
+  .leaf h3 {
+    font-size: 34px;
+  }
+
+  .leaf p {
+    font-size: 16px;
+    line-height: 1.22;
+  }
+
+  .list {
+    font-size: 17px;
+  }
+
+  .list li {
+    padding: 4px 0;
+  }
+
+  .party {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  .dp .party button {
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .half {
+    animation: none;
+  }
+}

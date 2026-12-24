@@ -1,0 +1,299 @@
+/* N26 Tabs nav */
+
+.tb {
+  /* The book, and how far its tabs stick out. */
+  --tab: max(46px, 3.6cqw);
+  --top: 11.5cqh;
+  --bw: min(87cqw, 158cqh);
+  --bh: 80cqh;
+  background: #0a4f55;
+  color: #fff;
+  font-family: var(--nv-figtree), sans-serif;
+  user-select: none;
+}
+
+.tb canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.brand {
+  position: absolute;
+  left: calc(50cqw - var(--bw) / 2);
+  right: calc(50cqw - var(--bw) / 2);
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--top);
+  margin: 0;
+  padding-bottom: 1cqh;
+  font-size: max(15px, 1.15cqw);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.brand b {
+  font-family: var(--nv-young), Georgia, serif;
+  font-size: max(21px, 1.75cqw);
+  font-weight: 400;
+}
+
+/* The boards show as a pink edge all round the pages. */
+.book {
+  position: absolute;
+  left: calc(50cqw - var(--bw) / 2);
+  top: var(--top);
+  width: var(--bw);
+  height: var(--bh);
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: -9px -11px -11px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, transparent 49.2%, rgb(90 0 20 / 0.45) 49.6% 50.4%, transparent 50.8%), #ee5262;
+  box-shadow: 0 3px 0 #b93546, 0 34px 60px -14px rgb(0 20 24 / 0.75), 0 8px 18px rgb(0 20 24 / 0.4);
+}
+
+/* The canvas shows the words; these are for reading out. */
+.words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tb .ask {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+}
+
+.tb .ask:focus-visible,
+.tabs a:focus-visible {
+  outline: 4px solid #f4c55c;
+  outline-offset: 2px;
+}
+
+.tabs a {
+  position: absolute;
+  z-index: 3;
+  left: calc(50cqw + var(--bw) / 2 - 8px);
+  top: calc(var(--top) + var(--bh) * (0.045 + var(--i) * 0.184));
+  width: calc(var(--tab) + 22px);
+  height: calc(var(--bh) * 0.166);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tabs a.turned {
+  left: calc(50cqw - var(--bw) / 2 - var(--tab) - 14px);
+}
+
+.tabs a span {
+  opacity: 0;
+}
+
+/* No WebGL: the same page, set as an ordinary one. */
+.flat .book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 49.4%, rgb(60 30 0 / 0.22) 50%, transparent 50.6%), #fbf2df;
+}
+
+.flat .plate {
+  position: absolute;
+  z-index: 1;
+  left: calc(50cqw - var(--bw) / 2);
+  top: var(--top);
+  width: calc(var(--bw) / 2);
+  height: var(--bh);
+  object-fit: cover;
+}
+
+.flat .words {
+  z-index: 2;
+  left: calc(50cqw + var(--bw) * 0.05);
+  top: calc(var(--top) + var(--bh) * 0.085);
+  width: calc(var(--bw) * 0.4);
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  color: #0b4a4f;
+  font-size: max(16px, 1.3cqw);
+  line-height: 1.45;
+}
+
+.flat .words h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--nv-young), Georgia, serif;
+  font-size: clamp(26px, 3.2cqw, 46px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.flat .words p,
+.flat .words dl,
+.flat .words dd {
+  margin: 0;
+}
+
+.flat .words dl {
+  margin-top: 1.6em;
+}
+
+.flat .words dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0.5em 0;
+  border-top: 1px solid rgb(11 74 79 / 0.45);
+}
+
+.flat .words dt {
+  font-weight: 700;
+}
+
+.tb.flat .ask {
+  left: calc(50cqw + var(--bw) * 0.05) !important;
+  top: calc(var(--top) + var(--bh) * 0.915 - 52px) !important;
+  width: calc(var(--bw) * 0.4) !important;
+  height: 52px !important;
+  background: #0f7478;
+  color: #fff;
+  font-weight: 700;
+}
+
+.flat .tabs a {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--tone);
+  font-size: 14px;
+  font-weight: 700;
+  color: #083a3e;
+}
+
+.flat .tabs a span {
+  opacity: 1;
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    left: 16px;
+    right: 16px;
+    height: 58px;
+    padding: 0;
+  }
+
+  .book {
+    left: 14px;
+    top: 58px;
+    width: calc(100cqw - 28px);
+    height: calc(100cqh - 58px - 84px);
+  }
+
+  .book::before {
+    inset: -8px -7px -7px;
+    background: #ee5262;
+  }
+
+  /* A wall pad: the tabs are cut along the bottom, where thumbs are. */
+  .tabs {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: calc(100cqh - 84px + 1px);
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    height: 62px;
+  }
+
+  .tabs a,
+  .tabs a.turned {
+    position: relative;
+    left: auto;
+    top: auto;
+    z-index: auto;
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: 52px;
+    border-radius: 0 0 9px 9px;
+    background: var(--tone);
+    color: #083a3e;
+    font-size: max(14px, 2cqw);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: height 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+  }
+
+  .tabs a[aria-current] {
+    height: 64px;
+    background: #fbf2df;
+    box-shadow: 0 6px 12px rgb(0 20 24 / 0.35);
+  }
+
+  .tabs a span {
+    opacity: 1;
+  }
+
+  .flat .book::after {
+    background: #fbf2df;
+  }
+
+  .flat .plate {
+    left: 14px;
+    top: 58px;
+    width: calc(100cqw - 28px);
+    height: calc((100cqh - 142px) * 0.3);
+  }
+
+  .flat .words {
+    left: 34px;
+    top: calc(58px + (100cqh - 142px) * 0.3 + 20px);
+    width: calc(100cqw - 68px);
+  }
+
+  .tb.flat .ask {
+    left: 34px !important;
+    top: calc(100cqh - 84px - 68px) !important;
+    width: calc(100cqw - 68px) !important;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .brand {
+    height: 48px;
+  }
+
+  .book {
+    top: 48px;
+    height: calc(100cqh - 48px - 76px);
+  }
+
+  .flat .plate {
+    display: none;
+  }
+
+  .flat .words {
+    top: 68px;
+  }
+
+  .tabs {
+    top: calc(100cqh - 76px + 1px);
+  }
+}
