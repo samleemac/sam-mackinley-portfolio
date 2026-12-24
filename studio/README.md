@@ -145,3 +145,12 @@ Six process sections in `components/howitworks/`, one gallery
 (`PileDemo`, Sam's real stages from `process` in `content.ts`), spotlight,
 sticky list, tilted cards and every message you'll get. All but the dial are
 driven by the scroll of their own frame (`useScrollP` in `shared.ts`).
+
+## FAQs (`/faqs`)
+
+Five FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
+you drop from a balloon (`BalloonDemo`, sky in a shader), the parrot
+(`ParrotDemo`, feathers in `parrot.ts`), small print that swells into plain
+English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
+(`FortuneDemo`, folding worked out in `origami.ts`) and a crossword
+(`CrossDemo`). Businesses, questions and answers are made up.

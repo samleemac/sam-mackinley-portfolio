@@ -1,0 +1,404 @@
+/* Q5 One word each */
+
+.cr {
+  --g: min(86cqh, 47cqw);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(70 20 10 / 0.12) 0.6px, transparent 0.9px) 0 0 / 5px 5px,
+    linear-gradient(90deg, transparent 49.7%, rgb(110 50 30 / 0.16) 50%, rgb(255 255 255 / 0.2) 50.3%, transparent 53%),
+    #f7c6ac;
+  color: #1c1716;
+  font-family: var(--fq-zilla), serif;
+}
+
+.head {
+  position: absolute;
+  top: max(14px, 6.6cqh);
+  left: 4cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 43cqw;
+  padding-bottom: 7px;
+  border-bottom: 5px double;
+}
+
+.head p {
+  margin: 0;
+}
+
+.brand {
+  font-size: max(20px, 1.9cqw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.no {
+  font-size: max(15px, 1.15cqw);
+}
+
+.title {
+  position: absolute;
+  top: calc(max(14px, 6.6cqh) + max(50px, 7cqh));
+  left: 4cqw;
+  width: 43cqw;
+  margin: 0;
+  font-size: min(3.7cqw, 7.4cqh);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* ---------- The grid ---------- */
+
+.grid {
+  position: absolute;
+  top: calc(50cqh - var(--g) / 2);
+  right: 2.6cqw;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  width: var(--g);
+  height: var(--g);
+  background: #1c1716;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  outline: max(1px, 0.1cqw) solid #1c1716;
+  outline-offset: -0.5px;
+  background: #fff3ea;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lit {
+  background: #ffe15a;
+}
+
+.cell small {
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  font-size: calc(var(--cell, 40px) * 0.25);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cell b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 6%;
+  transform: translate(var(--dx), 0) rotate(var(--r));
+  color: #1a3dc4;
+  font-family: var(--fq-gochi), cursive;
+  font-size: calc(var(--cell, 40px) * 0.94);
+  font-weight: 400;
+  line-height: 1;
+  animation: scrawl 0.16s linear;
+}
+
+@keyframes scrawl {
+  from {
+    clip-path: inset(0 100% 60% 0);
+  }
+
+  50% {
+    clip-path: inset(0 30% 30% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.cell .pencil {
+  color: #7a716e;
+  animation: none;
+}
+
+/* Origin at the nib, since that's the end that has somewhere to be. */
+.pen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pen svg {
+  position: absolute;
+  top: 0;
+  left: calc(var(--cell, 40px) * -0.37);
+  width: calc(var(--cell, 40px) * 0.74);
+  overflow: visible;
+  transform: rotate(213deg);
+  transform-origin: 50% 0;
+  filter: drop-shadow(7px -5px 5px rgb(60 20 10 / 0.42));
+}
+
+/* ---------- The clues ---------- */
+
+.clues {
+  position: absolute;
+  top: 38cqh;
+  left: 4cqw;
+  display: grid;
+  grid-template-columns: 0.86fr 1fr;
+  gap: 2.4cqw;
+  width: 43cqw;
+}
+
+.clues h4 {
+  margin: 0 0 4px;
+  font-size: max(17px, 1.35cqw);
+  font-weight: 700;
+}
+
+.clues ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr .clues button {
+  display: flex;
+  gap: 0.5em;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  align-items: baseline;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 max(17px, min(1.42cqw, 2.7cqh)) / 1.18 var(--fq-zilla), serif;
+  text-align: left;
+}
+
+.clues button b {
+  min-width: 0.7em;
+  font-weight: 700;
+}
+
+.cr .clues button:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Ticked off, not crossed out: people still want to read it. */
+.clues .done b {
+  color: #1a3dc4;
+}
+
+.clues .done span::after {
+  margin-left: 0.3em;
+  color: #1a3dc4;
+  font-family: var(--fq-gochi), cursive;
+  content: "✓";
+}
+
+.cr button:focus-visible {
+  outline: 3px solid #1a3dc4;
+  outline-offset: 2px;
+}
+
+.more {
+  position: absolute;
+  bottom: max(14px, 5.4cqh);
+  left: 4cqw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  width: 43cqw;
+  min-height: 11cqh;
+}
+
+.more p {
+  margin: 0;
+  font-size: max(19px, min(1.85cqw, 3.5cqh));
+  line-height: 1.22;
+  animation: ex 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ex {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.more .how {
+  font-style: italic;
+}
+
+.cr .more button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  background: #1c1716;
+  color: #fff3ea;
+  font: 700 max(17px, 1.25cqw) / 1 var(--fq-zilla), serif;
+}
+
+@container (aspect-ratio < 1) {
+  .grid {
+    --g: min(100cqw - 36px, 45cqh);
+
+    top: 62px;
+    right: calc(50cqw - var(--g) / 2);
+  }
+
+  .head {
+    top: 10px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+    padding-bottom: 4px;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .more {
+    top: calc(62px + min(100cqw - 36px, 45cqh) + 10px);
+    right: 18px;
+    bottom: auto;
+    left: 18px;
+    align-items: flex-start;
+    gap: 12px;
+    width: auto;
+    min-height: 0;
+  }
+
+  .more p {
+    font-size: max(16px, 2.4cqw);
+    line-height: 1.22;
+  }
+
+  .clues {
+    top: auto;
+    right: 18px;
+    bottom: 8px;
+    left: 18px;
+    grid-template-columns: 0.8fr 1fr;
+    gap: 16px;
+    width: auto;
+  }
+
+  .clues h4 {
+    margin: 0;
+    font-size: max(15px, 2.2cqw);
+  }
+
+  .cr .clues button {
+    min-height: 40px;
+    padding: 2px 0;
+    font-size: max(14.5px, 2.2cqw);
+    line-height: 1.12;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .grid {
+    --g: 38cqh;
+
+    top: 50px;
+  }
+
+  .head {
+    top: 5px;
+  }
+
+  .more {
+    top: calc(50px + 38cqh + 8px);
+  }
+
+  .more p {
+    font-size: 14.5px;
+    line-height: 1.18;
+  }
+
+  .cr .clues button {
+    min-height: 37px;
+    font-size: 14px;
+  }
+}
+
+/* The card, and anything else that's short and wide. */
+@container (aspect-ratio >= 1) and (height < 680px) {
+  .clues {
+    top: 37cqh;
+  }
+
+  .cr .clues button {
+    min-height: 40px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 8px;
+    left: 22px;
+    width: 52cqw;
+    padding-bottom: 3px;
+  }
+
+  .grid {
+    --g: 95cqh;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .clues {
+    top: 46px;
+    left: 22px;
+    gap: 12px;
+    width: 52cqw;
+  }
+
+  .clues h4 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .cr .clues button {
+    min-height: 36px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  .more {
+    bottom: 8px;
+    left: 22px;
+    width: 52cqw;
+    min-height: 0;
+  }
+
+  .more p {
+    font-size: 15px;
+    line-height: 1.18;
+  }
+
+  .cr .more button {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell b,
+  .more p {
+    animation: none;
+  }
+}
