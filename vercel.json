@@ -11,6 +11,16 @@
   ],
   "redirects": [
     {
+      "source": "/studio/",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/studio/:path+/",
+      "destination": "/studio/:path+",
+      "permanent": true
+    },
+    {
       "source": "/portal",
       "destination": "/studio",
       "permanent": true
