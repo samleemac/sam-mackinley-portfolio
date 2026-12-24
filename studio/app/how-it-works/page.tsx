@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
-import { Archivo, Bricolage_Grotesque, DM_Sans, Fraunces, Newsreader, Schibsted_Grotesk, Young_Serif } from "next/font/google";
+import {
+  Archivo,
+  Bricolage_Grotesque,
+  Calistoga,
+  Chivo_Mono,
+  Dela_Gothic_One,
+  DM_Sans,
+  Fraunces,
+  Funnel_Display,
+  Newsreader,
+  Rethink_Sans,
+  Schibsted_Grotesk,
+  Young_Serif,
+} from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HowGallery } from "@/components/howitworks/HowGallery";
 import { site } from "@/content";
@@ -19,7 +32,13 @@ const terra = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--hw-terr
 const lume = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--hw-lume", display: "swap" });
 const fonte = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--hw-fonte", display: "swap" });
 const bright = Schibsted_Grotesk({ subsets: ["latin"], variable: "--hw-bright", display: "swap" });
-const fonts = [newsreader, dmSans, dial, terra, lume, fonte, bright].map((f) => f.variable).join(" ");
+// Not preloaded: a font is fetched only when the demo that wears it is on the page.
+const rethink = Rethink_Sans({ subsets: ["latin"], display: "swap", preload: false, variable: "--hw-rethink" });
+const dela = Dela_Gothic_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--hw-dela" });
+const funnel = Funnel_Display({ subsets: ["latin"], display: "swap", preload: false, variable: "--hw-funnel" });
+const chivo = Chivo_Mono({ subsets: ["latin"], display: "swap", preload: false, variable: "--hw-chivo" });
+const calistoga = Calistoga({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--hw-calistoga" });
+const fonts = [newsreader, dmSans, dial, terra, lume, fonte, bright, rethink, dela, funnel, chivo, calistoga].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `How it works sections - ${site.name}`,

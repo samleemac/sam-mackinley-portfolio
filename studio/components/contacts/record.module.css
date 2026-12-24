@@ -1,0 +1,279 @@
+/* C10 Cut a record */
+
+.rc {
+  background: #bcd2c5;
+  color: #10201a;
+  font-family: var(--ct-familjen), sans-serif;
+}
+
+.rc canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rc .grab {
+  cursor: grab;
+  touch-action: none;
+}
+
+.rc .grab:active {
+  cursor: grabbing;
+}
+
+.panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 36cqw;
+  padding: max(20px, 4cqh) 0 max(18px, 3.6cqh) 4cqw;
+  pointer-events: none;
+}
+
+.panel button,
+.panel form,
+.panel input,
+.panel textarea {
+  pointer-events: auto;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(14px, 1.1cqw);
+}
+
+.brand b {
+  margin-right: 0.5em;
+  font-size: 1.5em;
+  letter-spacing: -0.04em;
+}
+
+.talk {
+  margin: auto 0;
+}
+
+.talk h3 {
+  max-width: 6.4em;
+  margin: 0;
+  font-size: max(40px, min(6cqw, 11.5cqh));
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.talk p {
+  max-width: 27em;
+  margin: 2.6cqh 0;
+  font-size: max(15px, min(1.3cqw, 2.4cqh));
+  line-height: 1.42;
+}
+
+.rc .big {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 330px);
+  min-height: max(54px, 7cqh);
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: #10201a;
+  color: #fff;
+  font-size: max(17px, 1.35cqw);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.2s;
+}
+
+.rc .big:hover {
+  background: #1f3a30;
+}
+
+.rc .live {
+  background: #c8321a;
+}
+
+.rc .live:hover {
+  background: #b02a14;
+}
+
+.big span,
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+.rc .soft {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: max(15px, 1.15cqw);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.rc .mid {
+  min-width: 9em;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 2px solid #10201a;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font-size: max(15px, 1.15cqw);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 2.6cqh 0;
+}
+
+.time {
+  font-size: max(15px, 1.15cqw);
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 330px);
+}
+
+.fields label,
+.type label {
+  font-size: max(14px, 1.05cqw);
+  font-weight: 600;
+}
+
+.fields input,
+.type textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 0;
+  border-bottom: 2px solid #10201a;
+  border-radius: 0;
+  background: rgb(255 255 255 / 0.42);
+  color: #10201a;
+  font-family: var(--tx-hand), cursive;
+  font-size: max(23px, 1.8cqw);
+  line-height: 1.2;
+}
+
+.fields input {
+  height: max(44px, 5.6cqh);
+  padding: 0 12px;
+}
+
+.type {
+  width: min(100%, 330px);
+}
+
+.type textarea {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  resize: none;
+}
+
+.talk .note {
+  min-height: 1.3em;
+  margin: 8px 0;
+  font-size: max(14px, 1.05cqw);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.foot {
+  margin: 0;
+  font-size: max(14px, 1.05cqw);
+}
+
+.rc button:focus-visible,
+.rc input:focus-visible,
+.rc textarea:focus-visible {
+  outline: 3px solid #10201a;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio >= 1) and (height < 680px) {
+  .row {
+    margin: 12px 0;
+  }
+
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fields input {
+    font-size: 21px;
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .panel {
+    inset: auto 0 0;
+    justify-content: flex-end;
+    width: auto;
+    height: 48cqh;
+    padding: 0 20px 14px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .talk h3 {
+    max-width: none;
+    font-size: max(38px, min(10.6cqw, 6.4cqh));
+  }
+
+  .talk p {
+    max-width: 34em;
+    margin: 12px 0;
+    font-size: max(16px, 2.3cqw);
+  }
+
+  .rc .big,
+  .fields,
+  .type {
+    width: 100%;
+  }
+
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row {
+    margin: 12px 0;
+  }
+
+  .talk .note {
+    margin: 4px 0;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .panel {
+    height: 52cqh;
+    padding-bottom: 8px;
+  }
+
+  .talk h3 {
+    font-size: 34px;
+  }
+
+  .talk p {
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .foot {
+    display: none;
+  }
+}

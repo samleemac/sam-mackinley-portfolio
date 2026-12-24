@@ -1,0 +1,289 @@
+/* C14 The round */
+
+.rd {
+  background: #0e4462;
+  color: #fffdf4;
+  font-family: var(--ct-ysabeau), sans-serif;
+  font-variant-numeric: lining-nums;
+  user-select: none;
+}
+
+.rd canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* The point of the pin is the button's own origin. */
+.rd .pin {
+  position: absolute;
+  left: -26px;
+  top: -62px;
+  z-index: 2;
+  width: 52px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 26px 62px;
+}
+
+.rd .pin:active {
+  cursor: grabbing;
+}
+
+.pin svg {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  width: 40px;
+  height: 60px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pin span {
+  position: absolute;
+  left: 50px;
+  top: 11px;
+  font-size: max(16px, 1.3cqw);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.idle span {
+  opacity: 1;
+}
+
+.idle svg {
+  animation: hop 2.6s 1s infinite;
+}
+
+@keyframes hop {
+  0%,
+  24%,
+  100% {
+    transform: none;
+  }
+
+  8% {
+    transform: translateY(-12px);
+    animation-timing-function: ease-in;
+  }
+
+  15% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  19% {
+    transform: translateY(-4px);
+    animation-timing-function: ease-in;
+  }
+}
+
+.panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 33cqw;
+  padding: max(20px, 4cqh) 0 max(20px, 4.4cqh) 4cqw;
+  pointer-events: none;
+}
+
+.panel button,
+.panel input,
+.panel select {
+  pointer-events: auto;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(16px, 1.25cqw);
+}
+
+.brand b {
+  margin-right: 0.4em;
+  font-size: 1.5em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.talk {
+  margin: auto 0;
+  text-shadow: 0 0 18px #0e4462;
+}
+
+.talk h3 {
+  margin: 0;
+  font-size: max(46px, min(5.7cqw, 11cqh));
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.talk p {
+  max-width: 22em;
+  margin: 2.4cqh 0;
+  font-size: max(17px, min(1.5cqw, 2.8cqh));
+  line-height: 1.32;
+}
+
+.talk label {
+  display: block;
+  max-width: 330px;
+  margin-top: 1.4cqh;
+  font-size: max(16px, 1.25cqw);
+  font-weight: 600;
+}
+
+.talk input,
+.talk select {
+  display: block;
+  width: 100%;
+  height: max(48px, 6.2cqh);
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #fffdf4;
+  color: #10303f;
+  font: inherit;
+  font-size: max(18px, 1.35cqw);
+  font-weight: 600;
+}
+
+.talk .note {
+  min-height: 1.3em;
+  margin: 6px 0;
+  font-weight: 700;
+}
+
+.rd .soft {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: max(16px, 1.3cqw);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.rd .big {
+  width: min(100%, 330px);
+  min-height: max(54px, 7cqh);
+  border: 0;
+  border-radius: 8px;
+  background: #ff5a2c;
+  color: #1f0800;
+  font-size: max(19px, 1.5cqw);
+  font-weight: 800;
+}
+
+.rd .big:hover {
+  background: #ff7a52;
+}
+
+.rd button:focus-visible,
+.rd input:focus-visible,
+.rd select:focus-visible {
+  outline: 3px solid #fffdf4;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@container (aspect-ratio >= 1) and (height < 680px) {
+  .talk p {
+    margin: 10px 0;
+  }
+
+  .talk .note {
+    margin: 4px 0;
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .panel {
+    inset: 54cqh 0 0;
+    width: auto;
+    padding: 0 20px 14px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .talk {
+    margin: auto 0;
+  }
+
+  .talk h3 {
+    font-size: max(46px, min(12.4cqw, 9cqh));
+  }
+
+  .talk p {
+    max-width: 30em;
+    margin: 10px 0;
+    font-size: max(18px, 2.7cqw);
+  }
+
+  .talk label {
+    max-width: none;
+    margin-top: 6px;
+  }
+
+  .talk .note {
+    margin: 4px 0;
+  }
+
+  .rd .big {
+    width: 100%;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 680px) {
+  .panel {
+    inset: 48cqh 0 0;
+    padding-bottom: 8px;
+  }
+
+  .talk h3 {
+    font-size: 39px;
+  }
+
+  .talk p {
+    margin: 6px 0;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .talk input,
+  .talk select {
+    margin-top: 3px;
+  }
+
+  .talk .note {
+    min-height: 1.2em;
+    margin: 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle svg {
+    animation: none;
+  }
+}

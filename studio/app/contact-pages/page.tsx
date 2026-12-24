@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Caveat, DM_Sans, Newsreader } from "next/font/google";
+import { Anton, Anybody, Caveat, DM_Sans, Familjen_Grotesk, Grenze, Grenze_Gotisch, Martian_Mono, Newsreader, Ysabeau } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactGallery } from "@/components/contacts/ContactGallery";
 import { site } from "@/content";
@@ -15,7 +15,16 @@ const newsreader = Newsreader({
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display", display: "swap" });
 const hand = Caveat({ subsets: ["latin"], variable: "--tx-hand", display: "swap" });
-const fonts = [newsreader, dmSans, anton, hand].map((f) => f.variable).join(" ");
+
+// The showpieces each have their own voice. None of these is preloaded: a
+// font is fetched only when the demo that wears it is on the page.
+const familjen = Familjen_Grotesk({ subsets: ["latin"], display: "swap", preload: false, variable: "--ct-familjen" });
+const gotisch = Grenze_Gotisch({ subsets: ["latin"], display: "swap", preload: false, variable: "--ct-gotisch" });
+const grenze = Grenze({ subsets: ["latin"], display: "swap", preload: false, weight: ["400", "600"], variable: "--ct-grenze" });
+const anybody = Anybody({ subsets: ["latin"], display: "swap", preload: false, axes: ["wdth"], variable: "--ct-anybody" });
+const martian = Martian_Mono({ subsets: ["latin"], display: "swap", preload: false, axes: ["wdth"], variable: "--ct-martian" });
+const ysabeau = Ysabeau({ subsets: ["latin"], display: "swap", preload: false, variable: "--ct-ysabeau" });
+const fonts = [newsreader, dmSans, anton, hand, familjen, gotisch, grenze, anybody, martian, ysabeau].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Contact pages - ${site.name}`,

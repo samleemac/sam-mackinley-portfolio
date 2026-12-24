@@ -5,7 +5,12 @@ import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery
 import { CallContactDemo, ChatContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
 import { LetterContactDemo } from "./LetterDemo";
 import { SentenceContactDemo } from "../toolparts/SentenceContact";
+import { LoudContactDemo } from "./LoudDemo";
+import { PatchContactDemo } from "./PatchDemo";
 import { PointContactDemo } from "./PointDemo";
+import { RecordContactDemo } from "./RecordDemo";
+import { RoundContactDemo } from "./RoundDemo";
+import { SteelContactDemo } from "./SteelDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -17,6 +22,56 @@ const DEMOS: Demo[] = [
     who: "Fontela, made-up plumbers",
     Component: PointContactDemo,
     tryHint: { kind: "click", mouse: "Click what's leaking", touch: "Tap what's leaking" },
+  },
+  {
+    id: "record",
+    group: "showpieces",
+    title: "Cut a record",
+    tags: ["Voice", "Plays back"],
+    desc: "Say it instead of typing it. Your voice is cut into a blank disc as you talk, and the wiggle in the groove is the real sound. Play it back, turn it by hand to hear yourself backwards, then sign the label with your name and number.",
+    who: "Surco, a made-up recording studio",
+    Component: RecordContactDemo,
+    tryHint: { kind: "click", mouse: "Press Start talking, then turn the disc by hand", touch: "Tap Start talking, then turn the disc by hand" },
+  },
+  {
+    id: "steel",
+    group: "showpieces",
+    title: "Draw it badly",
+    tags: ["Draw", "Instant price"],
+    desc: "Nobody can describe the hook they want, but anyone can draw it. One wobbly line on the wall and it's bent from a hot steel bar in front of you. Say how wide and the price is worked out from the metal and the bends.",
+    who: "Forxa, a made-up blacksmith",
+    Component: SteelContactDemo,
+    tryHint: { kind: "click", mouse: "Draw one line on the wall, then let go", touch: "Draw one line on the wall, then let go" },
+  },
+  {
+    id: "loud",
+    group: "showpieces",
+    title: "Say it louder",
+    tags: ["Type", "How urgent?"],
+    desc: "Your message is a poster that sets itself as you type, with letters that widen or squeeze to fill every line. The volume says how urgent it is: whisper and it's a thin line in the corner, shout and it fills the wall. Louder gets a faster answer.",
+    who: "Bando, a made-up poster printer",
+    Component: LoudContactDemo,
+    tryHint: { kind: "click", mouse: "Type a message, then drag the volume", touch: "Type a message, then slide the volume" },
+  },
+  {
+    id: "patch",
+    group: "showpieces",
+    title: "Patch bay",
+    tags: ["Drag", "Sound"],
+    desc: "The form is a synthesiser. One cable goes from what it's about to how you'd like an answer, another from there to when. They swing and sag like real ones, and each way of plugging it in makes its own tune. Pressing the sockets works too.",
+    who: "Zumbido, a made-up synth repair shop",
+    Component: PatchContactDemo,
+    tryHint: { kind: "click", mouse: "Drag a cable from one socket to the next", touch: "Drag a cable from one socket to the next" },
+  },
+  {
+    id: "round",
+    group: "showpieces",
+    title: "The round",
+    tags: ["Drag", "Real dates"],
+    desc: "For anyone who comes to you. The week's round is a loop of elastic, and your pin pulls the nearest day out to your door, with the hour and what the detour costs. Drag it further and another day takes over with a twang.",
+    who: "Afina, a made-up piano tuner on a made-up island",
+    Component: RoundContactDemo,
+    tryHint: { kind: "click", mouse: "Drag the pin anywhere on the island", touch: "Drag the pin anywhere on the island" },
   },
   {
     id: "chat",
@@ -105,6 +160,11 @@ const GROUPS: DemoGroup[] = [
     id: "lead",
     title: "Start with this one",
     text: "For when it's urgent. It's useful before it's a form, so people have a reason to finish it.",
+  },
+  {
+    id: "showpieces",
+    title: "Showpieces",
+    text: "One idea each, taken all the way. Under the fun, every one still ends with a name, a number and an honest time to expect a reply.",
   },
   {
     id: "talk",
