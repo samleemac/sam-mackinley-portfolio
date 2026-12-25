@@ -1254,6 +1254,22 @@ footer .made svg{width:14px;height:14px}
   html{scroll-behavior:auto}
 }
 </style>
+<!-- =====================================================================
+     CHRISTMAS SWITCH
+     'on'  = the Christmas site
+     'off' = the usual site, exactly as it was
+     That one word is the whole job. Everything else is in christmas/ (see its README).
+     To peek at the other one without changing anything: add ?christmas=off or ?christmas=on
+     ===================================================================== -->
+<script>
+window.CHRISTMAS = 'on';
+(function () {
+  var peek = /[?&]christmas=(on|off)\b/.exec(location.search);
+  if ((peek ? peek[1] : window.CHRISTMAS) !== 'on') return;
+  document.documentElement.classList.add('xmas');
+  document.write('<link rel="stylesheet" href="christmas/christmas.css"><script src="christmas/christmas.js" defer><\/script>');
+})();
+</script>
 </head>
 <body>
 <div class="bg-grid"></div>

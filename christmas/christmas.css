@@ -1,0 +1,279 @@
+/* =========================================================
+   CHRISTMAS on sammackinley.com
+   Everything here hangs off html.xmas, which the switch in index.html adds.
+   Switch it off and none of this loads. See christmas/README.md.
+   ========================================================= */
+html.xmas{
+  --night:#0f2946;
+  --night-2:#173e61;
+  --snow:#f7fbff;
+  --cherry:#c9202f;
+  --pine:#1f6b48;
+  --gold:#f3c14b;
+  --moon:#fbf2da;
+  --on-night:#eef6ff;
+  --on-night-2:#b9d0e6;
+  --muted:#6a665b;
+  --grid:#9fc3e6;
+  background:var(--night);
+}
+.xmas body{background:linear-gradient(#0c2340 0,#133655 900px,#16415f 55%,#1d5170 100%)}
+.xmas .bg-grid{opacity:.1;mask-image:none;-webkit-mask-image:none}
+
+/* the scenery behind the page, and the two layers of snow either side of it */
+.xm-back{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
+.xm-back canvas{position:absolute;left:0;top:0}
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#xmSnowBack{z-index:1}
+#xmSnowFront{z-index:195}
+.xm-cap,.xm-ice{position:absolute;pointer-events:none;z-index:7}
+.xm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- cursor: a snowball ---------- */
+.xmas #cursor{background:radial-gradient(circle at 34% 30%,#fff 0 30%,#d3e4f4 75%,#a9c5df);width:14px;height:14px;
+  box-shadow:0 0 0 1.5px rgba(23,50,80,.6),0 3px 6px rgba(0,0,0,.25)}
+.xmas #cursor.hot,.xmas #cursor.grab,.xmas #cursor.grabbing{background:rgba(255,255,255,.22);border-color:#fff}
+
+/* ---------- header ---------- */
+.xmas header{color:var(--on-night)}
+.xmas header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(rgba(12,35,64,.94) 45%,rgba(12,35,64,0))}
+.xmas.xm-down header::before{opacity:1}
+.xmas header nav a{color:var(--on-night);opacity:.86}
+.xmas header nav a::after{background:currentColor}
+.xmas header nav a.hire{background:var(--cherry);color:#fff;opacity:1}
+.xmas header nav a.hire:hover{background:#a81624}
+.xmas #linkprev{left:176px;bottom:24px;color:var(--on-night);background:rgba(12,35,64,.8);padding:4px 10px;border-radius:14px}
+
+/* ---------- fairy lights on a wire ---------- */
+.xm-wire{position:absolute;left:0;width:100%}
+.xm-wire svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.xm-bulb{position:absolute;width:12px;height:19px;margin:-1px 0 0 -6px;transform-origin:50% 0;transform:rotate(var(--a))}
+.xm-bulb::before{content:"";position:absolute;left:3px;top:0;width:6px;height:6px;border-radius:2px;background:#1d4a3a}
+.xm-bulb::after,.xm-bulb i{content:"";position:absolute;left:0;top:5px;width:12px;height:16px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;
+  background:var(--c);filter:brightness(.62)}
+.xm-bulb i{filter:none;background:radial-gradient(circle at 40% 35%,#fff 0 12%,var(--c) 58%);
+  box-shadow:0 0 12px 3px var(--g),0 0 34px 10px var(--g);animation:xmTwinkle var(--t) ease-in-out var(--d) infinite}
+@keyframes xmTwinkle{0%,100%{opacity:1}50%{opacity:.4}}
+.xm-hold .xm-bulb i,.xm-hold .xm-hop,.xm-hold .xm-spark{animation-play-state:paused}
+.xm-spark{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.7);
+  animation:xmTwinkle var(--t) ease-in-out var(--d) infinite}
+
+/* ===================== HERO ===================== */
+.xmas .signature .name{position:relative;color:#16283d}
+.xmas .signature .tag{color:#6b6350}
+.xmas .hero-cta .cta-eyebrow{color:#5a5445}
+.xmas .cta-try{color:#5a5445}
+.xmas .cue{color:#54708c}
+.xmas .cta-form{position:relative}
+.xmas .cta-form button{background:var(--cherry)}
+.xmas .cta-form button:hover{background:#a81624}
+.xmas .vinyl .card,.xmas .device .card,.xmas .term .win,.xmas .finder{overflow:visible}
+.xmas .vinyl .glow{border-radius:18px}
+.xmas .term .bar{border-radius:11px 11px 0 0}
+/* keeps Sam's feet on the snow: he walks round stickers, and this one is the sky */
+.xmas .xm-sky{left:0;top:0;width:100%;height:57.5%;pointer-events:none;visibility:hidden}
+@media (max-width:640px),(max-height:520px) and (max-width:1024px){.xmas .xm-sky{display:none!important}}
+
+.xmas .walker .walker-frame{background-image:url(walker.webp)}
+.xmas .walker .walker-wink{width:53px}
+.xmas .walker .walker-shadow{background:radial-gradient(closest-side,rgba(52,88,128,.42),rgba(52,88,128,.16) 55%,rgba(52,88,128,0))}
+
+/* the pass, on a candy-cane lanyard */
+.xmas .device .strap{color:transparent;box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.25),inset -5px 0 8px -4px rgba(0,0,0,.25);
+  background:repeating-linear-gradient(-38deg,#d5283a 0 11px,#fffaf2 11px 22px)}
+.xm-hat{position:absolute;left:-31px;top:-41px;width:92px;transform:rotate(-24deg);z-index:9;pointer-events:none;
+  filter:drop-shadow(0 7px 7px rgba(10,25,45,.35))}
+/* the clock, in a wreath */
+.xmas .analog-clock{background:none;box-shadow:none}
+.xmas .clock-face{box-shadow:inset 0 0 0 2px #f8f3e8,inset 0 0 18px rgba(55,47,35,.14),0 3px 10px rgba(8,24,18,.6)}
+.xm-wreath{position:absolute;left:50%;top:50%;width:246px;height:258px;margin:-119px 0 0 -123px;z-index:-1;pointer-events:none;
+  filter:drop-shadow(0 12px 12px rgba(20,34,50,.34))}
+/* the record */
+.xmas .vinyl .disc circle[r="22"]{fill:#c9202f}
+.xmas .vinyl .vl-text{fill:#fff3dc}
+.xmas .vinyl{--green-glow:#ffd9a8}
+.xmas .vinyl .eq i{background:#c9202f}
+.xmas .vinyl:hover .card{box-shadow:0 24px 48px -16px rgba(201,120,40,.5)}
+.xm-holly{position:absolute;right:-17px;top:-24px;width:78px;z-index:8;pointer-events:none;filter:drop-shadow(0 5px 5px rgba(30,20,5,.3))}
+
+/* a robin, going about its business */
+.xm-robin{position:absolute;left:0;top:0;width:34px;height:30px;margin:-27px 0 0 -17px;z-index:9;pointer-events:none;will-change:transform}
+.xm-robin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .12s}
+.xm-robin .w2{opacity:0}
+.xm-robin.fly .w1,.xm-robin.fly .legs{opacity:0}
+.xm-robin.fly .w2{opacity:1;transform-origin:16px 14px;animation:xmFlap .15s linear infinite alternate}
+@keyframes xmFlap{from{transform:scaleY(1)}to{transform:scaleY(-.75)}}
+@media (max-width:640px),(max-height:520px) and (max-width:1024px){.xm-robin{width:28px;height:25px;margin:-23px 0 0 -14px}}
+
+/* ===================== ABOUT ===================== */
+.xmas #about{padding-top:210px}
+.xmas .crosshair{color:var(--on-night-2)}
+.xmas .bug-q,.xmas .bug-text{color:var(--on-night)}
+.xmas .bug-hint{color:var(--on-night-2)}
+.xmas .bug-more{color:var(--on-night-2)}
+.xmas .bug-more:hover{color:#fff}
+.xmas .bug-text .tw-cursor,.xmas .tw-cursor{background:var(--gold)}
+.xmas .bug-fix{background:var(--cherry)}
+.xmas .bug-fix:hover{background:#a81624}
+.xmas .bug:nth-child(1){--bg:#fff1d6!important}
+.xmas .bug:nth-child(2){--bg:#cf2c3b!important}
+.xmas .bug:nth-child(3){--bg:#cfe5f6!important}
+.xmas .bug:nth-child(4){--bg:#27784f!important}
+.xmas .bug:nth-child(5){--bg:#f6cb5f!important}
+.xmas .bug:nth-child(6){--bg:#fff1d6!important}
+.xmas .bug{background:linear-gradient(170deg,color-mix(in srgb,var(--bg) 90%,#fff),var(--bg));box-shadow:0 16px 26px -14px rgba(3,14,30,.75)}
+.xmas .bug:nth-child(2),.xmas .bug:nth-child(4){color:#fffaf0}
+.xmas .sticky::before,.xmas .bug::before{background:repeating-linear-gradient(-45deg,#d5283a 0 6px,#fffaf2 6px 12px);opacity:.94}
+.xmas .sticky{box-shadow:0 20px 34px -16px rgba(3,14,30,.8)}
+.xmas .bug-notes.picked .bug{opacity:1;filter:brightness(.6) saturate(.75)}
+.xmas .bug-notes.picked .bug.on{filter:none}
+.xmas .bug:focus-visible{outline-color:#fff}
+.xmas .bug.on::after{background:#fffaf0;color:#16283d}
+
+/* ===================== FINDER ===================== */
+.xmas #work{padding-bottom:150px}
+.xmas .finder{border-color:#cfdcea;box-shadow:0 44px 80px -28px rgba(2,12,28,.8)}
+.xmas .finder .top{border-radius:12px 12px 0 0}
+.xmas .finder .main{border-radius:0 0 12px 12px;overflow:hidden}
+.xmas .finder .top i{position:relative}
+.xmas .finder .top i::before{content:"";position:absolute;left:4px;top:-3px;width:3px;height:3px;border-radius:1px;background:#c99b36}
+
+/* ===================== THE TREE ===================== */
+.xmas #play{padding-left:0;padding-right:0;padding-bottom:0}
+.xmas .work-head{margin-bottom:0;position:relative;z-index:4}
+.xmas .work-head .eyebrow{color:var(--on-night-2)}
+.xmas .work-head h2{color:#fff}
+.xmas .work-head p{color:var(--on-night-2);max-width:56ch;margin-inline:auto;text-wrap:balance}
+.xmas .clothesline{display:none}
+.xm-tree{position:relative;width:100%;overflow-x:clip;overflow-y:visible;--cw:236px;--gap:46px}
+.xm-tree > canvas,.xm-art canvas{position:absolute;pointer-events:none}
+.xm-art,.xm-glow{position:absolute;inset:0;pointer-events:none}
+.xm-glow{mix-blend-mode:screen}
+.xm-glow canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh}
+.xm-star{position:absolute;left:50%;top:26px;width:132px;height:132px;margin-left:-66px;pointer-events:none;z-index:3;
+  filter:drop-shadow(0 6px 10px rgba(4,20,20,.45))}
+.xm-star::before{content:"";position:absolute;inset:-130px;border-radius:50%;opacity:0;transform:scale(.4);
+  background:radial-gradient(closest-side,rgba(255,226,140,.75),rgba(255,200,90,.24) 38%,rgba(255,190,80,0));transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,1.3,.4,1)}
+.xm-lit .xm-star::before{opacity:1;transform:none}
+.xm-star svg{position:relative;display:block;width:100%;overflow:visible}
+
+.xm-rows{position:relative;z-index:4;padding-top:262px;display:flex;flex-direction:column;align-items:center;gap:92px}
+.xm-row{display:flex;justify-content:center;gap:var(--gap)}
+.xmas .xm-row .polaroid{width:var(--cw);max-width:none;margin-top:var(--drop,0)!important;background:#fffaf0;
+  box-shadow:0 22px 30px -14px rgba(2,18,14,.85),0 3px 8px rgba(2,18,14,.35)}
+.xmas .xm-row .polaroid::before{display:none}
+.xmas .polaroid .cap .role{line-height:1.35}
+.xmas .xm-row .polaroid:hover{box-shadow:0 40px 54px -18px rgba(2,18,14,.9)}
+/* gold thread up into the branches, tied in a bow */
+.xmas .xm-row .peg{top:-46px;width:46px;height:58px;border-radius:0;background:none;box-shadow:none;z-index:8;transform:translateX(-50%)}
+.xmas .xm-row .peg::before,.xmas .xm-row .peg::after{display:none}
+.xm-tie{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(2,18,14,.45))}
+
+/* baubles */
+.xm-baubles{position:absolute;inset:0;z-index:5;pointer-events:none}
+.xm-bauble{position:absolute;width:var(--s);height:calc(var(--s)*1.42);margin-left:calc(var(--s)/-2);padding:0;border:0;background:none center/contain no-repeat;
+  transform-origin:50% 0;pointer-events:auto;cursor:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 9px 8px rgba(2,18,14,.55))}
+body.touch .xm-bauble{cursor:pointer}
+
+/* under it */
+.xm-under{position:relative;z-index:6;margin:70px auto 0;width:min(1080px,94vw);display:grid;grid-template-columns:1fr 300px 1fr;gap:26px;align-items:end;
+  padding-bottom:34px}
+.xm-side{display:flex;align-items:flex-end;gap:14px}
+.xm-side.l{justify-content:flex-end}
+.xm-side.r{justify-content:flex-start}
+.xm-dog{position:relative;border:0;background:none;padding:0;cursor:none;flex:none;-webkit-tap-highlight-color:transparent}
+.xm-dog img{display:block;height:100%;width:auto}
+/* The shapes are the pictures' own, so there's a dog-sized gap waiting before the dog arrives. */
+.xm-dog.big{height:206px;margin-bottom:-16px;aspect-ratio:222/462}
+.xm-dog.low{height:180px;margin-bottom:-26px;aspect-ratio:262/414}
+.xm-dog::before{content:"";position:absolute;left:4%;right:4%;bottom:-5px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(52,88,128,.5),rgba(52,88,128,0))}
+.xm-dog img{position:relative;transform-origin:50% 100%}
+.xm-dog.hop img{animation:xmHop .62s cubic-bezier(.3,.6,.4,1)}
+@keyframes xmHop{0%,100%{transform:none}14%{transform:scale(1.05,.92)}45%{transform:translateY(-30px) scale(.97,1.05)}82%{transform:scale(1.05,.95)}}
+.xm-dog:focus-visible,.xm-gift:focus-visible{outline:2.5px solid #16283d;outline-offset:4px;border-radius:12px}
+.xm-says{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;width:max-content;
+  max-width:170px;background:#FBF1DC;color:#1b1b18;border:2px solid #1b1b18;border-radius:16px;padding:6px 12px 7px;font-family:var(--font-script);font-weight:700;
+  font-size:21px;line-height:1;transition:opacity .16s,transform .28s cubic-bezier(.3,1.7,.5,1);z-index:9}
+.xm-says.on{opacity:1;transform:translateX(-50%)}
+
+.xm-gift{position:relative;width:var(--w,112px);border:0;background:none;padding:0;cursor:none;flex:none;-webkit-tap-highlight-color:transparent}
+.xm-gift svg{display:block;width:100%;overflow:visible}
+.xm-gift::before{content:"";position:absolute;left:-4%;right:-4%;bottom:-7px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(52,88,128,.5),rgba(52,88,128,0))}
+.xm-gift .lid{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:10% 100%}
+.xm-gift .prize{opacity:0;transform:translateY(34px);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .06s,opacity .15s}
+.xm-gift:hover .lid{transform:translateY(-4px) rotate(-3deg)}
+.xm-gift.open .lid{transform:translate(-15px,-14px) rotate(-34deg)}
+.xm-gift.open .prize{opacity:1;transform:none}
+body.touch .xm-gift,body.touch .xm-dog,body.touch .xm-box button{cursor:pointer}
+
+/* the lights' own little box of tricks */
+.xm-box{position:relative;align-self:flex-end;margin-bottom:6px}
+.xm-box button{display:grid;gap:3px;border:0;cursor:none;border-radius:11px;padding:9px 13px 10px;text-align:left;color:#eafff3;background:linear-gradient(#24573f,#163c2b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 14px -6px rgba(20,50,80,.6);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
+.xm-box b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#fff}
+.xm-box b::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6a55;box-shadow:0 0 9px 2px rgba(255,120,90,.8)}
+.xm-box button:hover{background:linear-gradient(#2b6a4c,#1a4a35)}
+.xm-box button:focus-visible{outline:2.5px solid #16283d;outline-offset:3px}
+.xm-box[data-mode="off"] b::before{background:#5b7a6b;box-shadow:none}
+
+/* the last present's got your name on it */
+.xmas .polaroid.yours{width:100%;max-width:300px;justify-self:center;margin:0!important;border-radius:6px;padding:26px 20px 18px;transform:rotate(-1.2deg);
+  background:linear-gradient(90deg,transparent calc(50% - 17px),#e9b63e calc(50% - 17px) calc(50% - 13px),#ffd873 calc(50% - 13px) calc(50% + 11px),#e9b63e calc(50% + 11px) calc(50% + 17px),transparent calc(50% + 17px)),
+    radial-gradient(circle,#fff3dc 0 2.6px,transparent 3.2px) 0 0/26px 26px,radial-gradient(circle,#fff3dc 0 1.6px,transparent 2.2px) 13px 13px/26px 26px,#c9202f;
+  box-shadow:0 26px 34px -20px rgba(24,52,84,.75)}
+.xmas .polaroid.yours:hover{transform:rotate(0deg) translateY(-4px)}
+.xmas .polaroid.yours .peg{display:none}
+.xmas .polaroid.yours::before{display:none}
+.xmas .polaroid.yours .photo{aspect-ratio:auto;min-height:158px;background:#fffaf0;outline-color:#d9b873;border-radius:5px;padding:14px;gap:10px;box-shadow:0 5px 12px -5px rgba(60,5,12,.6);overflow:visible}
+.xmas .polaroid.yours .yours-tag{background:#c9202f;color:#fff}
+.xmas .polaroid.yours .yours-form button{background:#c9202f}
+.xmas .polaroid.yours .cap{display:flex;justify-content:space-between;align-items:baseline;background:#c9202f;border-radius:20px;padding:5px 12px;margin-top:12px}
+.xmas .polaroid.yours .cap .nm,.xmas .polaroid.yours .cap .role,.xmas .polaroid.yours .cap .role a{color:#fff;margin:0}
+.xm-bow{position:absolute;left:50%;top:-70px;width:128px;margin-left:-64px;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 5px rgba(60,5,12,.35))}
+
+/* ===================== FOOTER ===================== */
+.xmas footer{margin-top:-2px;padding-top:28px;padding-bottom:78px;color:#16283d;background:linear-gradient(#dfebf6,#d3e3f1)}
+.xm-greet{font-family:var(--font-script);font-weight:700;font-size:clamp(54px,8vw,92px);line-height:.9;color:#c9202f;position:relative;display:inline-block}
+.xm-greet + p{margin:14px auto 34px;font-size:16px;line-height:1.5;color:#34506c;max-width:44ch;text-wrap:balance}
+.xmas footer .links a{color:#34506c}
+.xmas footer .links a:hover{color:#c9202f}
+.xmas footer .made{color:#54708c}
+
+/* ---------- stop the snow ---------- */
+.xm-ctl{position:fixed;left:16px;bottom:16px;z-index:320;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:20px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(14,40,68,.86);color:#fff;font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;cursor:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background .2s,transform .2s}
+.xm-ctl:hover{background:#1b4a75;transform:translateY(-1px)}
+.xm-ctl:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.xm-ctl svg{width:17px;height:17px}
+body.touch .xm-ctl{cursor:pointer}
+body.lb-lock .xm-ctl,body.pc-lock .xm-ctl{visibility:hidden}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1240px){.xm-tree{--cw:calc((92vw - 3*34px)/4);--gap:34px}}
+@media (max-width:959px){
+  .xm-tree{--cw:min(228px,calc((90vw - 2*26px)/3));--gap:26px}
+  .xm-under{grid-template-columns:1fr 1fr;gap:18px 26px}
+  .xmas .polaroid.yours{grid-column:1/-1;order:-1}
+  .xmas #about{padding-top:180px}
+}
+@media (max-width:640px){
+  .xm-tree{--cw:246px;--gap:0px}
+  .xm-star{width:104px;height:104px;margin-left:-52px;top:22px}
+  .xm-rows{padding-top:214px;gap:76px}
+  .xm-row{width:100%}
+  .xmas .xm-row .polaroid{translate:var(--side,0) 0}
+  .xm-under{padding-top:46px;gap:14px}
+  .xm-side{gap:6px;flex-wrap:wrap}
+  .xm-dog.big{height:150px;margin-bottom:-8px}
+  .xm-dog.low{height:128px;margin-bottom:-14px}
+  .xm-gift{--w:84px}
+  .xm-ctl{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;left:12px;bottom:12px}
+  .xm-ctl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .xmas #work{padding-bottom:70px}
+  .xmas #about{padding-top:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xm-bulb i,.xm-spark{opacity:.92}
+}
