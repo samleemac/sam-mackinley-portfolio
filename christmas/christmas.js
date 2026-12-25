@@ -490,7 +490,8 @@
           if (was <= line && f.y >= line) { c.add(f.x, f.r * .3); Object.assign(f, flake(true, near)); break; }
         }
         f.y -= ds * (near ? 1.1 : .25 + f.z * .6);
-        if (f.y > h + 14) { f.y = -12; f.x = Math.random() * w; } else if (f.y < -14) { f.y = h + 10; f.x = Math.random() * w; }
+        // Off one end and on at the other by the same amount, or a jump down the page sends them all back in one line.
+        if (f.y > h + 14 || f.y < -14) { const all = h + 28; f.y = ((f.y + 14) % all + all) % all - 14; f.x = Math.random() * w; }
         if (f.x > w + 14) f.x = -12; else if (f.x < -14) f.x = w + 12;
         put(g, f, f.x, f.y);
       }
