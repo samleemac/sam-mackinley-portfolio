@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small screenshots served as they are, like About's portrait */
 import Link from "next/link";
 import { about, calm, faqs, hero, process, quote, reviews, testimonial, work } from "@/content";
+import { Replies } from "../Resting";
 import { MoneyLabel } from "@/components/Money";
 import { HalfPrice, LaunchPartners } from "@/components/LaunchPartners";
 import { cx } from "@/lib/cx";
@@ -192,7 +193,9 @@ export function CalmHome() {
             {about.facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
+                <dd>
+                  <Replies>{fact.value}</Replies>
+                </dd>
               </div>
             ))}
           </dl>
@@ -207,7 +210,9 @@ export function CalmHome() {
             {faqs.map((item, i) => (
               <details key={item.q} open={i === 0}>
                 <summary>{item.q}</summary>
-                <p>{item.a}</p>
+                <p>
+                  <Replies>{item.a}</Replies>
+                </p>
               </details>
             ))}
           </div>

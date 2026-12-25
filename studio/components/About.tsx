@@ -1,6 +1,7 @@
 import { Button } from "@/components/Button";
 import { PillTag } from "@/components/PillTag";
 import { about, site } from "@/content";
+import { Replies } from "./Resting";
 import styles from "./About.module.css";
 
 // Who you're buying from: a face, a short story, where and how fast.
@@ -29,7 +30,9 @@ export function About() {
               {about.facts.map((fact) => (
                 <div key={fact.label}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd>
+                    <Replies>{fact.value}</Replies>
+                  </dd>
                 </div>
               ))}
             </dl>

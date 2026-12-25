@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { about, calm, site } from "@/content";
+import { Hours } from "../Resting";
 import { Arrow } from "./bits";
 import styles from "./calm.module.css";
 
@@ -17,7 +18,9 @@ export function CalmFooter() {
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           </p>
           <p>Galicia, Spain · Working with the UK and Europe</p>
-          <p>{calm.hours}</p>
+          <p>
+            <Hours usual={calm.hours} />
+          </p>
         </div>
         <nav aria-label="Footer" className={styles.footLinks}>
           <Link href="/#work">Work</Link>

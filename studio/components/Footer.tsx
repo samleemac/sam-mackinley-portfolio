@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { nav, site } from "@/content";
+import { REST, resting } from "@/lib/rest";
 import "./site-footer.css";
 
 // Client sites on the wall behind the curtain (screenshots in public/stack).
@@ -55,6 +56,7 @@ function studioNow(): string {
     minute: "2-digit",
     hour12: true,
   }).format(d);
+  if (resting(d)) return `0|Relaxing for Christmas and New Year · back ${REST.back}`;
   const workday = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(weekday);
   if (workday && hour >= 9 && hour < 18) return `1|In the studio now · ${time} in Spain`;
   if (workday && hour < 9) return `0|${time} in Spain · in from 9`;

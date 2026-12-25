@@ -638,6 +638,8 @@
   }
   function go() {
     const all = perches().filter(p => !R.perch || p.n !== R.perch.n || p.f !== R.perch.f);
+    // Once an idea's been sent there's nowhere left on a phone but the words, so he goes.
+    robin.style.visibility = all.length || perches().length ? '' : 'hidden';
     if (!all.length) { R.wait = 3; return; }
     R.goal = all[(Math.random() * all.length) | 0];
     R.from = R.pos || [H.w + 40, H.h * .2]; R.to = [R.goal.x, R.goal.y];
@@ -1192,6 +1194,8 @@
     // On a phone the idea form is a plain stack, so there's nothing there for snow to sit on.
     const bar = caps.find(c => c.host.matches('.cta-form')), fit = bar.fit.bind(bar);
     bar.fit = () => { bar.cv.style.display = small.matches ? 'none' : ''; if (small.matches) bar.on = false; else fit(); };
+    // The form's a different width at every step, and its snow has to be too.
+    new ResizeObserver(() => { if (ready) bar.fit(); }).observe(bar.host);
     sizeSnow();
     lay();
     if (still) { R.pos = null; const p = perches()[0]; if (p) robin.style.transform = `translate(${p.x}px,${p.y}px)`; }
