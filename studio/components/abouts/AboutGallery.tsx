@@ -6,6 +6,7 @@ import { RingsDemo } from "./RingsDemo";
 import { CoatsDemo } from "./CoatsDemo";
 import { LunchDemo } from "./LunchDemo";
 import { SamplerDemo } from "./SamplerDemo";
+import { JumpersDemo } from "../xmas/JumpersDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -17,6 +18,16 @@ const DEMOS: Demo[] = [
     who: "Hermanas Quiroga, made-up vermouth",
     Component: BetweenDemo,
     tryHint: { kind: "click", mouse: "Ask them the next question", touch: "Ask them the next question" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "The jumper photo",
+    tags: ["Click", "Knits"],
+    desc: "Most firms have this photo. It's on somebody's phone. Here it's the about page: five serious people, deadpan, in terrible jumpers. Press one and the jumper's knitted again from the bottom up with what they do across the front, and you get nearly a smile.",
+    who: "Abogados Souto, made-up solicitors",
+    Component: JumpersDemo,
+    tryHint: { kind: "click", mouse: "Press somebody's jumper", touch: "Tap somebody's jumper" },
   },
   {
     id: "rings",
@@ -67,6 +78,11 @@ const GROUPS: DemoGroup[] = [
     text: "People buy from people, and this is the page where they decide whether you're one of them.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "The staff photo everybody actually wants to look at.",
+  },
+  {
     id: "showpieces",
     title: "Four more ways to say who you are",
     text: "A history, a team, another team and a person on their own. None of them has a row of heads in circles.",
@@ -81,7 +97,7 @@ export function AboutGallery({ fontClass }: { fontClass?: string }) {
       pill="abouts"
       noun="Section"
       heading="Who you'd be dealing with"
-      intro="Five about and team sections with no stock handshakes in them: two sisters whose faces make their bottle, a family firm told in the rings of a tree, a team you meet by their coats, another by their lunches, and a life sewn into a sampler. Watch them play, or try each one yourself full size."
+      intro="Six about and team sections with no stock handshakes in them: two sisters whose faces make their bottle, a family firm told in the rings of a tree, a team you meet by their coats, another by their lunches, a third in terrible jumpers, and a life sewn into a sampler. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so is everyone in them."
       endTitle="Want one for your business?"
       endText="Tell me how it started, including the bit you usually leave out. I'll help you write it so it sounds like you, with a calmer version for visitors who prefer less movement."

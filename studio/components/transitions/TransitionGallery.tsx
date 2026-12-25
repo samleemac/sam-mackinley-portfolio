@@ -13,6 +13,7 @@ import { ApertureDemo, ZoomThroughDemo } from "./LensDemos";
 import { BrushDemo, DoorsDemo } from "./PaintDemos";
 import { ZoomOverviewDemo } from "../toolparts/ZoomOverview";
 import { WordsDemo } from "./WordsDemo";
+import { WrapDemo } from "../xmas/WrapDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -24,6 +25,16 @@ const DEMOS: Demo[] = [
     who: "Lonxe, five made-up places to stay",
     Component: WordsDemo,
     tryHint: { kind: "click", mouse: "Click a place, then go back", touch: "Tap a place, then go back" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "Gift-wrapped",
+    tags: ["Between pages", "Tears open"],
+    desc: "Press a link and the page you're on gets wrapped: paper over from both sides, a ribbon, a bow, and a tag that says what's inside. Then it's torn off from the top, both halves curl away, and there's the next page. Every page has its own paper.",
+    who: "Trasgo, a made-up toy shop",
+    Component: WrapDemo,
+    tryHint: { kind: "click", mouse: "Click any link or button", touch: "Tap any link or button" },
   },
   {
     id: "arch",
@@ -199,6 +210,11 @@ const GROUPS: DemoGroup[] = [
     text: "People get lost between pages. This keeps hold of what they chose the whole way to the booking button.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "A second and a half of looking forward to the next page.",
+  },
+  {
     id: "section",
     title: "Section transitions",
     text: "Between one part of a page and the next. These follow the scroll, so try them with your own wheel or finger at full size.",
@@ -218,7 +234,7 @@ export function TransitionGallery({ fontClass }: { fontClass?: string }) {
       pill="transitions"
       noun="Transition"
       heading="Transitions that carry you through"
-      intro="Eighteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
+      intro="Nineteen working transitions, between sections and between pages. Press the button inside each one, replay it, or open it full size and try it yourself."
       note="The businesses in these demos are made up. The narrowboat and the barn were made with Higgsfield."
       endTitle="Want one on your site?"
       endText="Tell me which one caught your eye and it gets built into your pages, in your colours, with a calm version for visitors who prefer less movement."

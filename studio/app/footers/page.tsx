@@ -83,7 +83,7 @@ const fontVariables = [
 export const metadata: Metadata = {
   title: `Footer examples - ${site.name}`,
   description:
-    "Twenty-eight working website footers to test drive. Scroll them full size, put your business name on them, try the colours and pick the ones you want.",
+    "Twenty-nine working website footers to test drive. Scroll them full size, put your business name on them, try the colours and pick the ones you want.",
 };
 
 export default function FootersPage() {

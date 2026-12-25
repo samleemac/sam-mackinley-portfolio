@@ -1,0 +1,201 @@
+/* Christmas page transition: wrapped, then not */
+
+.wr {
+  background: #ffe7b8;
+}
+
+.wr > canvas {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.page.on {
+  visibility: visible;
+}
+
+.toys {
+  background: #ffe7b8;
+  color: #3a1a22;
+  --btn: #d92b45;
+  --on: #fff;
+}
+
+.books {
+  background: #123b73;
+  color: #fff;
+  --btn: #ffd45e;
+  --on: #1f1a10;
+}
+
+.grown {
+  background: #f5b6cb;
+  color: #3b1558;
+  --btn: #6b2f9c;
+  --on: #fff;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(10px, 2.4cqh) 4.4cqw;
+}
+
+.bar b {
+  font: 400 max(24px, 2.4cqw) / 1 var(--xm-capra), serif;
+  letter-spacing: -0.02em;
+}
+
+.bar nav {
+  display: flex;
+  gap: max(4px, 1cqw);
+}
+
+.bar button {
+  min-height: 44px;
+  padding: 0 0.7em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 max(16px, 1.4cqw) / 1 var(--tx-sans), sans-serif;
+  cursor: pointer;
+}
+
+.bar button:hover,
+.bar [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.say {
+  position: absolute;
+  top: 52%;
+  left: 4.4cqw;
+  width: 48cqw;
+  transform: translateY(-50%);
+}
+
+.say h2 {
+  margin: 0;
+  font: 400 min(6.4cqw, 12cqh) / 0.99 var(--xm-capra), serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.say p {
+  max-width: 25em;
+  margin: 2.6cqh 0 3.4cqh;
+  font-size: max(17px, min(1.75cqw, 3.3cqh));
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.say button {
+  min-height: 50px;
+  padding: 0 1.5em;
+  border: 0;
+  border-radius: 99px;
+  background: var(--btn);
+  color: var(--on);
+  font: 700 max(16.5px, 1.45cqw) / 1 var(--tx-sans), sans-serif;
+  cursor: pointer;
+}
+
+.say button:hover {
+  filter: brightness(1.1);
+}
+
+.wr button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.say button:focus-visible {
+  outline-color: var(--btn);
+  outline-offset: 3px;
+}
+
+.art {
+  position: absolute;
+  right: 5cqw;
+  bottom: 5cqh;
+  width: min(36cqw, 72cqh);
+}
+
+@container (aspect-ratio < 1) {
+  .bar {
+    padding: 8px 8px 8px 18px;
+  }
+
+  .bar nav {
+    gap: 0;
+  }
+
+  .bar button {
+    padding: 0 0.55em;
+    font-size: max(15px, 2.4cqw);
+  }
+
+  .say {
+    top: 72px;
+    left: 18px;
+    width: calc(100% - 36px);
+    transform: none;
+  }
+
+  .say h2 {
+    font-size: min(11.6cqw, 6.6cqh);
+  }
+
+  .say p {
+    margin: 12px 0 16px;
+    font-size: max(17px, 2.6cqw);
+    line-height: 1.38;
+  }
+
+  .art {
+    right: 50%;
+    bottom: 3cqh;
+    width: min(78cqw, 43cqh);
+    transform: translateX(50%);
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .bar {
+    padding: 4px 4.4cqw;
+  }
+
+  .say {
+    top: 56%;
+  }
+
+  .say h2 {
+    font-size: 34px;
+  }
+
+  .say p {
+    margin: 8px 0 12px;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+
+  .say button {
+    min-height: 46px;
+  }
+}

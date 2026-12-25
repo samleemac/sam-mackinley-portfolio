@@ -18,6 +18,7 @@ import {
 } from "./engine";
 import { body, room, step as tumble, type Body } from "./bodies";
 import { SET2 } from "./set2";
+import { train } from "../xmas/train";
 import { PEN_H, PEN_W, flourish, penFor, type Pen } from "./pen";
 
 const pulls = new WeakMap<HTMLElement, number>();
@@ -331,6 +332,7 @@ export const FOOTERS: FooterDemo[] = [
 </footer></div>`,
  wire(root,vp,c,mode){return doubts(root,vp,c,mode)}
 },
+train,
 ...SET2,
 {id:'reveal',title:'Background reveal',brand:'Morrow',who:'a slow-travel company',tags:['On scroll','Live clocks'],
  desc:'The page lifts away like a curtain. Behind it sits a soft, moving scene and one last line that turns white, then the footer slides up over the top.',

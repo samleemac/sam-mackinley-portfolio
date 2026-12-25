@@ -146,9 +146,20 @@ Six process sections in `components/howitworks/`, one gallery
 sticky list, tilted cards and every message you'll get. All but the dial are
 driven by the scroll of their own frame (`useScrollP` in `shared.ts`).
 
+### The Christmas ones
+
+Every example gallery has one Christmas piece, and they all live in `components/xmas/`:
+stockings (nav), a snow globe (hero), a toy train (footer), gift wrap (transition), an
+advent calendar (feature), a snowman (how it works), paper snowflakes (testimonials),
+jumpers (about), crackers (pricing), a nutcracker (FAQs) and a gift tag (contact). Their
+typefaces are in `components/xmas/fonts.ts`; the train uses the footers' own. To take one
+down, delete its entry (`id: "christmas"`) and its `lead-christmas` group from that
+gallery. The train is one line in `components/footers/demos.ts`. Counts in each gallery's
+intro and page description need changing with it.
+
 ## FAQs (`/faqs`)
 
-Fifteen FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
+Sixteen FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
 you drop from a balloon (`BalloonDemo`, sky in a shader), the parrot
 (`ParrotDemo`, feathers in `parrot.ts`), small print that swells into plain
 English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
@@ -168,7 +179,7 @@ Businesses, questions and answers are made up. A group whose id starts with
 
 ## About and team (`/about-pages`)
 
-Five about and team sections in `components/abouts/`, one gallery
+Six about and team sections in `components/abouts/`, one gallery
 (`AboutGallery.tsx`): two sisters whose faces make a bottle (`BetweenDemo`,
 profiles in `faces.ts`), a firm's history in the rings of a tree (`RingsDemo`,
 wood in a shader), the team by their coats (`CoatsDemo`, cloth and drawings in
@@ -178,7 +189,7 @@ people are made up.
 
 ## Pricing (`/pricing-sections`)
 
-Five pricing sections in `components/pricing/`, one gallery
+Six pricing sections in `components/pricing/`, one gallery
 (`PricingGallery.tsx`): a hairdresser who charges by length (`HairDemo`, strands
 in `hair.ts`), a year of prices as hills (`YearDemo`, prices, shader and drawings
 in `year.ts`: change the prices in `BUMPS` and the hills follow), a chocolate bar

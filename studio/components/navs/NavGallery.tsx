@@ -22,6 +22,7 @@ import { StringsNavDemo } from "./StringsNavDemo";
 import { BigTypeNavDemo } from "./BigTypeNavDemo";
 import { OrbitNavDemo } from "./OrbitNavDemo";
 import { DeparturesNavDemo } from "./DeparturesNavDemo";
+import { StockingsDemo } from "../xmas/StockingsDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -33,6 +34,16 @@ const DEMOS: Demo[] = [
     who: "Asento, a made-up chair maker",
     Component: ShortlistNavDemo,
     tryHint: { kind: "scroll", mouse: "Scroll, and stop on two chairs you like. Then press the pill", touch: "Scroll, stop on two chairs, then tap the pill" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "Hung by the fire",
+    tags: ["Click", "Swings"],
+    desc: "The menu hangs off the mantelpiece. Every page is a stocking with its name on the cuff: brush one and it swings, with something poking out of the top to say what's in there. The fire underneath is really burning, and the wool catches the light.",
+    who: "Calcetín, a made-up sock shop",
+    Component: StockingsDemo,
+    tryHint: { kind: "click", mouse: "Brush the stockings, then press one", touch: "Tap a stocking" },
   },
   {
     id: "lens",
@@ -345,6 +356,11 @@ const GROUPS: DemoGroup[] = [
     text: "Most people leave a shop torn between two things. This one notices, and helps them choose.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "A menu nobody will mistake for the one you have in March. It swaps back in a minute on the 7th.",
+  },
+  {
     id: "showpieces",
     title: "Showpieces",
     text: "Ten navs people will remember you by. Each is one idea taken all the way, and each still gets you where you're going.",
@@ -379,7 +395,7 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Thirty working nav bars: ten showpieces to be remembered by, and thirteen built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      intro="Thirty-one working nav bars: ten showpieces to be remembered by, one for Christmas, and thirteen built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
       note="Hover, scroll and click: they all really work. The chairs, the department store’s shelves, the paint shop’s wall and the pool were made with AI. The city and museum photos are real."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."

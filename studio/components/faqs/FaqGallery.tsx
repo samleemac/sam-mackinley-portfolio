@@ -16,6 +16,7 @@ import { FridgeDemo } from "./FridgeDemo";
 import { StrikerDemo } from "./StrikerDemo";
 import { TinDemo } from "./TinDemo";
 import { LightDemo } from "./LightDemo";
+import { NutsDemo } from "../xmas/NutsDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -27,6 +28,16 @@ const DEMOS: Demo[] = [
     who: "Ventolera, made-up balloon flights",
     Component: BalloonDemo,
     tryHint: { kind: "click", mouse: "Press a sandbag to drop it", touch: "Tap a sandbag to drop it" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "A tough nut",
+    tags: ["Click", "Cracks"],
+    desc: "Every question's a walnut. Pick one and it goes over in an arc, he shuts his mouth on it, the shell flies off in both directions and the answer comes out on a strip of paper. The shells stay in the list, so you can see what you've already asked.",
+    who: "Mercado de Nadal, a made-up Christmas market",
+    Component: NutsDemo,
+    tryHint: { kind: "click", mouse: "Pick a nut and give it to him", touch: "Tap a nut to give it to him" },
   },
   {
     id: "parrot",
@@ -177,6 +188,11 @@ const GROUPS: DemoGroup[] = [
     text: "An FAQ is where people go when they nearly want to say yes. This one turns each answer into a step closer.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "For the questions nobody else has managed to get into.",
+  },
+  {
     id: "showpieces",
     title: "Four more ways to answer",
     text: "Each one starts with why people don't read FAQs, and fixes that. No stack of grey boxes that open one at a time.",
@@ -211,7 +227,7 @@ export function FaqGallery({ fontClass }: { fontClass?: string }) {
       pill="faqs"
       noun="FAQ"
       heading="Questions people actually read"
-      intro="Fifteen FAQ sections that don't look like FAQ sections. There's a balloon weighed down with worries, a dachshund who digs up the answers, a lawn with the answer mown into it, a funfair hammer that shows how much of a yes it is, and eleven more. Watch them play, or try each one yourself full size."
+      intro="Sixteen FAQ sections that don't look like FAQ sections. There's a balloon weighed down with worries, a dachshund who digs up the answers, a lawn with the answer mown into it, a funfair hammer that shows how much of a yes it is, a nutcracker for the hard ones, and eleven more. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so are their questions and answers."
       endTitle="Want one for your business?"
       endText="Send me the five questions you're tired of answering. I'll write them up plainly and give them somewhere better to live, with a calmer version for visitors who prefer less movement."

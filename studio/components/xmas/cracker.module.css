@@ -1,0 +1,345 @@
+/* Christmas pricing: pull one */
+
+.cr {
+  background: #f8bd2c;
+  color: #3a1230;
+}
+
+/* The tablecloth. */
+.cr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70cqw 80cqh at 28% 50%, #ffe08a, #ffe08a00),
+    repeating-linear-gradient(90deg, #e79d1238 0 2.4cqw, #0000 2.4cqw 4.8cqw),
+    repeating-linear-gradient(#e79d1238 0 2.4cqw, #0000 2.4cqw 4.8cqw);
+}
+
+.cr > canvas {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.head {
+  position: absolute;
+  top: 5.5cqh;
+  left: 4.4cqw;
+  z-index: 1;
+  width: 54cqw;
+}
+
+.head p {
+  margin: 0 0 1cqh;
+  color: #a4122b;
+  font: 400 max(17px, 1.5cqw) / 1.1 var(--xm-pay), sans-serif;
+}
+
+.head h2 {
+  margin: 0;
+  font: 400 min(4.7cqw, 9.4cqh) / 1.02 var(--xm-pay), sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.row {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.row button {
+  position: absolute;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: none;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.row button:focus-visible {
+  outline: 3px solid #3a1230;
+  outline-offset: 2px;
+}
+
+.slot {
+  position: absolute;
+  top: 8cqh;
+  right: 5cqw;
+  bottom: 15cqh;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  width: 35cqw;
+}
+
+.idle p {
+  margin: 0;
+  font-size: max(18px, min(2cqw, 3.8cqh));
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.slip {
+  position: relative;
+  padding: 3.4cqh 2.4cqw 3cqh;
+  background: #fffdf5;
+  box-shadow: 0 2px 0 #e9dcb8, 0 18px 40px #8a4f0059;
+  animation: out 0.75s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes out {
+  from {
+    opacity: 0;
+    transform: translate(-46cqw, 12cqh) rotate(-38deg) scale(0.15);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+.crown {
+  position: absolute;
+  bottom: calc(100% - 14px);
+  left: 50%;
+  width: min(15cqw, 26cqh);
+  margin-left: max(-7.5cqw, -13cqh);
+  overflow: visible;
+  transform: rotate(-5deg);
+}
+
+.crown path {
+  fill: var(--c);
+  stroke: none;
+}
+
+.crown path + path {
+  fill: none;
+  stroke: #ffffff73;
+  stroke-width: 2;
+}
+
+.slip h3 {
+  margin: 0;
+  color: var(--c);
+  font: 400 max(20px, min(2cqw, 4cqh)) / 1.1 var(--xm-pay), sans-serif;
+}
+
+.price {
+  margin: 0.6cqh 0 1.4cqh;
+  font: 400 min(7.4cqw, 14cqh) / 1 var(--xm-pay), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.price small {
+  font: 600 max(17px, 0.27em) / 1 var(--tx-sans), sans-serif;
+  letter-spacing: 0;
+}
+
+.slip ul {
+  display: grid;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  font-size: max(16px, min(1.5cqw, 2.9cqh));
+  line-height: 1.3;
+  list-style: none;
+}
+
+.slip em {
+  display: block;
+  margin-top: 1.8cqh;
+  padding-top: 1.6cqh;
+  border-top: 2px dashed #d9c48c;
+  color: #6c3f5f;
+  font-size: max(15.5px, min(1.4cqw, 2.7cqh));
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.list p {
+  display: grid;
+  grid-template-columns: 1fr auto 3.4em;
+  gap: 0.7em;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.5em 0;
+  font-size: max(16px, min(1.6cqw, 3cqh));
+}
+
+.list b,
+.list strong {
+  font: 400 1.25em / 1.1 var(--xm-pay), sans-serif;
+}
+
+.list strong {
+  text-align: right;
+}
+
+.all {
+  position: absolute;
+  right: 5cqw;
+  bottom: 4.6cqh;
+  z-index: 5;
+  min-height: 44px;
+  padding: 0 1.2em;
+  border: 2px solid #3a1230;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 700 max(15.5px, 1.3cqw) / 1 var(--tx-sans), sans-serif;
+  cursor: pointer;
+}
+
+.all:hover {
+  background: #3a1230;
+  color: #fff;
+}
+
+.all:focus-visible {
+  outline: 3px solid #3a1230;
+  outline-offset: 3px;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    top: 14px;
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .head p {
+    margin-bottom: 3px;
+  }
+
+  .head h2 {
+    font-size: min(8.4cqw, 4.6cqh);
+  }
+
+  .slot {
+    top: var(--slip, 56cqh);
+    right: 18px;
+    bottom: 68px;
+    width: calc(100% - 36px);
+  }
+
+  .idle p {
+    font-size: max(17px, 2.7cqw);
+  }
+
+  .slip {
+    padding: 14px 18px 13px;
+  }
+
+  .slip h3 {
+    padding-right: 120px;
+  }
+
+  .crown {
+    right: 14px;
+    bottom: auto;
+    left: auto;
+    top: -16px;
+    width: 104px;
+    transform: rotate(7deg);
+  }
+
+  .price {
+    margin: 2px 0 6px;
+    font-size: min(13cqw, 7cqh);
+  }
+
+  .slip ul {
+    gap: 2px;
+    font-size: max(15.5px, 2.4cqw);
+  }
+
+  .slip em {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: max(15px, 2.3cqw);
+    line-height: 1.3;
+  }
+
+  .all {
+    right: auto;
+    bottom: 14px;
+    left: 18px;
+  }
+
+  @keyframes out {
+    from {
+      opacity: 0;
+      transform: translate(0, -30cqh) rotate(-38deg) scale(0.15);
+    }
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .slip em {
+    display: none;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 10px;
+    width: 60cqw;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .head h2 {
+    font-size: 25px;
+  }
+
+  .slot {
+    top: 34px;
+    bottom: 60px;
+    width: 40cqw;
+  }
+
+  .crown {
+    width: 84px;
+    margin-left: 40px;
+  }
+
+  .slip {
+    padding: 12px 16px;
+  }
+
+  .slip ul {
+    font-size: 14.5px;
+  }
+
+  .slip em {
+    display: none;
+  }
+
+  .price {
+    margin: 2px 0 6px;
+    font-size: 40px;
+  }
+
+  .all {
+    bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slip {
+    animation: none;
+  }
+}

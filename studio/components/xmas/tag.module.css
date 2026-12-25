@@ -1,0 +1,314 @@
+/* Christmas contact page: the form's the gift tag */
+
+.tg {
+  background: #d5c8f1;
+  color: #35204f;
+}
+
+.tg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60cqw 80cqh at 72% 46%, #efe8ff, #efe8ff00);
+}
+
+.string {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.string path {
+  fill: none;
+  stroke: #8a6536;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.string path + path {
+  stroke: #e2c08a;
+  stroke-width: 1.6;
+}
+
+.tg > canvas {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.head {
+  position: absolute;
+  top: 6cqh;
+  left: 4.4cqw;
+  z-index: 1;
+  width: 44cqw;
+}
+
+.head p {
+  margin: 0 0 1cqh;
+  color: #b0163a;
+  font: 400 max(18px, 1.6cqw) / 1.1 var(--xm-marc), serif;
+}
+
+.head h2 {
+  margin: 0;
+  font: 400 min(4.3cqw, 8.4cqh) / 1.04 var(--xm-marc), serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Two corners off, and a hole for the string. */
+.tag {
+  position: absolute;
+  top: 33cqh;
+  left: 4.4cqw;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 40cqw;
+  min-height: 56cqh;
+  padding: 3.4cqh max(62px, 5.6cqw) 3cqh 2.6cqw;
+  background: #fffaf0;
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%);
+  transform: rotate(-1deg);
+}
+
+.hole {
+  position: absolute;
+  top: calc(50% - 13px);
+  right: 18px;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 7px solid #cf1f3c;
+  border-radius: 50%;
+  background: #7d6a9c;
+}
+
+.tag label,
+.tag legend {
+  display: block;
+  padding: 0;
+  color: #6a5584;
+  font: 600 max(15px, min(1.3cqw, 2.5cqh)) / 1.2 var(--tx-sans), sans-serif;
+}
+
+.tag input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: max(44px, 6.4cqh);
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid #35204f;
+  border-radius: 0;
+  background: none;
+  color: #1f3fa0;
+  font: 400 max(24px, min(2.3cqw, 4.4cqh)) / 1 var(--xm-gochi), cursive;
+}
+
+.tag input:focus {
+  border-color: #cf1f3c;
+  outline: 0;
+  box-shadow: 0 2px 0 #cf1f3c;
+}
+
+.tag fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2.2cqh 0;
+  padding: 0;
+  border: 0;
+}
+
+.tag legend {
+  margin-bottom: 7px;
+}
+
+.tag button {
+  min-width: 50px;
+  min-height: 44px;
+  padding: 0 0.95em;
+  border: 2px solid #35204f40;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 600 max(15.5px, min(1.35cqw, 2.6cqh)) / 1 var(--tx-sans), sans-serif;
+  cursor: pointer;
+}
+
+.tag button:hover {
+  border-color: #35204f;
+}
+
+.tag button.on {
+  border-color: #1f6b52;
+  background: #1f6b52;
+  color: #fff;
+}
+
+.tag button:focus-visible {
+  outline: 3px solid #cf1f3c;
+  outline-offset: 2px;
+}
+
+.end {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 2.4cqh;
+}
+
+.end button {
+  flex: none;
+  min-height: 48px;
+  padding: 0 1.5em;
+  border-color: #cf1f3c;
+  background: #cf1f3c;
+  color: #fff;
+  font-weight: 700;
+}
+
+.end button:hover {
+  border-color: #a30f2c;
+  background: #a30f2c;
+}
+
+.end p {
+  margin: 0;
+  color: #a30f2c;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.done h3 {
+  margin: 2cqh 0 1.4cqh;
+  font: 400 min(3.2cqw, 6cqh) / 1.08 var(--xm-marc), serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.done p {
+  margin: 0 0 3cqh;
+  font-size: max(17px, min(1.6cqw, 3cqh));
+  line-height: 1.42;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    top: 14px;
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .head p {
+    margin-bottom: 2px;
+  }
+
+  .head h2 {
+    font-size: min(7.8cqw, 4.4cqh);
+  }
+
+  .tag {
+    top: max(112px, 15.4cqh);
+    left: 14px;
+    width: calc(100% - 28px);
+    min-height: 296px;
+    padding: 15px 58px 14px 18px;
+    clip-path: polygon(0 0, calc(100% - 38px) 0, 100% 38px, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0 100%);
+    transform: none;
+  }
+
+  .hole {
+    right: 14px;
+  }
+
+  .tag fieldset {
+    gap: 6px;
+    margin: 11px 0 10px;
+  }
+
+  .tag fieldset button {
+    padding: 0 0.8em;
+  }
+
+  .end {
+    margin-top: 12px;
+  }
+
+  .done h3 {
+    margin: 10px 0 8px;
+    font-size: 27px;
+  }
+
+  .done p {
+    margin-bottom: 16px;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .head p {
+    display: none;
+  }
+
+  .tag {
+    top: 82px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 8px;
+    width: 92cqw;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .head h2 {
+    font-size: 23px;
+  }
+
+  .tag {
+    top: 40px;
+    width: 56cqw;
+    min-height: calc(100% - 48px);
+    padding: 8px 60px 8px 16px;
+    transform: none;
+  }
+
+  .tag input {
+    height: 44px;
+  }
+
+  .tag fieldset {
+    gap: 5px;
+    margin: 7px 0;
+  }
+
+  .tag legend {
+    margin-bottom: 3px;
+  }
+
+  .tag fieldset button {
+    padding: 0 0.6em;
+    font-size: 14.5px;
+  }
+
+  .end {
+    margin-top: 8px;
+  }
+
+  .end button {
+    min-height: 44px;
+  }
+
+  .done h3 {
+    font-size: 24px;
+  }
+}

@@ -12,6 +12,7 @@ import { ProjectsDemo } from "./MoreClientDemos3";
 import { PricingDemo } from "./PricingDemo";
 import { LiveTickerDemo } from "../toolparts/LiveTicker";
 import { BudgetDemo } from "./BudgetDemo";
+import { AdventDemo } from "../xmas/AdventDemo";
 
 // Rebuilt from two reels (cursor interactions, media showcase), in the same
 // style, with Sam's own projects as the content.
@@ -25,6 +26,16 @@ const DEMOS: Demo[] = [
     who: "Iago, a made-up garden builder",
     Component: BudgetDemo,
     tryHint: { kind: "click", mouse: "Slide the budget, then click things in the list to keep them", touch: "Slide the budget, then tap things in the list to keep them" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "Twenty-four doors",
+    tags: ["Click", "Opens"],
+    desc: "Got a lot to say? Put it behind doors. Every one of the twenty-four swings open on a different chocolate with a line of its own, the numbers are all over the place so you have to look, and if you press again it gets eaten. Nobody has ever stopped at one.",
+    who: "Xocolates Nós, a made-up chocolatier",
+    Component: AdventDemo,
+    tryHint: { kind: "click", mouse: "Open a door, then press again to eat it", touch: "Tap a door, then tap again to eat it" },
   },
   {
     id: "sticker",
@@ -203,6 +214,11 @@ const GROUPS: DemoGroup[] = [
     id: "lead",
     title: "Start with this one",
     text: "\"How much will it cost?\" is what people most want to know and least like to ask. This turns the question round.",
+  },
+  {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "When there are twenty-four things to say, and only one a day would do.",
   },
   {
     id: "cursor",

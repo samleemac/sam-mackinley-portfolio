@@ -21,6 +21,7 @@ import {
 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TestimonialGallery } from "@/components/testimonials/TestimonialGallery";
+import { xmasFonts } from "@/components/xmas/fonts";
 import { site } from "@/content";
 
 // Typefaces the demo sites use, handed to them as CSS variables.
@@ -51,12 +52,12 @@ const gochi = Gochi_Hand({ subsets: ["latin"], display: "swap", preload: false, 
 const grace = Covered_By_Your_Grace({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--ts-grace" });
 const tilt = Tilt_Warp({ subsets: ["latin"], display: "swap", preload: false, variable: "--ts-tilt" });
 const atkinson = Atkinson_Hyperlegible({ subsets: ["latin"], display: "swap", preload: false, weight: ["400", "700"], variable: "--ts-atkinson" });
-const fonts = [atkinson, tilt, newsreader, dmSans, hand, fun, bowlby, rokkitt, fell, fredoka, lexend, shoulders, rozha, gabarito, reenie, apple, gochi, grace].map((f) => f.variable).join(" ");
+const fonts = [atkinson, tilt, newsreader, dmSans, hand, fun, bowlby, rokkitt, fell, fredoka, lexend, shoulders, rozha, gabarito, reenie, apple, gochi, grace].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
 
 export const metadata: Metadata = {
   title: `Testimonial sections - ${site.name}`,
   description:
-    "Nineteen testimonial sections to watch or try: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade over ten years of them, one review with five opinions, a vet's x-rays held up to the light, a grapevine of who told whom, a signed plaster cast, a capsule machine, folded theatre posters, a climbing wall, a wall of reviews you can question, reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, numbers you can count dot by dot, services paired with real clients, and a ring of coffee cups with something to say.",
+    "Twenty testimonial sections to watch or try: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade over ten years of them, one review with five opinions, a vet's x-rays held up to the light, a grapevine of who told whom, a signed plaster cast, a capsule machine, folded theatre posters, a climbing wall, a wall of reviews you can question, reviews rising out of a dotted map, full-screen window seats with pinned-on notes, a client picker with Sam's real clients, guests' postcards on a washing line, a before and after that lights up the customer's words as the work appears, numbers you can count dot by dot, services paired with real clients, and a ring of coffee cups with something to say.",
 };
 
 export default function TestimonialsPage() {

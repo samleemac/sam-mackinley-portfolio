@@ -6,6 +6,7 @@ import { YearDemo } from "./YearDemo";
 import { ChocDemo } from "./ChocDemo";
 import { LaundryDemo } from "./LaundryDemo";
 import { PackDemo } from "./PackDemo";
+import { CrackerDemo } from "../xmas/CrackerDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -17,6 +18,16 @@ const DEMOS: Demo[] = [
     who: "Peluquería Rosalía, made up",
     Component: HairDemo,
     tryHint: { kind: "pointer", mouse: "Move up and down the hair", touch: "Drag up and down the hair" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "Pull one",
+    tags: ["Drag", "Bangs"],
+    desc: "Three prices, each inside a cracker. Take hold of an end and pull: it stretches, it goes off, and out comes a paper crown with the price, what's in it and a joke that isn't good. The prices stay between the halves so you can compare, and there's a button for people in a hurry.",
+    who: "Cea Boa, made-up Christmas dinners, delivered",
+    Component: CrackerDemo,
+    tryHint: { kind: "pointer", mouse: "Grab the end of a cracker and pull", touch: "Hold the end of a cracker and pull" },
   },
   {
     id: "year",
@@ -67,6 +78,11 @@ const GROUPS: DemoGroup[] = [
     text: "Most people look for the price first. The good ones make you glad you asked.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "Finding out what something costs has never been this loud.",
+  },
+  {
     id: "showpieces",
     title: "Four more ways to say what it costs",
     text: "By the week, by the square, by the kilo and by the dog. There isn't a most popular plan with a badge on it.",
@@ -81,7 +97,7 @@ export function PricingGallery({ fontClass }: { fontClass?: string }) {
       pill="pricing"
       noun="Section"
       heading="What it costs, said nicely"
-      intro="Five pricing sections with no three columns in them: a hairdresser who charges by length, a year of prices you can roll down, a chocolate bar you snap to see where the money goes, laundry by the kilo, and a dog walker who gets cheaper the more dogs there are. Watch them play, or try each one yourself full size."
+      intro="Six pricing sections with no three columns in them: a hairdresser who charges by length, a year of prices you can roll down, a chocolate bar you snap to see where the money goes, laundry by the kilo, a dog walker who gets cheaper the more dogs there are, and a cracker with the price inside. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so are the prices."
       endTitle="Want one for your business?"
       endText="Send me your price list, even if it's on the back of something. I'll find the clearest way to show it, with a calmer version for visitors who prefer less movement."

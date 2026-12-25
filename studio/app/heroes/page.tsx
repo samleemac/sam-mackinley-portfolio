@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, DM_Sans, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroGallery } from "@/components/heroes/HeroGallery";
+import { xmasFonts } from "@/components/xmas/fonts";
 import { site } from "@/content";
 
 // Typefaces the demo sites use, handed to them as CSS variables.
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
 export default function HeroesPage() {
   return (
     <>
-      <main id="main" className={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
-        <HeroGallery fontClass={`${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
+      <main id="main" className={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
+        <HeroGallery fontClass={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
       </main>
       <SiteFooter />
     </>
