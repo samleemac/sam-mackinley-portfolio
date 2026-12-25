@@ -11,6 +11,11 @@ import { ToastDemo } from "./ToastDemo";
 import { EyeDemo } from "./EyeDemo";
 import { BallDemo } from "./BallDemo";
 import { DogDemo } from "./DogDemo";
+import { MowDemo } from "./MowDemo";
+import { FridgeDemo } from "./FridgeDemo";
+import { StrikerDemo } from "./StrikerDemo";
+import { TinDemo } from "./TinDemo";
+import { LightDemo } from "./LightDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -113,6 +118,56 @@ const DEMOS: Demo[] = [
     Component: BallDemo,
     tryHint: { kind: "click", mouse: "Ask it, or grab the ball and shake it", touch: "Ask it, or grab the ball and shake it" },
   },
+  {
+    id: "mow",
+    group: "lead-three",
+    title: "Straight answers, in stripes",
+    tags: ["Press or drag", "A ride-on"],
+    desc: "Most FAQs could do with a cut. Pick a question and he mows the lawn, up and down, and leaves the answer standing in the long grass. Or take the wheel, drag him wherever you like, and find it yourself.",
+    who: "Al Ras, made-up gardeners",
+    Component: MowDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, or drag the mower", touch: "Pick a question, or drag the mower" },
+  },
+  {
+    id: "fridge",
+    group: "even-more",
+    title: "It's all on the fridge",
+    tags: ["Press or drag", "Magnets"],
+    desc: "Like everything else that matters. There's one set of magnetic letters, and every answer is spelt out of it, so asking something sends them scurrying about to find their places. You can move them yourself too, and you will.",
+    who: "Los Botones, a made-up nursery",
+    Component: FridgeDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, or move the letters", touch: "Pick a question, or move the letters" },
+  },
+  {
+    id: "striker",
+    group: "even-more",
+    title: "How much of a yes?",
+    tags: ["Press", "A big hammer"],
+    desc: "Hardly any answer is a plain yes or no, so here's a strength tester. Down comes the hammer, up goes the puck, and it stops at how much of a yes it really is. A proper one rings the bell, and people will press everything to find it.",
+    who: "Feria Portátil, made-up funfair hire",
+    Component: StrikerDemo,
+    tryHint: { kind: "click", mouse: "Pick a question and stand back", touch: "Pick a question and stand back" },
+  },
+  {
+    id: "tin",
+    group: "even-more",
+    title: "It's what it says in the tin",
+    tags: ["Press or drag", "Fish"],
+    desc: "The question's printed on the lid and the answer's inside, on a slip of paper lying on the fish. The key turns and the lid rolls back, or you can take hold of it and roll it yourself. Each question has a label of its own.",
+    who: "Marusía, made-up sardines",
+    Component: TinDemo,
+    tryHint: { kind: "click", mouse: "Pick a tin, or drag the lid back", touch: "Pick a tin, or drag the lid back" },
+  },
+  {
+    id: "light",
+    group: "even-more",
+    title: "Let's shed some light on it",
+    tags: ["Press", "WebGL"],
+    desc: "The answer's out there in the fog, and you can't see it until the lamp comes round. Ask something and the beam swings over, finds it and stops while you read. It's reflected in the sea, and there's somebody out there in a boat reading it too.",
+    who: "Escuela Norte, a made-up sailing school",
+    Component: LightDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, or press the lamp", touch: "Pick a question, or tap the lamp" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -136,6 +191,16 @@ const GROUPS: DemoGroup[] = [
     title: "Four more, for short answers",
     text: "Most questions only need four words. These make the four words worth waiting a second for, and keep the detail for anyone who wants it.",
   },
+  {
+    id: "lead-three",
+    title: "Or cut it right back",
+    text: "Most answers are twice as long as they need to be. This one gets mown.",
+  },
+  {
+    id: "even-more",
+    title: "And four you can't help pressing",
+    text: "If people press one question to see what happens, they usually press the rest. That's the whole trick.",
+  },
 ];
 
 export function FaqGallery({ fontClass }: { fontClass?: string }) {
@@ -146,7 +211,7 @@ export function FaqGallery({ fontClass }: { fontClass?: string }) {
       pill="faqs"
       noun="FAQ"
       heading="Questions people actually read"
-      intro="Ten FAQ sections that don't look like FAQ sections. There's a balloon weighed down with worries, a parrot that's heard every question, a dachshund who digs up the answers, toast with the answer burnt on it, and six more. Watch them play, or try each one yourself full size."
+      intro="Fifteen FAQ sections that don't look like FAQ sections. There's a balloon weighed down with worries, a dachshund who digs up the answers, a lawn with the answer mown into it, a funfair hammer that shows how much of a yes it is, and eleven more. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so are their questions and answers."
       endTitle="Want one for your business?"
       endText="Send me the five questions you're tired of answering. I'll write them up plainly and give them somewhere better to live, with a calmer version for visitors who prefer less movement."

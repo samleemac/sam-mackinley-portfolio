@@ -1,0 +1,232 @@
+/* Q11 Straight answers, in stripes */
+
+/* The patio, in big pale slabs. */
+.mo {
+  background: #efe5d2;
+  color: #1d3a1a;
+}
+
+.mo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#8f7f6a40 2px, #0000 2px) 0 0 / 100% 25cqh,
+    linear-gradient(90deg, #8f7f6a40 2px, #0000 2px) 0 0 / 19cqw 50cqh,
+    linear-gradient(90deg, #8f7f6a40 2px, #0000 2px) 9.5cqw 25cqh / 19cqw 50cqh;
+}
+
+.mo > canvas {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mo > canvas:active {
+  cursor: grabbing;
+}
+
+.brand {
+  position: absolute;
+  top: max(15px, 4cqh);
+  left: 3.4cqw;
+  margin: 0;
+  font-size: max(15px, 1.2cqw);
+}
+
+.brand b {
+  display: block;
+  font: 400 1.5em / 1.15 var(--fq-dela), sans-serif;
+}
+
+.side {
+  position: absolute;
+  top: 15.5cqh;
+  left: 3.4cqw;
+  width: 33cqw;
+}
+
+.side h3 {
+  margin: 0 0 3cqh;
+  font: 400 min(3.9cqw, 7.6cqh) / 1.06 var(--fq-dela), sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mo .side button {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 44px;
+  height: min(6.8cqh, 58px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 max(17px, min(1.6cqw, 3cqh)) / 1.15 var(--tx-sans), sans-serif;
+  text-align: left;
+}
+
+/* A tuft comes up beside the one you've picked. */
+.side button::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 1.1em;
+  background: conic-gradient(from 160deg at 50% 0, #2f8a2b 40deg, #0000 0) 0 100% / 0.36em 100%;
+  transition: width 0.4s cubic-bezier(0.2, 1.8, 0.4, 1), margin 0.4s;
+}
+
+.mo .side button:hover::before,
+.side .on::before {
+  width: 1.08em;
+  margin-right: 0.5em;
+}
+
+.side .on {
+  color: #24761f;
+}
+
+.mo button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #1d3a1a;
+  outline-offset: 2px;
+}
+
+.more {
+  position: absolute;
+  bottom: max(14px, 4cqh);
+  left: 3.4cqw;
+  width: 32cqw;
+  min-height: 17cqh;
+}
+
+.more p {
+  margin: 0;
+  padding-top: 1.6cqh;
+  border-top: 4px solid #2f8a2b;
+  font-size: max(16.5px, min(1.5cqw, 2.8cqh));
+  font-weight: 500;
+  line-height: 1.34;
+  text-wrap: pretty;
+  animation: up 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .mo::before {
+    background-size: 100% 12.5cqh, 50cqw 25cqh, 50cqw 25cqh;
+    background-position: 0 0, 0 0, 25cqw 12.5cqh;
+  }
+
+  .mo > canvas {
+    border-radius: 14px;
+  }
+
+  .brand {
+    top: 12px;
+    left: 18px;
+  }
+
+  .side {
+    inset: 71px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: auto;
+    pointer-events: none;
+  }
+
+  .side h3 {
+    margin: 0;
+    font-size: min(5.5cqw, 34px);
+    white-space: nowrap;
+  }
+
+  .side ul {
+    margin-top: auto;
+    pointer-events: auto;
+  }
+
+  .mo .side button {
+    height: max(44px, 5.2cqh);
+    font-size: max(17px, 2.6cqw);
+  }
+
+  .more {
+    inset: calc(var(--lawn) + 12px) 18px auto;
+    width: auto;
+    min-height: 0;
+  }
+
+  .more p {
+    padding-top: 8px;
+    font-size: max(16.5px, 2.7cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .side h3 {
+    display: none;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    top: 63px;
+  }
+
+  .side h3 {
+    display: none;
+  }
+
+  .mo .side button {
+    min-height: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .more {
+    bottom: 6px;
+    width: 33cqw;
+    min-height: 0;
+  }
+
+  .more p {
+    padding-top: 4px;
+    border-top-width: 2px;
+    font-size: 13.5px;
+    line-height: 1.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side button::before {
+    transition: none;
+  }
+
+  .more p {
+    animation: none;
+  }
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bagel_Fat_One, Bowlby_One, Caprasimo, DM_Sans, Gochi_Hand, Grandstander, Lilita_One, Newsreader, Rokkitt, Shrikhand, Unbounded, Zilla_Slab } from "next/font/google";
+import { Bagel_Fat_One, Bowlby_One, Bungee, Caprasimo, Chonburi, Dela_Gothic_One, DM_Sans, Gloock, Gochi_Hand, Grandstander, Lilita_One, Newsreader, Rokkitt, Shrikhand, Titan_One, Unbounded, Zilla_Slab } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqGallery } from "@/components/faqs/FaqGallery";
 import { site } from "@/content";
@@ -18,12 +18,17 @@ const shrik = Shrikhand({ subsets: ["latin"], display: "swap", preload: false, w
 const rokk = Rokkitt({ subsets: ["latin"], display: "swap", preload: false, variable: "--fq-rokk" });
 const unb = Unbounded({ subsets: ["latin"], display: "swap", preload: false, variable: "--fq-unb" });
 const bowl = Bowlby_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-bowl" });
-const fonts = [dmSans, capra, lilita, news, grand, zilla, gochi, bagel, shrik, rokk, unb, bowl].map((f) => f.variable).join(" ");
+const dela = Dela_Gothic_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-dela" });
+const titan = Titan_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-titan" });
+const bungee = Bungee({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-bungee" });
+const chon = Chonburi({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-chon" });
+const gloock = Gloock({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-gloock" });
+const fonts = [dmSans, capra, lilita, news, grand, zilla, gochi, bagel, shrik, rokk, unb, bowl, dela, titan, bungee, chon, gloock].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `FAQ sections - ${site.name}`,
   description:
-    "Ten FAQ sections to watch or try: worries you drop from a balloon, a parrot that's heard it all, small print that swells into plain English, a dachshund who digs up the answers, ice lollies with the answer on the stick, answers burnt onto toast, an eye test and a ball that tells the truth.",
+    "Fifteen FAQ sections to watch or try: worries you drop from a balloon, a parrot that's heard it all, a dachshund who digs up the answers, toast with the answer burnt on, a lawn with it mown in, magnetic letters, a funfair strength tester, a tin of sardines and a lighthouse in the fog.",
 };
 
 export default function FaqsPage() {

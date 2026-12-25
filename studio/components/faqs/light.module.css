@@ -1,0 +1,225 @@
+/* Q15 Let's shed some light on it */
+
+.li {
+  background: linear-gradient(#06111f, #12333d 66%, #061b24 67%);
+  color: #f2efdf;
+}
+
+.li > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Somebody's out there, and they can see it too. */
+.boat {
+  position: absolute;
+  top: calc(var(--hor, 66%) - var(--boat, 60px) * 0.86);
+  left: 57cqw;
+  width: var(--boat, 60px);
+  transform-origin: 50% 88%;
+  animation: rock 5.4s ease-in-out infinite alternate;
+}
+
+@keyframes rock {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(5deg) translateY(1.5px);
+  }
+}
+
+.brand {
+  position: absolute;
+  top: max(15px, 4cqh);
+  left: 4cqw;
+  margin: 0;
+  color: #b9cfd0;
+  font-size: max(15px, 1.2cqw);
+}
+
+.brand b {
+  display: block;
+  color: #f2efdf;
+  font: 400 1.6em / 1.1 var(--fq-gloock), serif;
+}
+
+.title {
+  position: absolute;
+  bottom: calc(100% - var(--under, 42%));
+  left: 4cqw;
+  width: 60cqw;
+  margin: 0;
+  font: 400 min(8cqw, 14cqh) / 0.98 var(--fq-gloock), serif;
+}
+
+.more {
+  position: absolute;
+  top: calc(var(--under, 42%) + 1.4cqh);
+  left: 4cqw;
+  width: 46cqw;
+}
+
+.more p {
+  margin: 0;
+  font-size: max(17px, min(1.7cqw, 3.2cqh));
+  font-weight: 500;
+  line-height: 1.36;
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px #06151fcc, 0 0 3px #06151f99;
+  animation: up 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.list {
+  position: absolute;
+  bottom: max(10px, 3cqh);
+  left: 4cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.li .list button {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  height: min(7cqh, 60px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #dfe6da;
+  font: 600 max(17px, min(1.6cqw, 3cqh)) / 1.15 var(--tx-sans), sans-serif;
+  text-align: left;
+  text-shadow: 0 1px 10px #03121a;
+  transition: color 0.25s, translate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.li .list button:hover {
+  color: #fff;
+}
+
+/* A light of its own. */
+.li .list .on {
+  color: #ffe2a0;
+  translate: 1.35em 0;
+}
+
+.list .on::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.2em;
+  width: 0.55em;
+  height: 0.55em;
+  margin-top: -0.26em;
+  border-radius: 50%;
+  background: #ffe2a0;
+  box-shadow: 0 0 14px 5px #ffc65f80;
+}
+
+.li button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #ffe2a0;
+  outline-offset: 3px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .boat {
+    left: 14cqw;
+  }
+
+  .brand {
+    top: 13px;
+    left: 18px;
+  }
+
+  .title {
+    left: 18px;
+    width: auto;
+    font-size: min(11cqw, 80px);
+  }
+
+  .more {
+    left: 18px;
+    width: 57cqw;
+  }
+
+  .more p {
+    font-size: max(16.5px, 2.8cqw);
+  }
+
+  .list {
+    bottom: 10px;
+    left: 18px;
+  }
+
+  .li .list button {
+    height: max(44px, 5.2cqh);
+    font-size: max(17px, 2.6cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .more p {
+    font-size: 15.5px;
+    line-height: 1.26;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    display: none;
+  }
+
+  .more {
+    top: calc(var(--under, 42%) + 2px);
+    width: 60cqw;
+  }
+
+  .more p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .list {
+    bottom: 4px;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 34px;
+  }
+
+  .li .list button {
+    height: 44px;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat,
+  .more p {
+    animation: none;
+  }
+
+  .li .list button {
+    transition: none;
+  }
+}
