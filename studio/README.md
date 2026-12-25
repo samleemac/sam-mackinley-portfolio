@@ -148,7 +148,7 @@ driven by the scroll of their own frame (`useScrollP` in `shared.ts`).
 
 ## FAQs (`/faqs`)
 
-Ten FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
+Fifteen FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
 you drop from a balloon (`BalloonDemo`, sky in a shader), the parrot
 (`ParrotDemo`, feathers in `parrot.ts`), small print that swells into plain
 English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
@@ -157,7 +157,12 @@ English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
 in `camp.ts`), ice lollies with the answer on the stick (`LollyDemo`, painting
 and bites in `lolly.ts`), a toaster whose dial sets how long the answer is
 (`ToastDemo`, `toast.ts`), an eye test (`EyeDemo`, no canvas: two copies of the
-chart, one inside the lens) and an 8 ball (`BallDemo`, shader in `ball.ts`).
+chart, one inside the lens), an 8 ball (`BallDemo`, shader in `ball.ts`), a lawn
+with the answer mown into it (`MowDemo`, grass and mower in `lawn.ts`), fridge
+magnets that spell every answer out of one set (`FridgeDemo`, `magnets.ts`), a
+funfair strength tester (`StrikerDemo`, `fair.ts`), a sardine tin whose lid rolls
+back (`TinDemo`, labels and fish in `tin.ts`) and a lighthouse whose beam finds
+the answer in the fog (`LightDemo`, shader and headland in `lamp.ts`).
 Businesses, questions and answers are made up. A group whose id starts with
 `lead` gets one wide card.
 

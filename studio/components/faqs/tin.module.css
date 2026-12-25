@@ -1,0 +1,253 @@
+/* Q14 What it says in the tin */
+
+.ti {
+  background: #ffd45e;
+  color: #54210f;
+}
+
+/* A checked cloth. */
+.ti::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 41cqw;
+  background:
+    linear-gradient(90deg, #e8432e73 50%, #0000 0) 0 0 / var(--sq) var(--sq),
+    linear-gradient(#e8432e73 50%, #0000 0) 0 0 / var(--sq) var(--sq),
+    #fff6e4;
+  --sq: max(58px, 6.6cqw);
+}
+
+.ti > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.brand {
+  position: absolute;
+  top: max(15px, 4cqh);
+  left: 4cqw;
+  margin: 0;
+  font-size: max(15px, 1.2cqw);
+  pointer-events: none;
+}
+
+.brand b {
+  display: block;
+  color: #c22a18;
+  font: 400 1.75em / 1.15 var(--fq-chon), serif;
+}
+
+.side {
+  position: absolute;
+  top: 16.5cqh;
+  left: 4cqw;
+  width: 34cqw;
+}
+
+.side h3 {
+  margin: 0 0 3cqh;
+  font: 400 min(4.7cqw, 9cqh) / 1.04 var(--fq-chon), serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti .side button {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 44px;
+  height: min(8cqh, 68px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 max(17px, min(1.6cqw, 3cqh)) / 1.15 var(--tx-sans), sans-serif;
+  text-align: left;
+}
+
+/* The same tin, on the shelf. */
+.side i {
+  position: relative;
+  flex: none;
+  width: 2.75em;
+  height: 1.75em;
+  border-radius: 0.44em;
+  background: radial-gradient(closest-side, #fff6df 58%, #0000 60%) 50% / 78% 62% no-repeat, repeating-conic-gradient(var(--b) 0 10deg, var(--a) 0 20deg);
+  box-shadow: 0 0 0 2.5px #d9a83e, 0 0 0 3.5px #8f6414, 0 5px 7px 2px #8a4a0052;
+  transition: transform 0.35s cubic-bezier(0.2, 2, 0.4, 1);
+}
+
+.ti .side button:hover i,
+.side .on i {
+  transform: rotate(-7deg) scale(1.12);
+}
+
+.side .on {
+  color: #b5200f;
+}
+
+.ti button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #54210f;
+  outline-offset: 3px;
+}
+
+.more {
+  position: absolute;
+  right: 5cqw;
+  bottom: max(14px, 4.4cqh);
+  left: 47cqw;
+  pointer-events: none;
+}
+
+.more p {
+  margin: 0;
+  padding: 0.85em 1.1em 0.95em;
+  border-radius: 4px;
+  background: #54210f;
+  color: #fff3da;
+  font-size: max(17px, min(1.7cqw, 3.2cqh));
+  font-weight: 500;
+  line-height: 1.34;
+  text-wrap: pretty;
+  animation: up 0.45s cubic-bezier(0.2, 1.3, 0.3, 1) both;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .ti::before {
+    inset: 104px 0 calc(5 * max(44px, 5.2cqh) + 22px);
+  }
+
+  .brand {
+    top: 10px;
+    left: 18px;
+  }
+
+  .side {
+    inset: 62px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: auto;
+    pointer-events: none;
+  }
+
+  .side h3 {
+    margin: 0;
+    font-size: min(6.5cqw, 34px);
+    white-space: nowrap;
+  }
+
+  .side ul {
+    margin-top: auto;
+    pointer-events: auto;
+  }
+
+  .ti .side button {
+    height: max(44px, 5.2cqh);
+    font-size: max(17px, 2.6cqw);
+  }
+
+  .side i {
+    width: 2.3em;
+    height: 1.45em;
+  }
+
+  .more {
+    top: auto;
+    right: 18px;
+    bottom: calc(5 * max(44px, 5.2cqh) + 32px);
+    left: 18px;
+  }
+
+  .more p {
+    font-size: max(16.5px, 2.7cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .ti::before {
+    top: 0;
+  }
+
+  .side h3 {
+    display: none;
+  }
+
+  .more {
+    bottom: 236px;
+  }
+
+  .more p {
+    padding: 0.5em 0.8em 0.6em;
+    font-size: 15.5px;
+    line-height: 1.24;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    top: 60px;
+  }
+
+  .side h3 {
+    display: none;
+  }
+
+  .ti .side button {
+    height: 44px;
+    font-size: 15.5px;
+  }
+
+  .side i {
+    width: 2.3em;
+    height: 1.45em;
+  }
+
+  .more {
+    right: 3cqw;
+    bottom: 6px;
+    left: 44cqw;
+  }
+
+  .more p {
+    padding: 0.4em 0.8em 0.5em;
+    font-size: 14.5px;
+    line-height: 1.24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side i {
+    transition: none;
+  }
+
+  .more p {
+    animation: none;
+  }
+}

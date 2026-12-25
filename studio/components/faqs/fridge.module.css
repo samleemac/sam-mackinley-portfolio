@@ -1,0 +1,269 @@
+/* Q12 It's all on the fridge */
+
+.fr {
+  background: linear-gradient(100deg, #bfe6ea, #d9f3f2 32%, #c4eaec 60%, #a5d8de);
+  color: #17414c;
+  touch-action: pan-y;
+}
+
+/* Enamel: a soft window across it, and the seal round the door. */
+.fr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, #fff0 46%, #ffffff8c 46.4% 54%, #fff0 54.4% 57%, #ffffff61 57.4% 59.6%, #fff0 60%);
+  box-shadow: inset 0 0 0 max(8px, 0.9cqw) #eefafa, inset 0 0 0 max(10px, 1.1cqw) #7fb9c1, inset 0 0 6cqw #3c8b9640;
+}
+
+.fr > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.handle {
+  position: absolute;
+  top: 26cqh;
+  right: max(14px, 1.9cqw);
+  width: max(11px, 1.35cqw);
+  height: 40cqh;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7e8f93, #fff 28%, #dfe9ea 48%, #7d9094 74%, #cfdcde);
+  box-shadow: 8px 10px 14px #1c57624d;
+}
+
+.paper {
+  position: absolute;
+  top: 9cqh;
+  left: 4.4cqw;
+  width: 33cqw;
+  padding: 4.4cqh 2.4cqw 2cqh;
+  background: linear-gradient(#0000 calc(100% - 1.5px), #8fc3da80 0) 0 0 / 100% 6.4cqh, #fffdf4;
+  box-shadow: 0 1px 2px #1c576233, 6px 14px 26px #1c576240;
+  rotate: -1.3deg;
+}
+
+.pin {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 7%, #ff7466 12%, #e02a24 62%, #9d1310);
+  box-shadow: 3px 6px 8px #1c576266;
+}
+
+.brand {
+  margin: 0;
+  font-size: max(14.5px, min(1.15cqw, 2.2cqh));
+}
+
+.brand b {
+  display: block;
+  color: #e02a24;
+  font: 400 1.6em / 1.1 var(--fq-titan), sans-serif;
+}
+
+.paper h3 {
+  margin: 2.6cqh 0 2.4cqh;
+  font: 400 min(4.7cqw, 9cqh) / 0.94 var(--fq-gochi), cursive;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.paper ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr .paper button {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  height: min(7.2cqh, 62px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 max(20px, min(2.05cqw, 3.9cqh)) / 1.1 var(--fq-gochi), cursive;
+  text-align: left;
+}
+
+.fr .paper button:hover {
+  color: #0a6fc7;
+}
+
+/* Gone round in felt tip. */
+.paper .on::after {
+  content: "";
+  position: absolute;
+  inset: 8% -0.6em 6% -0.5em;
+  border: 3px solid #1687ea;
+  border-radius: 48% 52% 46% 54% / 62% 48% 58% 44%;
+  rotate: -1.5deg;
+  pointer-events: none;
+}
+
+.fr button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #17414c;
+  outline-offset: 2px;
+}
+
+.more {
+  position: absolute;
+  top: 12cqh;
+  left: 73cqw;
+  width: 19.5cqw;
+  pointer-events: none;
+}
+
+.more p {
+  position: relative;
+  margin: 0;
+  padding: 1.15em 1.05em 1.2em;
+  background: linear-gradient(170deg, #ffe66b, #ffd83a);
+  box-shadow: 0 1px 1px #1c576226, 5px 12px 20px #1c576240;
+  font: 400 max(18px, min(1.95cqw, 3.7cqh)) / 1.16 var(--fq-gochi), cursive;
+  rotate: 2.2deg;
+  text-wrap: pretty;
+  transform-origin: 50% 0;
+  animation: stick 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-7deg) scale(1.08);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .handle {
+    top: 14cqh;
+    right: 15px;
+    height: 22cqh;
+  }
+
+  .paper {
+    top: auto;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    width: auto;
+    padding: 14px 18px 6px;
+    background-size: 100% max(44px, 5.2cqh);
+    background-position: 0 14px;
+    rotate: -0.6deg;
+  }
+
+  .brand,
+  .paper h3 {
+    position: absolute;
+  }
+
+  .brand {
+    top: calc(100% - 100cqh + 40px);
+    left: 4px;
+    white-space: nowrap;
+  }
+
+  .paper h3 {
+    top: calc(100% - 100cqh + 89px);
+    left: 4px;
+    margin: 0;
+    font-size: 31px;
+    white-space: nowrap;
+  }
+
+  .fr .paper button {
+    height: max(44px, 5.2cqh);
+    font-size: max(21px, 3cqw);
+  }
+
+  .more {
+    top: auto;
+    right: 24px;
+    bottom: calc(20px + 20px + 5 * max(44px, 5.2cqh) + 2.2cqh);
+    left: 24px;
+    width: auto;
+  }
+
+  .more p {
+    padding: 0.6em 0.8em 0.65em;
+    font-size: max(18.5px, 3cqw);
+    rotate: 0.8deg;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .paper h3 {
+    display: none;
+  }
+
+  .paper {
+    bottom: 14px;
+    padding-top: 6px;
+    padding-bottom: 2px;
+  }
+
+  .more {
+    bottom: 246px;
+  }
+
+  .more p {
+    padding: 0.4em 0.7em 0.45em;
+    font-size: 17.5px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .paper {
+    top: 14px;
+    bottom: 12px;
+    padding: 12px 16px 4px;
+  }
+
+  .paper h3 {
+    display: none;
+  }
+
+  .paper ul {
+    margin-top: 4px;
+  }
+
+  .fr .paper button {
+    font-size: 19px;
+  }
+
+  .more {
+    top: 24px;
+    left: 68cqw;
+    width: 24cqw;
+  }
+
+  .more p {
+    padding: 0.7em 0.8em;
+    font-size: 16.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more p {
+    animation: none;
+  }
+}
