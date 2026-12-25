@@ -1,0 +1,135 @@
+/* Christmas about page: what everybody's wearing */
+
+.ju {
+  background: #efe5d0;
+  color: #2b1d1a;
+}
+
+/* Office wallpaper. It was there when they moved in. */
+.ju::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#efe5d000 55%, #d9c7a288),
+    repeating-linear-gradient(90deg, #e7dabf 0 1.6cqw, #efe5d0 1.6cqw 3.2cqw);
+}
+
+.ju > canvas {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.head {
+  position: absolute;
+  top: 5.4cqh;
+  left: 4cqw;
+  z-index: 1;
+  width: 92cqw;
+}
+
+.head p {
+  margin: 0 0 1.2cqh;
+  font: 400 max(17px, 1.5cqw) / 1.1 var(--xm-young), serif;
+  color: #8a1f2b;
+}
+
+.head h2 {
+  margin: 0;
+  font: 400 min(5.1cqw, 10cqh) / 1.02 var(--xm-young), serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.row {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.row button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.row button:focus-visible {
+  outline: 3px solid #2b1d1a;
+  outline-offset: -2px;
+}
+
+/* A desk, so nobody has to do trousers. */
+.desk {
+  position: absolute;
+  inset: var(--floor, 83%) 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 4cqw;
+  border-top: max(5px, 1cqh) solid #8d5a34;
+  background: linear-gradient(#5d3520, #42230f);
+  color: #fff1da;
+}
+
+.desk p {
+  margin: 0;
+  font-size: max(17px, min(1.75cqw, 3.3cqh));
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.desk b {
+  color: #ffd488;
+  font: 400 1.16em / 1.2 var(--xm-young), serif;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    top: 16px;
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .head p {
+    margin-bottom: 4px;
+  }
+
+  .head h2 {
+    font-size: min(9cqw, 5.2cqh);
+  }
+
+  .desk {
+    align-items: flex-start;
+    padding: 12px 18px;
+  }
+
+  .desk p {
+    font-size: max(16px, 2.5cqw);
+    line-height: 1.34;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 8px;
+  }
+
+  .head p {
+    display: none;
+  }
+
+  .head h2 {
+    font-size: 25px;
+  }
+
+  .desk p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}

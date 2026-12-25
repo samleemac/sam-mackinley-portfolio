@@ -1,0 +1,212 @@
+/* Christmas FAQs: ask the nutcracker */
+
+.nu {
+  background: #ffc4cc;
+  color: #5b0d26;
+}
+
+/* Peppermint. */
+.nu::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg at 64% 47%, #ffd6db 0 9deg, #ffc0c9 9deg 18deg);
+}
+
+.nu > canvas {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.say {
+  position: absolute;
+  top: 6cqh;
+  left: 4.4cqw;
+  z-index: 1;
+  width: 41cqw;
+}
+
+.say > p {
+  margin: 0 0 1cqh;
+  color: #c0132f;
+  font: 400 max(18px, 1.6cqw) / 1.1 var(--xm-titan), sans-serif;
+}
+
+.say h2 {
+  margin: 0 0 3.4cqh;
+  font: 400 min(5.6cqw, 10.6cqh) / 0.98 var(--xm-titan), sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.say ul {
+  display: grid;
+  gap: 1.3cqh;
+  justify-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.say button {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.25em 1.3em 0.25em 0.4em;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: inherit;
+  font: 700 max(17px, min(1.7cqw, 3.3cqh)) / 1.2 var(--tx-sans), sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+
+.say button:hover {
+  transform: translateX(8px);
+}
+
+.say button.on {
+  background: #5b0d26;
+  color: #fff;
+}
+
+.say button:focus-visible {
+  outline: 3px solid #5b0d26;
+  outline-offset: 3px;
+}
+
+.say i {
+  display: block;
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+}
+
+.say svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gone {
+  visibility: hidden;
+}
+
+.shell {
+  fill: #bd8047;
+  stroke: #7a4720;
+  stroke-width: 2;
+}
+
+.grain {
+  fill: none;
+  stroke: #7a4720;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* What was in the nut. */
+.slip {
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.slip p {
+  margin: 0;
+  padding: 1.5em 1.15em 1.25em;
+  background:
+    linear-gradient(#5b0d2640, #5b0d2600 1.2em),
+    #fffdf3;
+  box-shadow: 0 12px 26px #5b0d2659;
+  color: #3d0b1c;
+  font: 600 max(16.5px, min(1.5cqw, 2.9cqh)) / 1.36 var(--tx-sans), sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@container (aspect-ratio < 1) {
+  .say {
+    top: 14px;
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .say > p {
+    margin-bottom: 3px;
+  }
+
+  .say h2 {
+    margin-bottom: 11px;
+    font-size: min(8.6cqw, 5cqh);
+  }
+
+  .say ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .say button {
+    min-height: 44px;
+    padding-right: 0.95em;
+    font-size: max(15px, 2.4cqw);
+  }
+
+  .say button:hover {
+    transform: none;
+  }
+
+  .say i {
+    width: 1.9em;
+    height: 1.9em;
+  }
+
+  .slip p {
+    font-size: max(16px, 2.4cqw);
+    line-height: 1.32;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .say > p {
+    display: none;
+  }
+
+  .slip p {
+    padding: 1.1em 1em 0.9em;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .say {
+    top: 10px;
+    width: 52cqw;
+  }
+
+  .say > p {
+    display: none;
+  }
+
+  .say h2 {
+    margin-bottom: 10px;
+    font-size: 27px;
+  }
+
+  .say ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .say button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}

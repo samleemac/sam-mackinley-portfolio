@@ -10,6 +10,7 @@ import { PrintHeroDemo } from "../toolparts/PrintHero";
 import { DepthHeroDemo } from "./DepthHero";
 import { SeasonHeroDemo } from "./SeasonHero";
 import { MeasureHeroDemo } from "./MeasureHero";
+import { GlobeDemo } from "../xmas/GlobeDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -21,6 +22,16 @@ const DEMOS: Demo[] = [
     who: "Estante, a made-up bookcase maker",
     Component: MeasureHeroDemo,
     tryHint: { kind: "pointer", mouse: "Pull the corner of the bookcase, or type in the headline", touch: "Drag the corner of the bookcase, or tap the numbers" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "Give it a shake",
+    tags: ["Drag", "Swirls"],
+    desc: "Your place, in a snow globe. People pick it up and shake it because they can't not, and the snow swirls the way they shook it and takes its time coming down. The lights go on in the windows, and they've spent half a minute looking at your front door.",
+    who: "Casa Acibro, a made-up guesthouse",
+    Component: GlobeDemo,
+    tryHint: { kind: "pointer", mouse: "Pick up the globe and shake it", touch: "Hold the globe and shake it" },
   },
   {
     id: "depth",
@@ -189,6 +200,11 @@ const GROUPS: DemoGroup[] = [
     id: "lead",
     title: "Start with this one",
     text: "The first screen usually promises something. This one lets people make the thing they came for.",
+  },
+  {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "One thing on the page that everybody's hands already know what to do with.",
   },
   {
     id: "depth",

@@ -1,0 +1,155 @@
+/* Christmas feature section: twenty-four doors */
+
+.ad {
+  background: #2b120f;
+  color: #ffeeda;
+}
+
+.ad::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70cqw 90cqh at 66% 46%, #6e2f22, #6e2f2200);
+}
+
+.ad > canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.box {
+  position: absolute;
+  z-index: 2;
+}
+
+.box button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.box button:hover {
+  background: #ffffff1f;
+}
+
+.box button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 1px;
+}
+
+.head {
+  position: absolute;
+  top: 7cqh;
+  left: 3.6cqw;
+  z-index: 2;
+  width: 29cqw;
+  pointer-events: none;
+}
+
+.head p {
+  margin: 0 0 2.6cqh;
+  color: #f2bd55;
+  font: 400 max(18px, 1.7cqw) / 1.1 var(--xm-shrik), serif;
+}
+
+.head h2 {
+  margin: 0;
+  font: 400 min(4.3cqw, 9cqh) / 1.02 var(--xm-shrik), serif;
+  text-wrap: balance;
+}
+
+.head span {
+  white-space: nowrap;
+}
+
+.say {
+  position: absolute;
+  bottom: 7cqh;
+  left: 3.6cqw;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  width: 27cqw;
+  min-height: 26cqh;
+  pointer-events: none;
+}
+
+.say h3 {
+  margin: 0;
+  color: #f2bd55;
+  font: 400 min(2.6cqw, 5.2cqh) / 1.1 var(--xm-shrik), serif;
+}
+
+.say p {
+  margin: 1.4cqh 0 0;
+  font-size: max(16.5px, min(1.6cqw, 3cqh));
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@container (aspect-ratio < 1) {
+  .head {
+    top: 14px;
+    left: 18px;
+    width: calc(100% - 36px);
+  }
+
+  .head p {
+    margin: 0 0 6px;
+  }
+
+  .head h2 {
+    font-size: min(8.6cqw, 5cqh);
+  }
+
+  .say {
+    top: calc(var(--by, 80cqh) + 16px);
+    bottom: auto;
+    left: 18px;
+    align-items: flex-start;
+    width: calc(100% - 36px);
+    min-height: 0;
+  }
+
+  .say h3 {
+    font-size: max(21px, 4cqw);
+  }
+
+  .say p {
+    margin-top: 4px;
+    font-size: max(16px, 2.5cqw);
+    line-height: 1.32;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .head {
+    top: 12px;
+  }
+
+  .head p {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+
+  .head h2 {
+    font-size: 25px;
+  }
+
+  .say {
+    bottom: 14px;
+  }
+
+  .say h3 {
+    font-size: 18px;
+  }
+
+  .say p {
+    margin-top: 3px;
+    font-size: 14.5px;
+    line-height: 1.28;
+  }
+}

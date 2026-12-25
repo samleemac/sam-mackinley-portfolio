@@ -17,6 +17,7 @@ import { ClimbDemo } from "./ClimbDemo";
 import { PullDemo } from "./PullDemo";
 import { XrayDemo } from "./XrayDemo";
 import { ChoirDemo } from "./ChoirDemo";
+import { FlakesDemo } from "../xmas/FlakesDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -28,6 +29,16 @@ const DEMOS: Demo[] = [
     who: "Casa Mareira, a made-up guesthouse",
     Component: AskGuestsDemo,
     tryHint: { kind: "click", mouse: "Type a worry, like \"is it noisy?\"", touch: "Tap a question, or type your own" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "No two the same",
+    tags: ["Click", "Unfolds"],
+    desc: "Every review's cut into its own paper snowflake, the way you did it at school: folded in twelve, snipped, and opened out with the words in the middle. The shape comes from what they said, so change a word and you'd get a different one. The bits fall on the floor.",
+    who: "Refuxio Neve, a made-up mountain hut",
+    Component: FlakesDemo,
+    tryHint: { kind: "click", mouse: "Pick a snowflake off its thread", touch: "Tap a snowflake to open it" },
   },
   {
     id: "whale",
@@ -218,6 +229,11 @@ const GROUPS: DemoGroup[] = [
     text: "Reviews that answer the question someone actually has, honestly enough to be believed.",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "Reviews are like snowflakes, in that the good ones aren't all the same shape.",
+  },
+  {
     id: "showpieces",
     title: "Showpieces",
     text: "One idea each, taken all the way. Each finds its own reason for you to read the next review, instead of asking you to scroll past a wall of them.",
@@ -247,7 +263,7 @@ export function TestimonialGallery({ fontClass }: { fontClass?: string }) {
       pill="testimonials"
       noun="Section"
       heading="Reviews people actually read"
-      intro="Nineteen ways to show what customers say without a grid of grey quote boxes. Ten of them go a bit further: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade as ten years of them go by, a hut with one review and five opinions of it, x-rays you hold up to the light, a grapevine, a plaster cast, a capsule machine, posters you unfold and a climbing wall. Watch them play, or try each one yourself full size."
+      intro="Twenty ways to show what customers say without a grid of grey quote boxes. Ten of them go a bit further: a whale made of the words of the people who saw it, a choir that sings its reviews, jeans that fade as ten years of them go by, a hut with one review and five opinions of it, x-rays you hold up to the light, a grapevine, a plaster cast, a capsule machine, posters you unfold and a climbing wall. Watch them play, or try each one yourself full size."
       note="The businesses here are made up, and so are their customers and what they say. The two exceptions are Pick a client and What I do, which use Sam's real clients and their own words. Postcards and garden photos were made with ElevenLabs, the hut, the coffee cups and the guesthouse with Higgsfield."
       endTitle="Want one for your business?"
       endText="Your customers' words and your photos, given the room they deserve, with a calmer version for visitors who prefer less movement."

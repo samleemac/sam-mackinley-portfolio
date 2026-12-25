@@ -16,6 +16,7 @@ import {
 } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { NavGallery } from "@/components/navs/NavGallery";
+import { xmasFonts } from "@/components/xmas/fonts";
 import { site } from "@/content";
 
 const newsreader = Newsreader({
@@ -44,11 +45,11 @@ const bagel = Bagel_Fat_One({ subsets: ["latin"], display: "swap", preload: fals
 export const metadata: Metadata = {
   title: `Nav bars - ${site.name}`,
   description:
-    "Thirty working nav bars to watch or try, including a bar of real glass, a split-flap departures board, a museum floor plan you walk through, a department store lift, a book with index tabs, a nav that builds your shortlist, a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar, a you-are-here nav, a next-slot booking nav, an announcement bar, a basket nav, a wordmark nav, a call-back nav, a dock, a push-aside menu, a sticky book bar, a command menu and a mega menu that waits for you.",
+    "Thirty-one working nav bars to watch or try, including a bar of real glass, a split-flap departures board, a museum floor plan you walk through, a department store lift, a book with index tabs, a nav that builds your shortlist, a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar, a you-are-here nav, a next-slot booking nav, an announcement bar, a basket nav, a wordmark nav, a call-back nav, a dock, a push-aside menu, a sticky book bar, a command menu and a mega menu that waits for you.",
 };
 
 export default function NavBarsPage() {
-  const fonts = [newsreader, dmSans, krona, barlow, gloock, anton, archivo, syne, young, jost, abril, figtree, bagel].map((f) => f.variable).join(" ");
+  const fonts = [newsreader, dmSans, krona, barlow, gloock, anton, archivo, syne, young, jost, abril, figtree, bagel].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
   return (
     <>
       <main id="main" className={fonts}>

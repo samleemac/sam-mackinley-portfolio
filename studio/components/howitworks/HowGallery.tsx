@@ -10,6 +10,7 @@ import { HeatDemo } from "./HeatDemo";
 import { InkDemo } from "./InkDemo";
 import { KnotDemo } from "./KnotDemo";
 import { YourPartDemo } from "./YourPartDemo";
+import { SnowmanDemo } from "../xmas/SnowmanDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -21,6 +22,16 @@ const DEMOS: Demo[] = [
     who: "Talla, made-up kitchen fitters",
     Component: YourPartDemo,
     tryHint: { kind: "scroll", mouse: "Scroll right to the end", touch: "Swipe right to the end" },
+  },
+  {
+    id: "christmas",
+    group: "lead-christmas",
+    title: "One snowman, three steps",
+    tags: ["Click", "Rolls"],
+    desc: "Each step rolls in and stacks on the last one, so by the time you've read what happens you've got a snowman, with a hat on. Then they're boiler fitters, so there's a button to put the heating on. You know you shouldn't. The house warms up, and he doesn't make it.",
+    who: "Calor Quente, made-up boiler fitters",
+    Component: SnowmanDemo,
+    tryHint: { kind: "click", mouse: "Press the steps, then put the heating on", touch: "Tap the steps, then put the heating on" },
   },
   {
     id: "knot",
@@ -141,6 +152,11 @@ const GROUPS: DemoGroup[] = [
     text: "The others explain what the business does. This one answers what people are really asking: what do I have to do?",
   },
   {
+    id: "lead-christmas",
+    title: "For Christmas",
+    text: "Three steps is exactly how many snowballs you need.",
+  },
+  {
     id: "showpieces",
     title: "Showpieces",
     text: "One idea each, taken all the way. They explain by doing it in front of you, so nobody has to picture anything.",
@@ -160,7 +176,7 @@ export function HowGallery({ fontClass }: { fontClass?: string }) {
       pill="how"
       noun="Section"
       heading="How it works, made clear"
-      intro="Twelve ways to show what happens after someone gets in touch, so nobody has to ask: a knot that pulls out straight, a poster printed ink by ink, a sheet of ply that turns into a chair, a house that shows where its heat goes, a coffee bean to follow, and quieter ones for a photographer, a guesthouse and a window cleaner. Watch them play, or try each one yourself full size."
+      intro="Thirteen ways to show what happens after someone gets in touch, so nobody has to ask: a knot that pulls out straight, a poster printed ink by ink, a sheet of ply that turns into a chair, a house that shows where its heat goes, a coffee bean to follow, and quieter ones for a photographer, a guesthouse and a window cleaner. Watch them play, or try each one yourself full size."
       note="Businesses are made up, apart from Sam's own process; the kitchen was made with Higgsfield, and other photos are from Sam's projects."
       endTitle="Want one for your business?"
       endText="Your steps, your photos and your words, laid out so people know exactly what they're signing up for, and a calmer version for visitors who prefer less movement."
