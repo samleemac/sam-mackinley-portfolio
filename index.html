@@ -1323,7 +1323,7 @@ window.CHRISTMAS = 'on';
         <label class="visually-hidden" for="ideaEmail">Your email address</label>
         <input type="email" id="ideaEmail" name="email" maxlength="200" placeholder="Your email address" autocomplete="email" hidden />
         <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <span class="cta-done" hidden>Got it — I'll reply within a day.</span>
+        <span class="cta-done" hidden><span data-got-it>Got it — I'll reply within a day.</span></span>
         <button type="submit" aria-label="Send"><span class="cta-send">Send</span><span class="cta-send-in">Send in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="cta-try" id="ideaTry">
@@ -1564,6 +1564,12 @@ const isTouch = window.matchMedia('(hover:none)').matches || 'ontouchstart' in w
 // keep in step with the phone-hero media query in the stylesheet
 const PHONE_HERO = '(max-width:640px),(max-height:520px) and (max-width:1024px)';
 const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Time off. Both days count, by the date in Spain, and everything goes back to normal by itself the day after.
+   For the next break change these three, and the same three in studio/lib/rest.ts. */
+const REST = { from: '2026-12-25', to: '2027-01-03', back: 'Monday 4 January' };
+const resting = () => { const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date()); return d >= REST.from && d <= REST.to; };
+const replyWhen = () => resting() ? `when I’m back on ${REST.back}` : 'within a day';
 if (isTouch) document.body.classList.add('touch');
 
 /* ---------- custom cursor ---------- */
@@ -2134,6 +2140,7 @@ if (ideaForm) {
   const recap = document.getElementById('ideaRecap');
   const recapText = document.getElementById('ideaRecapText');
   const done = ideaForm.querySelector('.cta-done');
+  done.querySelector('[data-got-it]').textContent = `Got it — I’ll reply ${replyWhen()}.`;
   const sendBtn = ideaForm.querySelector('button[type="submit"]');
   const attachBtn = document.getElementById('ideaAttach');
   const fileInput = document.getElementById('ideaFileInput');
@@ -2955,7 +2962,7 @@ FOLDERS.forEach(f => {
     <div class="drop-well" tabindex="0" role="button" aria-describedby="dropHint">
       <div class="drop-empty">
         <p class="drop-big"><span class="drop-desk">Drag your sketch, logo or photos in here.</span><span class="drop-touch">Add your sketch, logo or photos.</span></p>
-        <p class="drop-small" id="dropHint">Up to 5 files, 4 MB. I’ll look at them myself and reply within a day.</p>
+        <p class="drop-small" id="dropHint">Up to 5 files, 4 MB. I’ll look at them myself and reply ${replyWhen()}.</p>
         <span class="drop-browse">Choose files</span>
       </div>
       <ul class="drop-files" aria-label="Files in your-project"></ul>
@@ -3076,7 +3083,7 @@ FOLDERS.forEach(f => {
       if (!res.ok) throw new Error(`drop: ${res.status}`);
       zone.classList.add('sent');
       form.hidden = true;
-      note.textContent = 'Sent. I’ll reply within a day.';
+      note.textContent = `Sent. I’ll reply ${replyWhen()}.`;
       finderPath.textContent = '~/sam/projects/your-project — sent';
       if (!reduced) { const r = zone.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
     } catch (err) {
@@ -3375,6 +3382,7 @@ function coffeeLine(level, hm) {
 const pick = list => list[Math.floor(Math.random() * list.length)];
 function statusFor(t) {
   const off = 'Leave me a message and I’ll reply within a day.';
+  if (resting()) return { cls: 'off', text: 'Relaxing for Christmas and New Year', reply: `Back on ${REST.back}. Leave me a message and I’ll reply then.` };
   if (t.weekend) return { cls: 'off', text: pick(['Weekend. Laptop’s closed.', 'Weekend — out with the dogs', 'Off for the weekend, back Monday']), reply: off };
   if (t.hm >= 9 && t.hm < 18) return {
     cls: 'on',
@@ -3730,7 +3738,7 @@ function renderTest() {
   function samSays(text, html) { chat.log.push(['bub them', text, html]); add('bub them', text, html); }
   function meSays(text) { chat.log.push(['bub me', text]); add('bub me', text); }
   async function openSam(my) {
-    head.innerHTML = `<span class="msg-av sam">${PEN}</span><span><span class="nm">Sam MacKinley</span><br><span class="role">Usually replies within a day</span></span>`;
+    head.innerHTML = `<span class="msg-av sam">${PEN}</span><span><span class="nm">Sam MacKinley</span><br><span class="role">${resting() ? `Relaxing until ${REST.back}` : 'Usually replies within a day'}</span></span>`;
     form.hidden = false;
     if (!chat.log.length) {
       add('msg-stamp', 'New conversation');
@@ -3783,7 +3791,7 @@ function renderTest() {
         if (!res.ok) throw new Error(`messages: ${res.status}`);
         chat.step = 'sent';
         if (my === token) add('msg-meta', 'Delivered');
-        if (await typeIn(my, 900)) samSays('Got it, thank you! I’ll reply to you by email within a day.');
+        if (await typeIn(my, 900)) samSays(`Got it, thank you! I’ll reply to you by email ${replyWhen()}.`);
         if (!reduced && my === token) { const r = body.getBoundingClientRect(); burst(r.left + r.width * 0.7, r.bottom - 60); }
       } catch (err) {
         chat.step = 'email';

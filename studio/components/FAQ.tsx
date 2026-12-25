@@ -1,4 +1,5 @@
 import { faqs } from "@/content";
+import { Replies } from "./Resting";
 import styles from "./FAQ.module.css";
 
 export function FAQ() {
@@ -18,7 +19,9 @@ export function FAQ() {
                   <span />
                 </span>
               </summary>
-              <p className={styles.a}>{item.a}</p>
+              <p className={styles.a}>
+                <Replies>{item.a}</Replies>
+              </p>
             </details>
           ))}
         </div>
