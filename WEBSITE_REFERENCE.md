@@ -23,6 +23,10 @@ A single-file, self-contained portfolio site. Use this document as the map for a
 
 ---
 
+> **Christmas:** a festive version sits on top of this page. One word turns it on or off: `window.CHRISTMAS` in the
+> `CHRISTMAS SWITCH` block near the end of `<head>` in `index.html`. Everything below describes the usual site, which is
+> what you get when it's `'off'`, or at `?christmas=off`. See `christmas/README.md`.
+
 ## 2. Design system
 
 All design tokens are CSS custom properties in `:root` (~line 16). Always reuse these rather than hardcoding new colors.
