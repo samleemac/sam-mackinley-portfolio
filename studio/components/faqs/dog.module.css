@@ -1,0 +1,192 @@
+/* Q6 He'll dig it up */
+
+.dg {
+  background: #a5dcf2;
+  color: #143528;
+}
+
+.dg > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  position: absolute;
+  top: max(15px, 4cqh);
+  left: 4cqw;
+  margin: 0;
+  font-size: max(15px, 1.2cqw);
+}
+
+.brand b {
+  display: block;
+  margin-bottom: 0.15em;
+  font: 400 1.35em / 1.1 var(--fq-bowl), sans-serif;
+}
+
+.say {
+  position: absolute;
+  top: 14.5cqh;
+  left: 4cqw;
+  width: 74cqw;
+}
+
+.say h3 {
+  margin: 0;
+  font: 400 min(5cqw, 9.4cqh) / 1 var(--fq-bowl), sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  animation: up 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.say .asked {
+  opacity: 0.6;
+  animation: none;
+}
+
+.say p {
+  max-width: 30em;
+  margin: 1.8cqh 0 0;
+  font-size: max(17px, min(1.65cqw, 3cqh));
+  font-weight: 500;
+  line-height: 1.34;
+  text-wrap: pretty;
+  animation: up 0.45s 0.08s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.signs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Labels in the soil, one under each thing that's down there. */
+.signs li {
+  position: absolute;
+  top: calc(var(--ground, 60%) + var(--dog, 150px) * 0.84);
+  transform: translateX(-50%);
+}
+
+.dg .signs button {
+  position: relative;
+  min-width: calc(var(--dog, 150px) * 0.86);
+  min-height: max(44px, calc(var(--dog, 150px) * 0.31));
+  padding: 0.35em 0.6em 0.4em;
+  border: 0;
+  border-radius: 6px 9px 7px 10px;
+  background:
+    repeating-linear-gradient(2deg, #0000 0 9px, #9a622e24 9px 10.5px),
+    linear-gradient(#f0c68a, #dba663);
+  box-shadow: 0 3px 0 #9a622e, 0 7px 12px #1a0a0266;
+  color: #4a260c;
+  font: 400 max(14px, min(1.5cqw, 2.8cqh)) / 1 var(--fq-bowl), sans-serif;
+  letter-spacing: -0.02em;
+  transform-origin: 50% 0;
+  transition: rotate 0.4s cubic-bezier(0.2, 2.2, 0.4, 1), background-color 0.2s;
+}
+
+.signs li:nth-child(odd) button {
+  rotate: -2deg;
+}
+
+.signs li:nth-child(even) button {
+  rotate: 1.6deg;
+}
+
+.dg .signs li button:hover {
+  rotate: 4deg;
+}
+
+.dg .signs .on {
+  background: #ffd23c;
+  box-shadow: 0 3px 0 #b98a0c, 0 7px 12px #1a0a0266;
+}
+
+/* You can press what's buried, not only its label. */
+.signs button::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--dog, 150px) * -0.66) 0 0;
+}
+
+.dg button:focus-visible {
+  outline: 3px solid #fff8d0;
+  outline-offset: 3px;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    top: 14px;
+    left: 18px;
+  }
+
+  .say {
+    top: 74px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+  }
+
+  .say h3 {
+    font-size: min(9cqw, 5.4cqh);
+  }
+
+  .say p {
+    font-size: max(17px, 2.8cqw);
+  }
+
+  .dg .signs button {
+    min-width: 0;
+    width: 17.4cqw;
+    padding: 0.3em 0;
+    font-size: min(3.25cqw, 22px);
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .brand {
+    left: auto;
+    right: 4cqw;
+    text-align: right;
+  }
+
+  .say {
+    top: 12px;
+  }
+
+  .say h3 {
+    font-size: 21px;
+  }
+
+  .signs li {
+    top: auto;
+    bottom: 7px;
+  }
+
+  .say p {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say h3,
+  .say p {
+    animation: none;
+  }
+
+  .dg .signs button {
+    transition: none;
+  }
+}

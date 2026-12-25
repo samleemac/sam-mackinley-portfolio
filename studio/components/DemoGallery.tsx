@@ -239,7 +239,7 @@ export function DemoGallery({
             </div>
             <ul className={styles.grid}>
               {DEMOS.filter((d) => d.group === group.id).map((d) => (
-                <li key={d.id} className={cx(styles.card, d.group === "lead" && styles.lead)}>
+                <li key={d.id} className={cx(styles.card, d.group.startsWith("lead") && styles.lead)}>
                   <div
                     ref={(el) => {
                       cards.current[d.id] = el;

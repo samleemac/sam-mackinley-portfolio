@@ -1,0 +1,217 @@
+/* Q8 How done do you want it? */
+
+.to {
+  background: #9ed9cb;
+  color: #3d1409;
+}
+
+/* Kitchen tiles, then the worktop. */
+.to::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#ffffff59 2px, #0000 2px) 0 0 / var(--tile) var(--tile),
+    linear-gradient(90deg, #ffffff59 2px, #0000 2px) 0 0 / var(--tile) var(--tile);
+  --tile: max(62px, 7.2cqw);
+}
+
+.to::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--table, 90%) - 5cqh) 0 0;
+  border-top: 5px solid #fffaf0;
+  background: linear-gradient(#e9c79a, #d3a873);
+}
+
+.to > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.brand {
+  position: absolute;
+  top: max(15px, 4cqh);
+  left: 4cqw;
+  z-index: 2;
+  margin: 0;
+  font-size: max(15px, 1.2cqw);
+}
+
+.brand b {
+  display: block;
+  font: 400 1.7em / 1.15 var(--fq-shrik), serif;
+}
+
+.side {
+  position: absolute;
+  top: 18cqh;
+  left: 4cqw;
+  z-index: 2;
+  width: 37cqw;
+}
+
+.side h3 {
+  margin: 0 0 4.6cqh;
+  font: 400 min(5.6cqw, 11cqh) / 0.98 var(--fq-shrik), serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.dial {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 2.4cqh;
+}
+
+.to .dial button {
+  flex: 1;
+  min-height: 52px;
+  padding: 0.5em 0.5em 0.55em;
+  border: 0;
+  border-radius: 14px 14px 6px 6px;
+  background: #f7deae;
+  box-shadow: inset 0 0 0 4px #c98a45;
+  color: #3d1409;
+  font: 700 max(15.5px, min(1.35cqw, 2.6cqh)) / 1.15 var(--tx-sans), sans-serif;
+  transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.to .dial button:nth-child(2) {
+  background: #dc9f4c;
+  box-shadow: inset 0 0 0 4px #9a5a24;
+}
+
+.to .dial button:nth-child(3) {
+  background: #57301a;
+  box-shadow: inset 0 0 0 4px #2c150a;
+  color: #ffe9c4;
+}
+
+.dial small {
+  display: block;
+  margin-top: 2px;
+  font-size: max(12.5px, 0.78em);
+  font-weight: 500;
+}
+
+.to .dial button:hover {
+  transform: translateY(-3px);
+}
+
+.to .dial [aria-pressed="true"] {
+  transform: translateY(-7px);
+  outline: 3px solid #fffaf0;
+}
+
+.side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.to li button {
+  display: block;
+  min-height: 44px;
+  height: min(7cqh, 60px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 max(17px, min(1.65cqw, 3.1cqh)) / 1.15 var(--tx-sans), sans-serif;
+  text-align: left;
+}
+
+.to li button:hover,
+.to li .on {
+  text-decoration: underline;
+  text-decoration-color: #e23a27;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.26em;
+}
+
+.to li button:focus-visible,
+.to .dial button:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid #3d1409;
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container (aspect-ratio < 1) {
+  .brand {
+    top: 13px;
+    left: 18px;
+  }
+
+  .side {
+    inset: auto 18px 10px;
+    width: auto;
+  }
+
+  .side h3 {
+    margin-bottom: 2.2cqh;
+    font-size: min(6.9cqw, 4.4cqh);
+    white-space: nowrap;
+  }
+
+  .dial {
+    margin-bottom: 0.8cqh;
+  }
+
+  .to li button {
+    height: max(44px, 5.2cqh);
+    font-size: max(17px, 2.6cqw);
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 620px) {
+  .side h3 {
+    display: none;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .side {
+    top: auto;
+    bottom: 8px;
+    width: 50cqw;
+  }
+
+  .side h3 {
+    display: none;
+  }
+
+  .dial {
+    margin-bottom: 4px;
+  }
+
+  .side ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+
+  .to li button {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to .dial button {
+    transition: none;
+  }
+}

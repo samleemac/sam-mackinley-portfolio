@@ -148,12 +148,18 @@ driven by the scroll of their own frame (`useScrollP` in `shared.ts`).
 
 ## FAQs (`/faqs`)
 
-Five FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
+Ten FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
 you drop from a balloon (`BalloonDemo`, sky in a shader), the parrot
 (`ParrotDemo`, feathers in `parrot.ts`), small print that swells into plain
 English (`SmallDemo`, wording in `clauses.ts`), the paper fortune teller
-(`FortuneDemo`, folding worked out in `origami.ts`) and a crossword
-(`CrossDemo`). Businesses, questions and answers are made up.
+(`FortuneDemo`, folding worked out in `origami.ts`), a crossword
+(`CrossDemo`), a dachshund who digs (`DogDemo`, him in `dog.ts` and the campsite
+in `camp.ts`), ice lollies with the answer on the stick (`LollyDemo`, painting
+and bites in `lolly.ts`), a toaster whose dial sets how long the answer is
+(`ToastDemo`, `toast.ts`), an eye test (`EyeDemo`, no canvas: two copies of the
+chart, one inside the lens) and an 8 ball (`BallDemo`, shader in `ball.ts`).
+Businesses, questions and answers are made up. A group whose id starts with
+`lead` gets one wide card.
 
 ## About and team (`/about-pages`)
 

@@ -6,6 +6,11 @@ import { ParrotDemo } from "./ParrotDemo";
 import { SmallDemo } from "./SmallDemo";
 import { FortuneDemo } from "./FortuneDemo";
 import { CrossDemo } from "./CrossDemo";
+import { LollyDemo } from "./LollyDemo";
+import { ToastDemo } from "./ToastDemo";
+import { EyeDemo } from "./EyeDemo";
+import { BallDemo } from "./BallDemo";
+import { DogDemo } from "./DogDemo";
 
 const DEMOS: Demo[] = [
   {
@@ -58,6 +63,56 @@ const DEMOS: Demo[] = [
     Component: CrossDemo,
     tryHint: { kind: "click", mouse: "Press a clue, or type your guess", touch: "Tap a clue to fill it in" },
   },
+  {
+    id: "dog",
+    group: "lead-two",
+    title: "He'll dig it up",
+    tags: ["Press", "A dachshund"],
+    desc: "Answers are usually buried, and dachshunds were made for that. Press a sign and he runs over, digs a proper hole and comes up with the thing you asked about. What he finds stays on the lawn, so by the end you've got the whole campsite laid out.",
+    who: "Camping Tobeira, a made-up campsite",
+    Component: DogDemo,
+    tryHint: { kind: "click", mouse: "Press a sign and he'll go and dig", touch: "Tap a sign and he'll go and dig" },
+  },
+  {
+    id: "lolly",
+    group: "more",
+    title: "It's on the stick",
+    tags: ["Press or bite", "Eats itself"],
+    desc: "When you were eight you'd eat a whole lolly to read what was on the stick. It still works. Pick a question and it gets eaten for you, or take the bites yourself wherever you like. Short answer on the stick, the rest underneath.",
+    who: "Polos Brisa, made-up ice lollies",
+    Component: LollyDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, or bite the lolly", touch: "Pick a question, or tap the lolly to bite it" },
+  },
+  {
+    id: "toast",
+    group: "more",
+    title: "How done do you want it?",
+    tags: ["Press", "A dial"],
+    desc: "The answer pops up burnt onto a slice of toast, and the dial decides how much of it you get. Light is just the answer. Well done is the whole story. Most people only ever want light, and now they can say so.",
+    who: "Bar Tostada, a made-up breakfast bar",
+    Component: ToastDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, then try it well done", touch: "Pick a question, then try it well done" },
+  },
+  {
+    id: "eye",
+    group: "more",
+    title: "Better with one, or two?",
+    tags: ["Press", "Real lenses"],
+    desc: "Everybody knows this one. The answer's an eye chart you can't quite read, then the lenses click across and it comes clear, big word first, small print last. For once people want to get to the bottom row.",
+    who: "Óptica Lúa, a made-up optician",
+    Component: EyeDemo,
+    tryHint: { kind: "click", mouse: "Pick a question, then try lens one", touch: "Pick a question, then try lens one" },
+  },
+  {
+    id: "ball",
+    group: "more",
+    title: "Go on, ask it",
+    tags: ["Press or shake", "WebGL"],
+    desc: "The ball everybody shook at school, except this one's been to the lessons and tells you the truth. Ask it something, or pick it up and give it a proper shake for a question you hadn't thought of.",
+    who: "Autoescuela Rotonda, a made-up driving school",
+    Component: BallDemo,
+    tryHint: { kind: "click", mouse: "Ask it, or grab the ball and shake it", touch: "Ask it, or grab the ball and shake it" },
+  },
 ];
 
 const GROUPS: DemoGroup[] = [
@@ -71,6 +126,16 @@ const GROUPS: DemoGroup[] = [
     title: "Four more ways to answer",
     text: "Each one starts with why people don't read FAQs, and fixes that. No stack of grey boxes that open one at a time.",
   },
+  {
+    id: "lead-two",
+    title: "Or send the dog",
+    text: "The problem with most FAQs is digging through them. This one does the digging.",
+  },
+  {
+    id: "more",
+    title: "Four more, for short answers",
+    text: "Most questions only need four words. These make the four words worth waiting a second for, and keep the detail for anyone who wants it.",
+  },
 ];
 
 export function FaqGallery({ fontClass }: { fontClass?: string }) {
@@ -81,7 +146,7 @@ export function FaqGallery({ fontClass }: { fontClass?: string }) {
       pill="faqs"
       noun="FAQ"
       heading="Questions people actually read"
-      intro="Five FAQ sections that don't look like FAQ sections: worries you drop from a balloon, a parrot that's heard every question, small print that swells up into plain English, a paper fortune teller and a crossword of one-word answers. Watch them play, or try each one yourself full size."
+      intro="Ten FAQ sections that don't look like FAQ sections. There's a balloon weighed down with worries, a parrot that's heard every question, a dachshund who digs up the answers, toast with the answer burnt on it, and six more. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so are their questions and answers."
       endTitle="Want one for your business?"
       endText="Send me the five questions you're tired of answering. I'll write them up plainly and give them somewhere better to live, with a calmer version for visitors who prefer less movement."
