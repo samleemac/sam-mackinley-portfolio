@@ -1,0 +1,408 @@
+/* Micro interactions, one: a nudge */
+
+.nd {
+  background: #e9e7f4;
+  color: #17152b;
+}
+
+.nd h2 {
+  max-width: 13em;
+  font-family: var(--cd-hanken), sans-serif;
+  font-weight: 700;
+}
+
+.wall {
+  --gap: max(8px, 0.8cqw);
+  --l: 1;
+  --t: 1;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.wall[data-hot="0"] {
+  --l: 1.16;
+  --t: 1.08;
+}
+
+.wall[data-hot="1"] {
+  --l: 0.86;
+  --t: 1.08;
+}
+
+.wall[data-hot="2"] {
+  --t: 0.86;
+}
+
+.nd .job {
+  position: absolute;
+  border-radius: 14px;
+  background: #fff;
+  transition:
+    width 0.55s var(--ease),
+    height 0.55s var(--ease),
+    left 0.55s var(--ease),
+    top 0.55s var(--ease);
+}
+
+.job:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: calc((50% * var(--l)) - var(--gap) / 2);
+  height: calc((54% * var(--t)) - var(--gap) / 2);
+}
+
+.job:nth-child(2) {
+  top: 0;
+  left: calc((50% * var(--l)) + var(--gap) / 2);
+  width: calc(100% - (50% * var(--l)) - var(--gap) / 2);
+  height: calc((54% * var(--t)) - var(--gap) / 2);
+}
+
+.job:nth-child(3) {
+  top: calc((54% * var(--t)) + var(--gap) / 2);
+  left: 0;
+  width: 100%;
+  height: calc(100% - (54% * var(--t)) - var(--gap) / 2);
+}
+
+.job b {
+  position: absolute;
+  top: max(16px, 1.7cqw);
+  left: max(18px, 1.9cqw);
+  font: 700 max(22px, 2.5cqw) / 1.1 var(--cd-hanken), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.p {
+  position: absolute;
+  right: 84px;
+  bottom: max(16px, 1.7cqw);
+  left: max(18px, 1.9cqw);
+  max-width: 24em;
+  font-size: max(16px, 1.4cqw);
+  line-height: 1.34;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 0.25s,
+    translate 0.5s var(--ease);
+}
+
+.on .p {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.08s;
+}
+
+.sq {
+  position: absolute;
+  right: max(14px, 1.5cqw);
+  bottom: max(14px, 1.5cqw);
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ff6a45;
+  transition: background 0.3s;
+}
+
+.on .sq {
+  background: #17152b;
+}
+
+.sq svg {
+  position: absolute;
+  inset: 10px;
+  fill: none;
+  stroke: #17152b;
+  stroke-width: 2.4;
+  transition:
+    translate 0.5s var(--ease),
+    stroke 0.2s;
+}
+
+.on .sq svg {
+  stroke: #fff;
+}
+
+.sq svg + svg {
+  translate: -46px 46px;
+}
+
+.on .sq svg {
+  translate: 46px -46px;
+}
+
+.on .sq svg + svg {
+  translate: 0 0;
+}
+
+/* Micro interactions, two: a toy in each picture */
+
+.cu {
+  background: #fff;
+  color: #1a1720;
+}
+
+.cu h2 {
+  font-family: var(--cd-syne), sans-serif;
+  font-weight: 700;
+}
+
+.cu .kind {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: #0000;
+  transition: background 0.4s;
+}
+
+.cu .kind.on {
+  background: var(--l);
+}
+
+.kind .pic {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  border-radius: 12px;
+  background: var(--c);
+  transition: margin 0.55s var(--ease);
+  perspective: 900px;
+}
+
+.kind.on .pic {
+  margin: max(10px, 1cqw) max(10px, 1cqw) 0;
+}
+
+.toy {
+  --s: min(8.6cqh, 5.4cqw);
+  position: relative;
+  width: 0;
+  height: 0;
+  transform: rotateX(-26deg) rotateY(-36deg);
+  transition: transform 1.3s var(--ease);
+}
+
+.toy,
+.layer,
+.bit {
+  transform-style: preserve-3d;
+}
+
+.layer {
+  position: absolute;
+  transition: transform 1s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.bit {
+  position: absolute;
+  top: calc(var(--s) / -2);
+  left: calc(var(--s) / -2);
+  width: var(--s);
+  height: var(--s);
+  transform: translate3d(calc(var(--a) * var(--s) * 0.5), calc(var(--b) * var(--s) * 0.5), calc(var(--z) * var(--s) * 0.5));
+  transition: transform 1s var(--ease);
+}
+
+.bit i {
+  position: absolute;
+  inset: 0.4px;
+  border-radius: 6%;
+  background: var(--f);
+  backface-visibility: hidden;
+}
+
+.bit i:nth-child(1) {
+  transform: translateZ(calc(var(--s) / 2));
+}
+
+.bit i:nth-child(2) {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+
+.bit i:nth-child(3) {
+  filter: brightness(0.8);
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+
+.bit i:nth-child(4) {
+  filter: brightness(0.8);
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+}
+
+.bit i:nth-child(5) {
+  filter: brightness(1.12) saturate(0.92);
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+
+.bit i:nth-child(6) {
+  filter: brightness(0.62);
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+
+.on .toy {
+  transform: rotateX(-24deg) rotateY(54deg);
+}
+
+.on .pull .bit {
+  transform: translate3d(calc(var(--a) * var(--s) * 0.86), calc(var(--b) * var(--s) * 0.86), calc(var(--z) * var(--s) * 0.86)) scale(0.94);
+  transition: transform 0.9s 0.15s var(--pop);
+}
+
+.on .toy.turn {
+  transform: rotateX(-28deg) rotateY(-36deg);
+}
+
+.on .turn .layer[data-y="-1"] {
+  transform: rotateY(148deg);
+}
+
+.on .turn .layer[data-y="1"] {
+  transform: rotateY(4deg);
+}
+
+.on .breathe .bit {
+  transform: translate3d(calc(var(--a) * var(--s) * 0.62), calc(var(--b) * var(--s) * 0.62), calc(var(--z) * var(--s) * 0.62)) rotateY(calc(var(--a) * 90deg)) rotateX(calc(var(--b) * 90deg)) scale(0.68);
+}
+
+.kt {
+  flex: none;
+  padding: 14px 4px 12px;
+  color: #56505f;
+  font-size: max(16px, 1.3cqw);
+  line-height: 1.38;
+  transition: translate 0.55s var(--ease);
+}
+
+.on .kt {
+  color: #2c2733;
+  translate: max(10px, 1cqw) -3px;
+}
+
+.kt b {
+  display: block;
+  margin-bottom: 0.25em;
+  color: #1a1720;
+  font: 700 1.5em / 1.1 var(--cd-syne), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+@container (aspect-ratio < 1) {
+  .job b {
+    font-size: 22px;
+  }
+
+  .p {
+    right: 20px;
+    bottom: 74px;
+  }
+
+  .job:nth-child(3) .p {
+    right: 76px;
+    bottom: 16px;
+  }
+
+  .cu .kind {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .kind .pic {
+    flex: 0 0 48%;
+  }
+
+  .kind.on .pic {
+    margin: 8px 0 8px 8px;
+  }
+
+  .toy {
+    --s: min(6.8cqh, 14cqw);
+  }
+
+  .kt {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+    padding: 0 8px 0 16px;
+  }
+
+  .on .kt {
+    translate: 4px 0;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .p {
+    bottom: 64px;
+    font-size: 15.5px;
+    line-height: 1.26;
+  }
+
+  .job b {
+    top: 12px;
+    font-size: 20px;
+  }
+
+  .kt b {
+    font-size: 1.3em;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .nd h2 {
+    max-width: none;
+  }
+
+  .job b {
+    top: 10px;
+    font-size: 19px;
+  }
+
+  .p {
+    bottom: 11px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .sq {
+    right: 9px;
+    bottom: 9px;
+  }
+
+  .cu .kind {
+    flex-direction: row;
+  }
+
+  .kind .pic {
+    flex: 0 0 43%;
+  }
+
+  .kind.on .pic {
+    margin: 6px 0 6px 6px;
+  }
+
+  .toy {
+    --s: 34px;
+  }
+
+  .kt {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+    padding: 0 6px 0 11px;
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  .on .kt {
+    translate: 3px 0;
+  }
+
+  .kt b {
+    font-size: 17px;
+  }
+}
