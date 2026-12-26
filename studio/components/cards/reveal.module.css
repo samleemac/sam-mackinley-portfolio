@@ -1,0 +1,201 @@
+/* Image reveal: a photo opens where you point */
+
+.ci {
+  background: #f3efdf;
+  color: #2c3a2c;
+}
+
+.map {
+  position: absolute;
+  inset: 0 0 38%;
+  width: 100%;
+  height: 62%;
+}
+
+.sea {
+  fill: #cfe0da;
+}
+
+.hills {
+  fill: none;
+  stroke: #e2dcc6;
+  stroke-width: 1.5;
+}
+
+.trail path {
+  fill: none;
+  stroke: #b4502e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s;
+}
+
+.trail circle {
+  fill: #b4502e;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    scale 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+
+.trail.on path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trail.on circle {
+  opacity: 1;
+  scale: 1.7;
+  transition-delay: 0.7s;
+}
+
+.home {
+  fill: #2c3a2c;
+}
+
+.ci .head {
+  position: relative;
+}
+
+.ci h2 {
+  font-family: var(--cd-italiana), serif;
+  font-size: min(6.4cqw, 12cqh);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ci .row {
+  flex: 0 0 43%;
+  margin-top: auto;
+}
+
+.ci .near {
+  border-radius: 4px;
+  background: #e4dfc8;
+}
+
+.face,
+.pic {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: max(16px, 1.8cqw);
+}
+
+/* The same words again, in white, so the circle cuts through them too. */
+.pic {
+  color: #fff;
+  clip-path: circle(0 at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 0.55s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.on .pic {
+  clip-path: circle(150% at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 0.95s cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.pic img {
+  position: absolute;
+  inset: 0;
+  filter: brightness(0.6);
+  scale: 1.2;
+  transition: scale 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.near:first-child img {
+  object-position: 50% 82%;
+}
+
+.on .pic img {
+  scale: 1;
+}
+
+.num {
+  position: relative;
+  display: flex !important;
+  gap: 0.14em;
+  align-items: flex-start;
+  font: 400 min(9.4cqw, 17cqh) / 0.82 var(--cd-italiana), serif;
+  letter-spacing: -0.04em;
+}
+
+.num small {
+  max-width: 5.6em;
+  font: 600 max(15px, 1.25cqw) / 1.15 var(--tx-sans), sans-serif;
+  letter-spacing: 0;
+}
+
+.what {
+  position: absolute;
+  right: max(16px, 1.8cqw);
+  bottom: max(15px, 1.7cqw);
+  left: max(16px, 1.8cqw);
+  font: 400 max(21px, 2.1cqw) / 1.1 var(--cd-italiana), serif;
+}
+
+@container (aspect-ratio < 1) {
+  .map {
+    inset: auto 0 61cqh;
+    height: auto;
+    aspect-ratio: 960 / 330;
+  }
+
+  .ci h2 {
+    font-size: min(11cqw, 6.2cqh);
+  }
+
+  .ci .row {
+    flex-basis: 60%;
+  }
+
+  .num {
+    font-size: min(20cqw, 10.4cqh);
+  }
+
+  .near .what {
+    bottom: 12px;
+  }
+
+  .num small {
+    max-width: none;
+  }
+}
+
+@container (aspect-ratio < 1) and (height < 660px) {
+  .map {
+    bottom: 65cqh;
+  }
+
+  .ci .row {
+    flex-basis: 66%;
+  }
+
+  .near .face,
+  .near .pic {
+    padding: 11px 14px;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .ci h2 {
+    font-size: 31px;
+  }
+
+  .map {
+    inset: 0 0 47%;
+    height: 53%;
+  }
+
+  .ci .row {
+    flex-basis: 45%;
+  }
+
+  .num {
+    font-size: 64px;
+  }
+}

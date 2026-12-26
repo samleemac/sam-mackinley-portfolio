@@ -1,0 +1,271 @@
+/* Shape change, one: the corner comes off */
+
+.co {
+  background: #eceae4;
+  color: #1b1d1f;
+}
+
+.co h2 {
+  font-family: var(--cd-schibsted), sans-serif;
+  font-weight: 700;
+}
+
+.co .stay {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.shot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.cut {
+  --c: 0px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+  transition: clip-path 0.55s var(--ease);
+}
+
+.on .cut {
+  --c: min(26cqh, 11cqw);
+}
+
+.cut img {
+  transition: scale 1.1s var(--ease);
+}
+
+.on .cut img {
+  scale: 1.06;
+}
+
+.go {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(13cqh, 5.4cqw);
+  height: min(13cqh, 5.4cqw);
+  opacity: 0;
+  translate: -14px 14px;
+  transition:
+    translate 0.55s var(--pop),
+    opacity 0.2s;
+}
+
+.on .go {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.14s;
+}
+
+.go svg {
+  width: 100%;
+  fill: none;
+  stroke: #e8432e;
+  stroke-width: 2.6;
+}
+
+.under {
+  display: grid !important;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  gap: 2px 14px;
+  padding-top: 14px;
+  font-size: max(16px, 1.35cqw);
+  line-height: 1.3;
+}
+
+.under b {
+  font: 700 1.35em / 1.15 var(--cd-schibsted), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.under em {
+  align-self: baseline;
+  color: #c43320;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.under span {
+  grid-column: 1 / -1;
+  color: #585c60;
+}
+
+/* Shape change, two: a bite out of the side */
+
+.no {
+  --page: #f4f0ff;
+  background: var(--page);
+  color: #1c1140;
+}
+
+.no h2 {
+  font-family: var(--cd-funnel), sans-serif;
+  font-weight: 700;
+}
+
+.no .job {
+  border-radius: 22px;
+  background: #b79cff;
+  color: #1c1140;
+  transition: color 0.35s;
+}
+
+.no .job.on {
+  color: #fff;
+}
+
+.job img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: brightness(0.62);
+  scale: 1.12;
+  transition:
+    opacity 0.45s,
+    scale 1.2s var(--ease);
+}
+
+.on img {
+  opacity: 1;
+}
+
+.job.on img {
+  scale: 1;
+}
+
+.tag,
+.line {
+  position: absolute;
+  right: 74px;
+  left: max(18px, 2cqw);
+}
+
+.tag {
+  top: max(16px, 1.8cqw);
+  font-weight: 600;
+  font-size: max(15px, 1.25cqw);
+}
+
+.line {
+  top: max(44px, 4.4cqw);
+  max-width: 11em;
+  font: 600 min(3.5cqw, 6.4cqh) / 1.05 var(--cd-funnel), sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.more {
+  position: absolute;
+  bottom: max(16px, 1.8cqw);
+  left: max(18px, 2cqw);
+  padding: 14px 20px;
+  border-radius: 99px;
+  background: #fff;
+  color: #1c1140;
+  font-weight: 700;
+  font-size: max(16px, 1.3cqw);
+  line-height: 1.1;
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.2s,
+    translate 0.5s var(--pop);
+}
+
+.on .more {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.12s;
+}
+
+.bite {
+  position: absolute;
+  top: 27%;
+  right: -1px;
+  width: max(38px, 3.6cqw);
+  height: 46%;
+  translate: 102% 0;
+  transition: translate 0.35s var(--ease);
+}
+
+.on .bite {
+  translate: 0 0;
+  transition: translate 0.7s 0.08s var(--pop);
+}
+
+.bite svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--page);
+}
+
+.bite .chev {
+  fill: none;
+  stroke: #1c1140;
+  stroke-width: 2.4;
+  padding: 0 4px 0 11px;
+  box-sizing: border-box;
+}
+
+@container (aspect-ratio < 1) {
+  .on .cut {
+    --c: 84px;
+  }
+
+  .go {
+    width: 40px;
+    height: 40px;
+  }
+
+  .under {
+    padding-top: 9px;
+  }
+
+
+  .line {
+    top: 44px;
+    font-size: min(7.4cqw, 4cqh);
+  }
+
+  .bite {
+    width: 40px;
+  }
+
+  .no .top {
+    flex-direction: column;
+  }
+}
+
+/* A phone on its side. */
+@container (aspect-ratio >= 1) and (height < 430px) {
+  .under {
+    padding-top: 7px;
+    font-size: 15px;
+  }
+
+  .under span {
+    display: none;
+  }
+
+  .line {
+    top: 36px;
+    font-size: 23px;
+  }
+
+  .tag {
+    top: 12px;
+  }
+
+  .more {
+    bottom: 12px;
+    padding: 11px 16px;
+  }
+}

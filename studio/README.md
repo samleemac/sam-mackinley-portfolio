@@ -157,6 +157,17 @@ down, delete its entry (`id: "christmas"`) and its `lead-christmas` group from t
 gallery. The train is one line in `components/footers/demos.ts`. Counts in each gallery's
 intro and page description need changing with it.
 
+## Card interactions (`/card-interactions`)
+
+Sixteen cards in `components/cards/`, one gallery (`CardGallery.tsx`), in the
+seven groups from Sam's reference reel (@kopp's round-up of card hovers; the
+ideas are from there, the designs, words and pictures are ours). `useDeck` in
+`deck.tsx` decides which card's awake: a mouse by arriving, a finger by tapping, a
+keyboard by landing on it. It sets a class and `--px`/`--py` (where the pointer
+is), and each effect is CSS from there, so any of them can be lifted out on its
+own. On a phone the first card wakes itself, to show how it's done. The toys in
+`CubeDemo` are CSS 3D. Businesses are made up; photos are from `public/media`.
+
 ## FAQs (`/faqs`)
 
 Sixteen FAQ sections in `components/faqs/`, one gallery (`FaqGallery.tsx`): sandbags
