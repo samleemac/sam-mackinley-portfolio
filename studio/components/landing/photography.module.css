@@ -1,0 +1,466 @@
+.root {
+  --night: #161312;
+  --bone: #f1e9dd;
+  --bar: 58px;
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--lp-body), ui-monospace, monospace;
+  font-variation-settings: "wdth" 82;
+  font-size: 15px;
+  --focus: #ffb224;
+}
+.root h1,
+.root h2,
+.line {
+  font-family: var(--lp-head), Didot, serif;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- One inside another ---------- */
+.zoom {
+  height: 1150vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr) var(--bar);
+}
+/* The black edge of the film, with its numbers on. */
+.rebate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(14px, 2vw, 28px);
+  color: #ffb224;
+}
+.rebate a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.rebate a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.rebate nav {
+  display: flex;
+  gap: 24px;
+}
+.window {
+  position: relative;
+  margin: 0 clamp(6px, 1vw, 14px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.window canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.title {
+  position: absolute;
+  inset: 0;
+  color: #1c1614;
+  font-size: min(15.6vw, 34vh);
+}
+.title span {
+  position: absolute;
+  top: 34%;
+  translate: 0 -50%;
+}
+.title span:first-child {
+  right: 65.4%;
+  transform: translateX(calc(var(--go, 0) * -30vw));
+}
+.title span:last-child {
+  left: 65.2%;
+  font-style: italic;
+  transform: translateX(calc(var(--go, 0) * 30vw));
+}
+.caps {
+  position: relative;
+  flex: 1;
+  margin-left: 372px;
+  height: 100%;
+}
+.caps p {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  visibility: hidden;
+  white-space: nowrap;
+  color: var(--bone);
+}
+.caps b {
+  font-weight: 600;
+}
+.caps i {
+  font-style: normal;
+  color: #b9aca0;
+}
+.hint {
+  position: absolute;
+  right: 260px;
+}
+.dots {
+  display: flex;
+  gap: 2px;
+}
+.dots button {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 6px;
+  color: #a8782a;
+  transition: color 0.2s, background 0.2s;
+}
+.dots button:hover {
+  color: #ffb224;
+}
+.dots button[data-on] {
+  background: #ffb224;
+  color: var(--night);
+}
+
+/* ---------- The darkroom ---------- */
+.dark {
+  overflow: hidden;
+  padding: clamp(80px, 10vw, 170px) clamp(14px, 4vw, 64px) clamp(110px, 13vw, 210px);
+  background: radial-gradient(90% 700px at 50% 0, #6b0d05, transparent), #1b0302;
+  color: #ff9c86;
+}
+.dark h2 {
+  font-size: clamp(44px, 8.4vw, 150px);
+  max-width: 8.6em;
+}
+.dark > p {
+  margin-top: 26px;
+  max-width: 46em;
+  line-height: 1.6;
+}
+.dark > p span {
+  color: #ffd2c6;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.6vw, 44px);
+  margin-top: clamp(60px, 7vw, 120px);
+}
+.col {
+  display: grid;
+  gap: clamp(12px, 2.6vw, 44px);
+  align-content: start;
+}
+.col:nth-child(2) {
+  margin-top: 110px;
+}
+.print {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: clamp(6px, 0.8vw, 13px) !important;
+  background: #f3ece2 !important;
+  isolation: isolate;
+  transition: rotate 0.6s cubic-bezier(0.2, 1.2, 0.3, 1), scale 0.6s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--dev, 1);
+  /* It comes up from pale and flat, the way a print does in the tray. */
+  filter: grayscale(1) contrast(calc(0.35 + var(--dev, 1) * 0.75)) brightness(calc(1.7 - var(--dev, 1) * 0.7));
+  transition: filter 0.45s;
+}
+.print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff2c12;
+  mix-blend-mode: multiply;
+  transition: opacity 0.35s;
+}
+.print:hover,
+.print:focus-visible {
+  rotate: -1.2deg;
+  scale: 1.02;
+  z-index: 2;
+}
+.print:hover::after,
+.print:focus-visible::after {
+  opacity: 0;
+}
+.print:hover img,
+.print:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+
+/* ---------- A letter ---------- */
+.ask {
+  background: var(--bone);
+  color: var(--night);
+  padding: clamp(80px, 11vw, 180px) clamp(16px, 5vw, 80px);
+  --focus: #b2280f;
+}
+.line {
+  font-size: clamp(38px, 6.6vw, 118px);
+  line-height: 1.16 !important;
+  max-width: 14.4em;
+}
+.hold {
+  white-space: nowrap;
+}
+.pick {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: #b2280f;
+  border-bottom: 3px solid currentColor;
+  line-height: 1;
+}
+.pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.pick:has(select:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.pick:hover {
+  background: #e4d6c4;
+}
+.send {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  margin-top: 50px;
+}
+.send button {
+  min-height: 56px;
+  padding: 0 28px;
+  background: var(--night);
+  color: var(--bone);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.send button:hover {
+  background: #b2280f;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- In your hand ---------- */
+.box {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(18 14 13 / 0.94);
+  color: var(--bone);
+}
+.box::backdrop {
+  background: none;
+}
+.box[open] {
+  display: grid;
+  place-items: center;
+  animation: fade 0.3s;
+}
+.box figure {
+  display: grid;
+  gap: 12px;
+  animation: pick 0.55s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+.box img {
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 900px);
+  max-height: calc(100dvh - 110px);
+  border: clamp(8px, 1.2vw, 18px) solid #f3ece2;
+}
+.box figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.box figcaption span {
+  margin-right: auto;
+}
+.box button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+}
+.box button:hover {
+  background: #3a322f;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pick {
+  from {
+    transform: translateY(60px) rotate(3deg) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .caps i {
+    display: none;
+  }
+  .hint {
+    right: 240px;
+  }
+}
+@media (max-width: 899px) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 1/1) {
+  .root {
+    --bar: 52px;
+    font-size: 14px;
+  }
+  .stage {
+    grid-template-rows: var(--bar) minmax(0, 1fr) 150px;
+  }
+  .stage > .rebate:last-child {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 10px;
+  }
+  .caps {
+    flex: none;
+    height: 24px;
+    margin: 0;
+  }
+  .caps p {
+    overflow: hidden;
+  }
+  .hint {
+    right: 14px;
+    top: 48px;
+    line-height: 40px;
+  }
+  .dots button {
+    min-width: 44px;
+  }
+  .title {
+    font-size: 31vw;
+  }
+  .title span:first-child {
+    right: auto;
+    left: 4vw;
+    top: 11%;
+  }
+  .title span:last-child {
+    left: auto;
+    right: 5vw;
+    top: 64%;
+  }
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col:nth-child(2) {
+    margin-top: 0;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) {
+  .root {
+    --bar: 44px;
+  }
+  .stage {
+    grid-template-rows: var(--bar) minmax(0, 1fr) 52px;
+  }
+  .stage > .rebate:last-child {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 0;
+  }
+  .caps {
+    flex: 1;
+    height: 100%;
+    margin-left: 170px;
+  }
+  .hint {
+    display: none;
+  }
+  .title {
+    font-size: 15vw;
+  }
+  .title span:first-child {
+    left: auto;
+    right: 65.4%;
+    top: 34%;
+  }
+  .title span:last-child {
+    right: auto;
+    left: 65.2%;
+    top: 34%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+  .box[open],
+  .box figure {
+    animation: none;
+  }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 1/1) {
+  .title {
+    font-size: 23vw;
+  }
+  .title span:first-child {
+    top: 10%;
+  }
+  .title span:last-child {
+    top: 67%;
+  }
+}
+@media (max-width: 360px) {
+  .hint {
+    display: none;
+  }
+  .caps {
+    font-size: 12.5px;
+  }
+}

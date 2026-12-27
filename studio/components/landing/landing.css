@@ -1,0 +1,193 @@
+/* Round the seven landing pages. Each one is a whole website, so while it's
+   open the studio's own header and view picker step aside. */
+body:has([data-landing]) > header,
+body:has([data-landing]) > [data-view-dock] {
+  display: none;
+}
+/* The pages glide themselves, so the browser mustn't glide as well. */
+html:has([data-landing]) {
+  scroll-behavior: auto;
+}
+main:where([data-landing]) {
+  letter-spacing: 0;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+main:where([data-landing]) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+main:where([data-landing]) :is(h1, h2, h3, h4) {
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: balance;
+  color: inherit;
+}
+main:where([data-landing]) :is(ul, ol) {
+  list-style: none;
+}
+main:where([data-landing]) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+main:where([data-landing]) a {
+  color: inherit;
+}
+main:where([data-landing]) img {
+  max-width: none;
+  display: block;
+}
+[data-landing] :is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--focus, currentColor);
+  outline-offset: 3px;
+}
+
+.lp-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+}
+.lp-sheet[hidden] {
+  display: none;
+}
+.lp-sheet img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.lp-chip {
+  position: fixed;
+  z-index: 120;
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(18 16 15 / 0.86);
+  color: #fff;
+  font: 500 13px/1 var(--font-body), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.lp-chip a,
+main .lp-chip a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+.lp-chip a:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.lp-chip .lp-chip-want {
+  background: #fff;
+  color: #161312;
+}
+.lp-chip .lp-chip-want:hover {
+  background: #e9e5df;
+}
+.lp-chip-note {
+  padding: 0 10px 0 4px;
+  opacity: 0.72;
+}
+.lp-chip-short {
+  display: none;
+}
+
+.lp-next {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+.lp-next-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(20px, 5vw, 90px);
+  align-items: end;
+  padding: clamp(60px, 9vw, 130px) clamp(20px, 5vw, 90px) 0;
+  text-decoration: none;
+  color: inherit;
+}
+.lp-next-words {
+  display: grid;
+  gap: 10px;
+  align-self: center;
+  padding-bottom: clamp(70px, 9vw, 130px);
+}
+.lp-next-kicker,
+.lp-next-idea {
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 500;
+}
+.lp-next-name {
+  font-size: clamp(44px, 7vw, 116px);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.lp-next-pic {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.lp-next-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lp-next-link:hover img {
+  scale: 1.03;
+}
+@media (max-width: 699px), (max-height: 520px) {
+  .lp-chip {
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .lp-chip-long,
+  .lp-chip-note {
+    display: none;
+  }
+  .lp-chip-short {
+    display: inline;
+  }
+}
+@media (max-width: 699px) {
+  .lp-next-link {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 56px;
+  }
+  .lp-next-words {
+    padding-bottom: 0;
+  }
+  .lp-next-pic {
+    aspect-ratio: 4 / 5;
+    width: 78%;
+    margin: 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-next-link:hover img {
+    scale: 1;
+  }
+}

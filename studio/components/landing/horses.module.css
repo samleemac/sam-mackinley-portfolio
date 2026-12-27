@@ -1,0 +1,433 @@
+.root {
+  --bone: #ebe6db;
+  --moss: #33402f;
+  --bay: #6b3a22;
+  background: var(--bone);
+  color: var(--moss);
+  font-family: var(--lp-body), system-ui, sans-serif;
+  font-size: clamp(16px, 1.18vw, 19px);
+  --focus: #8a3b12;
+}
+.root h1,
+.root h2,
+.root h3 {
+  font-family: var(--lp-head), Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.bar {
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto;
+  padding: 14px clamp(16px, 3vw, 40px);
+}
+.bar nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 26px;
+}
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Coming over ---------- */
+.meet {
+  height: 980vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11vh;
+  text-align: center;
+  font-size: min(20.6vw, 50vh);
+  line-height: 0.95 !important;
+  white-space: nowrap;
+  color: #7f8876;
+  transform-origin: 50% 60%;
+}
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: darken;
+}
+.hello,
+.cap {
+  position: absolute;
+  width: min(24vw, 320px);
+  bottom: 13vh;
+  font-size: 1.16em;
+  line-height: 1.45;
+  color: #1d271a;
+}
+.hello,
+.cap[data-side="l"] {
+  left: clamp(16px, 3vw, 40px);
+}
+.cap[data-side="r"] {
+  right: clamp(16px, 3vw, 40px);
+}
+.cap {
+  visibility: hidden;
+  background: rgb(235 230 219 / 0.92);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+.hello {
+  background: rgb(235 230 219 / 0.92);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+.eye,
+.ridge {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.eye img,
+.ridge img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.8vh);
+  height: max(100vh, 56.25vw);
+  object-fit: cover;
+}
+.eye img {
+  /* Sat so the eye itself is dead centre. */
+  margin: calc(max(100vh, 56.25vw) * -0.524) 0 0 calc(max(100vw, 177.8vh) * -0.502);
+  transform-origin: 50.2% 52.4%;
+}
+.ridge img {
+  margin: calc(max(100vh, 56.25vw) * -0.5) 0 0 calc(max(100vw, 177.8vh) * -0.5);
+}
+.ridge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(20 10 4 / 0.2), rgb(20 10 4 / 0.66) 60%);
+  opacity: var(--shade, 0);
+}
+.ridge h2 {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 9vh;
+  text-align: center;
+  padding: 0 16px;
+  font-size: min(6.4vw, 12vh);
+  color: #1f2c26;
+}
+
+/* ---------- Four days ---------- */
+.days {
+  padding: clamp(80px, 10vw, 170px) clamp(16px, 5vw, 80px) clamp(60px, 8vw, 130px);
+}
+.days > h2 {
+  font-size: clamp(42px, 7.2vw, 124px);
+  max-width: 9.4em;
+}
+.trail {
+  position: relative;
+  margin-top: clamp(50px, 6vw, 100px);
+}
+.prints {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.print {
+  position: absolute;
+  width: clamp(18px, 2.1vw, 34px);
+  aspect-ratio: 1;
+  fill: var(--bay);
+  opacity: 0;
+  translate: -50% -50%;
+  rotate: var(--r);
+  scale: 1.7;
+  transition: opacity 0.18s, scale 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.print[data-on] {
+  opacity: 0.78;
+  scale: 1;
+}
+.trail ol {
+  display: grid;
+  gap: clamp(120px, 15vw, 260px);
+  padding: 4vw 0 !important;
+}
+.trail li {
+  width: min(30%, 440px);
+}
+.trail li:nth-child(even) {
+  justify-self: end;
+}
+.which {
+  font-weight: 700;
+  color: var(--bay);
+}
+.trail h3 {
+  margin: 8px 0 12px;
+  font-size: clamp(28px, 3.1vw, 54px);
+}
+
+/* ---------- Your horse ---------- */
+.horse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: clamp(40px, 7vw, 130px);
+  align-items: end;
+  padding: clamp(80px, 10vw, 160px) clamp(16px, 5vw, 80px);
+  background: var(--moss);
+  color: var(--bone);
+  --focus: #ebe6db;
+}
+.horse h2 {
+  font-size: clamp(42px, 6vw, 104px);
+}
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+.asks button {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px #7f8d77;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.asks button:hover {
+  background: #42513d;
+}
+.asks button[aria-pressed="true"] {
+  background: var(--bone);
+  color: var(--moss);
+}
+.match {
+  margin-top: 46px;
+  min-height: 15em;
+  animation: up 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.match h3 {
+  font-size: clamp(60px, 9vw, 160px);
+}
+.match .which {
+  margin: 12px 0 8px;
+  color: #dba883;
+}
+.match p {
+  max-width: 28em;
+  font-size: 1.08em;
+}
+.tall {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(17, 1fr);
+  height: clamp(420px, 46vw, 760px);
+  padding-right: 9.4em;
+}
+.tall i {
+  font-style: normal;
+  border-top: 1px solid #56654f;
+  background: transparent;
+  transition: background 0.45s;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 14px;
+}
+.tall i b {
+  font-weight: 500;
+}
+.tall i[data-on] {
+  background: #8d5232;
+}
+.tall span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--bone);
+  transition: bottom 0.7s cubic-bezier(0.3, 1.3, 0.4, 1);
+  text-align: right;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tall span[data-you] {
+  height: 1.7em;
+  border-top: 0;
+  border-bottom: 2px dashed #dba883;
+  color: #dba883;
+}
+
+/* ---------- Dates ---------- */
+.dates {
+  padding: clamp(80px, 10vw, 160px) clamp(16px, 5vw, 80px);
+}
+.dates h2 {
+  font-size: clamp(60px, 9vw, 160px);
+}
+.dates ul {
+  margin-top: 30px !important;
+}
+.dates li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid #b7b3a4;
+}
+.dates b {
+  font-family: var(--lp-head), serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.dates button {
+  min-height: 50px;
+  min-width: 11.4em;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: var(--moss);
+  color: var(--bone);
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.dates button:not(:disabled):hover {
+  background: #465740;
+}
+.dates button[aria-pressed="true"] {
+  background: var(--bay);
+}
+.dates button:disabled {
+  background: none;
+  color: #6e6d60;
+  cursor: default;
+}
+.dates > p {
+  margin-top: 30px;
+  max-width: 34em;
+}
+
+@media (max-width: 899px) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 1/1) {
+  .bar nav {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title {
+    top: 12vh;
+    font-size: 21vw;
+  }
+  .hello,
+  .cap,
+  .cap[data-side] {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: 420px;
+    bottom: 76px;
+    font-size: 17px;
+    padding: 14px 16px;
+  }
+  .ridge h2 {
+    font-size: clamp(38px, 11vw, 84px);
+  }
+  .trail li,
+  .trail li:nth-child(even) {
+    width: 74%;
+    justify-self: end;
+  }
+  .trail ol {
+    gap: 90px;
+  }
+  .print {
+    /* On a narrow screen they keep to the left-hand edge. */
+    left: calc((var(--x, 50) - 33) * 0.36% + 1%) !important;
+  }
+  .print:nth-of-type(4n + 2),
+  .print:nth-of-type(4n + 3) {
+    display: none;
+  }
+  .horse {
+    grid-template-columns: 1fr;
+  }
+  .match {
+    min-height: 16em;
+    margin-top: 34px;
+  }
+  .dates li {
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+  }
+  .dates li span {
+    grid-row: 2;
+  }
+  .dates button {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    min-width: 0;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) {
+  .hello,
+  .cap,
+  .cap[data-side] {
+    bottom: 60px;
+    font-size: 14px;
+    padding: 10px 14px;
+    width: 230px;
+  }
+  .hello,
+  .cap[data-side="l"] {
+    right: auto;
+  }
+  .cap[data-side="r"] {
+    left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meet {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+  .match {
+    animation: none;
+  }
+}
