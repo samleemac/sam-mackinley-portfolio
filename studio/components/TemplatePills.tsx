@@ -1,11 +1,12 @@
 import Link from "next/link";
 import styles from "./TemplatePills.module.css";
 
-export type TemplatePage = "build" | "homepage" | "navbars" | "footers" | "transitions" | "features" | "cards" | "heroes" | "how" | "testimonials" | "faqs" | "abouts" | "pricing" | "contacts";
+export type TemplatePage = "build" | "homepage" | "landing" | "navbars" | "footers" | "transitions" | "features" | "cards" | "heroes" | "how" | "testimonials" | "faqs" | "abouts" | "pricing" | "contacts";
 
 const PILLS: { id: TemplatePage; href: string; label: string }[] = [
   { id: "build", href: "/build", label: "Build your site" },
   { id: "homepage", href: "/templates", label: "Your homepage" },
+  { id: "landing", href: "/landing-pages", label: "Landing pages" },
   { id: "navbars", href: "/navbars", label: "Nav bars" },
   { id: "heroes", href: "/heroes", label: "Heroes" },
   { id: "footers", href: "/footers", label: "Footers" },
@@ -38,6 +39,11 @@ function Glyph({ id }: { id: TemplatePage }) {
           <rect x="5" y="10" width="11" height="7" rx="1.6" fill="currentColor" opacity=".55" />
           <rect x="18" y="10" width="5" height="3" rx="1" fill="currentColor" opacity=".55" />
           <rect x="18" y="14" width="5" height="3" rx="1" fill="currentColor" opacity=".55" />
+        </>
+      ) : id === "landing" ? (
+        <>
+          <rect x="1" y="1" width="26" height="20" rx="4" fill="currentColor" opacity=".55" />
+          <path d="M14 5.4 V15 M10 11.4 L14 15.6 L18 11.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </>
       ) : id === "navbars" ? (
         <>
