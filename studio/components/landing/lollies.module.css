@@ -110,7 +110,10 @@
 }
 .hello {
   right: clamp(16px, 4vw, 60px);
-  bottom: 12vh;
+  bottom: 9vh;
+  padding: 16px 22px;
+  border-radius: 24px;
+  background: var(--pink);
 }
 .bite {
   bottom: 17vh;
@@ -303,14 +306,16 @@
     top: 13vh;
   }
   .lolly {
-    --h: min(66vh, 150vw);
-    top: 53%;
+    --h: min(63vh, 150vw);
+    top: 49.5%;
   }
   .hello {
     right: 16px;
     left: 16px;
     width: auto;
-    bottom: 74px;
+    bottom: 68px;
+    padding: 0;
+    background: none;
     text-align: center;
   }
   .bite {
@@ -437,5 +442,15 @@
   }
   .lolly {
     animation: none;
+  }
+}
+/* A short, narrow phone */
+@media (max-height: 660px) and (max-aspect-ratio: 1/1) {
+  .lolly {
+    --h: 57vh;
+    top: 47%;
+  }
+  .hello {
+    font-size: 16px;
   }
 }
