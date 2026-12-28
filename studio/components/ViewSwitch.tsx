@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { VIEWS, VIEW_COOKIE, VIEW_MAX_AGE, type View } from "@/lib/view";
 import { cx } from "@/lib/cx";
+import { pressPoint } from "@/components/details/press";
 import styles from "./ViewSwitch.module.css";
 
 function saveView(view: View) {
@@ -32,9 +33,8 @@ function whenViewIs(view: View, timeout = 4000) {
 
 /**
  * Saves the choice and swaps the page for the other view.
- * Where the browser supports it, the new view rises up over the old one,
- * which sinks back and dims: the "page rises over page" transition from the
- * reference reel. Elsewhere, or with reduced motion, it fades.
+ * Where the browser supports it, the new view spreads out in a circle from
+ * the button that was pressed. Elsewhere, or with reduced motion, it fades.
  */
 export function useSwitchView(current: View) {
   const router = useRouter();
@@ -57,7 +57,12 @@ export function useSwitchView(current: View) {
       return;
     }
 
-    html.dataset.vt = "rise";
+    const from = pressPoint();
+    const reach = Math.hypot(Math.max(from.x, window.innerWidth - from.x), Math.max(from.y, window.innerHeight - from.y));
+    html.style.setProperty("--wipe-x", `${from.x}px`);
+    html.style.setProperty("--wipe-y", `${from.y}px`);
+    html.style.setProperty("--wipe-r", `${Math.ceil(reach)}px`);
+    html.dataset.vt = "wipe";
     const transition = document.startViewTransition(async () => {
       refresh();
       await whenViewIs(view);
@@ -246,7 +251,7 @@ export function ViewDock({ current, ask }: { current: View; ask: boolean }) {
               type="button"
               className={cx(styles.option, view.id === current && styles.on)}
               aria-pressed={view.id === current}
-              title={view.hint}
+              data-tip={view.hint}
               onClick={() => pick(view.id)}
             >
               {view.label}

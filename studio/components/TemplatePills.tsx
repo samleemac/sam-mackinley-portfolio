@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Glide } from "@/components/details";
 import styles from "./TemplatePills.module.css";
 
 export type TemplatePage = "build" | "homepage" | "landing" | "navbars" | "footers" | "transitions" | "features" | "cards" | "heroes" | "how" | "testimonials" | "faqs" | "abouts" | "pricing" | "contacts";
@@ -134,6 +135,7 @@ export function TemplatePills({ current }: { current: TemplatePage }) {
           {pill.label}
         </Link>
       ))}
+      <Glide pick="[aria-current]" memo="templates" />
     </nav>
   );
 }

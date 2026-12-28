@@ -512,47 +512,51 @@ html[data-view="calm"] #main {
   scroll-margin-top: 0;
 }
 
-/* Switching views (components/ViewSwitch.tsx): the new view rises up over
-   the old one, which sinks back and dims, like the page-to-page transition
-   in the reference reel. The view dock keeps its place throughout. */
-html[data-vt="rise"]::view-transition {
-  background: #1c0a14;
+/* Switching views (components/ViewSwitch.tsx): the new view spreads out in a
+   circle from the button that was pressed. The view dock keeps its place
+   throughout, and the header goes with its own page. */
+html[data-vt="wipe"]::view-transition-group(root) {
+  animation-duration: 0.8s;
 }
 
-html[data-vt="rise"]::view-transition-group(root) {
-  animation-duration: 0.95s;
+html[data-vt="wipe"]::view-transition-old(root) {
+  animation: vt-dim 0.8s ease both;
 }
 
-html[data-vt="rise"]::view-transition-old(root) {
-  animation: vt-sink 0.95s cubic-bezier(0.76, 0, 0.24, 1) both;
-  transform-origin: 50% 30%;
+html[data-vt="wipe"]::view-transition-new(root) {
+  animation: vt-wipe 0.8s cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 
-html[data-vt="rise"]::view-transition-new(root) {
-  animation: vt-rise 0.95s cubic-bezier(0.76, 0, 0.24, 1) both;
+html[data-vt="wipe"]::view-transition-image-pair(root) {
+  isolation: auto;
 }
 
-html[data-vt="rise"]::view-transition-group(view-dock) {
+html[data-vt="wipe"]::view-transition-old(root),
+html[data-vt="wipe"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-vt="wipe"] header {
+  view-transition-name: none;
+}
+
+html[data-vt="wipe"]::view-transition-group(view-dock) {
   animation-duration: 0.5s;
   z-index: 2;
 }
 
-@keyframes vt-sink {
+@keyframes vt-dim {
   to {
-    transform: scale(0.9) translateY(-2%);
-    filter: brightness(0.35);
-    clip-path: inset(0 round 2.4rem);
+    filter: brightness(0.82);
   }
 }
 
-@keyframes vt-rise {
+@keyframes vt-wipe {
   from {
-    transform: translateY(100%);
-    clip-path: inset(0 round 2.8rem 2.8rem 0 0);
+    clip-path: circle(0 at var(--wipe-x) var(--wipe-y));
   }
   to {
-    transform: translateY(0);
-    clip-path: inset(0 round 0);
+    clip-path: circle(var(--wipe-r) at var(--wipe-x) var(--wipe-y));
   }
 }
 

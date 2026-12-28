@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- the visitor's own photos, from their device */
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bookmark, Check, Columns2, Copy, Dices, Eye, Lock, Monitor, Moon, Play, Redo2, RotateCcw, Smartphone, Sun, Tablet, Trash2, Undo2, Upload, Wand2, X } from "lucide-react";
@@ -45,6 +45,9 @@ import {
 } from "./data";
 import { Preview, type Media } from "./Preview";
 import { logoColours } from "./logoColours";
+import { Beat, Glide, HoldButton, Roll, SwapIcon, Tick } from "@/components/details";
+import { collapse, stageBehind } from "@/components/details/motion";
+import { pressPoint } from "@/components/details/press";
 import s from "./builder.module.css";
 import { NextSlotDemo } from "@/components/navs/NextSlotDemo";
 import { OpenNowDemo, PictureMenuDemo, YouAreHereDemo } from "@/components/navs/MoreNavDemos";
@@ -200,6 +203,16 @@ function FooterLive({ id, brand }: { id: string; brand: string }) {
 function Peek({ id, name, onClose, fontClass, footer, brand }: { id: string; name: string; onClose: () => void; fontClass?: string; footer?: boolean; brand: string }) {
   const [key, setKey] = useState(1);
   const Demo = footer ? null : PEEKS[id];
+  const box = useRef<HTMLDivElement>(null);
+  // Opens out of the Watch it button that was pressed; the page steps back.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const from = pressPoint();
+    const r = el.getBoundingClientRect();
+    el.style.transformOrigin = `${from.x - r.left}px ${from.y - r.top}px`;
+    return stageBehind();
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -212,7 +225,7 @@ function Peek({ id, name, onClose, fontClass, footer, brand }: { id: string; nam
   if (!Demo && !footer) return null;
   return createPortal(
     <div className={cx(s.peek, fontClass)} role="dialog" aria-modal="true" aria-label={`${name}, playing`} onClick={onClose}>
-      <div className={s.peekBox} onClick={(e) => e.stopPropagation()}>
+      <div ref={box} className={s.peekBox} onClick={(e) => e.stopPropagation()}>
         <div className={s.peekBar}>
           <b>{name}</b>
           <span>{footer ? "The original, with your name. Scroll to the bottom." : "Watch it, then have a go"}</span>
@@ -409,7 +422,7 @@ function Compare({
           const tr = TRADES.find((t) => t.id === v.b.trade) ?? TRADES[0];
           const ty = TYPE.find((t) => t.id === v.b.type) ?? TYPE[0];
           return (
-            <div key={v.id} className={s.compareCard}>
+            <div key={v.id} className={s.compareCard} data-version={v.id}>
               <div className={s.compareHead}>
                 {v.id ? (
                   <input value={v.name} maxLength={24} aria-label="Version name" onChange={(e) => onRename(v.id, e.target.value)} />
@@ -428,9 +441,14 @@ function Compare({
                   <button type="button" className={s.useBtn} onClick={() => onUse(v.b)}>
                     <Check aria-hidden="true" /> Use this one
                   </button>
-                  <button type="button" className={s.ghostBtn} onClick={() => onRemove(v.id)} aria-label={`Remove ${v.name}`}>
-                    <Trash2 aria-hidden="true" />
-                  </button>
+                  <HoldButton
+                    label
+                    className={s.ghostBtn}
+                    icon={<Trash2 aria-hidden="true" />}
+                    rest={`Hold to remove ${v.name}`}
+                    again={`Press again to remove ${v.name}`}
+                    onDone={(btn) => collapse(btn.closest<HTMLElement>("[data-version]"), () => onRemove(v.id))}
+                  />
                 </div>
               ) : (
                 <p className={s.small}>What you have now. Using a version replaces it, and Undo brings it back.</p>
@@ -774,7 +792,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   <span className={s.thumbs}>
                     <span className={s.thumb}>
                       <img src={media.logo} alt="Your logo" />
-                      <button type="button" aria-label="Remove logo" onClick={() => setMedia((m) => ({ ...m, logo: null }))}>
+                      <button type="button" aria-label="Remove logo" onClick={(e) => collapse(e.currentTarget.parentElement, () => setMedia((m) => ({ ...m, logo: null })))}>
                         <X />
                       </button>
                     </span>
@@ -786,7 +804,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   <span className={s.thumbs}>
                     <span className={s.thumb}>
                       <video src={media.video} muted autoPlay loop playsInline />
-                      <button type="button" aria-label="Remove video" onClick={() => setMedia((m) => ({ ...m, video: null }))}>
+                      <button type="button" aria-label="Remove video" onClick={(e) => collapse(e.currentTarget.parentElement, () => setMedia((m) => ({ ...m, video: null })))}>
                         <X />
                       </button>
                     </span>
@@ -799,7 +817,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                     {media.photos.map((u, i) => (
                       <span key={u} className={s.thumb}>
                         <img src={u} alt={`Photo ${i + 1}`} />
-                        <button type="button" aria-label={`Remove photo ${i + 1}`} onClick={() => setMedia((m) => ({ ...m, photos: m.photos.filter((x) => x !== u) }))}>
+                        <button type="button" aria-label={`Remove photo ${i + 1}`} onClick={(e) => collapse(e.currentTarget.parentElement, () => setMedia((m) => ({ ...m, photos: m.photos.filter((x) => x !== u) })))}>
                           <X />
                         </button>
                       </span>
@@ -845,6 +863,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
               </div>
             )}
             <div className={s.modeRow}>
+              <Glide />
               <button type="button" aria-pressed={!b.dark} className={cx(!b.dark && s.on)} onClick={() => set({ dark: false })} disabled={b.custom.on}>
                 <Sun aria-hidden="true" /> Light
               </button>
@@ -962,7 +981,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                     }}
                   >
                     <span className={s.optTick} aria-hidden="true">
-                      {pg.always ? <Lock /> : on ? <Check /> : "+"}
+                      {pg.always ? <Lock /> : on ? <Tick /> : "+"}
                     </span>
                     <b>{pg.name}</b>
                     <span>{pg.note}</span>
@@ -1070,7 +1089,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
               return (
                 <button key={x.id} type="button" className={cx(s.extra, on && s.on)} style={{ ["--i" as string]: i }} aria-pressed={on} onClick={() => toggle("extras", x.id)}>
                   <span className={s.optTick} aria-hidden="true">
-                    {on ? <Check /> : "+"}
+                    {on ? <Tick /> : "+"}
                   </span>
                   <b>{x.name}</b>
                   <span>{x.note}</span>
@@ -1171,7 +1190,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                 {base > 0 && (
                   <p className={s.total}>
                     <span>From</span>
-                    {b.shout ? <HalfPrice eur={base + addOns} /> : <b>{money(base + addOns)}</b>}
+                    {b.shout ? <HalfPrice eur={base + addOns} /> : <b><Roll>{money(base + addOns)}</Roll></b>}
                   </p>
                 )}
                 {b.plan === "partner" && (
@@ -1203,11 +1222,15 @@ export function Builder({ fontClass }: { fontClass?: string }) {
                   window.setTimeout(() => setCopied(false), 1600);
                 }}
               >
-                {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />} {copied ? "Copied" : "Copy my build"}
+                <SwapIcon on={copied} from={<Copy />} to={<Check />} /> {copied ? "Copied" : "Copy my build"}
               </button>
-              <button type="button" className={s.ghostBtn} onClick={startOver}>
-                <RotateCcw aria-hidden="true" /> Start over
-              </button>
+              <HoldButton
+                className={s.ghostBtn}
+                icon={<RotateCcw aria-hidden="true" />}
+                rest="Hold to start over"
+                again="Press again to clear your build and files"
+                onDone={startOver}
+              />
             </div>
           </div>
         );
@@ -1231,6 +1254,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
     <>
       <div className={s.stageBar}>
         <span className={s.devices} role="group" aria-label="Preview size">
+          <Glide />
           <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")}>
             <Monitor aria-hidden="true" /> <span>Desktop</span>
           </button>
@@ -1254,12 +1278,14 @@ export function Builder({ fontClass }: { fontClass?: string }) {
               setSavedFlash(true);
               window.setTimeout(() => setSavedFlash(false), 1400);
             }}
-            title="Save this version to compare later"
+            data-tip="Save this version to compare later"
           >
-            {savedFlash ? <Check aria-hidden="true" /> : <Bookmark aria-hidden="true" />} <span>{savedFlash ? "Saved" : "Save"}</span>
+            <SwapIcon on={savedFlash} from={<Bookmark />} to={<Check />} /> <span>{savedFlash ? "Saved" : "Save"}</span>
           </button>
-          <button type="button" onClick={() => setComparing(true)} disabled={!versions.length} title="Compare your saved versions">
-            <Columns2 aria-hidden="true" /> <span>Compare{versions.length ? ` (${versions.length})` : ""}</span>
+          <button type="button" onClick={() => setComparing(true)} disabled={!versions.length} data-tip="Compare your saved versions">
+            <Columns2 aria-hidden="true" /> <span>
+              Compare{versions.length ? <Beat value={versions.length}>{`\u00a0(${versions.length})`}</Beat> : null}
+            </span>
           </button>
         </span>
         <button type="button" className={s.sheetClose} onClick={() => setSheet(false)} aria-label="Close preview">
@@ -1275,6 +1301,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
   return (
     <div className={cx(s.root, fontClass)} data-builder>
       <nav className={s.rail} aria-label="Steps">
+        <Glide pick="[aria-current]" />
         {STEPS.map((st, i) => (
           <button
             key={st.id}
@@ -1310,10 +1337,10 @@ export function Builder({ fontClass }: { fontClass?: string }) {
 
           <div className={s.actions}>
             <span className={s.history}>
-              <button type="button" onClick={undo} disabled={!hist.undo} aria-label="Undo" title="Undo (Ctrl or ⌘ + Z)">
+              <button type="button" onClick={undo} disabled={!hist.undo} aria-label="Undo" data-tip="Undo (Ctrl or ⌘ + Z)">
                 <Undo2 aria-hidden="true" />
               </button>
-              <button type="button" onClick={redo} disabled={!hist.redo} aria-label="Redo" title="Redo (Shift + Ctrl or ⌘ + Z)">
+              <button type="button" onClick={redo} disabled={!hist.redo} aria-label="Redo" data-tip="Redo (Shift + Ctrl or ⌘ + Z)">
                 <Redo2 aria-hidden="true" />
               </button>
             </span>
@@ -1321,7 +1348,7 @@ export function Builder({ fontClass }: { fontClass?: string }) {
               <ArrowLeft aria-hidden="true" /> <span>Back</span>
             </button>
             {current.id !== "order" && (
-              <button type="button" className={s.dice} onClick={surprise} title="Surprise me">
+              <button type="button" className={s.dice} onClick={surprise} data-tip={current.id === "start" ? undefined : "Try something else for this step"}>
                 <Dices aria-hidden="true" /> <span>{current.id === "start" ? "Surprise me" : "Shuffle"}</span>
               </button>
             )}

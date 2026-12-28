@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useState } from "react";
 import { brief, site } from "@/content";
 import { cx } from "@/lib/cx";
 import styles from "./Brief.module.css";
+import { shake } from "@/components/details/motion";
 import { AboutGbp } from "@/components/AboutGbp";
 
 type QuestionKey = keyof typeof brief.questions;
@@ -89,12 +90,16 @@ export function Brief({
     const missing = order.find((key) => !answers[key]);
     if (missing) {
       setStatus(`One more tap: ${brief.questions[missing].label.toLowerCase()}`);
-      document.getElementById(`q-${missing}`)?.focus();
+      const question = document.getElementById(`q-${missing}`);
+      question?.focus();
+      shake(question);
       return;
     }
     if (!email.includes("@")) {
       setStatus("Add an email so I can reply.");
-      document.getElementById("brief-email")?.focus();
+      const field = document.getElementById("brief-email");
+      field?.focus();
+      shake(field);
       return;
     }
     const who = name.trim() || email.trim();

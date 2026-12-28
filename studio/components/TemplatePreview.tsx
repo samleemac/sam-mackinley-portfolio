@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "@/lib/cx";
 import { applySkin, type Skin } from "@/lib/skin";
+import { Glide } from "@/components/details";
+import { growFrom, shrinkTo, stageBehind } from "@/components/details/motion";
 import styles from "./TemplatePreview.module.css";
 
 const widths = [
@@ -56,6 +58,8 @@ export function TemplatePreview({
   const frameRef = useRef<HTMLIFrameElement>(null);
   const fullFrameRef = useRef<HTMLIFrameElement>(null);
   const skinRef = useRef(skin);
+  const closing = useRef(false);
+  const unstage = useRef<(() => void) | null>(null);
 
   // Re-skin both frames whenever the skin changes; onLoad covers fresh frames.
   useEffect(() => {
@@ -95,6 +99,11 @@ export function TemplatePreview({
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
     closeRef.current?.focus();
+    growFrom(dialog, screenRef.current);
+    closing.current = false;
+    const settle = stageBehind();
+    unstage.current = settle;
+    return settle;
   }, [full]);
 
   function openFull() {
@@ -102,7 +111,11 @@ export function TemplatePreview({
     setFull(true);
   }
 
-  function closeFull() {
+  async function closeFull() {
+    if (closing.current) return;
+    closing.current = true;
+    unstage.current?.();
+    await shrinkTo(dialogRef.current, screenRef.current);
     dialogRef.current?.close();
     setFull(false);
   }
@@ -111,6 +124,7 @@ export function TemplatePreview({
     <div className={cx(styles.wrap, fill && styles.fill)}>
       <div className={styles.toolbar}>
         <div className={styles.devices} role="group" aria-label="Preview device">
+          <Glide />
           {widths.map((option) => (
             <button
               key={option.id}

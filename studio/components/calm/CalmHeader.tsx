@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { calm, site } from "@/content";
 import { cx } from "@/lib/cx";
+import { Logo } from "../Logo";
 import styles from "./calm.module.css";
 
 export function CalmHeader() {
@@ -43,7 +44,7 @@ export function CalmHeader() {
         {calm.status}
       </Link>
       <Link href="/" className={styles.logo}>
-        {site.name}
+        <Logo label={site.name} />
       </Link>
       <div className={styles.headRight}>
         <nav aria-label="Primary" className={styles.headNav}>

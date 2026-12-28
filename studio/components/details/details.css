@@ -1,0 +1,249 @@
+/* Interface details shared by the whole studio (see index.tsx). */
+
+/* ---------- Rolling numbers ---------- */
+.dt-roll,
+.dt-roll-in {
+  white-space: nowrap;
+}
+.dt-roll {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.dt-digit,
+.dt-sign {
+  display: inline-block;
+}
+.dt-digit {
+  position: relative;
+}
+/* The figures are drawn from data-n, so the page's own text holds the price
+   once and nothing else. An unseen 0 keeps the width and the baseline. */
+.dt-digit::before {
+  content: "0";
+  visibility: hidden;
+}
+.dt-sign {
+  white-space: pre;
+}
+.dt-sign::before {
+  content: attr(data-n);
+}
+.dt-digit {
+  overflow-x: visible;
+  clip-path: inset(-0.06em -0.1em);
+}
+.dt-reel {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--d) * -120%));
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.dt-reel i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100%;
+  font-style: normal;
+  text-align: center;
+}
+.dt-reel i::before {
+  content: attr(data-n);
+}
+.dt-reel i:nth-child(2) { top: 120%; }
+.dt-reel i:nth-child(3) { top: 240%; }
+.dt-reel i:nth-child(4) { top: 360%; }
+.dt-reel i:nth-child(5) { top: 480%; }
+.dt-reel i:nth-child(6) { top: 600%; }
+.dt-reel i:nth-child(7) { top: 720%; }
+.dt-reel i:nth-child(8) { top: 840%; }
+.dt-reel i:nth-child(9) { top: 960%; }
+.dt-reel i:nth-child(10) { top: 1080%; }
+
+/* ---------- Sliding tabs ---------- */
+/* Only where the group has no position of its own. */
+:where([data-glide]) {
+  position: relative;
+}
+.dt-glide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-glide="on"] > .dt-glide {
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.12, 0.4, 1),
+    width 0.45s cubic-bezier(0.3, 1.12, 0.4, 1),
+    height 0.45s cubic-bezier(0.3, 1.12, 0.4, 1);
+}
+[data-glide] > :is(button, a) {
+  position: relative;
+  z-index: 1;
+}
+[data-glide] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Icon swap, tick, beat ---------- */
+.dt-swap {
+  display: inline-grid;
+  place-items: center;
+}
+.dt-swap > span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.28s ease,
+    filter 0.28s ease,
+    transform 0.28s ease;
+}
+.dt-swap > span:last-child,
+.dt-swap[data-on] > span:first-child {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(0.5);
+}
+.dt-swap[data-on] > span:last-child {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.dt-tick {
+  width: 0.95em;
+  height: 0.95em;
+}
+.dt-tick path {
+  stroke-dasharray: 1;
+  animation: dt-draw 0.32s 0.06s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+@keyframes dt-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.dt-beat {
+  display: inline-block;
+  transform-origin: 0 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hold to delete ---------- */
+.dt-hold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.dt-hold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hold, #f0c3b9);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease-out;
+}
+.dt-hold[data-holding]::after {
+  transform: scaleX(1);
+  transition: transform 1.1s linear;
+}
+
+/* ---------- Tooltip ---------- */
+.dt-tip {
+  position: fixed;
+  inset: auto;
+  z-index: 1300;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: #18161b;
+  color: #f6f3ec;
+  font: 500 1.3rem / 1.3 var(--font-body), Inter, sans-serif;
+  max-width: 28rem;
+  pointer-events: none;
+  opacity: 0;
+}
+.dt-tip[data-show] {
+  opacity: 1;
+}
+.dt-tip[data-show][data-warm="false"] {
+  animation: dt-tip 0.18s ease-out;
+}
+@keyframes dt-tip {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* ---------- Full size: the page behind steps back ---------- */
+html[data-staged]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #18121599;
+  pointer-events: none;
+  animation: dt-dim 0.4s ease both;
+}
+html[data-staged="out"]::after {
+  animation: dt-undim 0.38s ease both;
+}
+@keyframes dt-dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dt-undim {
+  to {
+    opacity: 0;
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html[data-staged] #main {
+    transform-origin: 50% var(--staged-y, 50%);
+    animation: dt-back 0.5s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  html[data-staged="out"] #main {
+    animation: dt-forward 0.38s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  @keyframes dt-back {
+    to {
+      transform: scale(0.955);
+    }
+  }
+  @keyframes dt-forward {
+    from {
+      transform: scale(0.955);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-reel,
+  .dt-glide,
+  [data-glide="on"] > .dt-glide,
+  .dt-swap > span {
+    transition: none;
+  }
+  .dt-tick path,
+  .dt-tip[data-show],
+  html[data-staged]::after {
+    animation: none;
+  }
+}

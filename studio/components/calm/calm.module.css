@@ -253,6 +253,16 @@
   align-items: flex-start;
   gap: 0.4rem;
   padding: 1.2rem 0 0.8rem;
+  /* Opens from the menu button's corner. */
+  transform-origin: 100% 0;
+  animation: menuIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-0.6rem);
+  }
 }
 
 .menuPanel a {
@@ -1043,4 +1053,36 @@
 .wayShout {
   margin: -0.6rem 0 1.6rem;
   font-size: 1.4rem;
+}
+
+/* Carousel depth: a project's pictures are at full size in view and sit back
+   a little as they leave, so the row reads as something to slide. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rail > * {
+      animation: railDepth linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes railDepth {
+  0% {
+    transform: scale(0.9);
+    transform-origin: 0 50%;
+  }
+  30%,
+  70% {
+    transform: none;
+  }
+  100% {
+    transform: scale(0.9);
+    transform-origin: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel {
+    animation: none;
+  }
 }
