@@ -1,4 +1,4 @@
-// The eight landing pages, in the order the gallery and the "next one" links
+// The nine landing pages, in the order the gallery and the "next one" links
 // show them. bg and ink colour the gallery card and the page-to-page wipe.
 
 export type LandingPage = {
@@ -93,6 +93,16 @@ export const PAGES: LandingPage[] = [
     tags: ["One big number", "Real star map", "Layered glass"],
     bg: "#0b1220",
     ink: "#f3ece2",
+  },
+  {
+    slug: "dogs",
+    name: "Fibber",
+    kind: "Dog food",
+    idea: "Scroll past the dog",
+    desc: "He says he hasn't eaten all day. You scroll past him, and keep scrolling, and everything he's really had is written down his side. The tail knocks you into the shop, where the letters weigh as much as the dog.",
+    tags: ["Very long dog", "Type as size chart", "Before and after"],
+    bg: "#1b3be0",
+    ink: "#ffd21f",
   },
 ];
 

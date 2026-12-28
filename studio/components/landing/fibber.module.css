@@ -1,0 +1,721 @@
+/* Fibber. Blue, yellow, a darker blue and cream; one typeface, stretched and
+   squashed. The dog is measured in ems: 1em is one unit of the 3D model. */
+.root {
+  --blue: #1b3be0;
+  --yellow: #ffd21f;
+  --deep: #0a1145;
+  --cream: #fff4da;
+  --edge: clamp(20px, 3.4vw, 56px);
+  --focus: #fff;
+  background: var(--blue);
+  color: var(--cream);
+  font-family: var(--lp-body), system-ui, sans-serif;
+  font-weight: 650;
+  font-stretch: 88%;
+}
+.logo,
+.lie,
+.huge,
+.middle span,
+.flat span,
+.name span,
+.parts span {
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.79;
+}
+.line {
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.note {
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.35;
+  font-weight: 550;
+}
+.buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 28px !important;
+  border-radius: 10px;
+  background: var(--yellow) !important;
+  color: var(--deep) !important;
+  font-size: clamp(18px, 1.6vw, 25px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.buy:hover {
+  scale: 1.04;
+}
+.buy:active {
+  scale: 0.97;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- The dog ---------- */
+.run {
+  height: 900vh;
+}
+.stage {
+  /* How big he starts, against how big he gets; and where his chest is to begin with. */
+  --start: 0.7;
+  --nose: 0.485;
+  --em: min(44svh, 40vw);
+  /* Where the bag comes from: above, or on a tall screen below, clear of the words. */
+  --from: -0.5;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--blue);
+}
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0 var(--edge);
+  color: var(--yellow);
+  will-change: transform;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 40px);
+  height: clamp(68px, 10svh, 96px);
+}
+.logo {
+  font-size: clamp(34px, 3.2vw, 52px);
+  text-decoration: none;
+  margin-right: auto;
+}
+.bar nav {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 36px);
+}
+.bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bar nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+/* Three lines set to one width, so the shortest word is the biggest. */
+.lie {
+  --w: min(53vw, 98svh - 172px);
+  display: grid;
+  gap: calc(var(--w) * 0.016);
+  margin: clamp(4px, 1.4svh, 16px) 0 clamp(22px, 4svh, 40px) calc(var(--w) * -0.006) !important;
+}
+.lie span {
+  white-space: nowrap;
+}
+.lie span:nth-child(1) {
+  font-size: calc(var(--w) / 3.42);
+}
+.lie span:nth-child(2) {
+  font-size: calc(var(--w) / 2.3);
+}
+.lie span:nth-child(3) {
+  font-size: calc(var(--w) / 3.02);
+}
+.hound {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  font-size: var(--em);
+  transform-origin: 0 100%;
+  will-change: transform;
+  pointer-events: none;
+}
+.front {
+  height: 3em;
+  width: 3.3em;
+  flex: none;
+}
+.middle {
+  flex: none;
+  align-self: flex-end;
+  height: 1.3em;
+  margin: 0 -1px 0.45em;
+  background: url("/studio/media/lp/dogs/middle.webp") 0 0 / auto 100% repeat-x;
+}
+.middle ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7em;
+  height: 100%;
+  align-items: center;
+  padding: 0.02em 0.5em 0 0.4em !important;
+  color: var(--cream);
+}
+.middle li {
+  display: grid;
+  gap: 0.045em;
+  white-space: nowrap;
+}
+.middle time {
+  font-size: 0.13em;
+  line-height: 1;
+  font-weight: 750;
+  padding-left: 0.12em;
+}
+.middle span {
+  font-size: 0.62em;
+}
+.flat {
+  display: none;
+}
+.rear {
+  position: relative;
+  flex: none;
+  height: 1.8em;
+  width: 1.65em;
+}
+.rear > img:last-child {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.root .tail {
+  position: absolute;
+  width: 1.6em;
+  height: 1.9em;
+  left: 0.93em;
+  bottom: 0.99em;
+  transform-origin: 21.9% 81.6%;
+}
+
+/* ---------- The bag ---------- */
+.shop {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  background: var(--yellow);
+  color: var(--deep);
+  overflow: hidden;
+  will-change: transform;
+  --focus: var(--deep);
+  --f: min(14.2vw, 40svh - 108px);
+}
+.deal {
+  position: relative;
+  padding-bottom: 60px !important;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--edge);
+}
+.huge {
+  font-size: var(--f);
+}
+.deal .huge {
+  display: grid;
+  gap: 0.045em;
+}
+.deal .line {
+  margin: 1.2em 0 0.8em;
+}
+.deal .note {
+  margin-top: 1em;
+}
+.deal .buy,
+.shop .buy {
+  background: var(--deep) !important;
+  color: var(--yellow) !important;
+}
+.bag {
+  position: absolute;
+  right: -7vw;
+  bottom: -3svh;
+  height: min(104svh, 74vw);
+  width: auto;
+  will-change: transform;
+}
+
+/* ---------- Which dog ---------- */
+.dogs {
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+  padding: clamp(56px, 9svh, 110px) var(--edge) clamp(90px, 12svh, 130px);
+}
+.names {
+  display: grid;
+  gap: clamp(2px, 1svh, 12px);
+  margin: clamp(18px, 3svh, 34px) 0 clamp(28px, 5svh, 52px);
+}
+.name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.4vw;
+  width: fit-content;
+  cursor: pointer;
+  color: rgb(255 244 218 / 0.5);
+  transition: color 0.25s;
+}
+.name:hover {
+  color: var(--cream);
+}
+.name[data-on] {
+  color: var(--yellow);
+}
+.name input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.name:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.name span {
+  font-size: min(14.4vw, 21svh - 32px);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.name small {
+  font-size: clamp(17px, 1.6vw, 25px);
+  line-height: 1.15;
+  color: rgb(255 244 218 / 0.72);
+}
+.name[data-on] small {
+  color: var(--yellow);
+}
+.order {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.order .buy {
+  white-space: nowrap;
+}
+.order .note {
+  max-width: 24em;
+  min-height: 2.7em;
+  color: rgb(255 244 218 / 0.82);
+}
+.bowl {
+  position: absolute;
+  right: -2.5vw;
+  bottom: -1svh;
+  width: min(27vw, 46svh);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.root .bowl img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.root .bowl img[data-on] {
+  opacity: 1;
+}
+
+/* ---------- What's in it ---------- */
+.inside {
+  background: var(--cream);
+  color: var(--deep);
+  padding: clamp(64px, 10svh, 130px) var(--edge);
+  --focus: var(--deep);
+}
+.parts {
+  --all: min(calc(100vw - 2 * var(--edge) - 5vw), 140svh);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: clamp(12px, 1.6vw, 26px) 2.2vw;
+  margin-top: clamp(24px, 4svh, 48px) !important;
+}
+.parts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7vw;
+}
+.parts span {
+  font-size: calc(var(--all) * var(--k));
+  line-height: 0.74;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.parts small {
+  font-size: clamp(14px, 1.7vw, 27px);
+  line-height: 1;
+}
+.parts li:first-child {
+  color: var(--blue);
+}
+.parts li:nth-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+.parts li:nth-child(3) {
+  grid-row: span 2;
+}
+
+/* ---------- Before and after ---------- */
+.before {
+  background: var(--yellow);
+  color: var(--deep);
+  padding: clamp(64px, 10svh, 130px) var(--edge);
+  display: grid;
+  gap: clamp(40px, 6vw, 90px);
+  --focus: var(--deep);
+}
+.wipe {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--blue);
+}
+.wipe:has(:focus-visible) {
+  outline: 4px solid var(--deep);
+  outline-offset: 4px;
+}
+.root .wipe picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wipe input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--deep);
+}
+.seam::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--yellow);
+  font: 700 22px/1 system-ui, sans-serif;
+}
+.dull {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+  background: #faf6f0;
+  color: #3d332b;
+  font: 400 1.25cqw/1.55 system-ui, sans-serif;
+}
+.dull > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.dBanner {
+  text-align: center;
+  background: #efe4d6;
+  padding: 0.6em !important;
+  font-size: 0.9em;
+}
+.dBar {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding: 1.7em 5em;
+}
+.dBar b,
+.dMain h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+.dBar b {
+  font-size: 1.6em;
+  margin-right: auto;
+}
+.dull i,
+.dull u {
+  display: inline-block;
+  font-style: normal;
+  text-decoration: none;
+  padding: 0.75em 1.5em;
+  border-radius: 0.6em;
+  background: #b2694a;
+  color: #fff;
+}
+.dull u {
+  background: none;
+  box-shadow: inset 0 0 0 1px #c9b8a6;
+  color: inherit;
+  margin-left: 0.6em;
+}
+.dMain {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5em;
+  padding: 0 5em 4em;
+}
+.dMain em {
+  display: inline-block;
+  font-style: normal;
+  font-size: 0.85em;
+  padding: 0.3em 1em;
+  border-radius: 9em;
+  background: #efe4d6;
+}
+.dull .dMain h3 {
+  font-size: 3.5em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0.4em 0;
+}
+.dull .dMain p {
+  margin-bottom: 1.8em;
+}
+.dPic {
+  display: block;
+  height: 100%;
+  border-radius: 1.6em;
+  overflow: hidden;
+  background: linear-gradient(#e9dccb, #dccab4);
+}
+.root .dPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: saturate(0.45) sepia(0.35);
+}
+.four {
+  display: grid;
+  gap: clamp(30px, 4vw, 56px);
+}
+.four .huge {
+  font-size: min(12.4vw, 24svh);
+  line-height: 0.82;
+}
+.four ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 2.6vw, 44px);
+}
+.four h3 {
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.1;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.four li p {
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.4;
+  font-weight: 550;
+}
+
+/* ---------- Tall screens ---------- */
+@media (max-width: 899px) and (min-aspect-ratio: 1/5) and (max-aspect-ratio: 1/1) {
+  .stage {
+    --em: min(44svh, 78vw);
+    --start: 0.42;
+    --nose: 0.06;
+    --from: 0.6;
+  }
+  .lie {
+    --w: min(100vw - 2 * var(--edge), 46svh);
+  }
+  .shop {
+    --f: min(25vw, 15.5svh);
+  }
+  .deal {
+    justify-content: flex-start;
+    padding-top: clamp(28px, 6svh, 60px);
+  }
+  .deal .huge {
+    font-size: var(--f);
+  }
+  .deal .line {
+    margin: 0.9em 0 0.7em;
+  }
+  .deal .note {
+    margin-top: 0.5em;
+  }
+  .bag {
+    right: 50%;
+    translate: 50% 0;
+    bottom: -2svh;
+    height: min(124vw, 95svh - 2.5 * var(--f) - 186px);
+  }
+  .name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 5px 0;
+  }
+  .name span {
+    font-size: 15.6vw;
+  }
+  .middle span {
+    font-size: 0.44em;
+  }
+  .middle time {
+    font-size: 0.12em;
+  }
+  .order {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .order .note {
+    max-width: none;
+    min-height: 4em;
+  }
+  .dogs {
+    padding-bottom: calc(min(78vw, 48svh) + 20px);
+  }
+  .bowl {
+    width: min(84vw, 50svh);
+    right: 50%;
+    translate: 50% 0;
+  }
+  .parts {
+    --all: calc(100vw - 2 * var(--edge) - 34px);
+  }
+  .four ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 899px) and (min-width: 600px) {
+  .four ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 699px) {
+  .bar nav a:first-child {
+    display: none;
+  }
+  .wipe {
+    aspect-ratio: 2 / 3;
+  }
+  .root .wipe picture img {
+    object-position: 50% 0;
+  }
+  .dull {
+    font-size: 2.7cqw;
+  }
+  .dBar {
+    padding: 1.2em 1.6em;
+    gap: 1.1em;
+  }
+  .dBar span:nth-of-type(n + 3) {
+    display: none;
+  }
+  .dMain {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.6em;
+    padding: 0.6em 1.6em 1.6em;
+  }
+  .dull .dMain h3 {
+    font-size: 2.7em;
+  }
+  .dPic {
+    min-height: 0;
+  }
+}
+
+/* ---------- Less movement: he stands still, and his list goes underneath ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .run {
+    height: auto !important;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+    overflow: clip;
+  }
+  .words {
+    position: relative;
+    inset: auto;
+    height: 100svh;
+  }
+  .hound {
+    top: 100svh;
+    bottom: auto;
+    margin-top: -3em;
+  }
+  .flat {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 4svh;
+    padding: 10svh var(--edge) !important;
+    background: #a4511d url("/studio/media/lp/dogs/middle.webp") 0 50% / auto 132% repeat-x;
+    color: var(--cream);
+  }
+  .flat li {
+    display: grid;
+    gap: 8px;
+    font-weight: 750;
+  }
+  .flat span {
+    font-size: min(11vw, 15svh);
+  }
+  .shop {
+    position: relative;
+    transform: none !important;
+    visibility: visible !important;
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .bag {
+    transform: none !important;
+  }
+  .buy {
+    transition: none;
+  }
+}

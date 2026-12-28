@@ -58,10 +58,10 @@ export function LandingGallery() {
         <header className="section-header">
           <h1 className={`display-lg ${s.heading}`}>Landing pages, start to finish</h1>
           <p className="body-lg centered">
-            Eight whole pages for eight made-up businesses. In each one the scrolling does a job: it roasts the bean, runs the mile, puts the lights out. Open one and scroll.
+            Nine whole pages for nine made-up businesses. In each one the scrolling does a job: it roasts the bean, runs the mile, puts the lights out. Open one and scroll.
           </p>
           <TemplatePills current="landing" />
-          <p className={s.note}>None of these businesses exist. The pictures were made with Nano Banana 3, and the clips were made from the pictures.</p>
+          <p className={s.note}>None of these businesses exist. The pictures were made with Nano Banana 3, and the clips were made from the pictures. The dog, his bag and his bowl are 3D models.</p>
         </header>
 
         <ul ref={list} className={s.grid}>

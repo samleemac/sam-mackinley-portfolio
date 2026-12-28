@@ -1,4 +1,4 @@
-/* Round the eight landing pages. Each one is a whole website, so while it's
+/* Round the nine landing pages. Each one is a whole website, so while it's
    open the studio's own header and view picker step aside. */
 body:has([data-landing]) > header,
 body:has([data-landing]) > [data-view-dock] {
