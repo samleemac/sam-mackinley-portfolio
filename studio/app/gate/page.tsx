@@ -29,7 +29,7 @@ export default async function GatePage({
             /studio basePath explicitly. */}
         <form method="POST" action="/studio/api/gate" className={styles.form}>
           <input type="hidden" name="next" value={safeNext} />
-          <div className={styles.field}>
+          <div className={styles.field} data-shake={error ? "" : undefined}>
             <label htmlFor="gate-password">Password</label>
             <input
               id="gate-password"
@@ -42,7 +42,7 @@ export default async function GatePage({
           </div>
           {error ? (
             <p className={styles.error} role="alert">
-              That password isn&rsquo;t right — try again.
+              That password isn&rsquo;t right. Try again.
             </p>
           ) : null}
           <button type="submit" className={styles.submit}>

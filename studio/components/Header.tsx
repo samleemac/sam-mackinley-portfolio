@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/content";
 import { cx } from "@/lib/cx";
+import { Logo } from "./Logo";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -130,7 +131,7 @@ export function Header() {
               </span>
             </button>
             <Link href="/" className={styles.logo} onClick={close}>
-              {site.shortName}
+              <Logo label={site.shortName} />
             </Link>
             <Link href="/contact" className={styles.cta} onClick={close} aria-label="Start a project">
               <span className={styles.ctaFull}>Start a project</span>

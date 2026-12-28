@@ -6,6 +6,7 @@ import { MoneyLabel } from "@/components/Money";
 import { PillTag } from "@/components/PillTag";
 import { plans, process } from "@/content";
 import { cx } from "@/lib/cx";
+import { Glide } from "@/components/details";
 import styles from "./Process.module.css";
 
 type PlanId = keyof typeof process.plans;
@@ -95,6 +96,7 @@ export function Process() {
         <div className={styles.planner}>
           <div className={styles.controls}>
             <div className={styles.switch} role="group" aria-label="Plan">
+              <Glide />
               {planIds.map((id) => {
                 const option = process.plans[id];
                 const price = plans.find((item) => item.id === id)?.price;

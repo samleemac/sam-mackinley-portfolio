@@ -212,3 +212,23 @@ in `year.ts`: change the prices in `BUMPS` and the hills follow), a chocolate ba
 you snap to see where the money goes (`ChocDemo`, breaks and shader in
 `choc.ts`), laundry on a scale (`LaundryDemo`, cloth in `laundry.ts`) and a dog
 walker (`PackDemo`, dogs in `pack.ts`). Businesses and prices are made up.
+
+## Logo
+
+`components/Logo.tsx` draws "Sam." with a cursor cut out of the a, in the colour of the text around it. The tab icon is `app/icon.svg`, the phone home-screen icon `app/apple-icon.png`. Files to send people (ink, paper, plum, square icon) are in `/brand` at the top of the repo, and the portfolio uses the same drawing in `index.html`.
+
+## Interface details
+
+Small shared behaviours in `components/details/`. Each has a still version for reduced motion.
+
+| Detail | Where it's used |
+| --- | --- |
+| `Roll`: digits turn to the new price | Plans, hours, receipt, launch partners, Build your site total |
+| `Glide`: the highlight slides between choices | Currency, plan tabs, page counts, process, device pickers, builder steps, example categories |
+| `HoldButton` / `bindHold`: hold to delete | Start over and removing a saved version in the builder, Start again on Your homepage. A plain click from a screen reader asks once more instead |
+| `growFrom`, `shrinkTo`, `stageBehind` | Full-size examples, footer test drives and templates open out of their card while the page steps back |
+| `SwapIcon`, `Tick`, `Beat` | Copy, Save, Play; ticks that draw; counts that beat when they change |
+| `collapse`, `shake` | Removed files and versions close their gap; the field that needs fixing shakes |
+| `data-tip="..."` on any element | Tooltip: the first waits a moment, the next ones don't. Use it instead of `title` |
+
+The Calm/Playful switch spreads from the button that was pressed (`html[data-vt="wipe"]` in `globals.css`).

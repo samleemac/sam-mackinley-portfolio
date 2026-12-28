@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { offer } from "@/content";
 import { cx } from "@/lib/cx";
+import { Roll } from "@/components/details";
 import { useCurrency } from "@/lib/money";
 import { CurrencySwitch } from "@/components/Money";
 import styles from "./LaunchPartners.module.css";
@@ -17,7 +18,7 @@ export function HalfPrice({ eur, suffix = "", className, small }: { eur: number;
         {suffix}
       </s>{" "}
       <b>
-        {money(Math.round(eur / 2))}
+        <Roll>{money(Math.round(eur / 2))}</Roll>
         {suffix}
       </b>
       <span className={styles.tag}>{offer.tag}</span>

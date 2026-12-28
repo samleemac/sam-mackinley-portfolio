@@ -8,6 +8,7 @@ import { PillTag } from "@/components/PillTag";
 import { pricing } from "@/content";
 import { cx } from "@/lib/cx";
 import { useCurrency } from "@/lib/money";
+import { Beat, Glide, Roll, Tick } from "@/components/details";
 import styles from "./Plans.module.css";
 
 type Path = "partner" | "mix";
@@ -101,6 +102,7 @@ export function Plans() {
         </header>
 
         <div className={styles.paths} role="tablist" aria-label="How you’d like to pay">
+          <Glide />
           <button
             type="button"
             role="tab"
@@ -157,14 +159,16 @@ export function Plans() {
               <p className={styles.hours} aria-hidden="true">
                 {tier ? (
                   <>
-                    <span key={tier.hours} className={styles.hoursNum}>
-                      {tier.hours}
+                    <span className={styles.hoursNum}>
+                      <Roll>{String(tier.hours)}</Roll>
                     </span>
                     <span className={styles.hoursUnit}>hours</span>
                   </>
                 ) : (
                   <>
-                    <span className={styles.hoursNum}>25+</span>
+                    <span className={styles.hoursNum}>
+                      <Roll>25+</Roll>
+                    </span>
                     <span className={styles.hoursUnit}>hours</span>
                   </>
                 )}
@@ -197,12 +201,11 @@ export function Plans() {
                 {tier ? (
                   <>
                     <p className={styles.price}>
-                      {money(tier.price)}
-                      <span>/month</span>
+                      <Roll>{money(tier.price)}</Roll>
+                      <span className={styles.per}>/month</span>
                     </p>
                     <p className={styles.priceNote}>
-                      One flat fee for up to {tier.hours} hours a month
-                      . Your site is
+                      One flat fee for up to {tier.hours} hours a month. Your site is
                       built first, and hosting, SEO and upkeep are always included.
                     </p>
                     <p className={styles.shout}>
@@ -233,6 +236,7 @@ export function Plans() {
                   How big is the site?
                 </span>
                 <div className={styles.pages} role="group" aria-labelledby="pages-label">
+                  <Glide />
                   {pricing.pages.map((option) => (
                     <button
                       key={option.id}
@@ -268,7 +272,7 @@ export function Plans() {
                       >
                         <span className={styles.tileTop}>
                           <span className={styles.tick} aria-hidden="true">
-                            {on ? "✓" : "+"}
+                            {on ? <Tick /> : "+"}
                           </span>
                           <span className={styles.tilePrice}>{price}</span>
                         </span>
@@ -286,9 +290,9 @@ export function Plans() {
             {/* Phones: running total pinned to the bottom while picking. */}
             <div className={styles.bar} aria-hidden="true">
               <span className={styles.barTotal}>
-                <span>{mix.lines.length} picked</span>
+                <Beat value={mix.lines.length}>{mix.lines.length} picked</Beat>
                 <strong>
-                  {mix.quote ? "Quoted" : money(mix.oneOff)}
+                  {mix.quote ? "Quoted" : <Roll>{money(mix.oneOff)}</Roll>}
                   {mix.monthly ? ` + ${money(mix.monthly)}/mo` : ""}
                 </strong>
               </span>
@@ -299,29 +303,31 @@ export function Plans() {
 
             <aside id="mix-receipt" className={styles.receipt} aria-label="Your mix">
               <p className={styles.receiptHead}>Your mix</p>
-              {mix.lines.length ? (
-                <ul className={styles.lines}>
-                  {mix.lines.map((line) => (
-                    <li key={line.item.id}>
-                      <span>{line.label}</span>
-                      <span>
-                        {line.oneOff === null
-                          ? "Quoted"
-                          : line.monthly
-                            ? `${money(line.monthly)}/mo`
-                            : money(line.oneOff)}
-                      </span>
+              {/* Every piece keeps its row, open or shut, so one that's taken
+                  off fades and then closes its gap. */}
+              <ul className={styles.lines}>
+                {pricing.items.map((item) => {
+                  const line = mix.lines.find((l) => l.item.id === item.id);
+                  const off = !line;
+                  const amount = item.byPages ? (pages === "more" ? null : item.byPages[pageIndex]) : (item.monthly ?? item.price ?? 0);
+                  return (
+                    <li key={item.id} data-off={off || undefined} aria-hidden={off || undefined}>
+                      <div>
+                        <span>{line?.label ?? item.name}</span>
+                        <span>
+                          {amount === null ? "Quoted" : <Roll>{money(amount)}</Roll>}
+                          {item.monthly ? "/mo" : ""}
+                        </span>
+                      </div>
                     </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={styles.empty}>Tap the pieces you want.</p>
-              )}
+                  );
+                })}
+              </ul>
+              {mix.lines.length ? null : <p className={styles.empty}>Tap the pieces you want.</p>}
               <div className={styles.total}>
                 <span>One-off, from</span>
                 <strong>
-                  {mix.quote ? "Quoted" : money(mix.oneOff)}
-                  
+                  {mix.quote ? "Quoted" : <Roll>{money(mix.oneOff)}</Roll>}
                 </strong>
               </div>
               {!mix.quote && mix.oneOff > 0 ? (

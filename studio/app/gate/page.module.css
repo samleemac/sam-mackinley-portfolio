@@ -99,3 +99,29 @@
 .submit:active {
   transform: scale(0.98);
 }
+
+/* Wrong password: the field shakes its head. */
+.field[data-shake] {
+  animation: gateShake 0.42s 0.15s ease-in-out;
+}
+
+@keyframes gateShake {
+  20% {
+    transform: translateX(-0.7rem);
+  }
+  40% {
+    transform: translateX(0.6rem);
+  }
+  60% {
+    transform: translateX(-0.4rem);
+  }
+  80% {
+    transform: translateX(0.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field[data-shake] {
+    animation: none;
+  }
+}

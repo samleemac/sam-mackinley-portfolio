@@ -6,6 +6,9 @@
 // this file only fills in its mini homepage and its send link.
 
 import { gbpLabel, isUkTime } from '../../lib/money';
+import { bindGlide } from '../details/glide';
+import { bindHold } from '../details/hold';
+import { shake } from '../details/motion';
 
 export function mountStack() {
 const _ac = new AbortController(), _sig = _ac.signal, _obs = [];
@@ -224,7 +227,7 @@ ctl.innerHTML=
  group('hero',HEROES,'First screen').replace('</div></fieldset>',`<label class="chip add" id="addph"><input type="file" id="pf" accept="image/*" multiple><span id="addph-t">Add your photos</span></label></div><small class="phnote" id="phnote" style="display:block;margin-top:10px;font-size:13px;color:var(--grey)">They stay on this device.</small></fieldset>`)+
  group('secs',SECTIONS,'Sections','<small id="secs-note">Pick up to three</small>')+
  group('foot',FOOTS,'Footer','<a href="/studio/footers">See them full size</a>')+
- `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price}${UK?` (about ${gbpLabel(p.price)})`:''} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><form class="sam" id="sam" novalidate aria-labelledby="sam-t"><p class="sam-t" id="sam-t">Send it to Sam</p><p class="sam-s">He gets this homepage, your picks and a link back to it. Straight to his inbox.</p><div class="sam-row"><label class="sam-f"><span>Your name</span><input id="sam-name" name="name" autocomplete="name" maxlength="80"></label><label class="sam-f"><span>Your email</span><input id="sam-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label></div><button type="button" class="sam-add" id="sam-add" aria-expanded="false" aria-controls="sam-note-f">Add a note</button><label class="sam-f" id="sam-note-f" hidden><span>Your note</span><textarea id="sam-note" name="message" rows="3" maxlength="800"></textarea></label><input class="sam-hp" id="sam-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn v" id="send">Send this to Sam</button><p class="sam-err" id="sam-err" role="alert"></p></form><div class="sam-done" id="sam-done" role="status" tabindex="-1" hidden><b>Sent. Thank you!</b><span>Sam reads every one himself and replies within a day.</span><button type="button" class="btn gh" id="sam-again">Send a changed version</button></div><div class="acts"><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn v" id="undo-in" hidden>Undo</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx" id="reset">Start again</button></div><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
+ `<div class="sum"><small>Your homepage</small><div class="meter" id="meter" role="progressbar" aria-label="Parts picked" aria-valuemin="0" aria-valuemax="8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="sum" aria-live="polite"></p><p class="next" id="next"><span id="next-t"></span><button type="button" id="next-b">Next part</button></p><div id="proof"></div><fieldset class="plan"><legend>How much of it?</legend><div class="plan-o">${PLANS.map(p=>`<button type="button" class="pl" data-plan="${p.id}" aria-pressed="false"><b>${p.n}${p.rec?' <i>Recommended</i>':''}</b><span>from ${p.price}${UK?` (about ${gbpLabel(p.price)})`:''} · ${p.time}</span><small>${p.say}</small></button>`).join('')}</div></fieldset><form class="sam" id="sam" novalidate aria-labelledby="sam-t"><p class="sam-t" id="sam-t">Send it to Sam</p><p class="sam-s">He gets this homepage, your picks and a link back to it. Straight to his inbox.</p><div class="sam-row"><label class="sam-f"><span>Your name</span><input id="sam-name" name="name" autocomplete="name" maxlength="80"></label><label class="sam-f"><span>Your email</span><input id="sam-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required></label></div><button type="button" class="sam-add" id="sam-add" aria-expanded="false" aria-controls="sam-note-f">Add a note</button><label class="sam-f" id="sam-note-f" hidden><span>Your note</span><textarea id="sam-note" name="message" rows="3" maxlength="800"></textarea></label><input class="sam-hp" id="sam-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="btn v" id="send">Send this to Sam</button><p class="sam-err" id="sam-err" role="alert"></p></form><div class="sam-done" id="sam-done" role="status" tabindex="-1" hidden><b><svg class="dt-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.6 4.6L19.5 7" pathLength="1"/></svg> Sent. Thank you!</b><span>Sam reads every one himself and replies within a day.</span><button type="button" class="btn gh" id="sam-again">Send a changed version</button></div><div class="acts"><button type="button" class="btn gh" id="shuffle">Surprise me</button><button type="button" class="btn v" id="undo-in" hidden>Undo</button><button type="button" class="btn gh" id="showme">Show someone</button><button type="button" class="btn tx dt-hold" id="reset">Hold to start again</button></div><ol class="steps"><li>I read every one myself.</li><li>If it’s a fit, we book a short call.</li><li>You get a simple proposal with a fixed scope.</li></ol></div>`;
 const nm=$('#nm');nm.value=S.name;
 
 function syncControls(){
@@ -395,7 +398,7 @@ async function photoFiles(){const out=[];let bytes=0;
  return out}
 samF.addEventListener('submit',async e=>{e.preventDefault();samErr.textContent='';
  const name=$('#sam-name').value.trim(),email=$('#sam-email').value.trim(),note=$('#sam-note').value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){samErr.textContent='Add your email so Sam can reply.';$('#sam-email').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){samErr.textContent='Add your email so Sam can reply.';$('#sam-email').focus();shake($('#sam-email').closest('.sam-f'));return}
  const btn=$('#send'),was=btn.textContent;btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Sending…';
  const t=pick(TRADES,S.trade),plan=PLANS.find(p=>p.id===S.plan),files=await photoFiles();
  const brief=briefLines.map(l=>/^I tried (my own photo|\d+ of my own photos)/.test(l)?(files.length?`My photo${files.length>1?'s are':' is'} attached.`:l):l).join('\n');
@@ -549,7 +552,8 @@ $('#undo-in').addEventListener('click',()=>$('#undo-b').click());
 $('#undo-b').addEventListener('click',()=>{if(!undoSnap)return;const o=undoSnap;wonLater=false;hideUndo();S=Object.assign({},o);nm.value=S.name;ln.value=S.line;heard.textContent='';nm.placeholder=pick(TRADES,S.trade).name;save();syncControls();render('top',null,'build');showTip('Back as it was.')});
 
 
-$('#reset').addEventListener('click',()=>{S=Object.assign({},DEF,{secs:DEF.secs.slice(),mine:[],hand:[],line:'',plan:''});nm.value='';ln.value='';heard.textContent='';shown=false;setPhotos([]);nm.placeholder=pick(TRADES,S.trade).name;save();syncControls();render('top',null,'build')});
+const seg=$('.sk .seg'),slip=document.createElement('span');slip.className='dt-glide';slip.setAttribute('aria-hidden','true');seg.prepend(slip);const unglide=bindGlide(seg,slip);
+const unhold=bindHold($('#reset'),()=>{S=Object.assign({},DEF,{secs:DEF.secs.slice(),mine:[],hand:[],line:'',plan:''});nm.value='';ln.value='';heard.textContent='';shown=false;setPhotos([]);nm.placeholder=pick(TRADES,S.trade).name;save();syncControls();render('top',null,'build')},{rest:'Hold to start again',held:'Keep holding',again:'Press again to clear it'},t=>{$('#reset').textContent=t});
 $('.sum').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;S.plan=S.plan===b.dataset.plan?'':b.dataset.plan;save();summary(pick(TRADES,S.trade),nameOf())});
 {const mq=matchMedia('(max-width:900px)'),card=$('.sum'),bld=$('.bld');const place=()=>mq.matches?bld.after(card):ctl.append(card);mq.addEventListener('change',place,{signal:_sig});place()}
 mk.addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(!b)return;
@@ -611,6 +615,7 @@ function paintMini(){if(!mini||!S.mine.length||!mkRoot)return;
 return () => {
   _ac.abort();
   _obs.forEach((o) => o.disconnect());
+  unhold();unglide();
   clearTimeout(tipT);
   clearTimeout(undoT);
   document.documentElement.classList.remove('pv-lock');

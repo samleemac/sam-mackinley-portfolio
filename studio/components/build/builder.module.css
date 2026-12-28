@@ -1,7 +1,10 @@
 /* "Build your site": the counter on the left, their site on the right.
    Sizes in rem (1rem = 10px on this site). */
 
-.root {
+/* The pop-ups open outside the builder, so they need its colours too. */
+.root,
+.peek,
+.compare {
   --ink: var(--color-primary);
   --soft: var(--color-secondary);
   --line: var(--color-grey-100);
@@ -9,6 +12,9 @@
   --pick-soft: var(--color-violet-050);
   --spring: var(--ease-spring);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.root {
   padding: 10.4rem max(1.6rem, 2.4vw) 2.4rem;
   color: var(--ink);
   font-family: var(--font-body), Inter, sans-serif;

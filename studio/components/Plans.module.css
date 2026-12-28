@@ -184,7 +184,6 @@
   font: 800 8rem / 0.9 var(--font-display), sans-serif;
   letter-spacing: -0.4rem;
   font-variant-numeric: tabular-nums;
-  animation: pop 0.45s var(--ease-spring);
 }
 
 @keyframes pop {
@@ -294,7 +293,7 @@
   letter-spacing: -0.16rem;
 }
 
-.price span {
+.price .per {
   font-size: 1.8rem;
   letter-spacing: -0.04rem;
   color: var(--color-secondary);
@@ -538,19 +537,43 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
 }
 
 .lines li {
+  display: grid;
+  grid-template-rows: 1fr;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  transition:
+    grid-template-rows 0.3s var(--ease-standard),
+    opacity 0.3s ease 0.08s,
+    visibility 0s;
+}
+
+/* Taken off: fade first, then close the gap. */
+.lines li[data-off] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s ease,
+    grid-template-rows 0.28s var(--ease-standard) 0.14s,
+    visibility 0s 0.42s;
+}
+
+.lines li > div {
+  overflow: hidden;
+  min-height: 0;
   display: flex;
   justify-content: space-between;
   gap: 1.2rem;
-  font-size: 1.4rem;
-  line-height: 1.35;
-  animation: panelIn 0.35s var(--ease-expo);
 }
 
-.lines li span:last-child {
+.lines li > div > span {
+  padding: 0.4rem 0;
+}
+
+.lines li > div > span:last-child {
   flex: none;
   font-weight: 600;
   font-variant-numeric: tabular-nums;

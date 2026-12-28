@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sam MacKinley — Web Designer</title>
 <meta name="description" content="I think, then I build. Tech specialist with 10+ years crafting digital experiences." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B1B18'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='%23F1F0EB'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preload" as="image" href="media/walker/sheet.webp" type="image/webp" media="(min-width:641px)" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,8 +82,8 @@ body.touch{cursor:auto}
 header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;
   align-items:center;justify-content:space-between;padding:22px 40px;
   font-size:14px;letter-spacing:.01em;}
-header .brand{font-weight:600;font-size:15px}
-header .brand .b-short{display:none}
+header .brand{display:grid;place-items:center;padding:10px;margin:-10px}
+header .brand svg{display:block;height:24px;width:auto}
 header nav{display:flex;gap:26px}
 header nav a{color:var(--ink);text-decoration:none;opacity:.7;position:relative;transition:opacity .2s}
 header nav a:hover{opacity:1}
@@ -135,7 +137,11 @@ section{position:relative;z-index:5}
 .cta-form[data-step="sent"] button{display:none}
 .cta-done{font-family:var(--font-body);font-size:14px;color:var(--ink);width:268px;
   display:flex;align-items:center;gap:8px;height:40px;padding-right:12px}
-.cta-done::before{content:"";width:8px;height:8px;border-radius:50%;background:#7BC24A;flex-shrink:0}
+/* the tick draws itself once the idea has landed */
+.tick-draw{width:18px;height:18px;flex-shrink:0;color:#5fa62f}
+.tick-draw path{stroke-dasharray:1;animation:tickDraw .4s .12s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes tickDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.tick-draw path{animation:none}}
 .cta-back{flex-shrink:0;border:none;background:none;padding:2px 0;cursor:none;font-family:var(--font-mono);
   font-size:11px;letter-spacing:.04em;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .cta-back[hidden]{display:none}
@@ -573,7 +579,8 @@ body.pc-lock{overflow:hidden}
 .drop-file:hover .rm,.drop-file .rm:focus-visible{opacity:1}
 .drop.sent .drop-file .rm{display:none}
 .drop-note{font-size:12.5px;color:#7a5b2a;min-height:1em}
-.drop.sent .drop-note{color:#2f7a45;font-weight:600}
+.drop.sent .drop-note{color:#2f7a45;font-weight:600;display:flex;align-items:center;gap:7px}
+.drop-file.still{animation:none}
 .drop-note a{color:inherit}
 .drop-form{display:flex;gap:8px;flex-wrap:wrap}
 .drop-form[hidden]{display:none}
@@ -1130,9 +1137,7 @@ footer .made svg{width:14px;height:14px}
 }
 @media (max-width:640px){
   header{padding:14px 16px;font-size:12px}
-  header .brand{font-size:13px}
-  header .brand .b-full{display:none}
-  header .brand .b-short{display:inline}
+  header .brand svg{height:20px}
   header nav{gap:13px}
   .polaroid{max-width:280px}
   .lb-card{width:92vw}
@@ -1294,7 +1299,7 @@ window.CHRISTMAS = 'on';
 </div>
 
 <header>
-  <a class="brand" href="#hero" style="text-decoration:none;color:inherit"><span class="b-full">Sam MacKinley</span><span class="b-short">Sam M.</span></a>
+  <a class="brand" href="#hero" style="text-decoration:none;color:inherit"><svg viewBox="0 0 2155 767" role="img" aria-label="Sam MacKinley" fill="currentColor"><path d="M1301 754H1147V254H1291L1301.4 306.6Q1317.1 285 1346 265Q1385 238 1447 238Q1513 238 1553 271Q1580.8 293.9 1598.5 326.6Q1614 293.9 1646 271Q1692 238 1756 238Q1853 238 1901 289.5Q1949 341 1949 427V754H1795V470Q1795 423 1772.5 400Q1750 377 1713 377Q1691 377 1671 386.5Q1651 396 1638 419.5Q1625 443 1625 486V754H1471V470Q1471 423 1449 400.5Q1427 378 1390 378Q1368 378 1347.5 387.5Q1327 397 1314 420.5Q1301 444 1301 486ZM11 229Q11 162 46 110.5Q81 59 142.5 29.5Q204 0 283 0Q363 0 421 28Q479 56 510.5 107Q542 158 542 228H381Q381 189 354 166.5Q327 144 281 144Q232 144 202.5 165Q173 186 173 223Q173 257 191 275Q209 293 248 301L359 324Q458 344 506 393.5Q554 443 554 531Q554 602 519 655.5Q484 709 420.5 738Q357 767 272 767Q190 767 128.5 739Q67 711 33.5 659.5Q0 608 0 539H161Q161 579 190 601Q219 623 273 623Q328 623 360 602.5Q392 582 392 547Q392 516 376.5 499Q361 482 324 475L211 452Q112 432 61.5 376Q11 320 11 229ZM577 500C577 353.1 696.1 234 843 234C884.6 234 923.9 243.5 959 260.6V252H1109V754H959V739.4C923.9 756.5 884.6 766 843 766C696.1 766 577 646.9 577 500ZM719.1 354.1 740.9 616.1Q741.6 624.9 745.4 626.5Q749.1 628 755.9 622.2L810.9 574.9Q815 571.4 818.2 572Q821.5 572.7 823.9 577.4L871.4 669.6Q875.4 677.5 881.4 679.5Q887.4 681.4 895.4 677.3L922.5 663.3Q930.4 659.3 932.2 653.3Q934.1 647.4 929.9 639.5L881 548.8Q878.5 544.1 879.9 541.2Q881.2 538.3 886.4 537.2L949.4 523.6Q958.1 521.7 958.9 518.1Q959.6 514.5 952.5 509.2L733.2 346.3Q725.3 340.4 721.8 342.4Q718.3 344.4 719.1 354.1ZM1979 672C1979 623.4 2018.4 584 2067 584C2115.6 584 2155 623.4 2155 672C2155 720.6 2115.6 760 2067 760C2018.4 760 1979 720.6 1979 672Z"/></svg></a>
   <nav>
     <a href="#about">About</a>
     <a href="#work">Work</a>
@@ -1323,7 +1328,7 @@ window.CHRISTMAS = 'on';
         <label class="visually-hidden" for="ideaEmail">Your email address</label>
         <input type="email" id="ideaEmail" name="email" maxlength="200" placeholder="Your email address" autocomplete="email" hidden />
         <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <span class="cta-done" hidden><span data-got-it>Got it — I'll reply within a day.</span></span>
+        <span class="cta-done" hidden><svg class="tick-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.8l4.6 4.6L19.5 7" pathLength="1"/></svg><span data-got-it>Got it — I'll reply within a day.</span></span>
         <button type="submit" aria-label="Send"><span class="cta-send">Send</span><span class="cta-send-in">Send in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="cta-try" id="ideaTry">
@@ -2988,10 +2993,19 @@ FOLDERS.forEach(f => {
   const emailIn = form.elements.email;
   const btn = form.querySelector('button');
 
+  const TICK = document.querySelector('.cta-done .tick-draw')?.outerHTML || '';
+  const drawn = new WeakSet();
+  const shakeForm = () => {
+    if (reduced) return;
+    form.animate([0, -6, 6, -4, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-in-out' });
+  };
+
   function render() {
-    list.replaceChildren(...files.map((f, i) => {
+    list.replaceChildren(...files.map(f => {
       const li = document.createElement('li');
-      li.className = 'drop-file';
+      // Only new files drop in; the rest stay put when the list is redrawn.
+      li.className = drawn.has(f) ? 'drop-file still' : 'drop-file';
+      drawn.add(f);
       const icon = document.createElement('span');
       icon.className = 'drop-thumb';
       if (/^image\//.test(f.type) && !/heic|heif|tiff/i.test(f.type)) {
@@ -3017,10 +3031,23 @@ FOLDERS.forEach(f => {
       rm.setAttribute('aria-label', `Remove ${f.name}`);
       rm.addEventListener('click', e => {
         e.stopPropagation();
-        const gone = files.splice(i, 1)[0];
-        if (urls.has(gone)) { URL.revokeObjectURL(urls.get(gone)); urls.delete(gone); }
-        note.textContent = '';
-        render();
+        if (li.dataset.leaving) return;
+        li.dataset.leaving = '1';
+        const drop = () => {
+          const at = files.indexOf(f);
+          if (at >= 0) files.splice(at, 1);
+          if (urls.has(f)) { URL.revokeObjectURL(urls.get(f)); urls.delete(f); }
+          note.textContent = '';
+          render();
+        };
+        if (reduced) { drop(); return; }
+        // Fades first, then the row closes the gap, then it's really gone.
+        const wide = li.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+        li.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.85)' }], { duration: 160, easing: 'ease-out', fill: 'forwards' })
+          .finished.then(() => li.animate([{ width: wide + 'px', marginRight: '0px' }, { width: '0px', marginRight: -gap + 'px' }],
+            { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished)
+          .then(drop, drop);
       });
       li.append(icon, nm, sz, rm);
       return li;
@@ -3068,8 +3095,8 @@ FOLDERS.forEach(f => {
     e.preventDefault();
     const idea = ideaIn.value.trim();
     const email = emailIn.value.trim();
-    if (!idea) { note.textContent = 'Add a line about what it’s for.'; ideaIn.focus(); return; }
-    if (!EMAIL_OK.test(email)) { note.textContent = 'That email doesn’t look right.'; emailIn.focus(); return; }
+    if (!idea) { note.textContent = 'Add a line about what it’s for.'; ideaIn.focus(); shakeForm(); return; }
+    if (!EMAIL_OK.test(email)) { note.textContent = 'That email doesn’t look right.'; emailIn.focus(); shakeForm(); return; }
     btn.disabled = true;
     btn.textContent = 'Sending…';
     note.textContent = '';
@@ -3083,7 +3110,7 @@ FOLDERS.forEach(f => {
       if (!res.ok) throw new Error(`drop: ${res.status}`);
       zone.classList.add('sent');
       form.hidden = true;
-      note.textContent = `Sent. I’ll reply ${replyWhen()}.`;
+      note.innerHTML = `${TICK} Sent. I’ll reply ${replyWhen()}.`;
       finderPath.textContent = '~/sam/projects/your-project — sent';
       if (!reduced) { const r = zone.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
     } catch (err) {
@@ -3928,7 +3955,28 @@ if (gallery) {
   const lbMedia = lb.querySelector('.lb-media');
   const lbPlay = () => { if (reduced) return; const pr = lbVid.play(); if (pr && pr.catch) pr.catch(() => {}); };
 
-  function openLightbox(p) {
+  // The photo becomes the window: it opens out of the picture you pressed and
+  // goes back into it on closing.
+  const lbCard = lb.querySelector('.lb-card');
+  let lbFrom = null;
+  function lbFrames() {
+    const a = lbFrom && lbFrom.getBoundingClientRect();
+    if (reduced || !a || !a.width || a.bottom < 0 || a.top > innerHeight) return null;
+    const was = lbCard.style.transition;
+    lbCard.style.transition = 'none';
+    lbCard.style.transform = 'none';
+    const b = lbCard.getBoundingClientRect();
+    lbCard.style.transform = '';
+    void lbCard.offsetWidth;
+    lbCard.style.transition = was;
+    const s = Math.max(.05, a.width / b.width);
+    const x = a.left + a.width / 2 - (b.left + b.width / 2);
+    const y = a.top + a.height / 2 - (b.top + b.height / 2);
+    return [{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: 'none' }];
+  }
+
+  function openLightbox(p, from) {
+    lbFrom = from || null;
     lb.classList.remove('vplaying');
     lbVid.src = `media/${p.name}.mp4`;
     lbVid.poster = `media/${p.name}.jpg`;
@@ -3946,13 +3994,17 @@ if (gallery) {
       lbLink.style.display = 'none';
       lbUrl.textContent = p.name;
     }
+    const grow = lbFrames();
     lb.classList.add('open');
+    if (grow) lbCard.animate(grow, { duration: 480, easing: 'cubic-bezier(.32,.72,0,1)' });
     lb.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lb-lock');
     lbPlay();
   }
   function closeLightbox() {
+    const back = lbFrames();
     lb.classList.remove('open');
+    if (back) lbCard.animate(back.reverse(), { duration: 300, easing: 'cubic-bezier(.4,0,.1,1)' });
     lb.setAttribute('aria-hidden', 'true');
     lbVid.pause();
     document.body.classList.remove('lb-lock');
@@ -4007,7 +4059,7 @@ if (gallery) {
     };
     card.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') start(); });
     card.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') stop(); });
-    card.addEventListener('click', () => openLightbox(p));
+    card.addEventListener('click', () => openLightbox(p, card.querySelector('.photo')));
     return card;
   }
 

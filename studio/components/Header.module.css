@@ -160,9 +160,11 @@
 
 .logo {
   justify-self: center;
-  font: 800 2rem / 1 var(--font-display), sans-serif;
-  letter-spacing: -0.06rem;
-  padding: 0.8rem;
+  display: grid;
+  place-items: center;
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  font-size: 2.2rem;
 }
 
 .cta {
@@ -336,10 +338,6 @@
   .menuLabel {
     font-size: 1.5rem;
     padding: 0 1.8rem;
-  }
-
-  .logo {
-    font-size: 2.2rem;
   }
 
   .cta {

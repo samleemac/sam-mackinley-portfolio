@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight, Play, Square, X } from "lucide-react";
@@ -17,6 +17,8 @@ import {
   type Stage,
 } from "./engine";
 import { setChoices, useFooterChoices } from "./store";
+import { Beat, Glide, SwapIcon } from "@/components/details";
+import { growFrom, shrinkTo, stageBehind } from "@/components/details/motion";
 import styles from "./FooterGallery.module.css";
 
 // Previews render a desktop-sized page and scale it into the card.
@@ -248,16 +250,34 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
     [stopPlay],
   );
 
-  const close = useCallback(() => {
+  // The test drive grows out of the footer's own card and goes back into it.
+  const closing = useRef(false);
+  const unstage = useRef<(() => void) | null>(null);
+  const cardOf = () => (returnFocus.current ? document.getElementById(returnFocus.current)?.closest("li") : null);
+
+  const close = useCallback(async () => {
+    if (closing.current) return;
+    closing.current = true;
     stopPlay();
+    unstage.current?.();
+    await shrinkTo(dialogRef.current, cardOf());
     liveStage.current?.dispose();
     liveStage.current = null;
     setOpenId(null);
+    closing.current = false;
   }, [stopPlay]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const settle = stageBehind();
+    unstage.current = settle;
+    growFrom(dialogRef.current, cardOf());
+    return settle;
+  }, [isOpen]);
 
   const step = useCallback(
     (delta: number) => {
-      if (index < 0) return;
+      if (index < 0 || closing.current) return;
       stopPlay();
       const next = FOOTERS[(index + delta + FOOTERS.length) % FOOTERS.length];
       returnFocus.current = `fx-try-${next.id}`;
@@ -447,7 +467,7 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
 
       <div className={cx(styles.tray, trayHidden && styles.trayHidden)} inert={trayHidden}>
         <b aria-live="polite">
-          {picks.length === 1 ? "1 footer picked" : `${picks.length} footers picked`}
+          <Beat value={picks.length}>{picks.length === 1 ? "1 footer picked" : `${picks.length} footers picked`}</Beat>
         </b>
         <span className={styles.trayList}>{pickedTitles.join(", ")}</span>
         <button type="button" className={styles.trayClear} onClick={() => setChoices({ picks: [] })}>
@@ -468,7 +488,7 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
               aria-labelledby="fx-td-title"
             >
               <div className={styles.bar}>
-                <button type="button" className={styles.ib} onClick={close} aria-label="Close test drive">
+                <button type="button" className={styles.ib} onClick={close} aria-label="Close test drive" data-tip="Close (Esc)">
                   <X aria-hidden="true" />
                 </button>
                 <div className={styles.tdId}>
@@ -480,14 +500,15 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
                   </h2>
                 </div>
                 <div className={styles.tdNav}>
-                  <button type="button" className={styles.ib} onClick={() => step(-1)} aria-label="Previous footer">
+                  <button type="button" className={styles.ib} onClick={() => step(-1)} aria-label="Previous footer" data-tip="Previous footer">
                     <ChevronLeft aria-hidden="true" />
                   </button>
-                  <button type="button" className={styles.ib} onClick={() => step(1)} aria-label="Next footer">
+                  <button type="button" className={styles.ib} onClick={() => step(1)} aria-label="Next footer" data-tip="Next footer">
                     <ChevronRight aria-hidden="true" />
                   </button>
                 </div>
                 <div className={styles.seg} role="group" aria-label="Screen size">
+                  <Glide />
                   <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}>
                     Desktop
                   </button>
@@ -501,7 +522,7 @@ export function FooterGallery({ fontClassName }: FooterGalleryProps) {
                   onClick={togglePlay}
                   aria-label={playing ? "Stop" : "Play"}
                 >
-                  {playing ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
+                  <SwapIcon on={playing} from={<Play />} to={<Square />} />
                   <span>{playing ? "Stop" : "Play"}</span>
                 </button>
               </div>

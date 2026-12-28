@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Hand, Maximize2, Mouse, MousePointer2, MousePointerClick, RotateCcw, X } from "lucide-react";
 import { TemplatePills, type TemplatePage } from "@/components/TemplatePills";
 import { cx } from "@/lib/cx";
+import { growFrom, shrinkTo, stageBehind } from "@/components/details/motion";
 import styles from "./transitions/TransitionGallery.module.css";
 
 // A gallery of live demos, each in a card with Replay and Open full size, as
@@ -167,9 +168,17 @@ export function DemoGallery({
   const index = openId ? DEMOS.findIndex((d) => d.id === openId) : -1;
   const current = index >= 0 ? DEMOS[index] : null;
 
+  const closing = useRef(false);
+  const unstage = useRef<(() => void) | null>(null);
+  const shown = useRef<string | null>(null);
+  useEffect(() => {
+    shown.current = openId;
+  }, [openId]);
+
   const open = useCallback(
     (id: string, tryIt = false) => {
       returnFocus.current = `${idPrefix}-${tryIt ? "try" : "open"}-${id}`;
+      shown.current = id;
       setOpenId(id);
       setTrying(tryIt);
       setLiveKey((k) => k + 1);
@@ -177,11 +186,28 @@ export function DemoGallery({
     [idPrefix],
   );
 
-  const close = useCallback(() => setOpenId(null), []);
+  // Full size grows out of the demo's own card and goes back into it.
+  const close = useCallback(async () => {
+    if (closing.current || !shown.current) return;
+    closing.current = true;
+    unstage.current?.();
+    await shrinkTo(dialogRef.current, cards.current[shown.current]);
+    setOpenId(null);
+    closing.current = false;
+  }, []);
+
+  const isOpen = openId !== null;
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const settle = stageBehind();
+    unstage.current = settle;
+    growFrom(dialogRef.current, shown.current ? cards.current[shown.current] : null);
+    return settle;
+  }, [isOpen]);
 
   const step = useCallback(
     (delta: number) => {
-      if (index < 0) return;
+      if (index < 0 || closing.current) return;
       const next = DEMOS[(index + delta + DEMOS.length) % DEMOS.length];
       returnFocus.current = `${idPrefix}-open-${next.id}`;
       setOpenId(next.id);
@@ -314,7 +340,7 @@ export function DemoGallery({
               aria-labelledby={`${idPrefix}-td-title`}
             >
               <div className={styles.bar}>
-                <button type="button" className={styles.ib} onClick={close} aria-label="Close full size">
+                <button type="button" className={styles.ib} onClick={close} aria-label="Close full size" data-tip="Close (Esc)">
                   <X aria-hidden="true" />
                 </button>
                 <div className={styles.tdId}>
@@ -326,10 +352,10 @@ export function DemoGallery({
                   </h2>
                 </div>
                 <div className={styles.tdNav}>
-                  <button type="button" className={styles.ib} onClick={() => step(-1)} aria-label={`Previous ${noun.toLowerCase()}`}>
+                  <button type="button" className={styles.ib} onClick={() => step(-1)} aria-label={`Previous ${noun.toLowerCase()}`} data-tip={`Previous ${noun.toLowerCase()}`}>
                     <ChevronLeft aria-hidden="true" />
                   </button>
-                  <button type="button" className={styles.ib} onClick={() => step(1)} aria-label={`Next ${noun.toLowerCase()}`}>
+                  <button type="button" className={styles.ib} onClick={() => step(1)} aria-label={`Next ${noun.toLowerCase()}`} data-tip={`Next ${noun.toLowerCase()}`}>
                     <ChevronRight aria-hidden="true" />
                   </button>
                 </div>
