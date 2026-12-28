@@ -7,7 +7,7 @@ import { LP, Scroller, mix, ease } from "./scroll";
 import { after, page, PAGES, wantOne } from "./pages";
 import "./landing.css";
 
-// What sits round all seven pages: the way in and out. Picking a page grows
+// What sits round all eight pages: the way in and out. Picking a page grows
 // its picture from wherever it was on the screen until it is the screen, and
 // the real page starts underneath it. The picture is a photo of that page's
 // own first screen, so there's no join to see.

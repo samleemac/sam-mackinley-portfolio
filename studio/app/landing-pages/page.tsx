@@ -6,7 +6,7 @@ import { site } from "@/content";
 export const metadata: Metadata = {
   title: `Landing pages - ${site.name}`,
   description:
-    "Seven whole landing pages to open and scroll: a coffee roaster, a running shoe, an electric car, a flower farm, ice lollies, riding holidays and a photographer's portfolio.",
+    "Eight whole landing pages to open and scroll: a coffee roaster, a running shoe, an electric car, a flower farm, ice lollies, riding holidays, a photographer's portfolio and a cabin under the stars.",
 };
 
 export default function LandingPagesPage() {

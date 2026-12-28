@@ -1,4 +1,4 @@
-// The seven landing pages, in the order the gallery and the "next one" links
+// The eight landing pages, in the order the gallery and the "next one" links
 // show them. bg and ink colour the gallery card and the page-to-page wipe.
 
 export type LandingPage = {
@@ -83,6 +83,16 @@ export const PAGES: LandingPage[] = [
     tags: ["Endless zoom", "Shutter wipe", "Darkroom gallery"],
     bg: "#161312",
     ink: "#f1e9dd",
+  },
+  {
+    slug: "stars",
+    name: "Unlit",
+    kind: "Dark-sky cabin",
+    idea: "Scroll to put the lights out",
+    desc: "The number is how many stars you can see, and it's a real count of real stars. It starts at three. Scroll and the sky goes dark, the lamps go off, you look up from the bed, and you end with all four thousand of them over you.",
+    tags: ["One big number", "Real star map", "Layered glass"],
+    bg: "#0b1220",
+    ink: "#f3ece2",
   },
 ];
 
