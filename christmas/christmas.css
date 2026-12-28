@@ -35,7 +35,7 @@ html.xmas{
 .xmas #cursor.hot,.xmas #cursor.grab,.xmas #cursor.grabbing{background:rgba(255,255,255,.22);border-color:#fff}
 
 /* ---------- header ---------- */
-.xmas header{color:var(--on-night)}
+.xmas header{color:var(--on-night);--logo-cursor:#C9AAB0}
 .xmas header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
   background:linear-gradient(rgba(12,35,64,.94) 45%,rgba(12,35,64,0))}
 .xmas.xm-down header::before{opacity:1}

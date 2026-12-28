@@ -131,7 +131,7 @@ export function Header() {
               </span>
             </button>
             <Link href="/" className={styles.logo} onClick={close}>
-              <Logo label={site.shortName} />
+              <Logo label={site.shortName} main />
             </Link>
             <Link href="/contact" className={styles.cta} onClick={close} aria-label="Start a project">
               <span className={styles.ctaFull}>Start a project</span>

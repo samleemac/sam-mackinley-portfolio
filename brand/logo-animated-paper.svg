@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -420 3009 1458" role="img" aria-label="Sam.">
+<style>
+.i{fill:#F8F5F1}
+/* the cursor swings in, presses, and lets go */
+.f{animation:f .72s cubic-bezier(.22,.8,.24,1) both}
+.p{transform-origin:631px 296px;animation:p .46s .66s ease-in-out both}
+.c{fill:#C9AAB0;animation:c .34s 1.72s ease both}
+/* the a spreads out from the click */
+.a{transform-origin:671px 356px;animation:a .62s .8s cubic-bezier(.2,1.7,.36,1) both}
+/* the a with the cursor cut out waits underneath; the solid one fades to show it */
+.h{animation:in 1ms 1.6s both}
+.o{animation:c .34s 1.72s ease both}
+.s{transform-origin:524px 729px;animation:s .66s .98s cubic-bezier(.2,1.5,.36,1) both}
+.m{transform-origin:1037px 729px;animation:m .66s 1.04s cubic-bezier(.2,1.5,.36,1) both}
+/* the full stop hops out of the m */
+.x{animation:x .5s 1.24s cubic-bezier(.3,.6,.5,1) both,in 1ms 1.24s both}
+.y{transform-origin:1883px 729px;animation:y .78s 1.24s linear both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@keyframes f{from{transform:translate(1221px,664px) rotate(26deg);opacity:0}18%{opacity:1}to{transform:none}}
+@keyframes p{0%{transform:none}35%{transform:scale(.8)}100%{transform:none}}
+@keyframes c{to{opacity:0}}
+@keyframes a{0%{transform:scale(0)}100%{transform:none}}
+@keyframes s{0%{transform:translate(464px,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:none}}
+@keyframes m{0%{transform:translate(-648px,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:none}}
+@keyframes x{0%{transform:translateX(-208px)}100%{transform:none}}
+@keyframes y{0%{transform:translateY(0) scale(.6);animation-timing-function:cubic-bezier(.2,.6,.4,1)}34%{transform:translateY(-560px) scale(.96,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.4)}60%{transform:translateY(0) scale(.95,1.06);animation-timing-function:ease-out}66%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.6,.4,1)}80%{transform:translateY(-96px) scale(.97,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.4)}93%{transform:translateY(0) scale(1.07,.93)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.c,.o{opacity:0}}
+</style>
+<g class="i"><g class="x"><path class="y" d="M1797 652A86 86 0 0 1 1969 652A86 86 0 0 1 1797 652Z"/></g><path class="s" d="M344 222.83C344 199.14 333 178.02 315.64 162.29C294.8 143.41 266.93 134 239 134C211.07 134 183.2 143.41 162.36 162.29C145 178.02 134 199.14 134 222.83C134 244.93 137.22 262.5 156.59 274.77C180.72 290.05 224.18 297.71 252.14 303.3C300.66 313.01 350.68 323.16 393.09 350.01C452.41 387.57 478 446.25 478 515.17C478 576.78 451.06 633.84 405.61 675.01C360.08 716.26 300.24 738 239 738C177.76 738 117.92 716.26 72.39 675.01C26.94 633.84 0 576.78 0 515.17L134 515.17C134 538.86 145 559.98 162.36 575.71C183.2 594.59 211.07 604 239 604C266.93 604 294.8 594.59 315.64 575.71C333 559.98 344 538.86 344 515.17C344 493.07 340.78 475.5 321.41 463.23C297.28 447.95 253.82 440.29 225.86 434.7C177.34 424.99 127.32 414.84 84.91 387.99C25.59 350.43 0 291.75 0 222.83C0 161.22 26.94 104.16 72.39 62.99C117.92 21.74 177.76 0 239 0C300.24 0 360.08 21.74 405.61 62.99C451.06 104.16 478 161.22 478 222.83Z"/><path class="m" d="M1101 729V225H1297A196 196 0 0 1 1423 270.87A196 196 0 0 1 1549 225A196 196 0 0 1 1745 421V729H1605V409A56 56 0 0 0 1493 409V729H1353V409A56 56 0 0 0 1241 409V729Z"/><path class="h" fill-rule="evenodd" d="M780.5 216A256.5 256.5 0 0 1 1037 472.5L1037 729H780.5A256.5 256.5 0 0 1 780.5 216ZM647.95 301.45A11.43 11.43 0 0 0 631.01 313.88L698.19 604.9A11.43 11.43 0 0 0 718.86 608.65L760.53 545.92A7.04 7.04 0 0 1 772.08 545.68L849.92 652.85A14.95 14.95 0 0 0 870.9 656.09L904.77 631.09A14.95 14.95 0 0 0 908.05 610.37L832.35 504.46A7.04 7.04 0 0 1 836.07 493.62L902.81 473.76A11.43 11.43 0 0 0 905.34 452.94Z"/><g class="o"><path class="a" d="M780.5 216A256.5 256.5 0 0 1 1037 472.5L1037 729H780.5A256.5 256.5 0 0 1 780.5 216Z"/></g></g>
+<g class="f"><g class="p"><path class="c" d="M647.95 301.45A11.43 11.43 0 0 0 631.01 313.88L698.19 604.9A11.43 11.43 0 0 0 718.86 608.65L760.53 545.92A7.04 7.04 0 0 1 772.08 545.68L849.92 652.85A14.95 14.95 0 0 0 870.9 656.09L904.77 631.09A14.95 14.95 0 0 0 908.05 610.37L832.35 504.46A7.04 7.04 0 0 1 836.07 493.62L902.81 473.76A11.43 11.43 0 0 0 905.34 452.94Z"/></g></g>
+</svg>

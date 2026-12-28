@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { nav, site } from "@/content";
 import { REST, resting } from "@/lib/rest";
+import { Logo } from "./Logo";
 import "./site-footer.css";
 
 // Client sites on the wall behind the curtain (screenshots in public/stack).
@@ -151,7 +152,7 @@ export function Footer() {
         <div className="sf-in">
           <div className="sf-brand">
             <Link className="sf-logo" href="/">
-              {site.shortName}
+              <Logo label={site.shortName} onSight />
             </Link>
             <p>Websites for owner-run businesses: designed, built and looked after.</p>
             <span className={inNow === "1" ? "sf-now in" : "sf-now"} data-empty={nowText ? undefined : ""} aria-live="polite">
