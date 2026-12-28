@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// The one scroll engine all eight landing pages share. A page says which of
+// The one scroll engine all nine landing pages share. A page says which of
 // its sections stay put while you scroll (pin) and which just pass by (pass),
 // and gets back a number from 0 to 1 for each, eased a little so a mouse
 // wheel's clicks don't show. It sleeps whenever nothing's moving.
