@@ -17,7 +17,8 @@
   gap: clamp(4.4rem, 5vw, 8rem) clamp(2rem, 2.6vw, 4rem);
   margin-top: clamp(4rem, 5vw, 7rem);
 }
-.card:first-child {
+/* The first and the newest get the full width, with pairs in between. */
+.card:is(:first-child, :last-child:nth-child(even)) {
   grid-column: 1 / -1;
 }
 .link {
@@ -118,28 +119,28 @@
 .big:hover {
   transform: translateY(-0.2rem);
 }
-.card:first-child .words {
+.card:is(:first-child, :last-child:nth-child(even)) .words {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   column-gap: 5rem;
 }
-.card:first-child .top {
+.card:is(:first-child, :last-child:nth-child(even)) .top {
   grid-row: 1;
 }
-.card:first-child .idea {
+.card:is(:first-child, :last-child:nth-child(even)) .idea {
   grid-column: 1;
 }
-.card:first-child :is(.desc, .tags, .open) {
+.card:is(:first-child, :last-child:nth-child(even)) :is(.desc, .tags, .open) {
   grid-column: 2;
 }
-.card:first-child .desc {
+.card:is(:first-child, :last-child:nth-child(even)) .desc {
   grid-row: 1 / span 2;
 }
-.card:first-child .top {
+.card:is(:first-child, :last-child:nth-child(even)) .top {
   flex-direction: column;
   gap: 0.8rem;
   justify-content: flex-start;
 }
-.card:first-child .name {
+.card:is(:first-child, :last-child:nth-child(even)) .name {
   font-size: clamp(3.4rem, 5vw, 7.6rem);
 }
 .end {
@@ -168,10 +169,10 @@
   .grid {
     grid-template-columns: 1fr;
   }
-  .card:first-child .words {
+  .card:is(:first-child, :last-child:nth-child(even)) .words {
     grid-template-columns: 1fr;
   }
-  .card:first-child :is(.desc, .tags, .open, .idea) {
+  .card:is(:first-child, :last-child:nth-child(even)) :is(.desc, .tags, .open, .idea) {
     grid-column: 1;
     grid-row: auto;
   }
