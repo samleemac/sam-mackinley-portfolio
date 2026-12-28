@@ -216,7 +216,13 @@ walker (`PackDemo`, dogs in `pack.ts`). Businesses and prices are made up.
 
 ## Logo
 
-`components/Logo.tsx` draws "Sam." with a cursor cut out of the a, in the colour of the text around it. The tab icon is `app/icon.svg`, the phone home-screen icon `app/apple-icon.png`. Files to send people (ink, paper, plum, square icon) are in `/brand` at the top of the repo, and the portfolio uses the same drawing in `index.html`.
+`components/Logo.tsx` draws "Sam." with a cursor cut out of the a, in the colour of the text around it. The icon is that a on its own: `app/icon.svg` for tabs (it turns light in a dark browser), `app/apple-icon.png` for phones. Files to send people, still and animated, are in `/brand` at the top of the repo.
+
+How it moves is in `components/logo.css`, and the portfolio's `index.html` has the same rules, so change both.
+
+- **In full** (about two seconds): once per visit, on whichever page comes first. A small script in the head (`LogoScript.tsx`, and the same one in `index.html`) decides before the page is painted and leaves a note in `sessionStorage` (`sm-logo`) that both sites share. The Playful footer's big logo also plays in full when it scrolls into view.
+- **Tap** (half a second): on every page after that, and when somebody points at the logo.
+- Nothing moves for visitors who ask for less motion. `--logo-cursor` sets the colour of the cursor while it plays.
 
 ## Interface details
 

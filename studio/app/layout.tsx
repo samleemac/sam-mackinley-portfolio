@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { CalmHeader } from "@/components/calm/CalmHeader";
+import { LogoScript } from "@/components/LogoScript";
 import { Details } from "@/components/details";
 import { ViewDock } from "@/components/ViewSwitch";
 import { getChosenView } from "@/lib/view-server";
@@ -57,8 +58,10 @@ export default async function RootLayout({
       data-view={view}
       style={{ colorScheme: "light" }}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <body className={inter.className}>
+        <LogoScript />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>

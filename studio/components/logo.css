@@ -1,0 +1,92 @@
+/* Sam's logo and how it moves (components/Logo.tsx, and the portfolio's index.html).
+   Full: a cursor clicks, the a grows from under it, the S and m spring out and the
+   full stop hops into place. Tap: the a presses and the full stop hops. */
+.lg {
+  display: block;
+  height: 1em;
+  width: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+.lg-fly,
+.lg-lid {
+  display: none;
+}
+.lg-cur {
+  fill: var(--logo-cursor, #7a5860);
+}
+html[data-logo="full"] .lg-main .lg-fly,
+.lg[data-play="full"] .lg-fly {
+  display:block;
+  animation:lg-f .72s cubic-bezier(.22,.8,.24,1) both;
+}
+html[data-logo="full"] .lg-main .lg-press,
+.lg[data-play="full"] .lg-press {
+  transform-origin:631px 296px;
+  animation:lg-p .46s .66s ease-in-out both;
+}
+html[data-logo="full"] .lg-main .lg-cur,
+.lg[data-play="full"] .lg-cur {
+  animation:lg-c .34s 1.72s ease both;
+}
+html[data-logo="full"] .lg-main .lg-solid,
+.lg[data-play="full"] .lg-solid {
+  transform-origin:671px 356px;
+  animation:lg-a .62s .8s cubic-bezier(.2,1.7,.36,1) both;
+}
+html[data-logo="full"] .lg-main .lg-lid,
+.lg[data-play="full"] .lg-lid {
+  display:block;
+  animation:lg-c .34s 1.72s ease both;
+}
+html[data-logo="full"] .lg-main .lg-a,
+.lg[data-play="full"] .lg-a {
+  animation:lg-in 1ms 1.6s both;
+}
+html[data-logo="full"] .lg-main .lg-s,
+.lg[data-play="full"] .lg-s {
+  transform-origin:524px 729px;
+  animation:lg-s .66s .98s cubic-bezier(.2,1.5,.36,1) both;
+}
+html[data-logo="full"] .lg-main .lg-m,
+.lg[data-play="full"] .lg-m {
+  transform-origin:1037px 729px;
+  animation:lg-m .66s 1.04s cubic-bezier(.2,1.5,.36,1) both;
+}
+html[data-logo="full"] .lg-main .lg-roll,
+.lg[data-play="full"] .lg-roll {
+  animation:lg-x .5s 1.24s cubic-bezier(.3,.6,.5,1) both,lg-in 1ms 1.24s both;
+}
+html[data-logo="full"] .lg-main .lg-dot,
+.lg[data-play="full"] .lg-dot {
+  transform-origin:1883px 729px;
+  animation:lg-y .78s 1.24s linear both;
+}
+.lg[data-play="tap"] .lg-a {
+  transform-origin: 780px 729px;
+  animation: lg-tap 0.46s ease-in-out both;
+}
+.lg[data-play="tap"] .lg-dot {
+  transform-origin:1883px 729px;
+  animation: lg-hop 0.62s 0.1s linear both;
+}
+@keyframes lg-in{from{opacity:0}to{opacity:1}}
+@keyframes lg-f{from{transform:translate(1221px,664px) rotate(26deg);opacity:0}18%{opacity:1}to{transform:none}}
+@keyframes lg-p{0%{transform:none}35%{transform:scale(.8)}100%{transform:none}}
+@keyframes lg-c{to{opacity:0}}
+@keyframes lg-a{0%{transform:scale(0)}100%{transform:none}}
+@keyframes lg-s{0%{transform:translate(464px,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:none}}
+@keyframes lg-m{0%{transform:translate(-648px,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:none}}
+@keyframes lg-x{0%{transform:translateX(-208px)}100%{transform:none}}
+@keyframes lg-y{0%{transform:translateY(0) scale(.6);animation-timing-function:cubic-bezier(.2,.6,.4,1)}34%{transform:translateY(-560px) scale(.96,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.4)}60%{transform:translateY(0) scale(.95,1.06);animation-timing-function:ease-out}66%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.6,.4,1)}80%{transform:translateY(-96px) scale(.97,1.03);animation-timing-function:cubic-bezier(.6,0,.8,.4)}93%{transform:translateY(0) scale(1.07,.93)}100%{transform:none}}
+@keyframes lg-tap{30%{transform:scale(1.05,.86)}65%{transform:scale(.98,1.04)}100%{transform:none}}
+@keyframes lg-hop{0%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}32%{transform:translateY(-300px) scale(.97,1.04);animation-timing-function:cubic-bezier(.6,0,.8,.4)}58%{transform:translateY(0) scale(.96,1.04)}66%{transform:scale(1.16,.84);animation-timing-function:cubic-bezier(.2,.6,.4,1)}82%{transform:translateY(-56px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce) {
+  .lg * {
+    animation: none !important;
+  }
+  .lg-fly,
+  .lg-lid {
+    display: none !important;
+  }
+}

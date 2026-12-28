@@ -163,6 +163,7 @@
   left: 0;
   right: 0;
   color: var(--c-on-night);
+  --logo-cursor: #c9aab0;
 }
 
 .headOver .headNav a:hover {

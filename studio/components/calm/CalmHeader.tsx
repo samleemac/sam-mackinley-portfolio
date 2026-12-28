@@ -44,7 +44,7 @@ export function CalmHeader() {
         {calm.status}
       </Link>
       <Link href="/" className={styles.logo}>
-        <Logo label={site.name} />
+        <Logo label={site.name} main />
       </Link>
       <div className={styles.headRight}>
         <nav aria-label="Primary" className={styles.headNav}>

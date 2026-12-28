@@ -236,8 +236,8 @@
 
 .sf-logo {
   display: inline-block;
-  font: 800 clamp(44px, 5vw, 76px)/0.9 var(--disp);
-  letter-spacing: -0.06em;
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: 1;
   color: var(--ink);
 }
 
