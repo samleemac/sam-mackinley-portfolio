@@ -1,0 +1,854 @@
+/* N32 Unfolding nav. .f1 to .f9 are the nine switches: without a class the
+   menu is the stock one, and each class makes one change to it. */
+
+.uf {
+  --wide: cubic-bezier(0.2, 0, 0, 1);
+  --tall: cubic-bezier(0.3, 0.65, 0.05, 1);
+  --soft: cubic-bezier(0.19, 1, 0.22, 1);
+  background: #16211a;
+  color: #fff;
+}
+
+.photos,
+.photos picture,
+.photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photos picture {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.photos .now {
+  opacity: 1;
+}
+
+.photos img {
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.6s var(--soft);
+}
+
+.photos .now img {
+  transform: none;
+}
+
+.photos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 16 11 / 0.84), rgb(8 16 11 / 0.68) 26%, transparent 60%);
+}
+
+/* ---------- the page ---------- */
+
+.copy {
+  position: absolute;
+  left: 4cqw;
+  top: 9cqh;
+  width: 27cqw;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0s 0.3s,
+    visibility 0s 0.3s;
+}
+
+.copy.now {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s 0.12s ease,
+    transform 0.9s 0.12s var(--soft);
+}
+
+.copy h3 {
+  margin: 0 0 0.32em;
+  font-family: var(--nv-marcellus), serif;
+  font-size: 6.6cqw;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 0;
+  font-size: max(18px, 1.45cqw);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.copy dl {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: max(15px, 1.1cqw);
+  line-height: 1.35;
+}
+
+.copy dl div {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+}
+
+.copy dt {
+  opacity: 0.75;
+}
+
+.copy dd {
+  margin: 0;
+}
+
+/* ---------- the nine switches ---------- */
+
+.fixes {
+  position: absolute;
+  z-index: 3;
+  right: 4cqw;
+  top: 50%;
+  width: 246px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #f5f1e8;
+  color: #1c1a15;
+  font-size: 15px;
+  line-height: 1.2;
+  transform: translateY(-50%);
+}
+
+.fixes button {
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: #e4dece;
+}
+
+.ends button {
+  height: 38px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.ends [aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(40 30 10 / 0.18);
+}
+
+.fixes ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fixes li button {
+  display: grid;
+  grid-template-columns: 1.4em 1fr auto;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.fixes li b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #6d6654;
+}
+
+.fixes li i {
+  width: 34px;
+  height: 20px;
+  border-radius: 20px;
+  background: #b9b09a;
+  transition: background 0.2s ease;
+}
+
+.fixes li i::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s var(--wide);
+}
+
+.fixes [aria-pressed="true"] i {
+  background: #2c6a45;
+}
+
+.fixes [aria-pressed="true"] i::after {
+  transform: translateX(14px);
+}
+
+.uf button:focus-visible,
+.uf a:focus-visible {
+  outline: 3px solid #8fd1a6;
+  outline-offset: 2px;
+}
+
+.fixes button:focus-visible {
+  outline-color: #2c6a45;
+}
+
+/* ---------- the menu, as it comes out of the box ---------- */
+
+.nav {
+  --w: min(500px, 100cqw - 32px);
+  --ink: #17181a;
+  --quiet: #63666d;
+  --line: #e4e5e8;
+  --skin: #fff;
+  --round: 14px;
+  --here: #3f9561;
+  --px: 16px;
+  --pt: 16px;
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(20px, 3.5cqh);
+  width: min(312px, 100cqw - 32px);
+  color: var(--ink);
+  transform: translateX(-50%);
+  border-radius: var(--round);
+}
+
+.open .nav {
+  width: var(--w);
+}
+
+/* Two boxes, until the third switch makes them one. */
+.sheet,
+.bar {
+  border-radius: var(--round);
+  background: var(--skin);
+}
+
+.sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.open .sheet {
+  grid-template-rows: 1fr;
+  margin-bottom: 10px;
+  visibility: visible;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.inner {
+  width: var(--w);
+  padding: var(--pt) var(--px) 16px;
+  transition: padding 0.5s var(--wide);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inner ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inner li {
+  transition: opacity 0.35s ease;
+}
+
+.inner a {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon,
+.chev {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition:
+    width 0.4s var(--wide),
+    height 0.4s var(--wide),
+    margin 0.4s var(--wide),
+    opacity 0.25s ease;
+}
+
+.icon {
+  width: 42px;
+  height: 42px;
+  margin-right: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.chev {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--quiet);
+}
+
+.inner svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.words {
+  display: block;
+  min-width: 0;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+}
+
+.word {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: font-size 0.5s var(--wide);
+}
+
+.word em {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #ebe7ff;
+  color: #4a33b8;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.words small {
+  display: block;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* The page you're on. */
+.inner a[aria-current] .word::after {
+  content: "";
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.28em;
+  border-radius: 50%;
+  background: var(--here);
+  vertical-align: 0.28em;
+}
+
+.inner hr {
+  height: 1px;
+  margin: 14px 0;
+  border: 0;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+.small {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.small span {
+  display: flex;
+  align-items: center;
+}
+
+.small svg {
+  flex: none;
+  width: 18px;
+  margin-right: 10px;
+  transition:
+    width 0.4s var(--wide),
+    margin 0.4s var(--wide),
+    opacity 0.25s ease;
+}
+
+.start {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #17181a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 10px 0 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.brand svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.brand .vein {
+  fill: none;
+  stroke: var(--gap, #fff);
+  stroke-width: 1.5;
+}
+
+.menu {
+  display: grid;
+  height: 44px;
+  padding: 0 22px;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #17181a;
+  color: #fff;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.menu span {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.55s var(--soft),
+    opacity 0.3s ease;
+}
+
+.menu [aria-hidden="true"] {
+  opacity: 0;
+  transform: translateY(70%);
+}
+
+.menu [aria-hidden="true"]:first-child {
+  transform: translateY(-70%);
+}
+
+/* ---------- 1. what nobody asked for folds away ---------- */
+
+.eyebrow,
+.words small,
+.start,
+.word em {
+  overflow: hidden;
+  transition:
+    max-height 0.45s var(--wide),
+    max-width 0.45s var(--wide),
+    margin 0.45s var(--wide),
+    opacity 0.2s ease;
+}
+
+.eyebrow,
+.words small {
+  max-height: 22px;
+}
+
+.start {
+  max-height: 46px;
+}
+
+.f1 .eyebrow,
+.f1 .words small,
+.f1 .start,
+.f1 .word em {
+  max-height: 0;
+  margin-block: 0;
+  opacity: 0;
+}
+
+.f1 .word em {
+  display: none;
+}
+
+/* ---------- 2. the icons go ---------- */
+
+.f2 .icon {
+  width: 0;
+  height: 0;
+  margin: 0;
+  border-color: transparent;
+  opacity: 0;
+}
+
+.f2 .chev,
+.f2 .small svg {
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+
+.f2 a {
+  padding-left: 0;
+}
+
+/* ---------- 3. the bar and the panel are one thing ---------- */
+
+.f3 {
+  background: var(--skin);
+}
+
+.f3 .sheet,
+.f3 .bar {
+  background: none;
+}
+
+.open .f3 .sheet {
+  margin-bottom: 0;
+}
+
+/* ---------- 4. a face with some character, and far bigger ---------- */
+
+.f4 .word {
+  font-family: var(--nv-marcellus), serif;
+  font-size: clamp(34px, 6cqh, 44px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.f4 .word em {
+  font-family: var(--tx-sans), sans-serif;
+  letter-spacing: 0;
+  vertical-align: 0.6em;
+}
+
+.f4 .inner a {
+  padding-block: 1px;
+}
+
+.f4 .mask {
+  /* Room for the tail of a g, without pushing the lines apart. */
+  padding-bottom: 12px;
+  margin-bottom: -9px;
+}
+
+.f4 .brand {
+  font-family: var(--nv-marcellus), serif;
+  font-size: 23px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 5. room to breathe ---------- */
+
+.f5 {
+  --px: 38px;
+  --pt: clamp(34px, 6.4cqh, 50px);
+}
+
+.f5 .inner {
+  padding-bottom: 28px;
+}
+
+.f5 .inner hr {
+  margin: 26px 0 20px;
+}
+
+.f5 .bar {
+  height: 76px;
+  padding: 0 16px 0 22px;
+}
+
+.open .f5 .bar {
+  height: 84px;
+  padding: 0 24px 8px 36px;
+}
+
+/* ---------- 6. round corners, and a pill for the button ---------- */
+
+.f6 {
+  --round: 32px;
+}
+
+.f6 .menu,
+.f6 .start {
+  border-radius: 30px;
+}
+
+/* ---------- 7. nearly black, and you can see through it ---------- */
+
+.f7 {
+  --ink: #f7f4ee;
+  --quiet: rgb(247 244 238 / 0.78);
+  --line: rgb(247 244 238 / 0.2);
+  --skin: rgb(15 14 12 / 0.74);
+  --gap: #1b1a17;
+  --here: #7fd39d;
+}
+
+.f7.f3,
+.f7:not(.f3) .sheet,
+.f7:not(.f3) .bar {
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.f7 .menu,
+.f7 .start {
+  background: #f7f4ee;
+  color: #17150f;
+}
+
+/* ---------- 8. it unfolds: wider, then taller, then the words ---------- */
+
+.f8 {
+  transition:
+    width 0.5s 0.09s var(--wide),
+    background 0.4s ease,
+    border-radius 0.4s ease;
+}
+
+.open .f8 {
+  transition:
+    width 0.65s var(--wide),
+    background 0.4s ease,
+    border-radius 0.4s ease;
+}
+
+.f8 .sheet {
+  transition:
+    grid-template-rows 0.5s var(--tall),
+    margin 0.5s var(--tall),
+    visibility 0s 0.5s;
+}
+
+.open .f8 .sheet {
+  transition:
+    grid-template-rows 0.65s 0.12s var(--tall),
+    margin 0.65s 0.12s var(--tall),
+    visibility 0s;
+}
+
+.f8 .bar {
+  transition:
+    height 0.65s var(--wide),
+    padding 0.65s var(--wide);
+}
+
+.f8 .inner {
+  opacity: 0;
+  transition:
+    padding 0.5s var(--wide),
+    opacity 0.16s ease;
+}
+
+.open .f8 .inner {
+  opacity: 1;
+  transition:
+    padding 0.5s var(--wide),
+    opacity 0.1s ease;
+}
+
+.f8 .word,
+.f8 .small span {
+  transform: translateY(115%);
+  transition:
+    font-size 0.5s var(--wide),
+    transform 0s 0.4s;
+}
+
+.f8 .small {
+  overflow: hidden;
+}
+
+.f8 .inner hr {
+  transform: scaleX(0);
+  transition: transform 0s 0.4s;
+}
+
+.open .f8 .word,
+.open .f8 .small span {
+  transform: none;
+  transition:
+    font-size 0.5s var(--wide),
+    transform 1s calc(0.2s + var(--i, 5) * 0.06s) var(--soft);
+}
+
+.open .f8 .inner hr {
+  transform: none;
+  transition: transform 1s 0.44s var(--soft);
+}
+
+/* ---------- 9. point at one and the others step back ---------- */
+
+.inner .hot a {
+  background: rgb(120 124 134 / 0.13);
+}
+
+.f9 .hot a {
+  background: none;
+}
+
+.f9 .words {
+  transition: transform 0.6s var(--soft);
+}
+
+.f9 .hot .words {
+  transform: translateX(12px);
+}
+
+.f9 .back {
+  opacity: 0.38;
+}
+
+/* ---------- smaller screens ---------- */
+
+@container (max-width: 1180px) {
+  .copy {
+    width: min(30em, 62cqw);
+  }
+
+  .copy h3 {
+    font-size: 11cqw;
+  }
+
+  .copy.now {
+    transition:
+      opacity 0.3s ease,
+      transform 0.9s 0.12s var(--soft);
+  }
+
+  .open .copy.now {
+    opacity: 0;
+  }
+}
+
+/* Not enough room for the menu to sit in the middle beside the switches. */
+@container (min-width: 861px) and (max-width: 1100px) {
+  .nav {
+    left: calc((100cqw - 246px - 4cqw) / 2);
+  }
+}
+
+@container (max-width: 860px) {
+  .photos::after {
+    background: linear-gradient(rgb(8 16 11 / 0.84), rgb(8 16 11 / 0.74) 44%, transparent 76%);
+  }
+
+  .copy {
+    left: 16px;
+    top: 142px;
+    width: calc(100cqw - 32px);
+  }
+
+  .copy h3 {
+    font-size: clamp(60px, 18cqw, 120px);
+  }
+
+  .fixes {
+    left: 0;
+    right: 0;
+    top: 0;
+    width: auto;
+    padding: 10px 0;
+    border-radius: 0 0 20px 20px;
+    transform: none;
+  }
+
+  .ends {
+    margin: 0 16px;
+  }
+
+  .fixes ul {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .fixes li {
+    flex: none;
+  }
+
+  .fixes li button {
+    display: flex;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: #e9e3d4;
+    white-space: nowrap;
+  }
+
+  .f5 {
+    --px: 28px;
+  }
+
+  .open .f5 .bar {
+    padding: 0 18px 4px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uf *,
+  .uf *::after {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

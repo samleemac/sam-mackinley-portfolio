@@ -10,6 +10,7 @@ import {
   Gloock,
   Jost,
   Krona_One,
+  Marcellus,
   Newsreader,
   Syne,
   Young_Serif,
@@ -40,16 +41,17 @@ const young = Young_Serif({ subsets: ["latin"], display: "swap", preload: false,
 const jost = Jost({ subsets: ["latin"], display: "swap", preload: false, variable: "--nv-jost" });
 const abril = Abril_Fatface({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--nv-abril" });
 const figtree = Figtree({ subsets: ["latin"], display: "swap", preload: false, variable: "--nv-figtree" });
+const marcellus = Marcellus({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--nv-marcellus" });
 const bagel = Bagel_Fat_One({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--nv-bagel" });
 
 export const metadata: Metadata = {
   title: `Nav bars - ${site.name}`,
   description:
-    "Thirty-one working nav bars to watch or try, including a bar of real glass, a split-flap departures board, a museum floor plan you walk through, a department store lift, a book with index tabs, a nav that builds your shortlist, a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar, a you-are-here nav, a next-slot booking nav, an announcement bar, a basket nav, a wordmark nav, a call-back nav, a dock, a push-aside menu, a sticky book bar, a command menu and a mega menu that waits for you.",
+    "Thirty-two working nav bars to watch or try, including a small bar that unfolds into the whole menu, a bar of real glass, a split-flap departures board, a museum floor plan you walk through, a department store lift, a book with index tabs, a nav that builds your shortlist, a smart sticky nav, a thumb bar, a search-first nav, a picture menu, an open-now bar, a you-are-here nav, a next-slot booking nav, an announcement bar, a basket nav, a wordmark nav, a call-back nav, a dock, a push-aside menu, a sticky book bar, a command menu and a mega menu that waits for you.",
 };
 
 export default function NavBarsPage() {
-  const fonts = [newsreader, dmSans, krona, barlow, gloock, anton, archivo, syne, young, jost, abril, figtree, bagel].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
+  const fonts = [newsreader, dmSans, krona, barlow, gloock, anton, archivo, syne, young, jost, abril, figtree, bagel, marcellus].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
   return (
     <>
       <main id="main" className={fonts}>

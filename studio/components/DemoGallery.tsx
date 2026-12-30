@@ -25,7 +25,8 @@ export type Demo = {
   Component: ComponentType<DemoProps>;
   /** If set, the demo gets a "Try it yourself" button: it opens full size
       without the replay, and this hint shows until the visitor has a go. */
-  tryHint?: { kind: "pointer" | "scroll" | "click"; mouse: string; touch: string };
+  /** `raised` lifts the hint clear of a bar along the bottom. */
+  tryHint?: { kind: "pointer" | "scroll" | "click"; mouse: string; touch: string; raised?: boolean };
 };
 
 export type DemoGroup = { id: string; title: string; text: string };
@@ -107,7 +108,7 @@ function TryHint({ hint, stageRef }: { hint: NonNullable<Demo["tryHint"]>; stage
 
   const Icon = touch ? Hand : hint.kind === "scroll" ? Mouse : hint.kind === "click" ? MousePointerClick : MousePointer2;
   return (
-    <div className={cx(styles.hint, gone && styles.hintGone, hint.kind === "scroll" ? styles.hintScroll : styles.hintPoint)} aria-live="polite">
+    <div className={cx(styles.hint, gone && styles.hintGone, hint.raised && styles.hintRaised, hint.kind === "scroll" ? styles.hintScroll : styles.hintPoint)} aria-live="polite">
       <span className={styles.hintIcon}>
         <Icon aria-hidden="true" />
       </span>
