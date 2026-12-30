@@ -22,6 +22,7 @@ import { StringsNavDemo } from "./StringsNavDemo";
 import { BigTypeNavDemo } from "./BigTypeNavDemo";
 import { OrbitNavDemo } from "./OrbitNavDemo";
 import { DeparturesNavDemo } from "./DeparturesNavDemo";
+import { UnfoldNavDemo } from "./UnfoldNavDemo";
 import { StockingsDemo } from "../xmas/StockingsDemo";
 
 const DEMOS: Demo[] = [
@@ -34,6 +35,16 @@ const DEMOS: Demo[] = [
     who: "Asento, a made-up chair maker",
     Component: ShortlistNavDemo,
     tryHint: { kind: "scroll", mouse: "Scroll, and stop on two chairs you like. Then press the pill", touch: "Scroll, stop on two chairs, then tap the pill" },
+  },
+  {
+    id: "unfold",
+    group: "lead-unfold",
+    title: "Unfolding nav",
+    tags: ["Click", "Nine switches"],
+    desc: "A small glass bar that opens into the whole menu: wider first, taller a beat later, then the links rise in one by one. Point at one and the rest step back while its page shows behind the glass. Nine switches take it back to the stock menu it started as, and you can keep whichever ones you like.",
+    who: "Verdín, a made-up glasshouse",
+    Component: UnfoldNavDemo,
+    tryHint: { kind: "click", mouse: "Open the menu, run down the links, then flick the switches", touch: "Tap Menu, then try the switches along the top", raised: true },
   },
   {
     id: "christmas",
@@ -356,6 +367,11 @@ const GROUPS: DemoGroup[] = [
     text: "Most people leave a shop torn between two things. This one notices, and helps them choose.",
   },
   {
+    id: "lead-unfold",
+    title: "One menu, nine fixes",
+    text: "The menu every website seems to come with, and the nine changes that make it feel like yours. Flick any of them off to see what it was doing.",
+  },
+  {
     id: "lead-christmas",
     title: "For Christmas",
     text: "A menu nobody will mistake for the one you have in March. It swaps back in a minute on the 7th.",
@@ -395,8 +411,8 @@ export function NavGallery({ fontClass }: { fontClass?: string }) {
       pill="navbars"
       noun="Nav bar"
       heading="Nav bars, made yours"
-      intro="Thirty-one working nav bars: ten showpieces to be remembered by, one for Christmas, and thirteen built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
-      note="Hover, scroll and click: they all really work. The chairs, the department store’s shelves, the paint shop’s wall and the pool were made with AI. The city and museum photos are real."
+      intro="Thirty-two working nav bars: ten showpieces to be remembered by, one you can take apart, one for Christmas, and thirteen built around what research says helps people find things and get in touch. Watch them play, or try each one yourself."
+      note="Hover, scroll and click: they all really work. The chairs, the glasshouse, the department store’s shelves, the paint shop’s wall and the pool were made with AI. The city and museum photos are real."
       endTitle="Want one on your site?"
       endText="Pick the one you like and it gets built into your pages, with your name, colours and links, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a nav bar like the ones on /navbars."

@@ -410,6 +410,10 @@
   animation: hintBob 1.4s ease-in-out infinite;
 }
 
+.hintRaised {
+  bottom: max(13rem, 20%);
+}
+
 @keyframes hintIn {
   from {
     opacity: 0;
