@@ -5,7 +5,8 @@
   top: 0;
   left: 0;
   right: 0;
-  view-transition-name: sam-nav-island;
+  /* No view-transition-name here: in Chrome a named element can't see the page
+     behind it, which leaves the blur nothing to blur. */
 }
 
 .backdrop {
@@ -76,10 +77,9 @@
   -webkit-mask-image: linear-gradient(#000 0% 45%, #0000 85%);
 }
 
+/* Covers the whole bar, so nothing sharp gets through where the other fades. */
 .blurSoft {
   backdrop-filter: blur(0.8rem) saturate(140%);
-  mask-image: linear-gradient(#0000 25%, #000 70% 100%);
-  -webkit-mask-image: linear-gradient(#0000 25%, #000 70% 100%);
 }
 
 .bar {
