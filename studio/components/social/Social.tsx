@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { cx } from "@/lib/cx";
-import { covers, demo, fill, planText, posts, slug, steps, trades, type Step } from "./data";
-import { Hands, PostArt } from "./Posts";
+import { demo, fill, planText, posts, slug, steps, trades, type Step } from "./data";
+import { PostArt } from "./Posts";
+import { Avatar, BioLines, BioLink, Buttons, Covers, Row, Tabs, Top } from "./Profile";
 import s from "./social.module.css";
 
 const LAST = steps.length - 1;
@@ -12,45 +13,6 @@ const at = (id: string) => steps.findIndex((x) => x.id === id);
 const [NAME, BIO, LINK, COVERS, ROW1] = [at("name"), at("bio"), at("link"), at("covers"), at("row1")];
 /** How many posts are up at each step. */
 const upAt = (n: number) => Math.max(0, Math.min(9, (n - ROW1 + 1) * 3));
-
-function Avatar({ name, own, className }: { name: string; own: boolean; className?: string }) {
-  const initials = name
-    .split(/\s+/)
-    .filter((w) => !/^(the|and|&|of|a|for|at|in|on)$/i.test(w))
-    .slice(0, 2)
-    .map((w) => Array.from(w)[0]?.toUpperCase() ?? "")
-    .join("");
-  return (
-    <span className={cx(s.avatar, className)} aria-hidden="true">
-      {own ? <b>{initials || "?"}</b> : <Hands h={10} m={45} ticks />}
-    </span>
-  );
-}
-
-function Cover({ i }: { i: number }) {
-  const c = covers[i];
-  return (
-    <span className={cx(s.cover, s[c.paint])}>
-      {"img" in c ? (
-        <img src={`/studio/media/${c.img}.webp`} alt="" />
-      ) : c.icon === "pin" ? (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" fill="currentColor" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <g fill="currentColor">
-            <ellipse cx="8.6" cy="6.4" rx="2.1" ry="2.9" />
-            <ellipse cx="15.4" cy="6.4" rx="2.1" ry="2.9" />
-            <ellipse cx="4.4" cy="11.4" rx="1.9" ry="2.6" />
-            <ellipse cx="19.6" cy="11.4" rx="1.9" ry="2.6" />
-            <path d="M12 11c-3 0-5.8 3.7-5.8 6.4 0 1.9 1.4 2.8 2.9 2.8 1.1 0 1.8-.6 2.9-.6s1.8.6 2.9.6c1.5 0 2.9-.9 2.9-2.8C17.8 14.7 15 11 12 11z" />
-          </g>
-        </svg>
-      )}
-    </span>
-  );
-}
 
 /** Copies text, and says so for a moment. */
 function useCopy() {
@@ -76,6 +38,46 @@ function useCopy() {
   }, []);
   return [done, copy] as const;
 }
+
+/** Says when its first 120px have come far enough up the screen, and stays said. */
+function Seen({ className, children }: { className?: string; children: (on: boolean) => ReactNode }) {
+  const [on, setOn] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (on) return;
+    let raf = 0;
+    const look = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el?.offsetParent) return; // the other layout is showing
+      const r = el.getBoundingClientRect();
+      if (r.top + Math.min(120, r.height) < window.innerHeight * 0.8) setOn(true);
+    };
+    const ask = () => {
+      raf ||= requestAnimationFrame(look);
+    };
+    ask();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
+    };
+  }, [on]);
+  return (
+    <div ref={ref} className={className}>
+      {children(on)}
+    </div>
+  );
+}
+
+/** A length of the phone, on its colour. */
+const Cut = ({ paint, first, children }: { paint: Step["paint"]; first?: boolean; children: (on: boolean) => ReactNode }) => (
+  <div className={cx(s.band, first && s.first, s[paint])}>
+    <Seen className={s.piece}>{children}</Seen>
+  </div>
+);
 
 export function Social({ fontClass }: { fontClass: string }) {
   const [step, setStep] = useState(0);
@@ -106,7 +108,7 @@ export function Social({ fontClass }: { fontClass: string }) {
       const line = window.innerHeight * (window.innerWidth < 900 ? 0.86 : 0.62);
       let n = 0;
       texts.current.forEach((el, i) => {
-        if (el && el.getBoundingClientRect().top < line) n = i;
+        if (el?.offsetParent && el.getBoundingClientRect().top < line) n = i;
       });
       setStep(n);
     };
@@ -155,6 +157,27 @@ export function Social({ fontClass }: { fontClass: string }) {
   const note = own ? `The business is ${name}${place.trim() ? `, ${town}` : ""}. ` : "";
   const contact = (extra: string, text: string) => `/contact?for=coffee${extra}&note=${encodeURIComponent(note + text)}`;
 
+  const words = (x: Step) => (
+    <>
+      <h2>{x.title}</h2>
+      {x.body.map((b) => (
+        <p key={b}>{b}</p>
+      ))}
+      {x.id === "name" && (
+        <p className={s.actual}>
+          <Avatar name={name} own={own} className={s.tiny} />
+          <b>{slug(name)}</b> see you at eleven
+        </p>
+      )}
+      {x.id === "row1" && <p className={s.tip}>Press any post to see why it’s there, how to take it and what to write.</p>}
+      {x.id === "squint" && (
+        <button type="button" className={s.quietBtn} aria-pressed={squint} onClick={() => setSquint(!squint)}>
+          {squint ? "Open your eyes" : "Squint for me"}
+        </button>
+      )}
+    </>
+  );
+
   return (
     <div className={cx(s.wrap, fontClass)}>
       <section className={s.stage} aria-labelledby="social-title">
@@ -188,8 +211,10 @@ export function Social({ fontClass }: { fontClass: string }) {
             {soon && (
               <>
                 The {soon.soon} page isn’t ready yet.{" "}
-                <Link href={`/contact?for=${soon.for}&note=${encodeURIComponent(`Could you do the social media page for ${soon.soon === "trades" ? "trades" : `a ${soon.soon}`}?`)}`}>Ask me for it</Link>, or borrow
-                this one. Most of it holds.
+                <Link href={`/contact?for=${soon.for}&note=${encodeURIComponent(`Could you do the social media page for ${soon.soon === "trades" ? "trades" : `a ${soon.soon}`}?`)}`}>
+                  Ask me for it
+                </Link>
+                , or borrow this one. Most of it holds.
               </>
             )}
           </p>
@@ -214,122 +239,18 @@ export function Social({ fontClass }: { fontClass: string }) {
             <div className={s.screen} ref={screen}>
               <div className={s.page} ref={page} style={{ transform: `translateY(${-shift}px)` }}>
                 <div data-at="top">
-                  <div className={s.bar}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M15 4l-8 8 8 8" />
-                    </svg>
-                    <b className={cx(step < NAME && s.blank)}>{step >= NAME ? slug(name) : "username"}</b>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />
-                    </svg>
-                  </div>
-                  <div className={s.head}>
-                    <span className={cx(s.ring, step >= LAST && s.ringOn)}>
-                      <span className={s.nobody} aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                          <circle cx="12" cy="9" r="4.4" />
-                          <path d="M3.5 22c.6-5 4-7.4 8.5-7.4s7.9 2.4 8.5 7.400z" />
-                        </svg>
-                      </span>
-                      <span className={cx(s.pop, step >= NAME && s.in)}>
-                        <Avatar name={name} own={own} />
-                      </span>
-                    </span>
-                    <dl className={s.stats}>
-                      <div>
-                        <dd>{up}</dd>
-                        <dt>posts</dt>
-                      </div>
-                      <div>
-                        <dd aria-label="left blank">–</dd>
-                        <dt>followers</dt>
-                      </div>
-                      <div>
-                        <dd aria-label="left blank">–</dd>
-                        <dt>following</dt>
-                      </div>
-                    </dl>
-                  </div>
+                  <Top on={step >= NAME} name={name} own={own} up={up} grown={step >= LAST} />
                 </div>
-
                 <div className={s.bio} data-at="bio">
-                  <p className={cx(s.line, step >= BIO && s.in)}>
-                    <b>
-                      {name} | Coffee in {town}
-                    </b>
-                  </p>
-                  {["Flat whites, matcha, things with butter in", "Look for the green tiles", "Open at eight, shut when the cake’s gone"].map((l) => (
-                    <p key={l} className={cx(s.line, step >= BIO && s.in)}>
-                      {l}
-                    </p>
-                  ))}
-                  <p className={cx(s.line, s.url, step >= LINK && s.in)} data-at="link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.200a4.5 4.5 0 0 0-6.4-6.400L12 5.600M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.200a4.5 4.5 0 0 0 6.4 6.400l1.2-1.2" />
-                    </svg>
-                    Menu, hours and how to find us
-                  </p>
+                  <BioLines on={step >= BIO} name={name} town={town} />
+                  <BioLink on={step >= LINK} />
                 </div>
-
-                <div className={s.btns} aria-hidden="true">
-                  <span>Follow</span>
-                  <span>Message</span>
-                  <span>Directions</span>
-                </div>
-
-                <ul className={s.covers} data-at="covers">
-                  {covers.map((c, i) => (
-                    <li key={c.label}>
-                      <span className={s.hole}>
-                        <span className={cx(s.pop, step >= COVERS && s.in)} style={{ transitionDelay: `${i * 70}ms` }}>
-                          <Cover i={i} />
-                        </span>
-                      </span>
-                      <span className={cx(step < COVERS && s.blank)}>{step >= COVERS ? c.label : "Cover"}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className={s.tabs} aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.300h16M4 14.700h16" />
-                  </svg>
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 4h16v16H4zM10 8.500v7l6-3.500z" />
-                  </svg>
-                </div>
-
+                <Buttons />
+                <Covers on={step >= COVERS} />
+                <Tabs />
                 <div className={cx(s.grid, squint && step === at("squint") && s.squint)} data-at="grid">
                   {[0, 1, 2].map((r) => (
-                    <div key={r} className={s.row} data-at={`row${r + 1}`}>
-                      {posts.slice(r * 3, r * 3 + 3).map((p, k) => {
-                        const i = r * 3 + k;
-                        const on = i < up;
-                        return (
-                          <div key={p.id} className={s.cell}>
-                            <span className={cx(s.job, step < ROW1 && s.jobOff)} aria-hidden="true">
-                              {p.plan}
-                            </span>
-                            <button
-                              type="button"
-                              className={cx(s.tile, on && s.in)}
-                              style={{ transitionDelay: on ? `${k * 90}ms` : "0ms" }}
-                              disabled={!on}
-                              aria-hidden={!on || undefined}
-                              aria-label={`${p.alt} Open to see why it works.`}
-                              onClick={() => setOpen(i)}
-                            >
-                              <PostArt id={p.id} />
-                              {r === 0 && (
-                                <svg viewBox="0 0 24 24" className={s.pin} aria-hidden="true">
-                                  <path d="M14.5 2.500l7 7-2 1-3.5 3.5-.5 5-1.5 1.5-5-5L3 21.5 2.5 21l6-6-5-5L5 8.500l5-.5L13.5 4.500z" fill="currentColor" />
-                                </svg>
-                              )}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
+                    <Row key={r} r={r} on={up > r * 3} planned={step >= ROW1} onOpen={setOpen} />
                   ))}
                 </div>
               </div>
@@ -348,25 +269,69 @@ export function Social({ fontClass }: { fontClass: string }) {
                   texts.current[i] = el;
                 }}
               >
-                <h2>{x.title}</h2>
-                {x.body.map((b) => (
-                  <p key={b}>{b}</p>
-                ))}
-                {x.id === "name" && (
-                  <p className={s.actual}>
-                    <Avatar name={name} own={own} className={s.tiny} />
-                    <b>{slug(name)}</b> see you at eleven
-                  </p>
-                )}
-                {x.id === "row1" && <p className={s.tip}>Press any post to see why it’s there, how to take it and what to write.</p>}
-                {x.id === "squint" && (
-                  <button type="button" className={s.quietBtn} aria-pressed={squint} onClick={() => setSquint(!squint)}>
-                    {squint ? "Open your eyes" : "Squint for me"}
-                  </button>
-                )}
+                {words(x)}
               </li>
             );
           })}
+        </ol>
+
+        {/* Phones: the profile is the page. One long phone, with a note laid across it after each part. */}
+        <ol className={s.flow}>
+          {steps.slice(1, ROW1 + 3).map((x, k) => (
+            <li key={x.id}>
+              <Cut paint={x.paint} first={k === 0}>
+                {(on) =>
+                  k === 0 ? (
+                    <Top on={on} name={name} own={own} up={0} grown={false} />
+                  ) : x.id === "bio" ? (
+                    <div className={s.bio}>
+                      <BioLines on={on} name={name} town={town} />
+                    </div>
+                  ) : x.id === "link" ? (
+                    <>
+                      <div className={s.bio}>
+                        <BioLink on={on} />
+                      </div>
+                      <Buttons />
+                    </>
+                  ) : x.id === "covers" ? (
+                    <Covers on={on} />
+                  ) : (
+                    <>
+                      {x.id === "row1" && <Tabs />}
+                      <Row r={Number(x.id.slice(-1)) - 1} on={on} onOpen={setOpen} />
+                    </>
+                  )
+                }
+              </Cut>
+              <div className={s.slip}>{words(x)}</div>
+            </li>
+          ))}
+          <li>
+            <div className={cx(s.band, s.whole, s.green)}>
+              <Seen className={s.piece}>
+                {(on) => (
+                  <>
+                    <Top on name={name} own={own} up={9} grown={on} />
+                    <div className={s.bio}>
+                      <BioLines on name={name} town={town} />
+                      <BioLink on />
+                    </div>
+                    <Buttons />
+                    <Covers on />
+                    <Tabs />
+                    <div className={cx(s.grid, squint && s.squint)}>
+                      {[0, 1, 2].map((r) => (
+                        <Row key={r} r={r} on onOpen={setOpen} />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </Seen>
+            </div>
+            <div className={s.slip}>{words(steps[LAST - 1])}</div>
+            <div className={s.slip}>{words(steps[LAST])}</div>
+          </li>
         </ol>
       </section>
 
