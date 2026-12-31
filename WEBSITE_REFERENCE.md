@@ -23,9 +23,9 @@ A single-file, self-contained portfolio site. Use this document as the map for a
 
 ---
 
-> **Christmas:** a festive version sits on top of this page. One word turns it on or off: `window.CHRISTMAS` in the
-> `CHRISTMAS SWITCH` block near the end of `<head>` in `index.html`. Everything below describes the usual site, which is
-> what you get when it's `'off'`, or at `?christmas=off`. See `christmas/README.md`.
+> **Seasons:** a festive version sits on top of this page. One word picks it: `window.SEASON` in the `SEASON SWITCH`
+> block near the end of `<head>` in `index.html` (`'newyear'`, `'christmas'` or `'off'`). Everything below describes the
+> usual site, which is what you get when it's `'off'`, or at `?season=off`. See `newyear/README.md` and `christmas/README.md`.
 
 ## 2. Design system
 

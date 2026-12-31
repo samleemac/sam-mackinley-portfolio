@@ -4,16 +4,17 @@ Snow, a moon, and the work hung on a tree. It sits on top of the usual site and 
 
 ## Switching it off (and on again)
 
-Open `index.html`, find `CHRISTMAS SWITCH` near the end of `<head>`, and change one word:
+Open `index.html`, find `SEASON SWITCH` near the end of `<head>`, and change one word:
 
 ```js
-window.CHRISTMAS = 'on';    // the Christmas site
-window.CHRISTMAS = 'off';   // the usual site, exactly as it was
+window.SEASON = 'christmas';   // the Christmas site
+window.SEASON = 'newyear';     // the New Year site (see newyear/README.md)
+window.SEASON = 'off';         // the usual site, exactly as it was
 ```
 
 Push to `main` and Vercel does the rest in a minute or so. When it's off, nothing in this folder is even downloaded.
 
-To see the other one without changing anything, add `?christmas=off` or `?christmas=on` to the address.
+To see the other one without changing anything, add `?season=off` or `?season=christmas` to the address.
 
 ## What it says, and when
 
@@ -43,4 +44,4 @@ New work added to the usual page goes onto the tree by itself. `ORDER` in `chris
 
 ## Getting rid of it for good
 
-Delete this folder, `tools/build-christmas-art.py`, and the switch block in `index.html`. Nothing else refers to it.
+Delete this folder, `tools/build-christmas-art.py`, and take `christmas` out of the switch in `index.html`. Nothing else refers to it.
