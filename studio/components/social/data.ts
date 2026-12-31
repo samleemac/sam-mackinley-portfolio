@@ -1,5 +1,6 @@
 // What a trade's page is made of. Each trade has its own file (coffee.ts,
-// salon.ts) and its own posts to draw (Posts.tsx, SalonPosts.tsx).
+// salon.ts, trades.ts) and its own posts to draw (Posts.tsx, SalonPosts.tsx,
+// TradesPosts.tsx).
 
 export type Paint = "stone" | "main" | "soft" | "bright" | "pale";
 
@@ -14,11 +15,11 @@ export type Step = {
 };
 
 export type Post = { id: string; plan: string; alt: string; why: string; shoot: string; caption: string };
-export type CoverIcon = "pin" | "paw" | "tag" | "clock" | "park";
+export type CoverIcon = "pin" | "paw" | "tag" | "clock" | "park" | "calendar" | "shield";
 export type Cover = { label: string; paint: Paint } & ({ img: string } | { icon: CoverIcon });
 
 export type Trade = {
-  id: "coffee" | "salon";
+  id: "coffee" | "salon" | "trades";
   href: string;
   /** The matching answer in the brief at /contact. */
   brief: string;
@@ -30,6 +31,8 @@ export type Trade = {
   /** Goes in the bold line of the bio: "<is> in <town>". */
   is: string;
   bio: [string, string, string];
+  /** The same three lines as advice, for the copied plan. */
+  bioPlan: string;
   link: string;
   linkPlan: string;
   /** The third button on the profile. */
@@ -50,9 +53,9 @@ export const TOWN = "your town";
 export const picker: { id: string; label: string; href?: string; brief: string; ask?: string }[] = [
   { id: "coffee", label: "Coffee shop", href: "/social", brief: "coffee" },
   { id: "salon", label: "Salon", href: "/social/salon", brief: "hair" },
+  { id: "trades", label: "Trades", href: "/social/trades", brief: "trades" },
   { id: "bakery", label: "Bakery", brief: "other", ask: "a bakery" },
   { id: "guesthouse", label: "Guesthouse", brief: "other", ask: "a guesthouse" },
-  { id: "trades", label: "Trades", brief: "trades", ask: "trades" },
 ];
 
 export const slug = (name: string) =>
@@ -72,7 +75,7 @@ export function planText(t: Trade, name: string, town: string) {
     "THE PAGE",
     `Name: ${slug(name)}`,
     `Bold line: ${name} | ${t.is} in ${town}`,
-    "Bio: what you’re good at. How to spot you. When you’re open.",
+    `Bio: ${t.bioPlan}`,
     `Link: ${t.linkPlan}.`,
     `Highlights: ${t.covers.map((c) => c.label).join(", ")}`,
     "",

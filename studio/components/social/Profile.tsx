@@ -6,6 +6,7 @@ import { still } from "../navs/showpiece";
 import { slug, type CoverIcon, type Trade } from "./data";
 import { Hands, PostArt } from "./Posts";
 import { Inch } from "./SalonPosts";
+import { Turn } from "./TradesPosts";
 import s from "./social.module.css";
 
 // The made-up profile in pieces. The desktop phone stacks them all in one
@@ -21,10 +22,12 @@ export function Avatar({ t, name, own, className }: { t: Trade; name: string; ow
     .join("");
   return (
     <span className={cx(s.avatar, className)} aria-hidden="true">
-      {own ? <b>{initials || "?"}</b> : t.id === "salon" ? <Inch /> : <Hands h={10} m={45} ticks />}
+      {own ? <b>{initials || "?"}</b> : MARKS[t.id]}
     </span>
   );
 }
+
+const MARKS: Record<Trade["id"], ReactNode> = { coffee: <Hands h={10} m={45} ticks />, salon: <Inch />, trades: <Turn /> };
 
 const ICONS: Record<CoverIcon, ReactNode> = {
   pin: <path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" />,
@@ -40,6 +43,8 @@ const ICONS: Record<CoverIcon, ReactNode> = {
   tag: <path fillRule="evenodd" d="M3 4.5V12l9.3 9.3a1.6 1.6 0 0 0 2.3 0l6.7-6.700a1.6 1.6 0 0 0 0-2.300L12 3H4.500A1.5 1.5 0 0 0 3 4.500zM7.7 9.500a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.600z" />,
   clock: <path fillRule="evenodd" d="M12 2.500a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm1.2 4v5.500h4.300v2.400h-6.700V6.500z" />,
   park: <path fillRule="evenodd" d="M6.5 3h6.800a5.9 5.9 0 0 1 0 11.800H9.800V21H6.500zm3.3 3v5.800h3.300a2.9 2.9 0 0 0 0-5.800z" />,
+  calendar: <path fillRule="evenodd" d="M7 2.5h2.6V5h4.800V2.500H17V5h3.500v16h-17V5H7zM6 10.500V18.500h12v-8zm2 2h3.500V16H8z" />,
+  shield: <path fillRule="evenodd" d="M12 2l8.500 3v6.500c0 5-3.500 8.700-8.500 10.500-5-1.800-8.500-5.500-8.500-10.500V5zm-1.300 14.200l6-6.200-1.800-1.700-4.200 4.300-1.900-1.900L7 12.500z" />,
 };
 
 function Cover({ c }: { c: Trade["covers"][number] }) {

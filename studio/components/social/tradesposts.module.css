@@ -1,0 +1,274 @@
+/* Back Tuesday's posts. They sit in the same .post container as the café's,
+   so every size is in cqw. */
+
+.art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--so-face), "Arial Narrow", sans-serif;
+  text-align: left;
+}
+
+.art b {
+  display: block;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blue {
+  background: #1d3fc4;
+  color: #fff;
+}
+
+.white {
+  background: #fff;
+  color: #15181f;
+}
+
+.orange {
+  background: #ff6a13;
+  color: #15181f;
+}
+
+/* a sign: a border set in from the edge, and a screw in each top corner */
+.plate {
+  position: absolute;
+  z-index: 2;
+  padding: 7cqw;
+  border-radius: 5cqw;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 2.2cqw;
+  border: 1.2cqw solid;
+  border-radius: 3.4cqw;
+  pointer-events: none;
+}
+
+.plate > i {
+  display: none;
+}
+
+.full {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 11cqw 10cqw;
+  border-radius: 0;
+}
+
+.full::before {
+  inset: 4.5cqw;
+  border-width: 1.6cqw;
+  border-radius: 6cqw;
+}
+
+/* 1. before and after */
+.before {
+  clip-path: inset(0 50% 0 0);
+}
+
+.edge {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 1cqw);
+  width: 2cqw;
+  background: #ff6a13;
+}
+
+.week {
+  position: absolute;
+  bottom: 6cqw;
+  padding: 2cqw 3.6cqw 2.4cqw;
+  border-radius: 2.4cqw;
+  background: #1d3fc4;
+  color: #fff;
+  font-size: 12cqw;
+  white-space: nowrap;
+}
+
+.w1 {
+  left: 5cqw;
+}
+
+.w3 {
+  right: 5cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wipe .before {
+    animation: wipe 2.4s 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+  .wipe .edge {
+    animation: slide 2.4s 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes wipe {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+
+  60% {
+    clip-path: inset(0 92% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 50% 0 0);
+  }
+}
+
+@keyframes slide {
+  0% {
+    left: 99cqw;
+  }
+
+  60% {
+    left: 7cqw;
+  }
+
+  100% {
+    left: 49cqw;
+  }
+}
+
+/* 2. how to get a price */
+.priceT {
+  margin-top: 6cqw;
+  font-size: 26cqw;
+}
+
+.priceS {
+  margin-top: 4cqw;
+  font-size: 10.7cqw;
+  white-space: nowrap;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3cqw;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shots li {
+  font-size: 5.7cqw;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.shots svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 2cqw;
+  padding: 3cqw;
+  border-radius: 3cqw;
+  background: #fff;
+  color: #1d3fc4;
+}
+
+/* 3, 4, 8, 9. signs on photos */
+.face {
+  transform: scale(1.18);
+  transform-origin: 50% 0;
+}
+
+.dawn {
+  left: 5cqw;
+  top: 5cqw;
+  padding: 6.4cqw;
+  font-size: 13.4cqw;
+  white-space: nowrap;
+}
+
+.dawn b + b {
+  margin-top: 1.5cqw;
+  opacity: 0.8;
+}
+
+.see {
+  left: 5cqw;
+  top: 5cqw;
+  padding: 6.4cqw;
+  font-size: 13cqw;
+  white-space: nowrap;
+}
+
+.date {
+  right: 5cqw;
+  bottom: 5cqw;
+  font-size: 15cqw;
+  white-space: nowrap;
+}
+
+.off {
+  right: 5cqw;
+  top: 5cqw;
+  font-size: 15cqw;
+  white-space: nowrap;
+}
+
+/* 5. no sharp intake of breath */
+.no {
+  width: 62cqw;
+  margin: 0 auto;
+}
+
+.noT {
+  margin-top: auto;
+  font-size: 17.5cqw;
+  text-align: center;
+}
+
+.play {
+  position: absolute;
+  right: 6cqw;
+  top: 6cqw;
+  width: 15cqw;
+  color: #fff;
+  filter: drop-shadow(0 0 2cqw rgb(0 0 0 / 0.5));
+}
+
+/* 7. what it cost */
+.costT {
+  font-size: 13.4cqw;
+  white-space: nowrap;
+}
+
+.sum {
+  margin-top: 3cqw;
+  font-size: 27.5cqw;
+  letter-spacing: -0.04em;
+}
+
+.facts {
+  margin: auto 0 0;
+  font-size: 13cqw;
+  line-height: 1;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  padding: 2.4cqw 0;
+  border-top: 1.2cqw solid;
+}
+
+.facts dd {
+  margin: 0;
+}
