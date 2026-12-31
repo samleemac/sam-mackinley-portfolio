@@ -26,6 +26,7 @@ export function CalmFooter() {
           <Link href="/#work">Work</Link>
           <Link href="/#plans">Plans</Link>
           <Link href="/templates">Make it yours</Link>
+          <Link href="/social">Social media</Link>
           <Link href="/navbars">Nav bars</Link>
           <Link href="/footers">Footers</Link>
           <a href={site.portfolioUrl}>Portfolio ↗</a>

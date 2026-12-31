@@ -1,0 +1,239 @@
+/* Nearly Eleven's nine posts. .post is the container, so every size inside is
+   in cqw: the same post works at 110px in the grid and 480px opened up. */
+
+.post {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #cfc8be;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #f8edd9;
+  font-family: var(--so-shrik), Georgia, serif;
+}
+
+.art b {
+  position: absolute;
+  z-index: 2;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.green {
+  background: #123c2e;
+  color: #f0b3b0;
+}
+
+.pink {
+  background: #e9a8a5;
+  color: #123c2e;
+}
+
+.tomato {
+  background: #d8401f;
+}
+
+.cream {
+  background: #f8edd9;
+  color: #123c2e;
+}
+
+/* what to order */
+.art .orderT {
+  left: 7cqw;
+  top: 8cqw;
+  width: 82cqw;
+  font-size: 18cqw;
+}
+
+.cup {
+  position: absolute;
+  aspect-ratio: 1;
+  color: #123c2e;
+}
+
+.cup img,
+.cup svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c1 {
+  left: 5cqw;
+  bottom: 24cqw;
+  width: 42cqw;
+}
+
+.c2 {
+  right: 4cqw;
+  bottom: 34cqw;
+  width: 42cqw;
+  color: #5a2413;
+}
+
+.c2 svg {
+  scale: 0.92;
+}
+
+.c3 {
+  right: 17cqw;
+  bottom: -8cqw;
+  width: 46cqw;
+  color: #fff;
+}
+
+/* photos with words on */
+.art .doorT {
+  left: 7cqw;
+  bottom: 7cqw;
+  width: 84cqw;
+  font-size: 21cqw;
+}
+
+.art .jeanT {
+  left: 7cqw;
+  top: 20cqw;
+  color: #123c2e;
+  font-size: 15.2cqw;
+  white-space: nowrap;
+}
+
+.art .sticker {
+  display: grid;
+  place-content: center;
+  right: 7cqw;
+  top: 8cqw;
+  width: 42cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d8401f;
+  font-size: 18cqw;
+  line-height: 0.8;
+  text-align: center;
+  rotate: 9deg;
+}
+
+.play {
+  position: absolute;
+  right: 6cqw;
+  top: 6cqw;
+  width: 15cqw;
+  color: #fff;
+  filter: drop-shadow(0 0 2cqw rgb(0 0 0 / 0.5));
+}
+
+.art .tag {
+  padding: 2.6cqw 5cqw 3.4cqw;
+  border-radius: 20cqw;
+  background: #f8edd9;
+  color: #123c2e;
+  font-size: 11.5cqw;
+  white-space: nowrap;
+}
+
+.art .tagA {
+  left: 6cqw;
+  top: 13cqw;
+  rotate: -7deg;
+}
+
+.art .tagB {
+  right: 5cqw;
+  bottom: 12cqw;
+  background: #d8401f;
+  color: #fff;
+  rotate: 5deg;
+}
+
+/* words only */
+.art .lineT {
+  left: 7cqw;
+  top: 8cqw;
+  width: 90cqw;
+  font-size: 25.5cqw;
+  hyphens: manual;
+}
+
+/* 28 seconds */
+.dial {
+  position: absolute;
+  left: 13cqw;
+  top: 9cqw;
+  width: 74cqw;
+  aspect-ratio: 1;
+}
+
+.dial svg {
+  position: absolute;
+  inset: 0;
+}
+
+.dial circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.track {
+  stroke: #e8d6b8;
+}
+
+.run {
+  stroke: #d8401f;
+}
+
+.dial img {
+  position: absolute;
+  inset: 13%;
+  width: 74%;
+}
+
+.art .secT {
+  left: 6cqw;
+  bottom: 9cqw;
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  font-size: 31cqw;
+  line-height: 0.75;
+}
+
+.secT i {
+  font-size: 11cqw;
+  font-style: normal;
+}
+
+/* quiet till ten */
+.art .quietT {
+  left: 7cqw;
+  top: 8cqw;
+  width: 80cqw;
+  font-size: 23cqw;
+}
+
+.room {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 0;
+  height: 74cqw;
+  overflow: hidden;
+  border-radius: 43cqw 43cqw 0 0;
+}
