@@ -1,0 +1,301 @@
+/* =========================================================
+   NEW YEAR on sammackinley.com
+   Everything here hangs off html.newyear, which the switch in index.html adds.
+   Switch it off and none of this loads. See newyear/README.md.
+   ========================================================= */
+html.newyear{
+  --night:#07142b;
+  --gold:#f6be3e;
+  --gold-2:#ffe0a0;
+  --coral:#ff6254;
+  --teal:#26b8ac;
+  --cream:#fff6e2;
+  --navy:#14294a;
+  --on-night:#f4f1e6;
+  --on-night-2:#bccde0;
+  --muted:#6a665b;
+  --grid:#9fc3e6;
+  background:var(--night);
+}
+.newyear body{background:linear-gradient(#07142b 0,#0f2b4a 900px,#153a5b 60%,#efe4d6 100%) no-repeat}
+.newyear .bg-grid{opacity:.06;mask-image:none;-webkit-mask-image:none}
+
+/* sky, then fireworks, then the town, then the page, then the paper in front of it */
+.ny-back,.ny-land{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden}
+.ny-back{z-index:0}
+.ny-land{z-index:2}
+.ny-back canvas,.ny-land canvas{position:absolute;left:0;top:0}
+.ny-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#nySky{z-index:1}
+#nyConf{z-index:3}
+#nyFront{z-index:195}
+.ny-ledge,.ny-fringe{position:absolute;pointer-events:none;z-index:7}
+.ny-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- cursor: a spark ---------- */
+.newyear #cursor{background:radial-gradient(circle,#fff 0 24%,#ffe19a 46%,#f6a53e);width:12px;height:12px;box-shadow:0 0 0 1px rgba(60,30,0,.35),0 0 14px 5px rgba(255,190,80,.55)}
+.newyear #cursor.hot,.newyear #cursor.grab,.newyear #cursor.grabbing{background:rgba(255,236,190,.24);border-color:#fff}
+
+/* ---------- header ---------- */
+.newyear header{color:var(--on-night);--logo-cursor:var(--gold)}
+.newyear header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgba(7,20,43,.94) 45%,rgba(7,20,43,0))}
+.newyear.ny-down header::before{opacity:1}
+.newyear header nav a{color:var(--on-night);opacity:.9}
+.newyear header nav a::after{background:currentColor}
+.newyear header nav a.hire{background:var(--gold);color:#1c1404;opacity:1}
+.newyear header nav a.hire:hover{background:#ffd36e}
+.newyear #linkprev{left:206px;bottom:24px;color:var(--on-night);background:rgba(7,20,43,.82);padding:4px 10px;border-radius:14px}
+
+/* ---------- bulbs and flags ---------- */
+.ny-wire{position:absolute;left:0;width:100%}
+.ny-wire svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.ny-bulb{position:absolute;width:12px;height:18px;margin:-1px 0 0 -6px}
+.ny-bulb::before{content:"";position:absolute;left:3.5px;top:0;width:5px;height:6px;border-radius:1px;background:#0a1830}
+.ny-bulb::after,.ny-bulb i{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c);filter:brightness(.6)}
+.ny-bulb i{filter:none;background:radial-gradient(circle at 45% 40%,#fff 0 22%,var(--c) 62%);box-shadow:0 0 12px 3px var(--g),0 0 34px 10px var(--g);animation:nyTwinkle var(--t) ease-in-out var(--d) infinite}
+@keyframes nyTwinkle{0%,100%{opacity:1}50%{opacity:.5}}
+.ny-dial{-webkit-mask-image:linear-gradient(#000 68%,rgba(0,0,0,.45) 82%);mask-image:linear-gradient(#000 68%,rgba(0,0,0,.45) 82%)}
+.ny-star{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.7);animation:nyTwinkle var(--t) ease-in-out var(--d) infinite}
+
+/* ===================== HERO ===================== */
+.newyear .signature .name{color:#fff3d2;text-shadow:0 2px 3px rgba(4,12,28,.75),0 0 26px rgba(255,196,92,.5)}
+.newyear .signature .tag{color:#e8dcc0;text-shadow:0 1px 4px rgba(4,12,28,.9)}
+.newyear .hero-cta .cta-eyebrow{color:#f6ead0;text-shadow:0 1px 4px rgba(4,12,28,.95)}
+.newyear .cta-try{color:#f6ead0;text-shadow:0 1px 3px rgba(4,12,28,.9)}
+.newyear .cta-try button{background:#fff6e2;border-color:#d6bf90;color:#3c3426;text-shadow:none}
+.newyear .cue{color:#fff6e2;text-shadow:0 1px 3px rgba(4,12,28,.7)}
+.newyear .cta-form{position:relative}
+.newyear .cta-form button{background:var(--gold);color:#1c1404}
+.newyear .cta-form button:hover{background:#ffd36e}
+.newyear .vinyl .card,.newyear .device .card,.newyear .term .win,.newyear .finder{overflow:visible}
+.newyear .vinyl .glow{border-radius:18px}
+.newyear .term .bar{border-radius:11px 11px 0 0}
+.newyear .ny-nogo{left:0;top:0;width:100%;height:58%;pointer-events:none;visibility:hidden}
+
+/* how long's left */
+.ny-left{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:14px;padding:6px 12px 7px;border:0;border-radius:14px;background:none;color:#ffe0a0;display:grid;gap:2px;justify-items:center;
+  font-family:var(--font-mono);cursor:none;white-space:nowrap;text-shadow:0 1px 4px rgba(4,12,28,.95);transition:background .2s}
+.ny-left b{font-size:21px;font-weight:700;letter-spacing:.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.ny-left span{font-size:10.5px;letter-spacing:.02em;color:#e8dcc0;text-decoration:underline;text-decoration-color:rgba(246,190,62,.7);text-underline-offset:3px}
+.ny-left:hover{background:rgba(7,20,43,.6)}
+.ny-left:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+body.touch .ny-left{cursor:pointer}
+
+.newyear .walker .walker-frame{background-image:url(walker.webp)}
+.newyear .walker .walker-wink{width:66px}
+.newyear .walker .walker-shadow{background:radial-gradient(closest-side,rgba(12,24,48,.5),rgba(12,24,48,.2) 55%,rgba(12,24,48,0))}
+.ny-fizz{position:absolute;pointer-events:none}
+.ny-sam{display:none}
+
+/* the pass, on a striped lanyard */
+.newyear .device .strap{color:transparent;box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.25),inset -5px 0 8px -4px rgba(0,0,0,.25);background:repeating-linear-gradient(-38deg,#f6be3e 0 11px,#14294a 11px 22px)}
+.ny-hat{position:absolute;left:-30px;top:-66px;width:78px;transform:rotate(-24deg);z-index:9;pointer-events:none;filter:drop-shadow(0 7px 7px rgba(6,14,32,.4))}
+.ny-rosette{position:absolute;right:-20px;top:-26px;width:78px;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(30,20,5,.36))}
+.ny-curl{position:absolute;z-index:8;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(6,14,32,.35))}
+.ny-curl svg{display:block;width:100%;overflow:visible}
+.ny-curl.c1{left:16px;bottom:-62px;width:30px;transform:rotate(7deg)}
+.ny-curl.c2{right:10px;top:-10px;width:26px;transform:rotate(-6deg)}
+.ny-curl.c3{left:-9px;top:-8px;width:24px;transform:rotate(5deg)}
+.ny-curl.c4{left:-20px;top:-16px;width:32px;transform:rotate(5deg)}
+.ny-curl.c5{right:-15px;top:-12px;width:26px;transform:rotate(-5deg)}
+.newyear .vinyl .disc circle[r="22"]{fill:#f0bd45}
+.newyear .vinyl .vl-text{fill:#3a2606}
+.newyear .vinyl{--green-glow:#ffd98a}
+.newyear .vinyl .eq i{background:var(--coral)}
+
+/* the clock, in a ring of twelve grapes */
+.newyear .analog-clock{background:none;box-shadow:none}
+.newyear .clock-face{box-shadow:inset 0 0 0 2px #f8f3e8,inset 0 0 18px rgba(55,47,35,.14),0 3px 12px rgba(4,12,28,.7)}
+.ny-vine{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;pointer-events:none}
+.ny-vine canvas{position:absolute;inset:0;z-index:-1}
+.ny-grape{position:absolute;width:31px;height:34px;margin:-17px 0 0 -15.5px;padding:0;border:0;border-radius:50% 50% 48% 48%/46% 46% 54% 54%;pointer-events:auto;cursor:none;
+  background:radial-gradient(circle at 70% 78%,rgba(255,255,220,.6),transparent 34%),radial-gradient(circle at 34% 28%,#fbffe0 0 7%,#dcf08e 20%,#a3cb4c 58%,#5e8f2c 100%);
+  box-shadow:0 5px 7px rgba(4,14,20,.5),inset 0 -3px 5px rgba(50,90,20,.5);transition:transform .22s cubic-bezier(.3,1.6,.5,1),opacity .18s}
+.ny-grape:hover{transform:scale(1.16)}
+.ny-grape.gone{transform:scale(0);opacity:0;pointer-events:none;transition-timing-function:ease-in}
+
+/* a gull */
+.ny-gull{position:absolute;left:0;top:0;width:46px;height:42px;margin:-40px 0 0 -22px;z-index:9;pointer-events:none;will-change:transform}
+.ny-gull svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ny-gull .w2{opacity:0}
+.ny-gull.fly .w1,.ny-gull.fly .legs{opacity:0}
+.ny-gull.fly .w2{opacity:1;transform-origin:18px 24px;animation:nyFlap .3s ease-in-out infinite alternate}
+@keyframes nyFlap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+
+/* ===================== ABOUT ===================== */
+.newyear #about{padding-top:200px}
+.newyear .crosshair{color:var(--on-night-2)}
+.newyear .bug-q,.newyear .bug-text{color:var(--on-night)}
+.newyear .bug-hint,.newyear .bug-more{color:var(--on-night-2)}
+.newyear .bug-more:hover{color:#fff}
+.newyear .bug-text .tw-cursor,.newyear .tw-cursor{background:var(--gold)}
+.newyear .bug-fix{background:var(--gold);color:#1c1404}
+.newyear .bug-fix:hover{background:#ffd36e}
+.newyear .bug:nth-child(1){--bg:#fff1d6!important}
+.newyear .bug:nth-child(2){--bg:#ff7f6e!important}
+.newyear .bug:nth-child(3){--bg:#a9e6dd!important}
+.newyear .bug:nth-child(4){--bg:#f6c95a!important}
+.newyear .bug:nth-child(5){--bg:#ffc2cb!important}
+.newyear .bug:nth-child(6){--bg:#fff1d6!important}
+.newyear .bug{background:linear-gradient(170deg,color-mix(in srgb,var(--bg) 88%,#fff),var(--bg));color:#1f1a12;box-shadow:0 16px 26px -14px rgba(2,8,22,.85)}
+.newyear .sticky::before,.newyear .bug::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,transparent 2px 5px),linear-gradient(100deg,#c98f2a,#ffe9a8 38%,#e2ab3e 60%,#fff0b8 82%,#c98f2a);opacity:.96}
+.newyear .sticky{box-shadow:0 20px 34px -16px rgba(2,8,22,.85)}
+.newyear .bug-notes.picked .bug{opacity:1;filter:brightness(.55) saturate(.75)}
+.newyear .bug-notes.picked .bug.on{filter:none}
+.newyear .bug:focus-visible{outline-color:#fff}
+.newyear .bug.on::after{background:#fffaf0;color:var(--navy)}
+
+/* ===================== FINDER ===================== */
+.newyear #work{padding-bottom:150px}
+.newyear .finder{border-color:#d8cfbd;box-shadow:0 44px 80px -28px rgba(1,6,18,.9)}
+.newyear .finder .top{border-radius:12px 12px 0 0}
+.newyear .finder .main{border-radius:0 0 12px 12px;overflow:hidden}
+
+/* ===================== THE WORK, ON BALLOONS ===================== */
+.newyear #play{padding-left:0;padding-right:0;padding-bottom:0}
+.newyear .work-head{margin-bottom:0;position:relative;z-index:4}
+.newyear .work-head .eyebrow{color:var(--gold-2)}
+.newyear .work-head h2{color:#fff}
+.newyear .work-head p{color:var(--on-night-2);max-width:58ch;margin-inline:auto;text-wrap:balance}
+.newyear .clothesline{display:none}
+.ny-air{position:relative;width:100%;overflow-x:clip;--cw:248px;--gap:64px}
+.ny-ground{position:absolute;left:0;bottom:0;pointer-events:none}
+.ny-2027{position:relative;z-index:3;display:flex;justify-content:center;gap:clamp(4px,1vw,16px);padding-top:44px}
+.ny-2027 img{height:clamp(104px,19vw,232px);width:auto;filter:drop-shadow(0 18px 18px rgba(2,8,22,.5));animation:nyFloat calc(4.6s + var(--i)*.5s) ease-in-out calc(var(--i)*-1.3s) infinite;transform-origin:50% 100%;transition:scale .4s cubic-bezier(.3,1.8,.5,1)}
+.ny-2027 img:hover{scale:1.05}
+@keyframes nyFloat{0%,100%{transform:translateY(5px) rotate(-1.4deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+.ny-rows{position:relative;z-index:4;padding-top:40px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.ny-row{display:flex;justify-content:center;align-items:flex-start;gap:var(--gap);padding-top:196px}
+.newyear .ny-row .polaroid{position:relative;top:var(--sink,0);width:var(--cw);max-width:none;margin-top:var(--drop,0)!important;background:#fffaf0;box-shadow:0 26px 34px -16px rgba(4,14,34,.7),0 3px 8px rgba(4,14,34,.3);
+  translate:var(--side,0) 0;animation:nyBob var(--bt,6s) ease-in-out var(--bd,0s) infinite;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,top .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nyBob{0%,100%{translate:var(--side,0) 5px}50%{translate:var(--side,0) -9px}}
+.newyear .ny-row .polaroid::before,.newyear .ny-row .peg{display:none}
+.newyear .polaroid .cap .role{line-height:1.35}
+.ny-bunch{position:absolute;left:50%;top:-2px;width:0;height:0;z-index:8}
+.ny-bunch svg{position:absolute;left:-60px;top:-170px;width:120px;height:176px;overflow:visible;pointer-events:none}
+.ny-balloon{position:absolute;aspect-ratio:120/156;padding:0;border:0;background:none center/contain no-repeat;translate:-50% -50%;cursor:none;transform-origin:50% 100%;filter:drop-shadow(0 7px 8px rgba(4,14,34,.34));
+  animation:nySway var(--t) ease-in-out var(--d) infinite;transition:scale .5s cubic-bezier(.3,1.5,.5,1),opacity .2s;-webkit-tap-highlight-color:transparent}
+.ny-balloon:hover{scale:1.07}
+.ny-balloon.pop{scale:.01;opacity:0;transition:scale 0s .09s,opacity .09s;pointer-events:none}
+@keyframes nySway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.6deg)}}
+body.touch .ny-balloon,body.touch .ny-grape{cursor:pointer}
+
+/* on the harbour wall */
+.ny-under{position:relative;z-index:6;margin:120px auto 0;width:min(1100px,94vw);display:grid;grid-template-columns:1fr 300px 1fr;gap:26px;align-items:end;padding-bottom:30px}
+.ny-side{display:flex;align-items:flex-end;gap:14px}
+.ny-side.l{justify-content:flex-end}
+.ny-side.r{justify-content:flex-start;gap:20px}
+.ny-side button{position:relative;border:0;background:none;padding:0;cursor:none;flex:none;-webkit-tap-highlight-color:transparent}
+.ny-dog img{display:block;height:100%;width:auto;position:relative;transform-origin:50% 100%}
+/* The shapes are the pictures' own, so there's a dog-sized gap waiting before the dog arrives. */
+.ny-side .ny-dog.big{height:222px;margin-bottom:-16px;aspect-ratio:222/490}
+.ny-side .ny-dog.low{height:192px;margin-bottom:-24px;aspect-ratio:262/442}
+.ny-dog::before,.ny-cava::before,.ny-popper::before{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(96,66,48,.42),rgba(96,66,48,0))}
+.ny-dog.hop img{animation:nyHop .62s cubic-bezier(.3,.6,.4,1)}
+@keyframes nyHop{0%,100%{transform:none}14%{transform:scale(1.05,.92)}45%{transform:translateY(-30px) scale(.97,1.05)}82%{transform:scale(1.05,.95)}}
+.ny-side button:focus-visible,.ny-box button:focus-visible{outline:2.5px solid var(--navy);outline-offset:4px;border-radius:12px}
+.ny-cava{width:118px}
+.ny-cava svg,.ny-popper svg{display:block;width:100%;overflow:visible;position:relative}
+.ny-cava .cork{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.ny-cava:hover .cork{transform:translateY(-2px) rotate(3deg)}
+.ny-cava.open .cork{transform:translate(70px,-420px) rotate(720deg);opacity:0;transition:transform .9s cubic-bezier(.1,.7,.4,1),opacity .2s .7s}
+.ny-popper{width:104px}
+.ny-popper.kick svg{animation:nyKick .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nyKick{0%{transform:none}22%{transform:translate(-12px,10px) rotate(-7deg)}100%{transform:none}}
+.ny-says{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;width:max-content;max-width:180px;background:#fff8e8;color:#1b1b18;border:2px solid #1b1b18;
+  border-radius:16px;padding:6px 12px 7px;font-family:var(--font-script);font-style:normal;font-weight:700;font-size:21px;line-height:1;transition:opacity .16s,transform .28s cubic-bezier(.3,1.7,.5,1);z-index:9}
+.ny-says.on{opacity:1;transform:translateX(-50%)}
+.ny-box{margin-bottom:6px}
+.ny-side .ny-box button{display:grid;gap:4px;border-radius:12px;padding:11px 15px 12px;text-align:left;color:#ffe9bd;background:linear-gradient(#1d3a63,#122747);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1.5px rgba(246,190,62,.75),0 10px 16px -7px rgba(60,40,30,.6);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
+.ny-box b{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff}
+.ny-box b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 9px 2px rgba(255,120,90,.8)}
+.ny-box button:hover{background:linear-gradient(#27497a,#183259)}
+body.touch .ny-side button{cursor:pointer}
+
+/* the last place on the wall's got your name on it */
+.newyear .polaroid.yours{width:100%;max-width:300px;justify-self:center;margin:0!important;border-radius:8px;padding:18px 18px 16px;transform:rotate(-1.2deg);background:#14294a;
+  box-shadow:inset 0 0 0 6px #14294a,inset 0 0 0 7.5px #f0bd45,inset 0 0 0 10px #14294a,inset 0 0 0 10.7px rgba(240,189,69,.6),0 26px 34px -18px rgba(70,44,30,.75)}
+.newyear .polaroid.yours:hover{transform:rotate(0deg) translateY(-4px)}
+.newyear .polaroid.yours .peg,.newyear .polaroid.yours::before{display:none}
+.newyear .polaroid.yours .photo{aspect-ratio:auto;min-height:164px;background:#fffaf0;outline-color:#d9b873;border-radius:4px;padding:14px;gap:10px;overflow:visible}
+.newyear .polaroid.yours .yours-tag{background:var(--gold);color:#1c1404}
+.newyear .polaroid.yours .yours-form button{background:#14294a;color:#fff}
+.newyear .polaroid.yours .cap{display:flex;justify-content:space-between;align-items:baseline;padding:2px 8px;margin-top:10px}
+.newyear .polaroid.yours .cap .nm,.newyear .polaroid.yours .cap .role,.newyear .polaroid.yours .cap .role a{color:#ffe9bd;margin:0}
+
+/* ===================== FOOTER ===================== */
+.newyear footer{box-shadow:0 2px #f7efe4;margin-top:-2px;padding-top:26px;padding-bottom:78px;color:var(--navy);background:linear-gradient(#efe4d6,#f7efe4)}
+.ny-greet{font-family:var(--font-script);font-weight:700;font-size:clamp(46px,8vw,92px);line-height:.95;color:#c8402f;position:relative;display:inline-block;margin:0}
+.ny-greet + p{margin:14px auto 34px;font-size:16px;line-height:1.5;color:#4d4a52;max-width:44ch;text-wrap:balance}
+.newyear footer .links a{color:#3f4a60}
+.newyear footer .links a:hover{color:#c8402f}
+.newyear footer .made{color:#6a6260}
+
+/* ---------- twelve, eleven, ten ---------- */
+.ny-count{position:fixed;inset:0;z-index:310;display:grid;place-content:center;justify-items:center;gap:18px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;background:radial-gradient(closest-side,rgba(5,14,32,.72),rgba(5,14,32,.34) 60%,rgba(5,14,32,.1))}
+.ny-count.on{opacity:1;visibility:visible;transition:opacity .25s}
+.ny-count b{font-family:var(--font-body);font-weight:800;font-size:min(46vh,62vw);line-height:.86;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#ffdf96;background:linear-gradient(#fff8dc 12%,#ffd36e 46%,#e59a26 78%,#ffe39c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(90,46,0,.7)) drop-shadow(0 0 40px rgba(255,180,60,.55));animation:nyBeat .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes nyBeat{0%{transform:scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+.ny-count.done b{font-size:min(38vh,34vw)}
+.ny-count span{display:flex;gap:clamp(4px,1vw,10px);font-family:var(--font-script);font-weight:700;font-size:clamp(34px,7vw,72px);line-height:1;color:#fff6e2;text-shadow:0 3px 12px rgba(4,12,28,.9)}
+.ny-count i{width:clamp(18px,3.600vw,30px);aspect-ratio:10/11;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fbffe0 0 7%,#dcf08e 20%,#a3cb4c 58%,#5e8f2c 100%);box-shadow:0 4px 8px rgba(4,12,28,.5);transition:transform .25s,opacity .2s}
+.ny-count i.gone{transform:scale(0);opacity:0}
+
+/* ---------- stop the fireworks ---------- */
+.ny-ctl{position:fixed;left:16px;bottom:16px;z-index:320;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:20px;border:1px solid rgba(255,232,180,.5);background:rgba(10,28,56,.9);color:#fff;font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;
+  cursor:none;transition:background .2s,transform .2s}
+.ny-ctl:hover{background:#1b3f6e;transform:translateY(-1px)}
+.ny-ctl:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.ny-ctl svg{width:17px;height:17px;color:var(--gold)}
+body.touch .ny-ctl{cursor:pointer}
+body.lb-lock .ny-ctl,body.pc-lock .ny-ctl{visibility:hidden}
+.ny-hold .ny-bulb i,.ny-hold .ny-star,.ny-hold .polaroid,.ny-hold .ny-balloon,.ny-hold .ny-2027 img,.ny-hold .ny-gull *{animation-play-state:paused!important}
+.ny-far-hero .ny-bulb i,.ny-far-hero .ny-star,.ny-far-air .polaroid,.ny-far-air .ny-balloon,.ny-far-air .ny-2027 img{animation-play-state:paused}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1240px){.ny-air{--cw:calc((92vw - 3*40px)/4);--gap:40px}}
+@media (max-width:959px){
+  .ny-air{--cw:min(236px,calc((90vw - 2*30px)/3));--gap:30px}
+  .ny-under{grid-template-columns:1fr 1fr;gap:26px;margin-top:90px}
+  .newyear .polaroid.yours{grid-column:1/-1;order:-1}
+  .newyear #about{padding-top:170px}
+}
+@media (max-width:640px){
+  .ny-air{--cw:246px;--gap:0px}
+  .ny-row{width:100%;padding-top:190px}
+  .ny-rows{gap:12px;padding-top:10px}
+  .ny-under{gap:20px 10px;margin-top:80px}
+  .ny-side{gap:6px}
+  .ny-side.l{grid-column:1/-1;justify-content:center;gap:16px}
+  .ny-side.r{grid-column:1/-1;justify-content:center;gap:16px}
+  .ny-side .ny-dog.big{height:168px;margin-bottom:-8px}
+  .ny-side .ny-dog.low{height:142px;margin-bottom:-14px}
+  .ny-cava{width:88px}
+  .ny-popper{width:84px}
+  .ny-ctl{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;left:12px;bottom:12px}
+  .ny-ctl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .newyear #work{padding-bottom:80px}
+  .newyear #about{padding-top:140px}
+}
+/* the phone hero: a plain stack, with Sam on the harbour under it */
+@media (max-width:640px),(max-height:520px) and (max-width:1024px){
+  .newyear .ny-nogo{display:none!important}
+  .newyear .signature{position:relative}
+  .newyear .hero-stage{gap:clamp(56px,9vh,76px)}
+  .newyear #hero{padding-bottom:clamp(190px,27vh,250px)}
+  .ny-left{margin-top:8px;padding:2px 10px 4px}
+  .ny-left b{font-size:18px}
+  .ny-gull{width:38px;height:35px;margin:-33px 0 0 -18px}
+  .ny-sam{display:block;position:absolute;right:9%;width:98px;height:142.5px;padding:0;border:0;background:none;z-index:6;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  .ny-sam > span{position:absolute;inset:0;background:url(walker.webp) calc(var(--n,12)*-98px) 0/1372px 142.5px no-repeat}
+  .ny-sam::before{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,18,40,.55),rgba(8,18,40,0))}
+  .ny-sam.hop > span{animation:nyHop .62s cubic-bezier(.3,.6,.4,1)}
+  .ny-sam .ny-says{left:auto;right:0;transform:scale(.6);transform-origin:80% 100%}
+  .ny-sam .ny-says.on{transform:none}
+  .ny-sam:focus-visible{outline:2.5px solid var(--gold);border-radius:12px}
+}
+@media (max-height:520px) and (max-width:1024px) and (min-width:641px){
+  .ny-ctl{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+  .ny-ctl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

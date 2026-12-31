@@ -1292,19 +1292,21 @@ footer .made svg{width:14px;height:14px}
 }
 </style>
 <!-- =====================================================================
-     CHRISTMAS SWITCH
-     'on'  = the Christmas site
-     'off' = the usual site, exactly as it was
-     That one word is the whole job. Everything else is in christmas/ (see its README).
-     To peek at the other one without changing anything: add ?christmas=off or ?christmas=on
+     SEASON SWITCH
+     'newyear'   = the New Year site
+     'christmas' = the Christmas site
+     'off'       = the usual site, exactly as it was
+     That one word is the whole job. Everything else is in newyear/ and christmas/ (see their READMEs).
+     To peek at another one without changing anything: add ?season=off, ?season=newyear or ?season=christmas
      ===================================================================== -->
 <script>
-window.CHRISTMAS = 'on';
+window.SEASON = 'newyear';
 (function () {
-  var peek = /[?&]christmas=(on|off)\b/.exec(location.search);
-  if ((peek ? peek[1] : window.CHRISTMAS) !== 'on') return;
-  document.documentElement.classList.add('xmas');
-  document.write('<link rel="stylesheet" href="christmas/christmas.css"><script src="christmas/christmas.js" defer><\/script>');
+  var peek = /[?&]season=(newyear|christmas|off)\b/.exec(location.search), old = /[?&]christmas=(on|off)\b/.exec(location.search);
+  var it = peek ? peek[1] : old ? (old[1] === 'on' ? 'christmas' : 'off') : window.SEASON;
+  if (it !== 'newyear' && it !== 'christmas') return;
+  document.documentElement.classList.add(it === 'newyear' ? 'newyear' : 'xmas');
+  document.write('<link rel="stylesheet" href="' + it + '/' + it + '.css"><script src="' + it + '/' + it + '.js" defer><\/script>');
 })();
 </script>
 </head>
