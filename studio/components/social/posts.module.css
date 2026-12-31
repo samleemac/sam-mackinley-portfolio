@@ -15,7 +15,7 @@
   inset: 0;
   overflow: hidden;
   color: #f8edd9;
-  font-family: var(--so-shrik), Georgia, serif;
+  font-family: var(--so-face), Georgia, serif;
 }
 
 .art b {

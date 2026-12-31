@@ -1,0 +1,210 @@
+/* About an Inch's posts. They sit in the same .post container as the café's,
+   so every size is in cqw. */
+
+.art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--so-face), Georgia, serif;
+}
+
+.art :is(b, p) {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ink {
+  background: #1d1716;
+  color: #f4c62f;
+}
+
+.tape {
+  background: #f4c62f;
+  color: #1d1716;
+}
+
+.art .firstT {
+  left: 7cqw;
+  bottom: 8cqw;
+  width: 62cqw;
+  font-size: 23cqw;
+  text-shadow: 0 0 8cqw rgb(0 0 0 / 0.5);
+}
+
+/* the tape measure */
+.ticks {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 13cqw;
+  background:
+    repeating-linear-gradient(#1d1716 0 1.2cqw, transparent 0 22.2cqw) 0 0 / 13cqw 100% no-repeat,
+    repeating-linear-gradient(#1d1716 0 1cqw, transparent 0 5.55cqw) 0 0 / 7cqw 100% no-repeat;
+}
+
+.tape p {
+  left: 19cqw;
+  font-size: 23cqw;
+  white-space: nowrap;
+}
+
+.tape i {
+  display: block;
+  margin-top: 1.5cqw;
+  font-size: 13cqw;
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.a1 {
+  top: 7cqw;
+}
+
+.a2 {
+  top: 49cqw;
+}
+
+.a3 {
+  top: 91cqw;
+}
+
+.art .colinT {
+  left: 7cqw;
+  top: 14cqw;
+  color: #1d1716;
+  font-size: 22cqw;
+  white-space: nowrap;
+}
+
+.art .saidT {
+  left: 7cqw;
+  top: 8cqw;
+  width: 90cqw;
+  font-size: 25.5cqw;
+}
+
+/* measuring lines */
+.measure i {
+  position: absolute;
+  background: #f4c62f;
+}
+
+.measure i::before,
+.measure i::after {
+  content: "";
+  position: absolute;
+  background: #f4c62f;
+}
+
+.tall i {
+  left: 12cqw;
+  top: 12cqw;
+  bottom: 12cqw;
+  width: 1.8cqw;
+}
+
+.tall i::before,
+.tall i::after {
+  left: -4cqw;
+  width: 9.8cqw;
+  height: 1.8cqw;
+}
+
+.tall i::before {
+  top: 0;
+}
+
+.tall i::after {
+  bottom: 0;
+}
+
+.tall b {
+  left: 18cqw;
+  top: 10cqw;
+  padding: 1.5cqw 4cqw 3cqw;
+  background: #f4c62f;
+  color: #1d1716;
+  font-size: 15cqw;
+  white-space: nowrap;
+}
+
+.wide i {
+  left: 21cqw;
+  right: 22cqw;
+  top: 48cqw;
+  height: 1.8cqw;
+}
+
+.wide i::before,
+.wide i::after {
+  top: -4cqw;
+  width: 1.8cqw;
+  height: 9.8cqw;
+}
+
+.wide i::before {
+  left: 0;
+}
+
+.wide i::after {
+  right: 0;
+}
+
+.wide b {
+  left: 7cqw;
+  top: 15cqw;
+  color: #1d1716;
+  font-size: 16.5cqw;
+  white-space: nowrap;
+}
+
+/* two hours down, one to go */
+.hours {
+  position: absolute;
+  inset: auto 7cqw 7cqw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+}
+
+.hours i {
+  height: 3cqw;
+  background: #f4c62f;
+}
+
+.hours i:nth-child(3) {
+  background: rgb(255 255 255 / 0.75);
+}
+
+.hours b {
+  position: static;
+  grid-area: 1 / 1 / 2 / -1;
+  font-size: 18cqw;
+  text-shadow: 0 0 6cqw rgb(0 0 0 / 0.65);
+}
+
+.hours i {
+  grid-row: 2;
+}
+
+.art .gapT {
+  left: 7cqw;
+  top: 8cqw;
+  width: 86cqw;
+  color: #f4c62f;
+  font-size: 27cqw;
+  text-shadow: 0 0 9cqw rgb(40 28 18 / 0.55);
+}
