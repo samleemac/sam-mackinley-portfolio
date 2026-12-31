@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { still } from "../navs/showpiece";
-import { covers, demo, posts, slug } from "./data";
+import { slug, type CoverIcon, type Trade } from "./data";
 import { Hands, PostArt } from "./Posts";
+import { Inch } from "./SalonPosts";
 import s from "./social.module.css";
 
 // The made-up profile in pieces. The desktop phone stacks them all in one
 // screen; phones lay them down the page with a note between each. `on` means
 // the piece has been filled in.
 
-export function Avatar({ name, own, className }: { name: string; own: boolean; className?: string }) {
+export function Avatar({ t, name, own, className }: { t: Trade; name: string; own: boolean; className?: string }) {
   const initials = name
     .split(/\s+/)
     .filter((w) => !/^(the|and|&|of|a|for|at|in|on)$/i.test(w))
@@ -20,30 +21,35 @@ export function Avatar({ name, own, className }: { name: string; own: boolean; c
     .join("");
   return (
     <span className={cx(s.avatar, className)} aria-hidden="true">
-      {own ? <b>{initials || "?"}</b> : <Hands h={10} m={45} ticks />}
+      {own ? <b>{initials || "?"}</b> : t.id === "salon" ? <Inch /> : <Hands h={10} m={45} ticks />}
     </span>
   );
 }
 
-function Cover({ i }: { i: number }) {
-  const c = covers[i];
+const ICONS: Record<CoverIcon, ReactNode> = {
+  pin: <path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" />,
+  paw: (
+    <>
+      <ellipse cx="8.6" cy="6.4" rx="2.1" ry="2.9" />
+      <ellipse cx="15.4" cy="6.4" rx="2.1" ry="2.9" />
+      <ellipse cx="4.4" cy="11.4" rx="1.9" ry="2.6" />
+      <ellipse cx="19.6" cy="11.4" rx="1.9" ry="2.6" />
+      <path d="M12 11c-3 0-5.8 3.7-5.8 6.4 0 1.9 1.4 2.8 2.9 2.8 1.1 0 1.8-.6 2.9-.6s1.8.6 2.9.6c1.5 0 2.9-.9 2.9-2.8C17.8 14.7 15 11 12 11z" />
+    </>
+  ),
+  tag: <path fillRule="evenodd" d="M3 4.5V12l9.3 9.3a1.6 1.6 0 0 0 2.3 0l6.7-6.700a1.6 1.6 0 0 0 0-2.300L12 3H4.500A1.5 1.5 0 0 0 3 4.500zM7.7 9.500a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.600z" />,
+  clock: <path fillRule="evenodd" d="M12 2.500a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm1.2 4v5.500h4.300v2.400h-6.700V6.500z" />,
+  park: <path fillRule="evenodd" d="M6.5 3h6.800a5.9 5.9 0 0 1 0 11.800H9.800V21H6.500zm3.3 3v5.800h3.300a2.9 2.9 0 0 0 0-5.800z" />,
+};
+
+function Cover({ c }: { c: Trade["covers"][number] }) {
   return (
     <span className={cx(s.cover, s[c.paint])}>
       {"img" in c ? (
         <img src={`/studio/media/${c.img}.webp`} alt="" />
-      ) : c.icon === "pin" ? (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z" fill="currentColor" />
-        </svg>
       ) : (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <g fill="currentColor">
-            <ellipse cx="8.6" cy="6.4" rx="2.1" ry="2.9" />
-            <ellipse cx="15.4" cy="6.4" rx="2.1" ry="2.9" />
-            <ellipse cx="4.4" cy="11.4" rx="1.9" ry="2.6" />
-            <ellipse cx="19.6" cy="11.4" rx="1.9" ry="2.6" />
-            <path d="M12 11c-3 0-5.8 3.7-5.8 6.4 0 1.9 1.4 2.8 2.9 2.8 1.1 0 1.8-.6 2.9-.6s1.8.6 2.9.6c1.5 0 2.9-.9 2.9-2.8C17.8 14.7 15 11 12 11z" />
-          </g>
+          <g fill="currentColor">{ICONS[c.icon]}</g>
         </svg>
       )}
     </span>
@@ -74,7 +80,7 @@ function Tally({ to, on }: { to: number; on: boolean }) {
   );
 }
 
-export function Top({ on, name, own, up, grown }: { on: boolean; name: string; own: boolean; up: number; grown: boolean }) {
+export function Top({ t, on, name, own, up, grown }: { t: Trade; on: boolean; name: string; own: boolean; up: number; grown: boolean }) {
   return (
     <>
       <div className={s.bar}>
@@ -95,7 +101,7 @@ export function Top({ on, name, own, up, grown }: { on: boolean; name: string; o
             </svg>
           </span>
           <span className={cx(s.pop, on && s.in)}>
-            <Avatar name={name} own={own} />
+            <Avatar t={t} name={name} own={own} />
           </span>
         </span>
         <dl className={s.stats}>
@@ -105,13 +111,13 @@ export function Top({ on, name, own, up, grown }: { on: boolean; name: string; o
           </div>
           <div>
             <dd>
-              <Tally to={demo.followers} on={grown} />
+              <Tally to={t.followers} on={grown} />
             </dd>
             <dt>followers</dt>
           </div>
           <div>
             <dd>
-              <Tally to={demo.following} on={grown} />
+              <Tally to={t.following} on={grown} />
             </dd>
             <dt>following</dt>
           </div>
@@ -121,15 +127,15 @@ export function Top({ on, name, own, up, grown }: { on: boolean; name: string; o
   );
 }
 
-export function BioLines({ on, name, town }: { on: boolean; name: string; town: string }) {
+export function BioLines({ t, on, name, town }: { t: Trade; on: boolean; name: string; town: string }) {
   return (
     <>
       <p className={cx(s.line, on && s.in)}>
         <b>
-          {name} | Coffee in {town}
+          {name} | {t.is} in {town}
         </b>
       </p>
-      {["Flat whites, matcha, things with butter in", "Look for the green tiles", "Open at eight, shut when the cake’s gone"].map((l) => (
+      {t.bio.map((l) => (
         <p key={l} className={cx(s.line, on && s.in)}>
           {l}
         </p>
@@ -138,35 +144,35 @@ export function BioLines({ on, name, town }: { on: boolean; name: string; town: 
   );
 }
 
-export function BioLink({ on }: { on: boolean }) {
+export function BioLink({ t, on }: { t: Trade; on: boolean }) {
   return (
     <p className={cx(s.line, s.url, on && s.in)} data-at="link">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.200a4.5 4.5 0 0 0-6.4-6.400L12 5.600M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.200a4.5 4.5 0 0 0 6.4 6.400l1.2-1.2" />
       </svg>
-      Menu, hours and how to find us
+      {t.link}
     </p>
   );
 }
 
-export function Buttons() {
+export function Buttons({ t }: { t: Trade }) {
   return (
     <div className={s.btns} aria-hidden="true">
       <span>Follow</span>
       <span>Message</span>
-      <span>Directions</span>
+      <span>{t.third}</span>
     </div>
   );
 }
 
-export function Covers({ on }: { on: boolean }) {
+export function Covers({ t, on }: { t: Trade; on: boolean }) {
   return (
     <ul className={s.covers} data-at="covers">
-      {covers.map((c, i) => (
+      {t.covers.map((c, i) => (
         <li key={c.label}>
           <span className={s.hole}>
             <span className={cx(s.pop, on && s.in)} style={{ transitionDelay: `${i * 70}ms` }}>
-              <Cover i={i} />
+              <Cover c={c} />
             </span>
           </span>
           <span className={cx(!on && s.blank)}>{on ? c.label : "Cover"}</span>
@@ -190,10 +196,10 @@ export function Tabs() {
 }
 
 /** Three posts. `planned` shows what each one is for until it arrives. */
-export function Row({ r, on, planned = true, onOpen }: { r: number; on: boolean; planned?: boolean; onOpen: (i: number) => void }) {
+export function Row({ t, r, on, planned = true, onOpen }: { t: Trade; r: number; on: boolean; planned?: boolean; onOpen: (i: number) => void }) {
   return (
     <div className={s.row} data-at={`row${r + 1}`}>
-      {posts.slice(r * 3, r * 3 + 3).map((p, k) => {
+      {t.posts.slice(r * 3, r * 3 + 3).map((p, k) => {
         const i = r * 3 + k;
         return (
           <div key={p.id} className={s.cell}>
@@ -209,7 +215,7 @@ export function Row({ r, on, planned = true, onOpen }: { r: number; on: boolean;
               aria-label={`${p.alt} Open to see why it works.`}
               onClick={() => onOpen(i)}
             >
-              <PostArt id={p.id} />
+              <PostArt of={t.id} id={p.id} />
               {r === 0 && (
                 <svg viewBox="0 0 24 24" className={s.pin} aria-hidden="true">
                   <path d="M14.5 2.500l7 7-2 1-3.5 3.5-.5 5-1.5 1.5-5-5L3 21.5 2.5 21l6-6-5-5L5 8.500l5-.5L13.5 4.500z" fill="currentColor" />
