@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { cx } from "@/lib/cx";
 import { covers, demo, fill, planText, posts, slug, steps, trades, type Step } from "./data";
+import { still } from "../navs/showpiece";
 import { Hands, PostArt } from "./Posts";
 import s from "./social.module.css";
 
@@ -49,6 +50,30 @@ function Cover({ i }: { i: number }) {
         </svg>
       )}
     </span>
+  );
+}
+
+/** Runs up from nothing when the finished page comes round, and back to nothing if you scroll up again. */
+function Tally({ to, on }: { to: number; on: boolean }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now();
+    const wait = on && !still() ? 450 : 0; // the profile is still scrolling back to its top
+    const ms = on && !still() ? 2200 : 1;
+    const tick = (now: number) => {
+      const k = Math.max(0, Math.min(1, (now - start - wait) / ms));
+      setN(on ? Math.round(to * (1 - (1 - k) ** 4)) : 0);
+      if (on && k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to, on]);
+  return (
+    <>
+      <span aria-hidden="true">{n.toLocaleString("en-GB")}</span>
+      <span className="visually-hidden">{(on ? to : 0).toLocaleString("en-GB")}</span>
+    </>
   );
 }
 
@@ -241,11 +266,15 @@ export function Social({ fontClass }: { fontClass: string }) {
                         <dt>posts</dt>
                       </div>
                       <div>
-                        <dd aria-label="left blank">–</dd>
+                        <dd>
+                          <Tally to={demo.followers} on={step >= LAST} />
+                        </dd>
                         <dt>followers</dt>
                       </div>
                       <div>
-                        <dd aria-label="left blank">–</dd>
+                        <dd>
+                          <Tally to={demo.following} on={step >= LAST} />
+                        </dd>
                         <dt>following</dt>
                       </div>
                     </dl>

@@ -1,7 +1,7 @@
 // Everything the social media page says. The café, its posts and its owner are
 // made up. {name} and {town} fill in from what the visitor types.
 
-export const demo = { name: "Nearly Eleven", town: "your town" };
+export const demo = { name: "Nearly Eleven", town: "your town", followers: 24560, following: 2323 };
 
 export type Trade = { id: string; label: string; for: string; soon?: string };
 export const trades: Trade[] = [
@@ -105,7 +105,7 @@ export const steps: Step[] = [
     title: "After that, keep it small",
     body: [
       "One good post a week, and a story whenever something changes. If you’re closing early, say so before people walk over.",
-      "I’ve left the followers blank on purpose. I can make the page good, but I can’t promise you a number. Be careful of anyone who does.",
+      "Those followers are made up, like the café. I can make the page good, but I can’t promise you a number. Be careful of anyone who does.",
     ],
   },
 ];
