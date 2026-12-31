@@ -132,7 +132,7 @@ export const pricing = {
       { title: "Hosting", body: "Fast, secure hosting on your own domain. Nothing for you to set up or renew." },
       { title: "SEO, every month", body: "Search terms checked, pages tuned, Google Business kept current." },
       { title: "All the technical stuff", body: "Updates, security, backups, forms and analytics. If it breaks, I fix it." },
-      { title: "Design and build hours", body: "Once it’s live, your monthly hours go on new pages, changes and campaigns." },
+      { title: "Design and build hours", body: "Once it’s live, your monthly hours go on new pages, changes and campaigns, or on your Instagram." },
       { title: "Nothing extra on top", body: "The build, a CMS, your own admin login: all in the monthly fee. No set-up costs, no add-ons." },
     ],
   },
@@ -733,6 +733,7 @@ export const calm = {
     { label: "Work", href: "#work" },
     { label: "Plans", href: "#plans" },
     { label: "Make it yours", href: "/templates" },
+    { label: "Social media", href: "/social" },
     { label: "Contact", href: "/contact" },
   ],
   strip: [
@@ -788,6 +789,7 @@ export const nav = [
   { label: "Plans", href: "#plans" },
   { label: "Process", href: "#process" },
   { label: "Make it yours", href: "/templates" },
+  { label: "Social media", href: "/social" },
   { label: "Portfolio", href: site.portfolioUrl },
 ];
 
