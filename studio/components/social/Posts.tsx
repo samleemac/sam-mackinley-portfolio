@@ -27,7 +27,7 @@ const Cup = ({ img, h, className }: { img: string; h: number; className: string 
   </span>
 );
 
-const Photo = ({ name, big }: { name: string; big?: boolean }) => <img className={s.photo} src={src(big ? name : `${name}-s`)} alt="" />;
+const Photo = ({ name, big }: { name: string; big?: boolean }) => <img className={s.photo} src={src(big ? name : `${name}-s`)} alt="" loading={big ? "lazy" : undefined} />;
 
 /** One post, drawn to fill whatever 3:4 box it's put in. Every size inside is a share of its width. */
 export function PostArt({ id, big }: { id: PostId; big?: boolean }) {
