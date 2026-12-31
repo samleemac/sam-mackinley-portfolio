@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, DM_Sans, Newsreader } from "next/font/google";
+import { Anton, DM_Sans, Hanken_Grotesk, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroGallery } from "@/components/heroes/HeroGallery";
 import { xmasFonts } from "@/components/xmas/fonts";
@@ -15,6 +15,7 @@ const newsreader = Newsreader({
 });
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", preload: false, variable: "--hr-hanken" });
 
 export const metadata: Metadata = {
   title: `Hero sections - ${site.name}`,
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
 export default function HeroesPage() {
   return (
     <>
-      <main id="main" className={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
-        <HeroGallery fontClass={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
+      <main id="main" className={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable} ${hanken.variable}`}>
+        <HeroGallery fontClass={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable} ${hanken.variable}`} />
       </main>
       <SiteFooter />
     </>

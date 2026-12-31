@@ -70,6 +70,14 @@ export function spring(s: Spring, to: number, stiff: number, damp: number, dt: n
 
 export const settled = (s: Spring, to: number, near = 0.001) => Math.abs(s.x - to) < near && Math.abs(s.v) < near * 8;
 
+/** The same scatter of numbers, 0 to 1, on the server and in every browser. (Math.sin isn't.) */
+export function scatter(i: number, k: number) {
+  let t = (i * 374761393 + k * 668265263 + 0x6d2b79f5) | 0;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return Math.round((((t ^ (t >>> 14)) >>> 0) / 4294967296) * 1000) / 1000;
+}
+
 /** Calls back with the frame's own size, now and whenever it changes. */
 export function useFrameSize(frameRef: React.RefObject<HTMLElement | null>, onSize: (w: number, h: number) => void) {
   const cb = useRef(onSize);

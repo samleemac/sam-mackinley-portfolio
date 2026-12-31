@@ -1,0 +1,143 @@
+/* Soft minimal: warm off-white, one quiet line of serif, one outlined button,
+   slow movement, and a lot of nothing. --n is how long they've stayed. */
+
+.qt {
+  background: #f3f0ea;
+  color: #3c3832;
+  font-family: var(--tt-spectral), Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.qt .wash {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 46% at 82% 14%, rgb(196 210 226 / 0.75), transparent),
+    radial-gradient(46% 44% at 14% 92%, rgb(240 211 188 / 0.8), transparent);
+  transform: rotate(calc(var(--n) * 26deg));
+  opacity: calc(1 - var(--n) * 0.45);
+  transition:
+    transform 4s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 4s ease;
+}
+
+.qt .top {
+  position: absolute;
+  inset: 5cqh 4.4cqw auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.qt .moon {
+  position: absolute;
+  left: 50%;
+  top: 11cqh;
+  width: min(17cqh, 15cqw);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translateX(-50%) rotate(-18deg);
+}
+
+.qt .moon circle {
+  fill: none;
+  stroke: #b9b0a2;
+  stroke-width: 0.6;
+}
+
+.qt .moon path {
+  fill: #fffdf9;
+  filter: drop-shadow(0 3px 5px rgb(120 104 84 / 0.28));
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+.qt .moon .on {
+  opacity: 1;
+}
+
+.qt .middle {
+  position: absolute;
+  inset: 33cqh 0 24cqh;
+  display: grid;
+  place-items: center;
+}
+
+.qt blockquote {
+  width: min(30em, 100cqw - 36px);
+  margin: 0;
+  font-size: clamp(21px, 2.05cqw, 32px);
+  font-weight: 300;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.qt blockquote p {
+  margin: 0;
+}
+
+.qt blockquote span,
+.qt blockquote footer {
+  animation: qt-in 1.6s ease both;
+}
+
+.qt blockquote footer {
+  margin-top: 1.1em;
+  font-size: 17px;
+  font-weight: 400;
+  color: #6d665b;
+}
+
+@keyframes qt-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+
+.qt .more {
+  position: absolute;
+  left: 50%;
+  bottom: 9cqh;
+  height: 52px;
+  padding: 0 30px;
+  border: 1px solid #8f8778;
+  border-radius: 26px;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background 0.8s ease;
+}
+
+.qt .more:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.qt .more:focus-visible {
+  outline: 2px solid #3c3832;
+  outline-offset: 4px;
+}
+
+@container (max-width: 700px) {
+  .qt .top {
+    inset: 18px 18px auto;
+  }
+
+  .qt .moon {
+    width: 92px;
+    top: 10cqh;
+  }
+
+  .qt .middle {
+    inset: 27cqh 0 20cqh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qt * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

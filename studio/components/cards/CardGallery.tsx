@@ -1,6 +1,7 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { ClickDemo } from "./ClickDemo";
 import { PatternDemo, GlowDemo, SunDemo, JarDemo } from "./BackDemos";
 import { TimesDemo, BlindDemo } from "./LinkedDemos";
 import { NudgeDemo, CubeDemo } from "./MicroDemos";
@@ -12,6 +13,16 @@ import { QuoteDemo, BioDemo, LoudDemo } from "./TextDemos";
 const HINT = { kind: "pointer" as const, mouse: "Move over the cards", touch: "Tap a card" };
 
 const DEMOS: Demo[] = [
+  {
+    id: "tactile",
+    group: "lead-style",
+    title: "Switches that switch",
+    tags: ["Tactile", "Press and drag", "Four controls"],
+    desc: "The best way to sell a light switch is to let somebody use it. Every card is one: a rocker, a dial, a big button and a slider, all in the same yellow plastic. Each lights its own lamp, the price comes up out of the card, and the room goes dark if you turn them all off.",
+    who: "Clic, made-up light switches",
+    Component: ClickDemo,
+    tryHint: { kind: "click", mouse: "Press them, turn them, slide them", touch: "Press them, turn them, slide them" },
+  },
   {
     id: "panel",
     group: "overlay",
@@ -176,6 +187,11 @@ const DEMOS: Demo[] = [
 
 const GROUPS: DemoGroup[] = [
   {
+    id: "lead-style",
+    title: "Tactile",
+    text: "One bold material, raised numbers and keys that go in. You’ll want to press them, so let people.",
+  },
+  {
     id: "overlay",
     title: "UI overlay",
     text: "Something small and useful turns up on top of the photo.",
@@ -225,7 +241,7 @@ export function CardGallery({ fontClass }: { fontClass?: string }) {
       pill="cards"
       noun="Card"
       heading="Cards that do something when you get there"
-      intro="Seven kinds of card interaction, sixteen ways to use them: a bit of your app on top of a photo, a picture that opens where you point, a corner that comes off, a jar with its ingredients dropping in behind it. Phones have nothing to hover with, so every one of them answers to a tap as well, and to the keyboard."
+      intro="Eight kinds of card interaction, seventeen ways to use them: a bit of your app on top of a photo, a picture that opens where you point, a corner that comes off, a jar with its ingredients dropping in behind it. Phones have nothing to hover with, so every one of them answers to a tap as well, and to the keyboard."
       note="Businesses are made up. The photos and pictures are from Sam's trips and projects, and some were made with Higgsfield."
       endTitle="Want your cards to do this?"
       endText="Most sites have cards: services, products, people, places. Yours can have one of these, built around what people want to know next."

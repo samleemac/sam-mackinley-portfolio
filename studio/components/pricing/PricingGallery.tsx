@@ -1,6 +1,7 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { WordsDemo } from "./WordsDemo";
 import { HairDemo } from "./HairDemo";
 import { YearDemo } from "./YearDemo";
 import { ChocDemo } from "./ChocDemo";
@@ -18,6 +19,16 @@ const DEMOS: Demo[] = [
     who: "Peluquería Rosalía, made up",
     Component: HairDemo,
     tryHint: { kind: "pointer", mouse: "Move up and down the hair", touch: "Drag up and down the hair" },
+  },
+  {
+    id: "words",
+    group: "lead-style",
+    title: "Nine cents a word",
+    tags: ["Swiss style", "Press", "Write your own"],
+    desc: "Translators charge by the word, so the sentence is the price list. Press a word to cross it out and the bill drops nine cents, in the biggest, reddest numbers on the page. Most people get rid of “absolutely” first. Or write your own and see what it comes to.",
+    who: "Verba, made-up translators",
+    Component: WordsDemo,
+    tryHint: { kind: "click", mouse: "Cross some words out", touch: "Tap words to cross them out" },
   },
   {
     id: "christmas",
@@ -78,6 +89,11 @@ const GROUPS: DemoGroup[] = [
     text: "Most people look for the price first. The good ones make you glad you asked.",
   },
   {
+    id: "lead-style",
+    title: "In Swiss style",
+    text: "A strict grid, one bold typeface and one colour, so the only thing left to look at is the price.",
+  },
+  {
     id: "lead-christmas",
     title: "For Christmas",
     text: "Finding out what something costs has never been this loud.",
@@ -97,7 +113,7 @@ export function PricingGallery({ fontClass }: { fontClass?: string }) {
       pill="pricing"
       noun="Section"
       heading="What it costs, said nicely"
-      intro="Six pricing sections with no three columns in them: a hairdresser who charges by length, a year of prices you can roll down, a chocolate bar you snap to see where the money goes, laundry by the kilo, a dog walker who gets cheaper the more dogs there are, and a cracker with the price inside. Watch them play, or try each one yourself full size."
+      intro="Seven pricing sections with no three columns in them: a hairdresser who charges by length, translators you can haggle with by crossing words out, a year of prices you can roll down, a chocolate bar you snap to see where the money goes, laundry by the kilo, a dog walker who gets cheaper the more dogs there are, and a cracker with the price inside. Watch them play, or try each one yourself full size."
       note="The businesses are made up, and so are the prices."
       endTitle="Want one for your business?"
       endText="Send me your price list, even if it's on the back of something. I'll find the clearest way to show it, with a calmer version for visitors who prefer less movement."

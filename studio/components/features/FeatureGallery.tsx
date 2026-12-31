@@ -1,6 +1,7 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { NoveDemo } from "./NoveDemo";
 import { HoverListDemo, StickerDemo } from "./CursorDemos";
 import { PhotoColumnDemo, ScatterDemo } from "./MediaDemos";
 import { BeforeAfterDemo } from "./BeforeAfterDemo";
@@ -26,6 +27,16 @@ const DEMOS: Demo[] = [
     who: "Iago, a made-up garden builder",
     Component: BudgetDemo,
     tryHint: { kind: "click", mouse: "Slide the budget, then click things in the list to keep them", touch: "Slide the budget, then tap things in the list to keep them" },
+  },
+  {
+    id: "bento",
+    group: "lead-style",
+    title: "Six boxes that talk",
+    tags: ["Bento grid", "Press", "All connected"],
+    desc: "A cinema with nine seats, in six boxes. Each one’s a working piece of the site instead of a picture of one. Change the film and the seats, the ticket and the time you’ll be home all change with it, and so does the best moment to nip to the loo.",
+    who: "Sala Nove, a made-up cinema with nine seats",
+    Component: NoveDemo,
+    tryHint: { kind: "click", mouse: "Change the film, then pick a seat", touch: "Change the film, then pick a seat" },
   },
   {
     id: "christmas",
@@ -214,6 +225,11 @@ const GROUPS: DemoGroup[] = [
     id: "lead",
     title: "Start with this one",
     text: "\"How much will it cost?\" is what people most want to know and least like to ask. This turns the question round.",
+  },
+  {
+    id: "lead-style",
+    title: "In a bento grid",
+    text: "Boxes of different sizes with one job each. These six do their jobs, and they talk to each other.",
   },
   {
     id: "lead-christmas",

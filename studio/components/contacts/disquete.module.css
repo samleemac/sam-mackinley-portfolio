@@ -1,0 +1,457 @@
+/* Retro OS: grey windows, chunky bevels, a pixel face and an LED counter. */
+
+.dq {
+  --face: #c9c6bd;
+  --hi: #fffdf5;
+  --lo: #85827a;
+  --edge: #1a1a18;
+  --bar: #7a2150;
+  --up: inset -2px -2px 0 var(--edge), inset 2px 2px 0 var(--hi), inset -4px -4px 0 var(--lo);
+  --in: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi), inset 4px 4px 0 var(--edge);
+  background: #d9795d;
+  color: #111;
+  font-family: var(--ct-vt), monospace;
+  font-size: 23px;
+  line-height: 1.05;
+  -webkit-font-smoothing: none;
+}
+
+.dq button {
+  border: 0;
+  color: inherit;
+}
+
+.dq .logo {
+  position: absolute;
+  right: 4cqw;
+  bottom: calc(44px + 4cqh);
+  margin: 0;
+  color: #7a2150;
+  font-family: var(--ct-pixel), monospace;
+  font-size: min(15cqw, 30cqh);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.02em;
+}
+
+.dq .logo span {
+  display: block;
+  margin-top: 0.5em;
+  color: #111;
+  font-size: max(24px, 0.2em);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.dq .icons {
+  position: absolute;
+  left: 2cqw;
+  top: 3cqh;
+  display: grid;
+  gap: 18px;
+  width: 104px;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  list-style: none;
+  text-align: center;
+}
+
+.dq .icons svg {
+  display: block;
+  width: 44px;
+  margin: 0 auto 5px;
+}
+
+/* ---------- a window ---------- */
+
+.dq .win {
+  position: absolute;
+  left: calc(var(--x) * 100cqw);
+  top: calc(var(--y) * 100cqh);
+  width: 440px;
+  padding: 6px;
+  background: var(--face);
+  box-shadow: var(--up);
+  animation: dq-pop 0.12s steps(3) both;
+}
+
+@keyframes dq-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+.dq .win header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 4px 0 9px;
+  background: var(--bar);
+  color: #fff;
+  font-family: var(--ct-pixel), monospace;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.dq .back header {
+  background: #6f6c65;
+}
+
+.dq .win header button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  background: var(--face);
+  box-shadow: var(--up);
+}
+
+.dq .win header svg {
+  width: 10px;
+}
+
+.dq .in {
+  display: flex;
+  gap: 16px;
+  padding: 18px 14px 14px;
+}
+
+.dq .in > svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.dq .in > div,
+.dq form {
+  flex: 1;
+  min-width: 0;
+}
+
+.dq .in p {
+  margin: 0;
+  font-size: 25px;
+}
+
+.dq .keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dq .keys button,
+.dq .start {
+  min-height: 42px;
+  padding: 4px 16px 6px;
+  background: var(--face);
+  box-shadow: var(--up);
+  font-size: 23px;
+}
+
+.dq .keys button:active,
+.dq .start:active,
+.dq .start[aria-expanded="true"],
+.dq .keys [aria-pressed="true"] {
+  padding: 6px 14px 4px 18px;
+  background: #dedbd2;
+  box-shadow: var(--in);
+}
+
+.dq .main {
+  outline: 2px solid var(--edge);
+}
+
+.dq button:focus-visible,
+.dq input:focus-visible,
+.dq .menu a:focus-visible {
+  outline: 2px dotted var(--edge);
+  outline-offset: -8px;
+}
+
+.dq input:focus-visible {
+  outline: none;
+  background: #fff7c9;
+}
+
+/* ---------- the message ---------- */
+
+.dq .note {
+  width: 480px;
+}
+
+.dq .in .paper {
+  min-height: 5.1em;
+  padding: 12px;
+  background: #fff;
+  box-shadow: var(--in);
+}
+
+.dq label {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  margin-top: 9px;
+}
+
+.dq input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: var(--in);
+  color: inherit;
+  font: inherit;
+  font-size: 25px;
+}
+
+.dq input[aria-invalid="true"] {
+  background: #ffd9d3;
+}
+
+.dq .in .miss {
+  margin-top: 11px;
+  font-size: 22px;
+}
+
+.dq form .keys {
+  margin-top: 11px;
+}
+
+/* ---------- dialling ---------- */
+
+.dq .send {
+  width: 360px;
+}
+
+.dq .in .led {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: #1c0508;
+  box-shadow: var(--in);
+}
+
+.dq .led svg {
+  height: 74px;
+  fill: #ff3b30;
+}
+
+.dq .bar {
+  height: 30px;
+  margin-top: 10px;
+  padding: 6px;
+  background: #fff;
+  box-shadow: var(--in);
+}
+
+.dq .bar i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--bar) 0 13px, #0000 13px 16px);
+}
+
+/* ---------- the bar along the bottom ---------- */
+
+.dq .task {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  height: 52px;
+  padding: 6px;
+  background: var(--face);
+  box-shadow: inset 0 2px 0 var(--hi);
+}
+
+.dq .task .start {
+  min-height: 0;
+  height: 40px;
+  font-family: var(--ct-pixel), monospace;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dq .tabs {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dq .tabs button {
+  flex: 0 1 170px;
+  min-width: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  background: var(--face);
+  box-shadow: var(--up);
+  font-size: 21px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dq .tabs [aria-pressed="true"] {
+  background: #dedbd2;
+  box-shadow: var(--in);
+}
+
+.dq .clock {
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  box-shadow: inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi);
+}
+
+.dq .menu {
+  position: absolute;
+  left: 6px;
+  bottom: 50px;
+  display: grid;
+  width: 250px;
+  padding: 7px;
+  background: var(--face);
+  box-shadow: var(--up);
+}
+
+.dq .menu > * {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 14px;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.dq .menu > :hover {
+  background: var(--bar);
+  color: #fff;
+}
+
+@container (min-width: 1200px) {
+  .dq .win {
+    width: 560px;
+  }
+
+  .dq .note {
+    width: 600px;
+  }
+
+  .dq .send {
+    width: 440px;
+  }
+
+  .dq .in p,
+  .dq input {
+    font-size: 30px;
+  }
+
+  .dq .keys button,
+  .dq label {
+    font-size: 27px;
+  }
+
+  .dq .in .miss {
+    font-size: 25px;
+  }
+
+  .dq .in > svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .dq .win header {
+    font-size: 22px;
+  }
+
+  .dq label {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .dq .led svg {
+    height: 100px;
+  }
+}
+
+@container (min-width: 761px) and (max-width: 1100px) {
+  .dq .win {
+    left: calc(var(--x) * 100cqw + 34px);
+  }
+}
+
+@container (max-width: 760px) {
+  .dq .win {
+    left: clamp(6px, calc(var(--x) * 60cqw - 24px), 40cqw);
+    top: calc(var(--y) * 60cqh + 98px);
+    width: min(330px, 100cqw - 20px);
+  }
+
+  .dq .note {
+    left: 10px;
+    width: calc(100cqw - 20px);
+  }
+
+  .dq .in {
+    gap: 12px;
+    padding: 14px 10px 10px;
+  }
+
+  .dq .logo {
+    left: 14px;
+    right: auto;
+    top: 18px;
+    bottom: auto;
+    font-size: 19cqw;
+  }
+
+  .dq .logo span {
+    margin-top: 14px;
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .dq .icons {
+    left: auto;
+    right: 10px;
+    top: auto;
+    bottom: 66px;
+    grid-auto-flow: column;
+    width: auto;
+    font-size: 18px;
+  }
+
+  .dq .icons li {
+    width: 96px;
+  }
+
+  .dq .tabs button:not([aria-pressed="true"]) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dq .win {
+    animation: none;
+  }
+}
+
+@container (max-width: 760px) and (max-height: 660px) {
+  .dq .icons {
+    display: none;
+  }
+}

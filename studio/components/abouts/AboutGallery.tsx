@@ -1,6 +1,7 @@
 "use client";
 
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { ProfileDemo } from "./ProfileDemo";
 import { BetweenDemo } from "./BetweenDemo";
 import { RingsDemo } from "./RingsDemo";
 import { CoatsDemo } from "./CoatsDemo";
@@ -18,6 +19,16 @@ const DEMOS: Demo[] = [
     who: "Hermanas Quiroga, made-up vermouth",
     Component: BetweenDemo,
     tryHint: { kind: "click", mouse: "Ask them the next question", touch: "Ask them the next question" },
+  },
+  {
+    id: "profile",
+    group: "lead-style",
+    title: "Checked by Marga",
+    tags: ["Editorial", "Press", "Biro"],
+    desc: "A lovely magazine profile, sent to the woman it’s about for checking. Press anything underlined and she crosses it out and puts it right in the margin. The true version’s shorter and a lot more likeable, which is the point of an about page.",
+    who: "Xesta, a made-up cheesemaker",
+    Component: ProfileDemo,
+    tryHint: { kind: "click", mouse: "Press anything underlined", touch: "Tap anything underlined" },
   },
   {
     id: "christmas",
@@ -78,6 +89,11 @@ const GROUPS: DemoGroup[] = [
     text: "People buy from people, and this is the page where they decide whether you're one of them.",
   },
   {
+    id: "lead-style",
+    title: "Editorial, with corrections",
+    text: "A big serif headline, one strong photo and thin rules, like a magazine you’d keep.",
+  },
+  {
     id: "lead-christmas",
     title: "For Christmas",
     text: "The staff photo everybody actually wants to look at.",
@@ -97,8 +113,8 @@ export function AboutGallery({ fontClass }: { fontClass?: string }) {
       pill="abouts"
       noun="Section"
       heading="Who you'd be dealing with"
-      intro="Six about and team sections with no stock handshakes in them: two sisters whose faces make their bottle, a family firm told in the rings of a tree, a team you meet by their coats, another by their lunches, a third in terrible jumpers, and a life sewn into a sampler. Watch them play, or try each one yourself full size."
-      note="The businesses are made up, and so is everyone in them."
+      intro="Seven about and team sections with no stock handshakes in them: two sisters whose faces make their bottle, a family firm told in the rings of a tree, a team you meet by their coats, another by their lunches, a third in terrible jumpers, a magazine profile with corrections, and a life sewn into a sampler. Watch them play, or try each one yourself full size."
+      note="The businesses are made up, and so is everyone in them. The cow was made with Higgsfield."
       endTitle="Want one for your business?"
       endText="Tell me how it started, including the bit you usually leave out. I'll help you write it so it sounds like you, with a calmer version for visitors who prefer less movement."
       endNote="I'd like an about or team section like the ones on /about-pages."
