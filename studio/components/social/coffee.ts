@@ -14,6 +14,7 @@ export const coffee: Trade = {
   following: 2323,
   is: "Coffee",
   bio: ["Flat whites, matcha, things with butter in", "Look for the green tiles", "Open at eight, shut when the cake’s gone"],
+  bioPlan: "What you’re good at. How to spot you. When you’re open.",
   link: "Menu, hours and how to find us",
   linkPlan: "one page with the menu, the hours and a map",
   third: "Directions",

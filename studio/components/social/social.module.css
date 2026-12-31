@@ -26,6 +26,18 @@
   --on-bright: #1d1716;
 }
 
+/* The building firm's: site-sign blue, work-jacket orange and wet plaster. */
+.site {
+  --stone: #cfd0cc;
+  --main: #1d3fc4;
+  --soft: #e6b79f;
+  --bright: #ff6a13;
+  --pale: #dcdcd6;
+  --mark: #fff;
+  --focus: #1d3fc4;
+  --on-bright: #15181f;
+}
+
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr);
@@ -363,7 +375,10 @@
 }
 
 .avatar b {
-  font: 400 46cqw / 1 var(--so-face), Georgia, serif;
+  font:
+    400 46cqw / 1 var(--so-face),
+    Georgia,
+    serif;
   letter-spacing: -0.04em;
 }
 
@@ -522,6 +537,14 @@
 
 .salon .cover.bright {
   color: #1d1716;
+}
+
+.site .cover {
+  color: #fff;
+}
+
+.site .cover:is(.bright, .soft) {
+  color: #15181f;
 }
 
 .cover.main {
@@ -954,9 +977,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(rgb(20 14 8 / 0.26), transparent 1.4rem),
-    linear-gradient(0deg, rgb(20 14 8 / 0.2), transparent 1rem);
+  background: linear-gradient(rgb(20 14 8 / 0.26), transparent 1.4rem), linear-gradient(0deg, rgb(20 14 8 / 0.2), transparent 1rem);
 }
 
 .band.first::after {
@@ -1332,7 +1353,10 @@
   }
 
   :global(html[data-view="calm"]) .now {
-    font: 400 2.8rem / 1.05 var(--font-serif), Georgia, serif;
+    font:
+      400 2.8rem / 1.05 var(--font-serif),
+      Georgia,
+      serif;
     letter-spacing: -0.02em;
   }
 }

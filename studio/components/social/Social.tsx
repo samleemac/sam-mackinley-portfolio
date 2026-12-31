@@ -306,7 +306,7 @@ export function Social({ trade: t, fontClass }: { trade: Trade; fontClass: strin
   );
 
   return (
-    <div className={cx(s.wrap, fontClass, t.id === "salon" && s.salon)}>
+    <div className={cx(s.wrap, fontClass, t.id === "salon" && s.salon, t.id === "trades" && s.site)}>
       <section className={s.stage} aria-labelledby="social-title">
         <div
           className={s.hero}

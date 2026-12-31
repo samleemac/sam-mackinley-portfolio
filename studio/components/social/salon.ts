@@ -14,6 +14,7 @@ export const salon: Trade = {
   following: 1208,
   is: "Hair salon",
   bio: ["Cuts, colour and honest opinions", "Yellow door, next to the chemist", "Tuesday to Saturday, late on Thursdays"],
+  bioPlan: "What you’re good at. How to spot you. When you’re open.",
   link: "Book, prices and parking",
   linkPlan: "one page with booking, prices and where to park",
   third: "Book",

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import type { Trade } from "./data";
 import { salonArt } from "./SalonPosts";
+import { tradesArt } from "./TradesPosts";
 import s from "./posts.module.css";
 
 const src = (n: string) => `/studio/media/${n}.webp`;
@@ -107,7 +108,7 @@ const coffeeArt = (id: string, big?: boolean): ReactNode =>
     }) as Record<string, ReactNode>
   )[id];
 
-const art = { coffee: coffeeArt, salon: salonArt };
+const art = { coffee: coffeeArt, salon: salonArt, trades: tradesArt };
 
 /** One post, drawn to fill whatever 3:4 box it's put in. Every size inside is a share of its width. */
 export const PostArt = ({ of, id, big }: { of: Trade["id"]; id: string; big?: boolean }) => <div className={s.post}>{art[of](id, big)}</div>;
