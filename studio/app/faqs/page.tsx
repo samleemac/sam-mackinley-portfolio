@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bagel_Fat_One, Bowlby_One, Bungee, Caprasimo, Chonburi, Dela_Gothic_One, DM_Sans, Gloock, Gochi_Hand, Grandstander, Lilita_One, Newsreader, Rokkitt, Shrikhand, Titan_One, Unbounded, Zilla_Slab } from "next/font/google";
+import { Bagel_Fat_One, Bowlby_One, Bungee, Caprasimo, Chonburi, DM_Sans, Dela_Gothic_One, Geist, Geist_Mono, Gloock, Gochi_Hand, Grandstander, Lilita_One, Newsreader, Rokkitt, Shrikhand, Titan_One, Unbounded, Zilla_Slab } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FaqGallery } from "@/components/faqs/FaqGallery";
 import { xmasFonts } from "@/components/xmas/fonts";
@@ -24,12 +24,14 @@ const titan = Titan_One({ subsets: ["latin"], display: "swap", preload: false, w
 const bungee = Bungee({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-bungee" });
 const chon = Chonburi({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-chon" });
 const gloock = Gloock({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--fq-gloock" });
-const fonts = [dmSans, capra, lilita, news, grand, zilla, gochi, bagel, shrik, rokk, unb, bowl, dela, titan, bungee, chon, gloock].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
+const geist = Geist({ subsets: ["latin"], display: "swap", preload: false, variable: "--fq-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", preload: false, variable: "--fq-geistmono" });
+const fonts = [geist, geistMono, dmSans, capra, lilita, news, grand, zilla, gochi, bagel, shrik, rokk, unb, bowl, dela, titan, bungee, chon, gloock].map((f) => f.variable).join(" ") + ` ${xmasFonts}`;
 
 export const metadata: Metadata = {
   title: `FAQ sections - ${site.name}`,
   description:
-    "Sixteen FAQ sections to watch or try: worries you drop from a balloon, a parrot that's heard it all, a dachshund who digs up the answers, toast with the answer burnt on, a lawn with it mown in, magnetic letters, a funfair strength tester, a tin of sardines and a lighthouse in the fog.",
+    "Seventeen FAQ sections to watch or try: worries you drop from a balloon, a parrot that's heard it all, a dachshund who digs up the answers, toast with the answer burnt on, a lawn with it mown in, magnetic letters, a funfair strength tester, a tin of sardines and a lighthouse in the fog.",
 };
 
 export default function FaqsPage() {

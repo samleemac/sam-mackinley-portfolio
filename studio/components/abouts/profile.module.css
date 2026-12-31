@@ -1,0 +1,265 @@
+/* Editorial: a big serif headline, one strong photo with a caption, a byline
+   and thin rules. The biro is the only thing that isn't from a magazine. */
+
+.pf {
+  --biro: #1f3fae;
+  background: #f7f4ec;
+  color: #1c1a16;
+  font-family: var(--ab-newsreader), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.pf .scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 3.2cqw;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.pf .free {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pf .top {
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  padding: 2.2cqh 0 1.8cqh;
+  border-bottom: 1px solid;
+  font-size: 17px;
+}
+
+.pf .top b {
+  margin-right: 10px;
+  font-family: var(--ab-caslon), Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pf .here {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.pf .right {
+  margin-left: auto;
+}
+
+.pf .page {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 31cqw minmax(0, 1fr);
+  gap: 3cqw;
+  min-height: 0;
+  padding: 3cqh 0;
+}
+
+.pf figure {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+.pf figure img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 78% 30%;
+}
+
+.pf figcaption {
+  padding-top: 9px;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.pf article {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf h3 {
+  max-width: 11em;
+  margin: 0;
+  font-family: var(--ab-caslon), Georgia, serif;
+  font-size: min(6.7cqw, 13.4cqh);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pf .by {
+  margin: 2.4cqh 0 2.2cqh;
+  padding: 9px 0;
+  border-block: 1px solid #b9b2a2;
+  font-size: 16px;
+}
+
+.pf .by span {
+  color: var(--biro);
+}
+
+.pf .text {
+  position: relative;
+  width: 62%;
+  font-size: max(18px, 1.42cqw);
+}
+
+.pf .text > p {
+  margin: 0 0 0.7em;
+  text-wrap: pretty;
+}
+
+.pf button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+.pf button:focus-visible {
+  outline: 3px solid var(--biro);
+  outline-offset: 3px;
+}
+
+.pf .claim {
+  position: relative;
+  display: inline;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #a89f8b;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  background: linear-gradient(var(--biro), var(--biro)) 0 56% / 0% 2.5px no-repeat;
+  transition:
+    background-size 0.45s cubic-bezier(0.5, 0, 0.2, 1),
+    color 0.3s ease;
+}
+
+.pf .claim.on {
+  color: #6f6859;
+  text-decoration-color: transparent;
+  background-size: 100% 2.5px;
+}
+
+.pf .inline {
+  display: none;
+}
+
+.pf .margin p,
+.pf .inline {
+  color: var(--biro);
+  font-family: var(--ab-hand), cursive;
+  font-size: max(27px, 2.3cqw);
+  font-style: normal;
+  line-height: 0.92;
+}
+
+.pf .margin p {
+  position: absolute;
+  left: calc(100% + 1.8cqw);
+  width: 58%;
+  margin: 0;
+  clip-path: inset(-10% 100% -20% 0);
+  transition: clip-path 0.25s ease;
+}
+
+.pf .margin .on {
+  clip-path: inset(-10% -5% -20% 0);
+  transition: clip-path 0.9s 0.35s cubic-bezier(0.4, 0, 0.5, 1);
+}
+
+.pf .end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid;
+}
+
+.pf .end p {
+  margin: 0;
+  font-style: italic;
+}
+
+.pf .end button {
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+@container (max-width: 800px) {
+  .pf .scroll {
+    display: block;
+    padding: 0 18px;
+  }
+
+  .pf .top span:not(.here) {
+    display: none;
+  }
+
+  .pf .top {
+    justify-content: space-between;
+  }
+
+  .pf .page {
+    display: block;
+    padding: 18px 0 24px;
+  }
+
+  .pf article {
+    display: block;
+  }
+
+  .pf h3 {
+    font-size: 14.5cqw;
+  }
+
+  .pf figure img {
+    flex: none;
+    aspect-ratio: 5 / 4;
+    object-position: 80% 28%;
+  }
+
+  .pf figure {
+    margin-bottom: 20px;
+  }
+
+  .pf .text {
+    width: auto;
+    font-size: 19px;
+  }
+
+  .pf .margin {
+    display: none;
+  }
+
+  .pf .inline {
+    display: inline;
+    animation: pf-ink 0.5s ease both;
+  }
+}
+
+@keyframes pf-ink {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -14,6 +14,7 @@ import {
   Onest,
   Red_Hat_Mono,
   Rethink_Sans,
+  Rubik,
   Schibsted_Grotesk,
   Syne,
   Urbanist,
@@ -42,12 +43,13 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", preload: fa
 const syne = Syne({ subsets: ["latin"], display: "swap", preload: false, variable: "--cd-syne" });
 const shoulders = Big_Shoulders({ subsets: ["latin"], display: "swap", preload: false, variable: "--cd-shoulders" });
 const instrument = Instrument_Serif({ subsets: ["latin"], display: "swap", preload: false, weight: "400", variable: "--cd-instrument" });
-const fonts = [dmSans, gabarito, figtree, italiana, schibsted, funnel, onest, literata, bricolage, rethink, redhat, urbanist, abril, hanken, syne, shoulders, instrument].map((f) => f.variable).join(" ");
+const rubik = Rubik({ subsets: ["latin"], display: "swap", preload: false, variable: "--cd-rubik" });
+const fonts = [rubik, dmSans, gabarito, figtree, italiana, schibsted, funnel, onest, literata, bricolage, rethink, redhat, urbanist, abril, hanken, syne, shoulders, instrument].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Card interactions - ${site.name}`,
   description:
-    "Sixteen card hover effects to watch or try: working UI on top of a photo, a blurred photo with a list that ticks itself off, a picture that opens in a circle where you point, corners that come off, reviews and biographies that arrive when you stop, one enormous word, patterns, a glow that follows you, a sunrise, ingredients that drop in behind the jar, 3D toys, and cards that change a picture on the other side of the page.",
+    "Seventeen card hover effects to watch or try: working UI on top of a photo, a blurred photo with a list that ticks itself off, a picture that opens in a circle where you point, corners that come off, reviews and biographies that arrive when you stop, one enormous word, patterns, a glow that follows you, a sunrise, ingredients that drop in behind the jar, 3D toys, and cards that change a picture on the other side of the page.",
 };
 
 export default function CardInteractionsPage() {

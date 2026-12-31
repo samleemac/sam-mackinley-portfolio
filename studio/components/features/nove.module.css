@@ -1,0 +1,553 @@
+/* Bento grid: boxes of different sizes, one job each, all of them working. */
+
+.nv {
+  background: #ece9e2;
+  color: #1d1b18;
+  font-family: var(--ft-onest), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.nv .scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.nv .free {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nv .grid {
+  display: grid;
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.3cqw;
+  height: 100cqh;
+  padding: 1.8cqw;
+}
+
+.nv .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.5cqw;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  transition: background 0.5s ease;
+}
+
+.nv .film {
+  grid-area: 1 / 1 / 9 / 6;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.nv .seats {
+  grid-area: 1 / 6 / 8 / 10;
+}
+
+.nv .ticket {
+  grid-area: 1 / 10 / 10 / 13;
+  background: var(--ink);
+  color: #fff;
+}
+
+.nv .corn {
+  grid-area: 8 / 6 / 13 / 10;
+  justify-content: space-between;
+  background: var(--tint);
+}
+
+.nv .loo {
+  grid-area: 9 / 1 / 13 / 6;
+  justify-content: space-between;
+}
+
+.nv .home {
+  grid-area: 10 / 10 / 13 / 13;
+  justify-content: space-between;
+}
+
+.nv h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nv button {
+  border: 0;
+  color: inherit;
+}
+
+.nv button:focus-visible {
+  outline: 3px solid #1d1b18;
+  outline-offset: 2px;
+}
+
+.nv .film button:focus-visible,
+.nv .ticket button:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- the film ---------- */
+
+.nv .poster {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nv .poster.on {
+  opacity: 1;
+  transform: none;
+}
+
+.nv .poster svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nv .filmText {
+  position: relative;
+  align-self: flex-start;
+  padding: 12px 16px 13px;
+  border-radius: 14px;
+  background: var(--ink);
+  transition: background 0.5s ease;
+}
+
+.nv h3 {
+  margin: 0;
+  font-size: clamp(30px, 3.4cqw, 50px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.nv .filmText p {
+  margin: 7px 0 0;
+}
+
+.nv .picks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nv .picks button {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d1b18;
+  font-weight: 500;
+}
+
+.nv .picks [aria-pressed="true"] {
+  background: #1d1b18;
+  color: #fff;
+}
+
+/* ---------- the seats ---------- */
+
+.nv .screen {
+  height: 5px;
+  margin: 14px 12% 0;
+  border-radius: 50% 50% 2px 2px;
+  background: var(--ink);
+  transition: background 0.5s ease;
+}
+
+.nv .chairs {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  min-height: 0;
+  margin: 12px auto 0;
+  width: min(100%, 340px);
+}
+
+.nv .chairs button {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: none;
+  color: #d8d2c6;
+}
+
+.nv .chairs svg {
+  height: 100%;
+  max-height: 74px;
+  max-width: 100%;
+  fill: currentColor;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.nv .chairs path:first-child {
+  opacity: 0.6;
+}
+
+.nv .chairs [aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.nv .chairs [aria-pressed="true"] svg {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.nv .chairs button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.nv .chairs button:disabled svg {
+  fill: none;
+  stroke: #1d1b18;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+
+/* ---------- the ticket ---------- */
+
+.nv .stub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fffdf7;
+  color: #1d1b18;
+  mask: radial-gradient(circle 9px at 0 72%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 72%, #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.nv .torn {
+  transform: rotate(-2.5deg) translateY(-4px);
+}
+
+.nv .mini {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: -14px -14px 12px;
+  overflow: hidden;
+}
+
+.nv .mini svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.nv .stub b {
+  font-weight: 600;
+}
+
+.nv .big {
+  margin: 2px 0 0;
+  font-size: clamp(22px, 2.1cqw, 34px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.nv dl {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.nv dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nv dt {
+  color: #6b655b;
+}
+
+.nv dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.nv .total {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed #cfc8b9;
+  font-size: clamp(26px, 2.6cqw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv .pay {
+  flex: none;
+  height: 46px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d1b18;
+  font-weight: 600;
+}
+
+.nv .pay:disabled {
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+  cursor: default;
+}
+
+/* ---------- the popcorn ---------- */
+
+.nv .tub {
+  position: absolute;
+  right: 1.6cqw;
+  bottom: 0;
+  width: min(46%, 230px);
+  aspect-ratio: 1 / 0.98;
+}
+
+.nv .tub span {
+  position: absolute;
+  inset: 44% 5% 0;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 14.28%, #fff 14.28% 28.56%);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+}
+
+.nv .tub i {
+  --o: 0;
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  margin-left: -7.5%;
+  opacity: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #fffbe8 0 34%, #0000 36%),
+    radial-gradient(circle at 68% 42%, #fff3c4 0 32%, #0000 34%),
+    radial-gradient(circle at 48% 70%, #ffe89a 0 33%, #0000 35%),
+    radial-gradient(circle at 50% 50%, #e8a92e 0 20%, #0000 22%);
+  transform: translateY(-150px) rotate(0deg) scale(1.6);
+  transition:
+    transform 0.45s cubic-bezier(0.5, 0, 0.7, 1.3),
+    opacity 0.15s ease;
+}
+
+.nv .tub i.on {
+  opacity: 1;
+  transform: rotate(var(--a)) scale(calc(var(--z) * 1.6));
+}
+
+.nv .sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nv .corn .sizes {
+  display: grid;
+  width: 42%;
+}
+
+.nv .sizes button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #ece9e2;
+}
+
+.nv .corn .sizes button {
+  background: #fff;
+}
+
+.nv .sizes [aria-pressed="true"],
+.nv .corn .sizes [aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- the loo, and home ---------- */
+
+.nv .bar {
+  position: relative;
+  height: 26px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, #cfc8b9 0 2px, #0000 2px 9px), #f3f0ea;
+  overflow: hidden;
+}
+
+.nv .bar i {
+  position: absolute;
+  inset: 0 auto;
+  background: var(--ink);
+  transition:
+    left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.5s ease;
+}
+
+.nv .loo p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.nv .time {
+  margin: 0;
+  font-size: clamp(34px, 3.8cqw, 60px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv .home .sizes {
+  flex-wrap: nowrap;
+}
+
+.nv .home .sizes button {
+  flex: 1;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+@container (min-width: 1200px) {
+  .nv .scroll,
+  .nv button {
+    font-size: 17px;
+  }
+
+  .nv h4,
+  .nv .loo p {
+    font-size: 20px;
+  }
+
+  .nv .sizes button {
+    height: 42px;
+  }
+
+  .nv .home h4 {
+    position: absolute;
+  }
+
+  .nv .home .time {
+    margin-top: auto;
+    margin-bottom: 8px;
+  }
+}
+
+@container (min-width: 761px) {
+  .nv .corn .sizes {
+    grid-template-columns: 1fr 1fr;
+    width: 48%;
+  }
+
+  .nv .corn .sizes button {
+    padding: 0;
+  }
+}
+
+@container (min-width: 761px) and (max-height: 740px) {
+  .nv .home h4 {
+    position: static;
+  }
+
+  .nv .home .time {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    margin: 0;
+    font-size: 34px;
+  }
+}
+
+@container (max-width: 760px) {
+  .nv .grid {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    gap: 10px;
+    height: auto;
+    padding: 12px;
+  }
+
+  .nv .tile {
+    grid-area: auto;
+    padding: 16px;
+  }
+
+  .nv .film {
+    grid-column: 1 / -1;
+    height: 300px;
+  }
+
+  .nv .seats,
+  .nv .corn,
+  .nv .home,
+  .nv .loo,
+  .nv .ticket {
+    grid-column: 1 / -1;
+  }
+
+  .nv .chairs {
+    flex: none;
+    grid-template-rows: repeat(3, 56px);
+  }
+
+  .nv .ticket {
+    order: 9;
+    height: 380px;
+  }
+
+  .nv .loo {
+    gap: 14px;
+  }
+
+  .nv .corn {
+    height: 210px;
+  }
+
+  .nv .home {
+    gap: 12px;
+  }
+
+  .nv .home .time {
+    font-size: 60px;
+  }
+
+  .nv .tub {
+    width: 190px;
+  }
+
+  .nv .sizes button {
+    height: 44px;
+  }
+
+  .nv .picks button {
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv * {
+    transition: none !important;
+  }
+}

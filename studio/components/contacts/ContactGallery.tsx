@@ -2,6 +2,7 @@
 
 import { ReasonXDemo } from "../tenx/ReasonX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
+import { DisqueteDemo } from "./DisqueteDemo";
 import { CallContactDemo, ChatContactDemo, MapContactDemo, QuestionContactDemo, WhatsAppContactDemo } from "./ContactDemos";
 import { LetterContactDemo } from "./LetterDemo";
 import { SentenceContactDemo } from "../toolparts/SentenceContact";
@@ -23,6 +24,16 @@ const DEMOS: Demo[] = [
     who: "Fontela, made-up plumbers",
     Component: PointContactDemo,
     tryHint: { kind: "click", mouse: "Click what's leaking", touch: "Tap what's leaking" },
+  },
+  {
+    id: "disquete",
+    group: "lead-style",
+    title: "Something’s gone wrong",
+    tags: ["Retro OS", "Press and drag", "Working form"],
+    desc: "A computer repair shop, so the contact form’s made of error boxes. Answer two and the message has written itself, which leaves a name and a number. Then it dials, noisily, and tells you when they’ll ring. The windows drag about, because they have to.",
+    who: "Disquete, a made-up computer repair shop",
+    Component: DisqueteDemo,
+    tryHint: { kind: "click", mouse: "Press whatever’s wrong with it", touch: "Tap whatever’s wrong with it" },
   },
   {
     id: "christmas",
@@ -173,6 +184,11 @@ const GROUPS: DemoGroup[] = [
     text: "For when it's urgent. It's useful before it's a form, so people have a reason to finish it.",
   },
   {
+    id: "lead-style",
+    title: "In retro OS",
+    text: "Grey windows, chunky edges and a pixel font. Best for people who can laugh about it.",
+  },
+  {
     id: "lead-christmas",
     title: "For Christmas",
     text: "Three questions, and something pretty happens after each one.",
@@ -202,7 +218,7 @@ export function ContactGallery({ fontClass }: { fontClass?: string }) {
       pill="contacts"
       noun="Contact page"
       heading="Contact pages people actually use"
-      intro="Fifteen ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Five of them go a bit further: cut a record, bend some steel, shout a poster, plug in a cable or pull a piano tuner's round to your door. Watch them, or try one yourself."
+      intro="Sixteen ways to be contacted, each built on what makes people finish: few questions, a clear reply time and the real ways to reach you. Five of them go a bit further: cut a record, bend some steel, shout a poster, plug in a cable or pull a piano tuner's round to your door. Watch them, or try one yourself."
       note="Businesses are made up. The doll's house was made with Higgsfield; the photos are from Sam's projects."
       endTitle="Want one on your site?"
       endText="Your contact page gets built around how your customers like to reach you, and every message lands in your inbox or phone."

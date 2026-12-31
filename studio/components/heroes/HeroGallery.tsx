@@ -3,6 +3,7 @@
 import { WindowXDemo } from "../tenx/WindowX";
 import { DemoGallery, type Demo, type DemoGroup } from "@/components/DemoGallery";
 import { LiveRoomDemo } from "../features/HeroDemos";
+import { SteamHero } from "./SteamHero";
 import { DarkroomHeroDemo } from "./Darkroom";
 import { CamerasHeroDemo, DeepFieldHeroDemo, PostcardsHeroDemo, StickerBookHeroDemo } from "./PhotoHeroDemos";
 import { CafeHeroDemo, GroundHeroDemo, StayHeroDemo, StripHeroDemo, TonightHeroDemo, TripsHeroDemo } from "./HeroDemos";
@@ -22,6 +23,16 @@ const DEMOS: Demo[] = [
     who: "Estante, a made-up bookcase maker",
     Component: MeasureHeroDemo,
     tryHint: { kind: "pointer", mouse: "Pull the corner of the bookcase, or type in the headline", touch: "Drag the corner of the bookcase, or tap the numbers" },
+  },
+  {
+    id: "steam",
+    group: "lead-style",
+    title: "The glass steams up",
+    tags: ["Glass", "Drag", "Made with AI"],
+    desc: "Say how hot you like your water. The hotter it gets, the more the panel steams up, until there are drops running down it. It works out which of the three pools you want, and books it, on the same bit of glass.",
+    who: "Termas do Bico, made-up hot springs",
+    Component: SteamHero,
+    tryHint: { kind: "pointer", mouse: "Drag the temperature up", touch: "Drag the temperature up", raised: true },
   },
   {
     id: "christmas",
@@ -202,6 +213,11 @@ const GROUPS: DemoGroup[] = [
     text: "The first screen usually promises something. This one lets people make the thing they came for.",
   },
   {
+    id: "lead-style",
+    title: "In glass",
+    text: "One frosted panel over one good photo. This one’s got a reason to be frosted.",
+  },
+  {
     id: "lead-christmas",
     title: "For Christmas",
     text: "One thing on the page that everybody's hands already know what to do with.",
@@ -236,8 +252,8 @@ export function HeroGallery({ fontClass }: { fontClass?: string }) {
       pill="heroes"
       noun="Hero"
       heading="The first screen, done properly"
-      intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, a painted vineyard that turns through the seasons, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
-      note="Businesses and reviews are made up. The bookcase was made with Higgsfield; other photos are from Sam's projects unless the card says so."
+      intro="Hero sections made to stop the scroll and start the booking: a room made with AI that you walk into as you scroll, a painted vineyard that turns through the seasons, then one each for a café, a window cleaner, a trips company, a groundworks firm, a guesthouse, a restaurant, some hot springs, a photographer and a letterpress studio, plus five more just for photographers. Watch them play, or try each one yourself full size."
+      note="Businesses and reviews are made up. The bookcase and the hot springs were made with Higgsfield; other photos are from Sam's projects unless the card says so."
       endTitle="Want one for your business?"
       endText="Your hero gets built around what your customers need to see first, with your photos, your words and your colours, and a calmer version for visitors who prefer less movement."
       endNote="I'd like a hero like the ones on /heroes."

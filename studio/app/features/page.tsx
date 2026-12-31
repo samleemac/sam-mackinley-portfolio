@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, DM_Sans, Newsreader } from "next/font/google";
+import { Anton, DM_Sans, Newsreader, Onest } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FeatureGallery } from "@/components/features/FeatureGallery";
 import { xmasFonts } from "@/components/xmas/fonts";
@@ -15,6 +15,7 @@ const newsreader = Newsreader({
 });
 const dmSans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--tx-sans", display: "swap" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--ft-display", display: "swap" });
+const onest = Onest({ subsets: ["latin"], display: "swap", preload: false, variable: "--ft-onest" });
 
 export const metadata: Metadata = {
   title: `Features - ${site.name}`,
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
 export default function FeaturesPage() {
   return (
     <>
-      <main id="main" className={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`}>
-        <FeatureGallery fontClass={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable}`} />
+      <main id="main" className={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable} ${onest.variable}`}>
+        <FeatureGallery fontClass={`${xmasFonts} ${newsreader.variable} ${dmSans.variable} ${anton.variable} ${onest.variable}`} />
       </main>
       <SiteFooter />
     </>

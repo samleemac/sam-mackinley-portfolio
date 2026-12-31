@@ -1,0 +1,339 @@
+/* Glass: one frosted panel, light edges, white words, one solid button.
+   --k is how hot the water is, 0 to 1, and it's what frosts the panel. */
+
+.st {
+  background: #26312c;
+  color: #fff;
+  font-family: var(--hr-hanken), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.st .photo,
+.st .photo img,
+.st .steam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.st .photo img {
+  object-fit: cover;
+}
+
+.st .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(12 20 17 / 0.62), rgb(12 20 17 / 0.28) 48%, rgb(12 20 17 / 0.12));
+}
+
+.st .steam {
+  pointer-events: none;
+}
+
+.st .top {
+  position: absolute;
+  inset: 4cqh 4cqw auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.st .top b {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.st .say {
+  position: absolute;
+  left: 4cqw;
+  bottom: 7cqh;
+  width: 46cqw;
+}
+
+.st h3 {
+  margin: 0 0 0.24em;
+  font-size: min(9cqw, 20cqh);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.st .say p {
+  max-width: 27em;
+  margin: 0;
+  font-size: max(18px, 1.5cqw);
+  text-wrap: pretty;
+}
+
+/* ---------- the glass ---------- */
+
+.st .glass {
+  position: absolute;
+  right: 4cqw;
+  top: 50%;
+  width: min(400px, 40cqw);
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.34);
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgb(255 255 255 / calc(0.1 + var(--k) * 0.1)), rgb(180 200 198 / calc(0.06 + var(--k) * 0.06))), rgb(22 34 31 / calc(0.4 + var(--k) * 0.14));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 calc(var(--k) * 60px) rgb(255 255 255 / 0.18),
+    0 30px 70px rgb(6 14 12 / 0.4);
+  backdrop-filter: blur(calc(3px + var(--k) * 24px)) saturate(1.25);
+  transform: translateY(-50%);
+  transition:
+    background 0.6s ease,
+    backdrop-filter 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.st .glass > :not(.drops) {
+  position: relative;
+}
+
+.st .temp {
+  margin: 0;
+  font-size: 132px;
+  font-weight: 300;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+  font-variant-numeric: tabular-nums;
+}
+
+.st .temp sup {
+  margin-left: 0.06em;
+  font-size: 0.5em;
+  line-height: 1;
+  vertical-align: 0.62em;
+}
+
+.st .name {
+  min-height: 3.1em;
+  margin-top: 22px;
+}
+
+.st .name b {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.st .name p {
+  font-weight: 500;
+  margin: 2px 0 0;
+}
+
+.st .track {
+  height: 44px;
+  margin: 8px 0 10px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.st .track:active {
+  cursor: grabbing;
+}
+
+.st .track i {
+  position: absolute;
+  inset: 19px 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #fff calc(var(--k) * 100%), rgb(255 255 255 / 0.32) 0);
+}
+
+.st .track span {
+  position: absolute;
+  left: calc(14px + var(--k) * (100% - 28px));
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(4 12 10 / 0.4);
+}
+
+.st .slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.st .glass button {
+  height: 46px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 23px;
+  background: none;
+  color: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.st .slots [aria-pressed="true"] {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.st .glass .book {
+  width: 100%;
+  height: 54px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 27px;
+  background: #fff;
+  color: #14201c;
+  font-weight: 600;
+}
+
+.st button:focus-visible,
+.st .track:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- what steam does to glass ---------- */
+
+.st .drops {
+  position: absolute;
+  inset: 0;
+}
+
+.st .drops i {
+  position: absolute;
+  aspect-ratio: 0.78;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.12) 46%, rgb(10 22 19 / 0.3));
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.st .drops i::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 60%;
+  height: 90px;
+  border-radius: 10px;
+  background: linear-gradient(#0000, rgb(20 36 32 / 0.2));
+}
+
+.st .drops .run {
+  opacity: 0.8;
+  animation: st-run linear infinite;
+}
+
+@keyframes st-run {
+  0% {
+    transform: translateY(0) scale(0.3);
+  }
+  38% {
+    transform: translateY(2px) scale(1);
+  }
+  52% {
+    transform: translateY(26px) scale(1);
+  }
+  64% {
+    transform: translateY(34px) scale(1.05);
+  }
+  100% {
+    transform: translateY(460px) scale(0.8);
+  }
+}
+
+@container (max-height: 640px) {
+  .st .temp {
+    font-size: 104px;
+  }
+
+  .st .glass {
+    padding: 22px;
+  }
+}
+
+@container (max-width: 760px) {
+  .st .photo::after {
+    background: linear-gradient(rgb(12 20 17 / 0.62), rgb(12 20 17 / 0.34) 45%, rgb(12 20 17 / 0.2));
+  }
+
+  .st .top span {
+    display: none;
+  }
+
+  .st .top {
+    inset: 18px 18px auto;
+  }
+
+  .st .say {
+    left: 18px;
+    right: 18px;
+    top: 60px;
+    bottom: auto;
+    width: auto;
+  }
+
+  .st h3 {
+    font-size: min(18cqw, 10.5cqh);
+  }
+
+  .st .glass {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    width: auto;
+    padding: 20px;
+    transform: none;
+  }
+
+  .st .temp {
+    font-size: 96px;
+  }
+
+  .st .name {
+    margin-top: 14px;
+  }
+}
+
+@container (max-width: 760px) and (max-height: 700px) {
+  .st h3 {
+    font-size: 9.4cqh;
+  }
+
+  .st .say p {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .st .glass {
+    padding: 16px 18px;
+  }
+
+  .st .temp {
+    font-size: 66px;
+  }
+
+  .st .name {
+    min-height: 0;
+    margin-top: 10px;
+  }
+
+  .st .track {
+    margin: 2px 0 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st .drops .run {
+    animation: none;
+  }
+
+  .st * {
+    transition: none !important;
+  }
+}
